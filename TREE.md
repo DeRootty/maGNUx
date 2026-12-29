@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2138 entradas: 2022 archivos, 116 directorios y 0 submódulos. 1253 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `154a0f8637a1f31005a2999c0868e510393d4c19a6b718d4e553483b3ff9fc39`.
+**Inventario generado de las rutas versionadas.** 2148 entradas: 2032 archivos, 116 directorios y 0 submódulos. 1262 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `0fd9aae7e71361ac1eb2cdae335fb1fcab0837a67520b054ad30ee0dcc33b358`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1626,6 +1626,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-041.json
 │   │       │   │   ├── lote-042.json
 │   │       │   │   ├── lote-043.json
+│   │       │   │   ├── lote-044.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── man-pages-lote-002.md
@@ -1669,6 +1670,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-041.md
 │   │       │   │   ├── man-pages-lote-042.md
 │   │       │   │   ├── man-pages-lote-043.md
+│   │       │   │   ├── man-pages-lote-044.md
 │   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── memoria.md
 │   │       │   │   ├── montajes.md
@@ -1807,6 +1809,14 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── ublk-batch.md
 │   │       │   │   ├── ublk-control.md
 │   │       │   │   ├── ublk-datos.md
+│   │       │   │   ├── virt-transporte-rings.md
+│   │       │   │   ├── virt-transporte-vida.md
+│   │       │   │   ├── virt-vdpa-mlx5.md
+│   │       │   │   ├── virt-vdpa-octep.md
+│   │       │   │   ├── virt-vdpa-proveedores.md
+│   │       │   │   ├── virt-vduse-iotlb.md
+│   │       │   │   ├── virt-vduse-reaccion.md
+│   │       │   │   ├── virt-vduse-version-control.md
 │   │       │   │   └── xfs-salud.md
 │   │       │   └── syscalls.md
 │   │       └── README.md
@@ -3131,6 +3141,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-041.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-041.md)
 - [man-pages-lote-042.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-042.md)
 - [man-pages-lote-043.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-043.md)
+- [man-pages-lote-044.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-044.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [memoria.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memoria.md)
 - [montajes.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/montajes.md)
@@ -3269,6 +3280,14 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [ublk-batch.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/ublk-batch.md)
 - [ublk-control.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/ublk-control.md)
 - [ublk-datos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/ublk-datos.md)
+- [virt-transporte-rings.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/virt-transporte-rings.md)
+- [virt-transporte-vida.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/virt-transporte-vida.md)
+- [virt-vdpa-mlx5.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/virt-vdpa-mlx5.md)
+- [virt-vdpa-octep.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/virt-vdpa-octep.md)
+- [virt-vdpa-proveedores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/virt-vdpa-proveedores.md)
+- [virt-vduse-iotlb.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/virt-vduse-iotlb.md)
+- [virt-vduse-reaccion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/virt-vduse-reaccion.md)
+- [virt-vduse-version-control.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/virt-vduse-version-control.md)
 - [xfs-salud.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/xfs-salud.md)
 
 ### docs/laboratorios/

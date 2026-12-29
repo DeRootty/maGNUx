@@ -1,0 +1,2258 @@
+{
+  "lote": "044",
+  "fecha": "2026-12-29",
+  "base": {
+    "version": "6.18.66",
+    "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776"
+  },
+  "destino": {
+    "version": "7.3.10",
+    "commit": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+  },
+  "estado": "cotejo-estatico-focalizado",
+  "base_maGNUx": "f0cbc8376c750bc7357d2a8bb83772113e803102",
+  "recuperacion": {
+    "protocolo": "recuperacion-lotes.md",
+    "inicio": "Master 043 confirmado f0cbc8376c750bc7357d2a8bb83772113e803102; ramas 042/043 retiradas; no recuperación previa 044. No repetir mérito.",
+    "checkpoints": "Selección fijada, fuentes SHA Git/SHA-256 comprobadas, A–H, I–N, O–S, candidato antes de auditoría y resultado; no contabilizables.",
+    "evidencia": "Manifiesto y fichas con fuentes fijadas autosuficientes; sin dependencia navegable de rama provisional."
+  },
+  "fuentes": [
+    {
+      "path": "Documentation/ABI/testing/sysfs-bus-vdpa",
+      "base_blob": "2c833b5163f21792d39fda83642ff258faa566c4",
+      "target_blob": "2c833b5163f21792d39fda83642ff258faa566c4",
+      "base_sha256": "fa4efea8443cc5dc5c0a2e79632ca0090935137b1643e64f6cb6cbc3c5944e8e",
+      "target_sha256": "fa4efea8443cc5dc5c0a2e79632ca0090935137b1643e64f6cb6cbc3c5944e8e",
+      "estado": "idéntica",
+      "acreditacion_previa": [
+        "lote-043"
+      ],
+      "scope": "cribado o referencia complementaria, sin aseverar cotejo integral"
+    },
+    {
+      "path": "Documentation/driver-api/virtio/virtio.rst",
+      "base_blob": "7947b4ca690efdd78b73686e53da10e1b520fd63",
+      "target_blob": "7947b4ca690efdd78b73686e53da10e1b520fd63",
+      "base_sha256": "849389f0a4eceb39a6e70bced64710b970df2845404ae4870b7fa3427fd94383",
+      "target_sha256": "849389f0a4eceb39a6e70bced64710b970df2845404ae4870b7fa3427fd94383",
+      "estado": "idéntica",
+      "acreditacion_previa": [
+        "lote-043"
+      ],
+      "scope": "cribado o referencia complementaria, sin aseverar cotejo integral"
+    },
+    {
+      "path": "Documentation/driver-api/virtio/writing_virtio_drivers.rst",
+      "base_blob": "e5de6f5d061a7c2162bc6fac628e542389602be3",
+      "target_blob": "e5de6f5d061a7c2162bc6fac628e542389602be3",
+      "base_sha256": "275cd2963cca5cc752d739bdf5432291f6dcefd250402025204108891b6a749b",
+      "target_sha256": "275cd2963cca5cc752d739bdf5432291f6dcefd250402025204108891b6a749b",
+      "estado": "idéntica",
+      "acreditacion_previa": [
+        "lote-043"
+      ],
+      "scope": "cribado o referencia complementaria, sin aseverar cotejo integral"
+    },
+    {
+      "path": "Documentation/userspace-api/vduse.rst",
+      "base_blob": "bdb880e01132595e179253faa8401371449441ac",
+      "target_blob": "81479d47c8b91ff5c655034f7a724cbaa8b03c89",
+      "base_sha256": "22e2b984671cdc5412168b113fda284e1680197c2840d3b7391c47539e2965e6",
+      "target_sha256": "486af400612175ff7427e5751ef858e08e64345bb26fbbc649bee3e82957379e",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "drivers/vdpa/Kconfig",
+      "base_blob": "857cf288c876aca0579efe241a396f89ef1754ea",
+      "target_blob": "857cf288c876aca0579efe241a396f89ef1754ea",
+      "base_sha256": "264fec03d6015ec2f1bf752815923ef0b3df849ff36b91c1e7fa29522ade3bcb",
+      "target_sha256": "264fec03d6015ec2f1bf752815923ef0b3df849ff36b91c1e7fa29522ade3bcb",
+      "estado": "idéntica",
+      "acreditacion_previa": [
+        "lote-043"
+      ],
+      "scope": "cribado o referencia complementaria, sin aseverar cotejo integral"
+    },
+    {
+      "path": "drivers/vdpa/Makefile",
+      "base_blob": "5654d36707af23ac66e2c904e5bbb319a9dfde8e",
+      "target_blob": "5654d36707af23ac66e2c904e5bbb319a9dfde8e",
+      "base_sha256": "7d2b05ab65b76e560f4f93cf9570bbbbde2d14ac7bae681002031a7490def46c",
+      "target_sha256": "7d2b05ab65b76e560f4f93cf9570bbbbde2d14ac7bae681002031a7490def46c",
+      "estado": "idéntica",
+      "acreditacion_previa": [
+        "lote-043"
+      ],
+      "scope": "cribado o referencia complementaria, sin aseverar cotejo integral"
+    },
+    {
+      "path": "drivers/vdpa/alibaba/Makefile",
+      "base_blob": "ef4aae69f87aacd00a4ff040b5a69558360c3c14",
+      "target_blob": "ef4aae69f87aacd00a4ff040b5a69558360c3c14",
+      "base_sha256": "3097f49aba14a2cf6f8377cd359dbbbcbbfcbe7ed225fd2a5569a80e4670dc48",
+      "target_sha256": "3097f49aba14a2cf6f8377cd359dbbbcbbfcbe7ed225fd2a5569a80e4670dc48",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "cribado o referencia complementaria, sin aseverar cotejo integral"
+    },
+    {
+      "path": "drivers/vdpa/alibaba/eni_vdpa.c",
+      "base_blob": "e476504db0c82da2f41545407f5a86782a05038e",
+      "target_blob": "1288402d3dd8b30d6f982343636071566bba6a1d",
+      "base_sha256": "bf081a52e40926cb9c5ead43b372bd82ead5c73c7affc7d677b4fb3eeb0f18f5",
+      "target_sha256": "42a852f7c754a09131d92075feda7cc12b820e6f2fa13ab433dd6997a95a5542",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "drivers/vdpa/ifcvf/Makefile",
+      "base_blob": "d709915995ab7fe86eab723c6546fc192b01095a",
+      "target_blob": "d709915995ab7fe86eab723c6546fc192b01095a",
+      "base_sha256": "f17d56624971550e5e8e8d7109156107a5c77b50ab485ca3a266f895e8ad74a8",
+      "target_sha256": "f17d56624971550e5e8e8d7109156107a5c77b50ab485ca3a266f895e8ad74a8",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "cribado o referencia complementaria, sin aseverar cotejo integral"
+    },
+    {
+      "path": "drivers/vdpa/ifcvf/ifcvf_base.c",
+      "base_blob": "d5507b63b6cdb3ceca517daed87f7a395c9636d0",
+      "target_blob": "d5507b63b6cdb3ceca517daed87f7a395c9636d0",
+      "base_sha256": "782b992fbed9986b97a1f82b9a3a3f6c8020ff5b600d9cee72de943b490b6e7b",
+      "target_sha256": "782b992fbed9986b97a1f82b9a3a3f6c8020ff5b600d9cee72de943b490b6e7b",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "drivers/vdpa/ifcvf/ifcvf_base.h",
+      "base_blob": "aa36de361c10ec5f559ec3b4fbfc1b980c07dd23",
+      "target_blob": "aa36de361c10ec5f559ec3b4fbfc1b980c07dd23",
+      "base_sha256": "75588ae72963c58519f3c98e659070f470cfdec52977d77dd43dfb271fa15206",
+      "target_sha256": "75588ae72963c58519f3c98e659070f470cfdec52977d77dd43dfb271fa15206",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "cribado o referencia complementaria, sin aseverar cotejo integral"
+    },
+    {
+      "path": "drivers/vdpa/ifcvf/ifcvf_main.c",
+      "base_blob": "0f54b520f14d274d1da60213051c9e32e706e1ec",
+      "target_blob": "2af1cec95884819a651a136e803d1aba6084d489",
+      "base_sha256": "5a867111169014679850c313f5c9e4d8976381fd0bdea3142cfe9ca71f0f83ef",
+      "target_sha256": "88ec9c983b5e8327ad075c98758f2ab1b21372c6e264960f2b1c015822ef4a71",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "drivers/vdpa/mlx5/Makefile",
+      "base_blob": "e791394c33e3061394862a017b21dfe66657dfa2",
+      "target_blob": "e791394c33e3061394862a017b21dfe66657dfa2",
+      "base_sha256": "fa69451d5c207db0279415a44cf096fb37f38516c815d8f58849ee54e07d3338",
+      "target_sha256": "fa69451d5c207db0279415a44cf096fb37f38516c815d8f58849ee54e07d3338",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "cribado o referencia complementaria, sin aseverar cotejo integral"
+    },
+    {
+      "path": "drivers/vdpa/mlx5/core/mlx5_vdpa.h",
+      "base_blob": "42f2f44b383c70167d1a96b4dabc77a6f5933f27",
+      "target_blob": "42f2f44b383c70167d1a96b4dabc77a6f5933f27",
+      "base_sha256": "71b0339b310176093799759c2d2c4256e28fa16e5fe59eb71fa8ed37b3f34bda",
+      "target_sha256": "71b0339b310176093799759c2d2c4256e28fa16e5fe59eb71fa8ed37b3f34bda",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "drivers/vdpa/mlx5/core/mr.c",
+      "base_blob": "d46125309df996179f8466e526c7987a4ea6a82c",
+      "target_blob": "b0c5ff23d022b859bb1841cad631549180d9d3c1",
+      "base_sha256": "efe64c589d589c0f7253e624b192b39ae2907650f082ad553eeb1de4ed40693f",
+      "target_sha256": "04df8939360ec5b3f4d30873b17f2b639bbf20e3a43356efa472d2cdcf32524f",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "drivers/vdpa/mlx5/core/resources.c",
+      "base_blob": "28a4d7a35bf4e4e57f9a31fede2429e0674ac8c7",
+      "target_blob": "28a4d7a35bf4e4e57f9a31fede2429e0674ac8c7",
+      "base_sha256": "eb9cc8aa4b37f73a1442c45edd8c69290a140d331c4b4fe835ab94bd0b3775dc",
+      "target_sha256": "eb9cc8aa4b37f73a1442c45edd8c69290a140d331c4b4fe835ab94bd0b3775dc",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "cribado o referencia complementaria, sin aseverar cotejo integral"
+    },
+    {
+      "path": "drivers/vdpa/mlx5/net/debug.c",
+      "base_blob": "9c85162c19fc49cb2e81bfca72fe4b7dae14c036",
+      "target_blob": "9c85162c19fc49cb2e81bfca72fe4b7dae14c036",
+      "base_sha256": "c2eac160a7bb673f023068dfcbd8bb43890c870b82ca5d331eab13342b17b49b",
+      "target_sha256": "c2eac160a7bb673f023068dfcbd8bb43890c870b82ca5d331eab13342b17b49b",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "cribado o referencia complementaria, sin aseverar cotejo integral"
+    },
+    {
+      "path": "drivers/vdpa/mlx5/net/mlx5_vnet.c",
+      "base_blob": "6cf55ce8ad4a87303310ac7181dde1e8d0e45f82",
+      "target_blob": "0fcb18b5f30ac9fb04a48d00c9622db3e8b10beb",
+      "base_sha256": "ae4600680a1e361d2af4ea1467de5b2140964b35d5263a158818ec3950513ab8",
+      "target_sha256": "32fdb2fb6625920837749f86d338458bbbd9a66128e5e37afa4d5a08e9db4634",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "drivers/vdpa/mlx5/net/mlx5_vnet.h",
+      "base_blob": "00e79a7d0be85c1e71ff3524c964e63dcaaf3b62",
+      "target_blob": "00e79a7d0be85c1e71ff3524c964e63dcaaf3b62",
+      "base_sha256": "63c140527006945aad8cbbdb8edf20a158f44255fc0455328660e38fcbd5361a",
+      "target_sha256": "63c140527006945aad8cbbdb8edf20a158f44255fc0455328660e38fcbd5361a",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "drivers/vdpa/octeon_ep/Makefile",
+      "base_blob": "e23e2ff14f33190ffcaa14aaca181c0252e798cb",
+      "target_blob": "e23e2ff14f33190ffcaa14aaca181c0252e798cb",
+      "base_sha256": "cc7e56377829afa56198ee623a08596265a11c1b45f2fbd729d79a6c930b43df",
+      "target_sha256": "cc7e56377829afa56198ee623a08596265a11c1b45f2fbd729d79a6c930b43df",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "cribado o referencia complementaria, sin aseverar cotejo integral"
+    },
+    {
+      "path": "drivers/vdpa/octeon_ep/octep_vdpa.h",
+      "base_blob": "53b020b019f7356858aa681fff456550b30e53ee",
+      "target_blob": "a67bf50e4075e1c537437fbe380150550fff881f",
+      "base_sha256": "9e88a47d0d6f436c01a6a15e2666002f240033c40bdaa6a0b172c6174204a603",
+      "target_sha256": "5557916d589a18b4cca42e657410f6f87ee30f5102b5b06f42b0e63bd15f3c0c",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "drivers/vdpa/octeon_ep/octep_vdpa_hw.c",
+      "base_blob": "74240101c5052ef99e1ebd6c4dc5b299b94cb57b",
+      "target_blob": "74240101c5052ef99e1ebd6c4dc5b299b94cb57b",
+      "base_sha256": "ec55af731752bb4fe978445f0b65cf71ae7b2c64bd5449f40c2b4e057cf6b648",
+      "target_sha256": "ec55af731752bb4fe978445f0b65cf71ae7b2c64bd5449f40c2b4e057cf6b648",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "drivers/vdpa/octeon_ep/octep_vdpa_main.c",
+      "base_blob": "9aac6dbdaf3aa4775abaae42fcd387ba6839a9d3",
+      "target_blob": "85a3d35ea1e47469b6ebb2f6d12f3d964a8fd17a",
+      "base_sha256": "36799f768b71d9ee8fba8878bc42f72c935db979e3588acd91713877bb627647",
+      "target_sha256": "23950183764ef759eab5e475fbe532fb2eb26ffe7dc1588ca2765a5f9e5990ef",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "drivers/vdpa/pds/Makefile",
+      "base_blob": "c2d314d4614d3a8e84708fa9d6b47c53024ce229",
+      "target_blob": "c2d314d4614d3a8e84708fa9d6b47c53024ce229",
+      "base_sha256": "cf538976e7b3343d3d986c84166060ab69bac9943099488fc543d28a9f74512d",
+      "target_sha256": "cf538976e7b3343d3d986c84166060ab69bac9943099488fc543d28a9f74512d",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "cribado o referencia complementaria, sin aseverar cotejo integral"
+    },
+    {
+      "path": "drivers/vdpa/pds/aux_drv.c",
+      "base_blob": "f57330cf90246dd30b9ec9b6fac91a613fee6c0f",
+      "target_blob": "61314d56095d4ce9e4c9e882b8653622b7cca2b9",
+      "base_sha256": "909ac9df397676ee3b07f71bac208eef3a1370894de14689b94897fe45c141ea",
+      "target_sha256": "ddd4b6f968fc6fc9a562e7a8d0626895f5d4358d955006c5ccd2a2804370aeaf",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "drivers/vdpa/pds/aux_drv.h",
+      "base_blob": "26b75344156e4a6b6f6033d195ad583311464e8d",
+      "target_blob": "26b75344156e4a6b6f6033d195ad583311464e8d",
+      "base_sha256": "b5116beb4b44dd1dc33a31477bb220ee26d24015cdb874d04966cc04519877d1",
+      "target_sha256": "b5116beb4b44dd1dc33a31477bb220ee26d24015cdb874d04966cc04519877d1",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "cribado o referencia complementaria, sin aseverar cotejo integral"
+    },
+    {
+      "path": "drivers/vdpa/pds/cmds.c",
+      "base_blob": "80863a41c3cdd26f72fe89b7485cdd61ebd1fbea",
+      "target_blob": "80863a41c3cdd26f72fe89b7485cdd61ebd1fbea",
+      "base_sha256": "853a41559dad51406bfe5b892297594f4ad4ac269303e642d6a44d8e9c74a9da",
+      "target_sha256": "853a41559dad51406bfe5b892297594f4ad4ac269303e642d6a44d8e9c74a9da",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "cribado o referencia complementaria, sin aseverar cotejo integral"
+    },
+    {
+      "path": "drivers/vdpa/pds/cmds.h",
+      "base_blob": "6b1bc33356b090319fd65bcf81ce4d3a21724f1b",
+      "target_blob": "6b1bc33356b090319fd65bcf81ce4d3a21724f1b",
+      "base_sha256": "40ba93c80aa808a0a3fa036457ae22888c5cf498fc8806110bd462bb657fc9bb",
+      "target_sha256": "40ba93c80aa808a0a3fa036457ae22888c5cf498fc8806110bd462bb657fc9bb",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "cribado o referencia complementaria, sin aseverar cotejo integral"
+    },
+    {
+      "path": "drivers/vdpa/pds/debugfs.c",
+      "base_blob": "c328e694f6e7f0716a9eee53d21e1d6977b64e80",
+      "target_blob": "c328e694f6e7f0716a9eee53d21e1d6977b64e80",
+      "base_sha256": "b87ed35d55d49b637347cdb38fae89f3444a089842964e976be16aefe43890ef",
+      "target_sha256": "b87ed35d55d49b637347cdb38fae89f3444a089842964e976be16aefe43890ef",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "cribado o referencia complementaria, sin aseverar cotejo integral"
+    },
+    {
+      "path": "drivers/vdpa/pds/debugfs.h",
+      "base_blob": "c088a4e8f1e92949f5db7811e2f773c79251147d",
+      "target_blob": "c088a4e8f1e92949f5db7811e2f773c79251147d",
+      "base_sha256": "d83f4736aaa6b957d05fbf013b45af40458dfe80245d6e0514304a4106edf820",
+      "target_sha256": "d83f4736aaa6b957d05fbf013b45af40458dfe80245d6e0514304a4106edf820",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "cribado o referencia complementaria, sin aseverar cotejo integral"
+    },
+    {
+      "path": "drivers/vdpa/pds/vdpa_dev.c",
+      "base_blob": "43426bd971acc99981f1f77820ebf28610abfa64",
+      "target_blob": "77d679f6763dc3d133c28bbfb295f155e681f38c",
+      "base_sha256": "b7c2393dc5b3f8ee142f2e2b7c96f250cd597e50dc4afc13323a0cd9aeec61c1",
+      "target_sha256": "e3d05581571786c8b4b6f56446180b98f836dddd56ff00915de570ed46a5df8a",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "drivers/vdpa/pds/vdpa_dev.h",
+      "base_blob": "84bdb45871ff07db13a56affc213d72511fd440d",
+      "target_blob": "84bdb45871ff07db13a56affc213d72511fd440d",
+      "base_sha256": "549aa4951a95e453a2e6171654a2c59c2fcc19af7f5c045f1aef011e5817629e",
+      "target_sha256": "549aa4951a95e453a2e6171654a2c59c2fcc19af7f5c045f1aef011e5817629e",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "drivers/vdpa/solidrun/Makefile",
+      "base_blob": "9116252cd5fa29675279e2636abfbc5e70c9b77e",
+      "target_blob": "9116252cd5fa29675279e2636abfbc5e70c9b77e",
+      "base_sha256": "60903344b9e663f50ca788af584119395504fbe38653a119e6f78eb8a6b1bcb4",
+      "target_sha256": "60903344b9e663f50ca788af584119395504fbe38653a119e6f78eb8a6b1bcb4",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "cribado o referencia complementaria, sin aseverar cotejo integral"
+    },
+    {
+      "path": "drivers/vdpa/solidrun/snet_ctrl.c",
+      "base_blob": "1c3b5f2e44990ec4fb158316d562b89e5d09c6d2",
+      "target_blob": "09afa0487fd6a001bfe9094143f912878e69be7f",
+      "base_sha256": "641e412c424d8dd34de1f25b2790add3abf3312094666436b22e0800878b079f",
+      "target_sha256": "8e515da9da134cc33644884d9992f17d51bf33678166e308b315af6b14ee92a5",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "drivers/vdpa/solidrun/snet_hwmon.c",
+      "base_blob": "af531a3390824f00b17fd531ecf43ec4ec7e2df0",
+      "target_blob": "af531a3390824f00b17fd531ecf43ec4ec7e2df0",
+      "base_sha256": "d80604b63826a7dc459217620580ce1bb064c4f556206880e0ad64a02be81f35",
+      "target_sha256": "d80604b63826a7dc459217620580ce1bb064c4f556206880e0ad64a02be81f35",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "cribado o referencia complementaria, sin aseverar cotejo integral"
+    },
+    {
+      "path": "drivers/vdpa/solidrun/snet_main.c",
+      "base_blob": "db3c8e95de4903571a2cb6377e6b12258d75a9a5",
+      "target_blob": "3e2cea1e45f3edebf806bc36d33dda31bc5fd27c",
+      "base_sha256": "0e955dba38d39d62f2bbe722f966662f0b4d841adcabcd6b66096f970e2da398",
+      "target_sha256": "c1434312855a786e4309d6d188cdb17ba973eb12e510dcbd69615041f6d64a6e",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "drivers/vdpa/solidrun/snet_vdpa.h",
+      "base_blob": "36ac285835ea85790735d867dcec1b774b6a01d0",
+      "target_blob": "36ac285835ea85790735d867dcec1b774b6a01d0",
+      "base_sha256": "c748b4077b577c0f8573646e6750c86898702e2f92c6630a9eecd0f1a9f0facf",
+      "target_sha256": "c748b4077b577c0f8573646e6750c86898702e2f92c6630a9eecd0f1a9f0facf",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "cribado o referencia complementaria, sin aseverar cotejo integral"
+    },
+    {
+      "path": "drivers/vdpa/vdpa.c",
+      "base_blob": "3d25238873afb9d237a5d2aee5263ff7ad455476",
+      "target_blob": "6455f837dd2637477b2d4f091cacd585c10d76d0",
+      "base_sha256": "67ba3a2d442bc4d2e6ff5299a916f8c7fad6af3f4613692c21cec0f0780ea9fb",
+      "target_sha256": "20b78ffe798c54aefbd687b6546c62a1cc17afc803577ccf818ac955eccc6adb",
+      "estado": "modificada",
+      "acreditacion_previa": [
+        "lote-043"
+      ],
+      "scope": "cribado o referencia complementaria, sin aseverar cotejo integral"
+    },
+    {
+      "path": "drivers/vdpa/vdpa_user/Makefile",
+      "base_blob": "260e0b26af99e7d4c06a3d4220f1da265414c477",
+      "target_blob": "260e0b26af99e7d4c06a3d4220f1da265414c477",
+      "base_sha256": "b330f3ccaec243303bde1e42f3357523e2a916028281c0c79a2de0e2e3b065d8",
+      "target_sha256": "b330f3ccaec243303bde1e42f3357523e2a916028281c0c79a2de0e2e3b065d8",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "cribado o referencia complementaria, sin aseverar cotejo integral"
+    },
+    {
+      "path": "drivers/vdpa/vdpa_user/iova_domain.c",
+      "base_blob": "b8b2eb44410daa12e37fc3cb7ee46d6e3637625b",
+      "target_blob": "28a977248a0d34012b74559ff7cd8d713da36827",
+      "base_sha256": "8f7508e721daef9131b0d34a3527e8e4d099ead52ca787d0882ab328dd6d7df0",
+      "target_sha256": "39179450b5cc35abc004eb0ff6b63838c104413aa29a8caaa699bb706c450d6a",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "drivers/vdpa/vdpa_user/iova_domain.h",
+      "base_blob": "ead5ab477079b6eccc884dfd9a0230ce033d7fca",
+      "target_blob": "e50e55d1396f23af50d794d7322dca21be187814",
+      "base_sha256": "6a52f8a25f8fac16a227032708882e52db4c613e2d34eeeee52eb602470cac67",
+      "target_sha256": "3843e8a6687ea98cbc988ec2a94a827985a10a447c0a0d1bda7eeedbf62ef669",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "drivers/vdpa/vdpa_user/vduse_dev.c",
+      "base_blob": "d68858acc5d9c17f594b56f2ddda7db4fb70e7c1",
+      "target_blob": "f953353b50b4ab9a4de1d5fbf6a0dafdf52b6fce",
+      "base_sha256": "5f9670137d492896e7392d7925854f3e21608cb19834d68076b3fb6486af1b13",
+      "target_sha256": "9f532b83043e41d9b5b84fc96c90f763a6d9ea00cb57d049205373ec218b7310",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "drivers/vdpa/virtio_pci/Makefile",
+      "base_blob": "231088d3af7da0bce9a8abb66aa9a2b6cb4585c8",
+      "target_blob": "231088d3af7da0bce9a8abb66aa9a2b6cb4585c8",
+      "base_sha256": "9e7b6554a3c27fdc5482fb78f54a9b222a56de4af6c4c70f90eccafc05c92bbf",
+      "target_sha256": "9e7b6554a3c27fdc5482fb78f54a9b222a56de4af6c4c70f90eccafc05c92bbf",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "cribado o referencia complementaria, sin aseverar cotejo integral"
+    },
+    {
+      "path": "drivers/vdpa/virtio_pci/vp_vdpa.c",
+      "base_blob": "17a19a728c9cb29ad1757b49db16b15427090664",
+      "target_blob": "f2eb654b1665a136dd099f8cd587872b997e62fd",
+      "base_sha256": "892e0865ce7963f9ce89040fc607428730abc8241ed4589f1fa1528b276211a3",
+      "target_sha256": "f588374c528634721b864e83c256fa6bb68b713cc15c548cdb77e7f29cc972ea",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "drivers/virtio/Kconfig",
+      "base_blob": "6db5235a7693d6d09caba949dfe85e6a7313f826",
+      "target_blob": "ce5bc0d9ea2873c04461fd28cca845be020b4ac2",
+      "base_sha256": "ad5185aeb09ba901216b0d50be6e6468efabfb36d2a1fb05cc92e9446b35ef77",
+      "target_sha256": "d5a1d55b76b014d44cc825f999404b0a1f251cf7495502449818fdf73996c0d7",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "drivers/virtio/Makefile",
+      "base_blob": "eefcfe90d6b8b07737075792c59018705976b065",
+      "target_blob": "eefcfe90d6b8b07737075792c59018705976b065",
+      "base_sha256": "5b39921d1eff4eb93ff34962f47de086f8e6bd0cd8bce3725d7a28d1c5ef7465",
+      "target_sha256": "5b39921d1eff4eb93ff34962f47de086f8e6bd0cd8bce3725d7a28d1c5ef7465",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "cribado o referencia complementaria, sin aseverar cotejo integral"
+    },
+    {
+      "path": "drivers/virtio/virtio.c",
+      "base_blob": "d85cb55247ba33a7fd1d45aec8a2ba42b18f3c31",
+      "target_blob": "c8be1a3f479d6abf1249f5fde66b6c93cb260d0d",
+      "base_sha256": "c6a7005af45de674310530ea8f05d9af9b6b40b69085c65cdeb2850c4245a255",
+      "target_sha256": "a6caada763a44dd5835cfbe2760f189e99a8267fea4bc04a1b0644337bb23b74",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "drivers/virtio/virtio_debug.c",
+      "base_blob": "ccf1955a1183aba260c36bdf7837720ad40509e6",
+      "target_blob": "ccf1955a1183aba260c36bdf7837720ad40509e6",
+      "base_sha256": "abd2d72a5785e86b313b2164b2ad49f9e0198f8e0a47ed93b952577ad9d3dc8c",
+      "target_sha256": "abd2d72a5785e86b313b2164b2ad49f9e0198f8e0a47ed93b952577ad9d3dc8c",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "cribado o referencia complementaria, sin aseverar cotejo integral"
+    },
+    {
+      "path": "drivers/virtio/virtio_dma_buf.c",
+      "base_blob": "95c10632f84a7d3845df94b1945e08c7ee747829",
+      "target_blob": "901282d82f0f2d66ab5524b79cbfa50a054fead1",
+      "base_sha256": "9ec237e934df0ec7a272a91f7c7528b320f4a0abecf1c3aa36cb0f5596e2afa2",
+      "target_sha256": "8188f31fd1829c9eb81ba81e81683e9e2c772cb56a518abab61ee8bd2187b2fb",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "drivers/virtio/virtio_mmio.c",
+      "base_blob": "607e27b1feb2935c4a5c5a975c74daf140bdb461",
+      "target_blob": "faae58e3401a63e3f39a7ab7ffe54118f2922938",
+      "base_sha256": "7f07d200f9932638250a42a555271defcb70620341643db407bbeec33ba00a7b",
+      "target_sha256": "971652bcf6e06f012a72b498afbd63b7c6a95bc556125c843a16f1c751f9fc5d",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "drivers/virtio/virtio_pci_admin_legacy_io.c",
+      "base_blob": "819cfbbc67c3bd0cf8e4c6d61828d3fb8deb7193",
+      "target_blob": "e3a9d261812aa9c3577eb432e8501ca58b41a272",
+      "base_sha256": "6e06eecbdef23e1cf8356d59adaaf6fb0a31c97140a2d749a81cee2e1ba614d8",
+      "target_sha256": "43f414bcd8372e2470bc15434bca15a199e902f3e75d3491afd2d710d42108ce",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "drivers/virtio/virtio_pci_common.c",
+      "base_blob": "9d4f0f0d70879fdd5f48cb563ab95414ce9e768e",
+      "target_blob": "24af84b0c6adf7eb7c428ffe3548f21c54524886",
+      "base_sha256": "ad55bf02c862146bc89c55ce834d3c040931a9f100d3af2dd00bfb7942a6db20",
+      "target_sha256": "146f2517a42cbc4878ce988d973a818fe0116bf75a5ed8a6e7dcf91c0677fe77",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "drivers/virtio/virtio_pci_common.h",
+      "base_blob": "8cd01de27bafe2669ee65bcfb94d2715957b4113",
+      "target_blob": "8cd01de27bafe2669ee65bcfb94d2715957b4113",
+      "base_sha256": "bb54d2c0bdfa9fbd4326b8b12eeb6170894dd687bdb692f811284c21b08590da",
+      "target_sha256": "bb54d2c0bdfa9fbd4326b8b12eeb6170894dd687bdb692f811284c21b08590da",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "cribado o referencia complementaria, sin aseverar cotejo integral"
+    },
+    {
+      "path": "drivers/virtio/virtio_pci_legacy.c",
+      "base_blob": "d9cbb02b35a112e0940fa45999dd98261ba5e690",
+      "target_blob": "d9cbb02b35a112e0940fa45999dd98261ba5e690",
+      "base_sha256": "50a4ba372274c935dd1de2ecf460f404b7c9897fb050d7057140c6b018a53796",
+      "target_sha256": "50a4ba372274c935dd1de2ecf460f404b7c9897fb050d7057140c6b018a53796",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "cribado o referencia complementaria, sin aseverar cotejo integral"
+    },
+    {
+      "path": "drivers/virtio/virtio_pci_legacy_dev.c",
+      "base_blob": "bbbf89c22880a5cd70de16301a5fae4ad0efa499",
+      "target_blob": "bbbf89c22880a5cd70de16301a5fae4ad0efa499",
+      "base_sha256": "33d91888cf747f3f8c336401a1ff144fd0cbf17496d8ad05f19a883a175c85d3",
+      "target_sha256": "33d91888cf747f3f8c336401a1ff144fd0cbf17496d8ad05f19a883a175c85d3",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "cribado o referencia complementaria, sin aseverar cotejo integral"
+    },
+    {
+      "path": "drivers/virtio/virtio_pci_modern.c",
+      "base_blob": "ff714cf0128e316e918b8191edba360d509ebfbb",
+      "target_blob": "b4249afd7f5804c33f033dfaa257b538b4477029",
+      "base_sha256": "b9af462a6242ef3fe4e5aa35a51cb95aff6cec3cbd00b268aa4ccc4da6384b00",
+      "target_sha256": "a0e2cb26d00f0221b3d37b005303b21fdb9289621df3c8089f7a1ba3a1b12003",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "drivers/virtio/virtio_pci_modern_dev.c",
+      "base_blob": "413a8c353463801e8579e981d2b477d64c0b05c0",
+      "target_blob": "413a8c353463801e8579e981d2b477d64c0b05c0",
+      "base_sha256": "3382268afb5b1b6a3f1368dcb70cc17e99c178cf39a9de148f428e582c5a75d7",
+      "target_sha256": "3382268afb5b1b6a3f1368dcb70cc17e99c178cf39a9de148f428e582c5a75d7",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "cribado o referencia complementaria, sin aseverar cotejo integral"
+    },
+    {
+      "path": "drivers/virtio/virtio_ring.c",
+      "base_blob": "5c0139f3b981113bca74ce1a22dc3a746fd2d997",
+      "target_blob": "122babb5b986823e39b5b907ea1780d70f4a121b",
+      "base_sha256": "77fbca1087f6c34c31a58c0d02e81d4a5ea5cc788e0dfffc0c596ff27301a67f",
+      "target_sha256": "26a32b398dc75b951688c4b3ceb00d38ae5ddc2a25b2189eff0dc7866e6bb307",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "drivers/virtio/virtio_vdpa.c",
+      "base_blob": "0a801f67b599620471131a9c5d0fe2b805bb9052",
+      "target_blob": "6bcf4567a92928b674c48b88c3091e25dd9352ad",
+      "base_sha256": "267f42339f9967ce29326944e88ef4a247b7fe2fd90f7c26f8443dc27df7db54",
+      "target_sha256": "805bc2bb85e8f08bd6c288c3d2ab8d9db4c27fda78b6e364e3fff9b8a86aa74b",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "include/linux/vdpa.h",
+      "base_blob": "0d8373adc1e4676347999e7ba1e170b42dc256b7",
+      "target_blob": "782c42d25db168d21c14b5c51d4e40d60b99a90c",
+      "base_sha256": "ec886f2d25b530cd9dbe7dbd073442cf960b424c856ceea468b3c196029f046f",
+      "target_sha256": "51269083338d04110598f9bcd72fc87c3292693c240397e02f5207bd14b5f8df",
+      "estado": "modificada",
+      "acreditacion_previa": [
+        "lote-043"
+      ],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "include/linux/virtio.h",
+      "base_blob": "9918538f59ca835d49d4254b29c7c95ac01b6041",
+      "target_blob": "f923e42cfd01104a59d4cbca3c8d17a23fd1747f",
+      "base_sha256": "b755225845717db632e06cdd9a0d7f5c9ac7042f18e66a7c814d78504364d8e7",
+      "target_sha256": "17c6bee4c60230305b6f1db7062104fb39089c2ad7dafd6f7e678f1382ea0ada",
+      "estado": "modificada",
+      "acreditacion_previa": [
+        "lote-043"
+      ],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "include/linux/virtio_config.h",
+      "base_blob": "69f84ea85d71a0e0c9b798af4ef9724d5faa0401",
+      "target_blob": "69f84ea85d71a0e0c9b798af4ef9724d5faa0401",
+      "base_sha256": "16cf61ad032dd5a50b5238e2742c554ae8451cafefe9d567db86710b2e9030bc",
+      "target_sha256": "16cf61ad032dd5a50b5238e2742c554ae8451cafefe9d567db86710b2e9030bc",
+      "estado": "idéntica",
+      "acreditacion_previa": [
+        "lote-043"
+      ],
+      "scope": "cribado o referencia complementaria, sin aseverar cotejo integral"
+    },
+    {
+      "path": "include/linux/virtio_features.h",
+      "base_blob": "ea2ad8717882e095f35ff60f2d0574b58720c4fd",
+      "target_blob": "ce59ea91f474a72cb331c7b7b8f98688d4f2f28c",
+      "base_sha256": "2e564e6e24e21d79e82d93d14cf50114f0cc0f7f8f9ffbbe98d8c88e84391ca3",
+      "target_sha256": "31003f99c65d6aeea8678c4f5a7c313e08c248685e20eacf144490161c0cfa0d",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "include/linux/virtio_pci_admin.h",
+      "base_blob": "dffc92c17ad210e9ed98fa7e0c675ae577a8ad87",
+      "target_blob": "dffc92c17ad210e9ed98fa7e0c675ae577a8ad87",
+      "base_sha256": "9b7898dd1fa7d197decc35a0b847bc639605a2e989019a115b017ce0d8d02399",
+      "target_sha256": "9b7898dd1fa7d197decc35a0b847bc639605a2e989019a115b017ce0d8d02399",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "cribado o referencia complementaria, sin aseverar cotejo integral"
+    },
+    {
+      "path": "include/linux/virtio_pci_legacy.h",
+      "base_blob": "a8dc757d0367015fa9056c9052c1cc21f4d2bce0",
+      "target_blob": "a8dc757d0367015fa9056c9052c1cc21f4d2bce0",
+      "base_sha256": "a5fd7fc1085f2e9d3e90aa93aad4147732f6042465066bdae23e4ac7f6cf1cb3",
+      "target_sha256": "a5fd7fc1085f2e9d3e90aa93aad4147732f6042465066bdae23e4ac7f6cf1cb3",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "cribado o referencia complementaria, sin aseverar cotejo integral"
+    },
+    {
+      "path": "include/linux/virtio_pci_modern.h",
+      "base_blob": "9a3f2fc53bd659abcdc61ea1870c4b4c0fc87abd",
+      "target_blob": "9a3f2fc53bd659abcdc61ea1870c4b4c0fc87abd",
+      "base_sha256": "b187dd0991499dfd0cd9376283873ae6d9224e9a69889ed47b3f7316de2b4883",
+      "target_sha256": "b187dd0991499dfd0cd9376283873ae6d9224e9a69889ed47b3f7316de2b4883",
+      "estado": "idéntica",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "include/linux/virtio_ring.h",
+      "base_blob": "c97a12c1cda3617ce28f16b183e1ab7f2b2456ac",
+      "target_blob": "c97a12c1cda3617ce28f16b183e1ab7f2b2456ac",
+      "base_sha256": "f8414b3b9ce56e19e7eeacbead9e5a2464f4ba65f67e0aab37980a966c2803f7",
+      "target_sha256": "f8414b3b9ce56e19e7eeacbead9e5a2464f4ba65f67e0aab37980a966c2803f7",
+      "estado": "idéntica",
+      "acreditacion_previa": [
+        "lote-043"
+      ],
+      "scope": "cribado o referencia complementaria, sin aseverar cotejo integral"
+    },
+    {
+      "path": "include/uapi/linux/vdpa.h",
+      "base_blob": "71edf2c70cc3da3500361b572f1ff8ceafdfe2ec",
+      "target_blob": "71edf2c70cc3da3500361b572f1ff8ceafdfe2ec",
+      "base_sha256": "7fcf26c2bdc0631505a0e5a608df937ec031da322b34b5584f454d829090f5f6",
+      "target_sha256": "7fcf26c2bdc0631505a0e5a608df937ec031da322b34b5584f454d829090f5f6",
+      "estado": "idéntica",
+      "acreditacion_previa": [
+        "lote-043"
+      ],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "include/uapi/linux/vduse.h",
+      "base_blob": "10ad71aa00d67b77bab3cbfcd2da9e1b6af583cd",
+      "target_blob": "b7f8c04a0a4443fa86b6ea3c5bdc3ad4b441a02b",
+      "base_sha256": "be0e9542d6c4f1a930cc12f409432feab6182da4b51a0ff0516f33df5e8f8b4d",
+      "target_sha256": "7a516248549b9e8feffd94ea1d3171bc9ab37022134186a45dbc64b978753b2c",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "include/uapi/linux/virtio_config.h",
+      "base_blob": "2445f365bce74b4e926c6929322b269252ab6830",
+      "target_blob": "2445f365bce74b4e926c6929322b269252ab6830",
+      "base_sha256": "00291a2835f3011b420077c8bddb5bfacfc65b982a8c85e29d5574dee8913ebd",
+      "target_sha256": "00291a2835f3011b420077c8bddb5bfacfc65b982a8c85e29d5574dee8913ebd",
+      "estado": "idéntica",
+      "acreditacion_previa": [
+        "lote-043"
+      ],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "include/uapi/linux/virtio_ids.h",
+      "base_blob": "6c12db16faa3ad08ae687b89b0ff7e9bd7ceeb30",
+      "target_blob": "f9056af0c6223ff6433e3459801d199ba79b7f0e",
+      "base_sha256": "e9957fd3ce022c978b4d06e6e222e74d9cb4697d17cda4001608b635c9516c0f",
+      "target_sha256": "1e93d93cec19c79ee1ab77b377cafda051dd9f4ae9920523c5c39ad5ec16bb26",
+      "estado": "modificada",
+      "acreditacion_previa": [
+        "lote-034"
+      ],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "include/uapi/linux/virtio_net.h",
+      "base_blob": "1db45b01532b5824e2000b82915be0444dee94b8",
+      "target_blob": "1db45b01532b5824e2000b82915be0444dee94b8",
+      "base_sha256": "44745f0d08b304a37ee2aa07b34e273c980d05b77c5f505a3e42570a7cb2e280",
+      "target_sha256": "44745f0d08b304a37ee2aa07b34e273c980d05b77c5f505a3e42570a7cb2e280",
+      "estado": "idéntica",
+      "acreditacion_previa": [
+        "lote-043"
+      ],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "include/uapi/linux/virtio_pci.h",
+      "base_blob": "c691ac210ce2efee783d4bc49de374cc2a359980",
+      "target_blob": "e732e3456e275016f1326eb0fd6ca536035fd296",
+      "base_sha256": "da0a0393323c95b3e4e0404f113944c392fc644031b177fae283ddc752e34545",
+      "target_sha256": "fbe121a1bdfedfe6bc511d293cdbff1de37db5acf62cd35048e81309de6dd512",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "include/uapi/linux/virtio_ring.h",
+      "base_blob": "f8c20d3de8da14fc092b8d08283f1b4a7de9451f",
+      "target_blob": "3c478582a3c242537c5e0be476e901b574ea72a2",
+      "base_sha256": "57fd059ebd45422fce646bc81d9c6a148f6d9dc15354573f389d53264dec193c",
+      "target_sha256": "d5c9d2126e22415141e8d569fdb16584e920adfd4e30e38cd2031b6f741bb92f",
+      "estado": "modificada",
+      "acreditacion_previa": [
+        "lote-043"
+      ],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "tools/virtio/Makefile",
+      "base_blob": "e25e99c1c3b7b98fef989b1f73115fdf885ba93b",
+      "target_blob": "2cac5fd4b97944dd6ef3cb42756210bb7137f057",
+      "base_sha256": "bb1cc58a3c52943ed7a6a17a16dbe785ee924de5af345d72928225f1fabd9e1f",
+      "target_sha256": "8afc65dec6cdf75bd1aed931d4d1b15b3f3d5362afe242771977314c0f816a80",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "tools/virtio/oot-stubs.h",
+      "base_blob": null,
+      "target_blob": "69e059cd14d685d636e908ccd05ae3c45ef0543c",
+      "base_sha256": null,
+      "target_sha256": "deb0b63b71c9545db3faf91d0f41557f8510a974ebec9daa24b5d9e96c87591d",
+      "estado": "incorporada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "tools/virtio/virtio_test.c",
+      "base_blob": "028f54e6854a824acd0b6c8c85d5d8e412c35846",
+      "target_blob": "b8deca893f122d5a5330a28f0c72341f0bce8d7c",
+      "base_sha256": "35263aa0fa72b62957b6675fcf5d3e7bd07b22f952c3223f004f51c42e8edca8",
+      "target_sha256": "e31ea73cf37cb1fd43af55df6c50529d0349a24beec5ffba04c96dca359da104",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    },
+    {
+      "path": "tools/virtio/vringh_test.c",
+      "base_blob": "5ea6d29bc992d299ba724c5b82644aa50e1a0c85",
+      "target_blob": "84961b9ab5ffd5bd5381139de96a4443a684cbc9",
+      "base_sha256": "edf90096324eb322603a6295159b666018be3d298749a14dd8df3b2b4e11c085",
+      "target_sha256": "78a92440a8483f10922cdf2d2d047d3127fccafcfcdce3dd079986953c768fb4",
+      "estado": "modificada",
+      "acreditacion_previa": [],
+      "scope": "fuente seleccionada de contrato"
+    }
+  ],
+  "control_fuentes": {
+    "rutas_seleccionadas": 78,
+    "pareadas": 77,
+    "identicas": 42,
+    "modificadas": 35,
+    "retiradas_unilaterales": 0,
+    "incorporadas_unilaterales": 1,
+    "blobs_verificados": 155,
+    "objetos_git_distintos": 113,
+    "rutas_nuevas": 63,
+    "rutas_nuevas_identicas": 32,
+    "rutas_nuevas_modificadas": 30,
+    "rutas_nuevas_retiradas_unilaterales": 0,
+    "rutas_nuevas_incorporadas_unilaterales": 1,
+    "blobs_nuevos": 125,
+    "rutas_comunes": 15,
+    "blobs_comunes": 30,
+    "objetos_git_distintos_cache_verificados": 25,
+    "objetos_git_distintos_adquiridos_en_reanudacion": 88,
+    "detalle_adquisicion": "25 objetos obtenidos individualmente o recuperados/verificados sin nueva consulta por blob; 88 por SHA; todas las instancias hash Git y SHA-256. Sin doble mérito.",
+    "consultas_fallidas": [
+      "Consultas virtio_map.h y tools/testing/selftests/virtio no concluyentes, no inferir ausencia general; ninguna fuente seleccionada fallida."
+    ],
+    "rutas_citadas_en_contratos": 44,
+    "rutas_cribado_referencia": 34,
+    "contratos_nuevos": 19
+  },
+  "inventarios_de_directorios": [
+    {
+      "ruta": "Documentation/userspace-api",
+      "entradas_base": 29,
+      "entradas_destino": 31,
+      "metodo": "Inventario filtrado a referencias pertinentes; no lectura de todo el directorio",
+      "sha_por_entrada": [
+        {
+          "nombre": "vduse.rst",
+          "base": "bdb880e01132595e179253faa8401371449441ac",
+          "destino": "81479d47c8b91ff5c655034f7a724cbaa8b03c89"
+        }
+      ]
+    },
+    {
+      "ruta": "drivers/vdpa",
+      "entradas_base": 12,
+      "entradas_destino": 12,
+      "metodo": "Inventario filtrado a referencias pertinentes; no lectura de todo el directorio",
+      "sha_por_entrada": [
+        {
+          "nombre": "Kconfig",
+          "base": "857cf288c876aca0579efe241a396f89ef1754ea",
+          "destino": "857cf288c876aca0579efe241a396f89ef1754ea"
+        },
+        {
+          "nombre": "Makefile",
+          "base": "5654d36707af23ac66e2c904e5bbb319a9dfde8e",
+          "destino": "5654d36707af23ac66e2c904e5bbb319a9dfde8e"
+        },
+        {
+          "nombre": "alibaba",
+          "base": "1ef4697122888b14012296a531ac554eb87808f4",
+          "destino": "324dac182c488ab9b6b734c958c12db267760365"
+        },
+        {
+          "nombre": "ifcvf",
+          "base": "3b3e2c8e2875bf95f7e1202f94fd69dd62619579",
+          "destino": "101da56a7a025dab2d146b20037da0a6d5c0ad54"
+        },
+        {
+          "nombre": "mlx5",
+          "base": "d93a00fa0af42be2303c014f5b271803ff1edf05",
+          "destino": "e400b63c70c2329c384f4eca274963f1ecedd36b"
+        },
+        {
+          "nombre": "octeon_ep",
+          "base": "adba7c77e7d6cb0b2c4d138a3503ee77cd05b441",
+          "destino": "0a1710e252a9819b62b1a4a9596fbecfd6eb10aa"
+        },
+        {
+          "nombre": "pds",
+          "base": "93cc76baa233e030dc01a158dfd6261ba2f1f870",
+          "destino": "93d916e7cf7b2eca86acebeb119d4eec991df79a"
+        },
+        {
+          "nombre": "solidrun",
+          "base": "78f0268fd06de50234f6ec84dba0b6f57c4aeaf2",
+          "destino": "3e4d378cd83e056cabf37a27322aae1c4d82d770"
+        },
+        {
+          "nombre": "vdpa.c",
+          "base": "3d25238873afb9d237a5d2aee5263ff7ad455476",
+          "destino": "6455f837dd2637477b2d4f091cacd585c10d76d0"
+        },
+        {
+          "nombre": "vdpa_user",
+          "base": "40c6039687d522d7efc03734562df139d246abd0",
+          "destino": "13f608f7a7d9194c241eb5781a65877bf8c208e5"
+        },
+        {
+          "nombre": "virtio_pci",
+          "base": "73b87fab5d407a63ec90fec05f66d80f8325608e",
+          "destino": "ba78f0654d3900065890f6bd966253bd20cab400"
+        }
+      ]
+    },
+    {
+      "ruta": "drivers/vdpa/alibaba",
+      "entradas_base": 2,
+      "entradas_destino": 2,
+      "metodo": "Inventario completo de directorio; archivos seleccionables",
+      "sha_por_entrada": [
+        {
+          "nombre": "Makefile",
+          "base": "ef4aae69f87aacd00a4ff040b5a69558360c3c14",
+          "destino": "ef4aae69f87aacd00a4ff040b5a69558360c3c14"
+        },
+        {
+          "nombre": "eni_vdpa.c",
+          "base": "e476504db0c82da2f41545407f5a86782a05038e",
+          "destino": "1288402d3dd8b30d6f982343636071566bba6a1d"
+        }
+      ]
+    },
+    {
+      "ruta": "drivers/vdpa/ifcvf",
+      "entradas_base": 4,
+      "entradas_destino": 4,
+      "metodo": "Inventario completo de directorio; archivos seleccionables",
+      "sha_por_entrada": [
+        {
+          "nombre": "Makefile",
+          "base": "d709915995ab7fe86eab723c6546fc192b01095a",
+          "destino": "d709915995ab7fe86eab723c6546fc192b01095a"
+        },
+        {
+          "nombre": "ifcvf_base.c",
+          "base": "d5507b63b6cdb3ceca517daed87f7a395c9636d0",
+          "destino": "d5507b63b6cdb3ceca517daed87f7a395c9636d0"
+        },
+        {
+          "nombre": "ifcvf_base.h",
+          "base": "aa36de361c10ec5f559ec3b4fbfc1b980c07dd23",
+          "destino": "aa36de361c10ec5f559ec3b4fbfc1b980c07dd23"
+        },
+        {
+          "nombre": "ifcvf_main.c",
+          "base": "0f54b520f14d274d1da60213051c9e32e706e1ec",
+          "destino": "2af1cec95884819a651a136e803d1aba6084d489"
+        }
+      ]
+    },
+    {
+      "ruta": "drivers/vdpa/mlx5",
+      "entradas_base": 3,
+      "entradas_destino": 3,
+      "metodo": "Inventario filtrado a referencias pertinentes; no lectura de todo el directorio",
+      "sha_por_entrada": [
+        {
+          "nombre": "Makefile",
+          "base": "e791394c33e3061394862a017b21dfe66657dfa2",
+          "destino": "e791394c33e3061394862a017b21dfe66657dfa2"
+        },
+        {
+          "nombre": "core",
+          "base": "c4330719295b7916fefab0c22cdf5d875759f559",
+          "destino": "4d3f8c310b3c60f055710f1c5deaa4f4afc193b2"
+        },
+        {
+          "nombre": "net",
+          "base": "65f3a0234aea31673fb2808cae2341b8dffded94",
+          "destino": "a402c056737d7650c80d21a3ae19dac57f6351bc"
+        }
+      ]
+    },
+    {
+      "ruta": "drivers/vdpa/mlx5/core",
+      "entradas_base": 3,
+      "entradas_destino": 3,
+      "metodo": "Inventario completo de directorio; archivos seleccionables",
+      "sha_por_entrada": [
+        {
+          "nombre": "mlx5_vdpa.h",
+          "base": "42f2f44b383c70167d1a96b4dabc77a6f5933f27",
+          "destino": "42f2f44b383c70167d1a96b4dabc77a6f5933f27"
+        },
+        {
+          "nombre": "mr.c",
+          "base": "d46125309df996179f8466e526c7987a4ea6a82c",
+          "destino": "b0c5ff23d022b859bb1841cad631549180d9d3c1"
+        },
+        {
+          "nombre": "resources.c",
+          "base": "28a4d7a35bf4e4e57f9a31fede2429e0674ac8c7",
+          "destino": "28a4d7a35bf4e4e57f9a31fede2429e0674ac8c7"
+        }
+      ]
+    },
+    {
+      "ruta": "drivers/vdpa/mlx5/net",
+      "entradas_base": 3,
+      "entradas_destino": 3,
+      "metodo": "Inventario completo de directorio; archivos seleccionables",
+      "sha_por_entrada": [
+        {
+          "nombre": "debug.c",
+          "base": "9c85162c19fc49cb2e81bfca72fe4b7dae14c036",
+          "destino": "9c85162c19fc49cb2e81bfca72fe4b7dae14c036"
+        },
+        {
+          "nombre": "mlx5_vnet.c",
+          "base": "6cf55ce8ad4a87303310ac7181dde1e8d0e45f82",
+          "destino": "0fcb18b5f30ac9fb04a48d00c9622db3e8b10beb"
+        },
+        {
+          "nombre": "mlx5_vnet.h",
+          "base": "00e79a7d0be85c1e71ff3524c964e63dcaaf3b62",
+          "destino": "00e79a7d0be85c1e71ff3524c964e63dcaaf3b62"
+        }
+      ]
+    },
+    {
+      "ruta": "drivers/vdpa/octeon_ep",
+      "entradas_base": 4,
+      "entradas_destino": 4,
+      "metodo": "Inventario completo de directorio; archivos seleccionables",
+      "sha_por_entrada": [
+        {
+          "nombre": "Makefile",
+          "base": "e23e2ff14f33190ffcaa14aaca181c0252e798cb",
+          "destino": "e23e2ff14f33190ffcaa14aaca181c0252e798cb"
+        },
+        {
+          "nombre": "octep_vdpa.h",
+          "base": "53b020b019f7356858aa681fff456550b30e53ee",
+          "destino": "a67bf50e4075e1c537437fbe380150550fff881f"
+        },
+        {
+          "nombre": "octep_vdpa_hw.c",
+          "base": "74240101c5052ef99e1ebd6c4dc5b299b94cb57b",
+          "destino": "74240101c5052ef99e1ebd6c4dc5b299b94cb57b"
+        },
+        {
+          "nombre": "octep_vdpa_main.c",
+          "base": "9aac6dbdaf3aa4775abaae42fcd387ba6839a9d3",
+          "destino": "85a3d35ea1e47469b6ebb2f6d12f3d964a8fd17a"
+        }
+      ]
+    },
+    {
+      "ruta": "drivers/vdpa/pds",
+      "entradas_base": 9,
+      "entradas_destino": 9,
+      "metodo": "Inventario completo de directorio; archivos seleccionables",
+      "sha_por_entrada": [
+        {
+          "nombre": "Makefile",
+          "base": "c2d314d4614d3a8e84708fa9d6b47c53024ce229",
+          "destino": "c2d314d4614d3a8e84708fa9d6b47c53024ce229"
+        },
+        {
+          "nombre": "aux_drv.c",
+          "base": "f57330cf90246dd30b9ec9b6fac91a613fee6c0f",
+          "destino": "61314d56095d4ce9e4c9e882b8653622b7cca2b9"
+        },
+        {
+          "nombre": "aux_drv.h",
+          "base": "26b75344156e4a6b6f6033d195ad583311464e8d",
+          "destino": "26b75344156e4a6b6f6033d195ad583311464e8d"
+        },
+        {
+          "nombre": "cmds.c",
+          "base": "80863a41c3cdd26f72fe89b7485cdd61ebd1fbea",
+          "destino": "80863a41c3cdd26f72fe89b7485cdd61ebd1fbea"
+        },
+        {
+          "nombre": "cmds.h",
+          "base": "6b1bc33356b090319fd65bcf81ce4d3a21724f1b",
+          "destino": "6b1bc33356b090319fd65bcf81ce4d3a21724f1b"
+        },
+        {
+          "nombre": "debugfs.c",
+          "base": "c328e694f6e7f0716a9eee53d21e1d6977b64e80",
+          "destino": "c328e694f6e7f0716a9eee53d21e1d6977b64e80"
+        },
+        {
+          "nombre": "debugfs.h",
+          "base": "c088a4e8f1e92949f5db7811e2f773c79251147d",
+          "destino": "c088a4e8f1e92949f5db7811e2f773c79251147d"
+        },
+        {
+          "nombre": "vdpa_dev.c",
+          "base": "43426bd971acc99981f1f77820ebf28610abfa64",
+          "destino": "77d679f6763dc3d133c28bbfb295f155e681f38c"
+        },
+        {
+          "nombre": "vdpa_dev.h",
+          "base": "84bdb45871ff07db13a56affc213d72511fd440d",
+          "destino": "84bdb45871ff07db13a56affc213d72511fd440d"
+        }
+      ]
+    },
+    {
+      "ruta": "drivers/vdpa/solidrun",
+      "entradas_base": 5,
+      "entradas_destino": 5,
+      "metodo": "Inventario completo de directorio; archivos seleccionables",
+      "sha_por_entrada": [
+        {
+          "nombre": "Makefile",
+          "base": "9116252cd5fa29675279e2636abfbc5e70c9b77e",
+          "destino": "9116252cd5fa29675279e2636abfbc5e70c9b77e"
+        },
+        {
+          "nombre": "snet_ctrl.c",
+          "base": "1c3b5f2e44990ec4fb158316d562b89e5d09c6d2",
+          "destino": "09afa0487fd6a001bfe9094143f912878e69be7f"
+        },
+        {
+          "nombre": "snet_hwmon.c",
+          "base": "af531a3390824f00b17fd531ecf43ec4ec7e2df0",
+          "destino": "af531a3390824f00b17fd531ecf43ec4ec7e2df0"
+        },
+        {
+          "nombre": "snet_main.c",
+          "base": "db3c8e95de4903571a2cb6377e6b12258d75a9a5",
+          "destino": "3e2cea1e45f3edebf806bc36d33dda31bc5fd27c"
+        },
+        {
+          "nombre": "snet_vdpa.h",
+          "base": "36ac285835ea85790735d867dcec1b774b6a01d0",
+          "destino": "36ac285835ea85790735d867dcec1b774b6a01d0"
+        }
+      ]
+    },
+    {
+      "ruta": "drivers/vdpa/vdpa_user",
+      "entradas_base": 4,
+      "entradas_destino": 4,
+      "metodo": "Inventario completo de directorio; archivos seleccionables",
+      "sha_por_entrada": [
+        {
+          "nombre": "Makefile",
+          "base": "260e0b26af99e7d4c06a3d4220f1da265414c477",
+          "destino": "260e0b26af99e7d4c06a3d4220f1da265414c477"
+        },
+        {
+          "nombre": "iova_domain.c",
+          "base": "b8b2eb44410daa12e37fc3cb7ee46d6e3637625b",
+          "destino": "28a977248a0d34012b74559ff7cd8d713da36827"
+        },
+        {
+          "nombre": "iova_domain.h",
+          "base": "ead5ab477079b6eccc884dfd9a0230ce033d7fca",
+          "destino": "e50e55d1396f23af50d794d7322dca21be187814"
+        },
+        {
+          "nombre": "vduse_dev.c",
+          "base": "d68858acc5d9c17f594b56f2ddda7db4fb70e7c1",
+          "destino": "f953353b50b4ab9a4de1d5fbf6a0dafdf52b6fce"
+        }
+      ]
+    },
+    {
+      "ruta": "drivers/vdpa/virtio_pci",
+      "entradas_base": 2,
+      "entradas_destino": 2,
+      "metodo": "Inventario completo de directorio; archivos seleccionables",
+      "sha_por_entrada": [
+        {
+          "nombre": "Makefile",
+          "base": "231088d3af7da0bce9a8abb66aa9a2b6cb4585c8",
+          "destino": "231088d3af7da0bce9a8abb66aa9a2b6cb4585c8"
+        },
+        {
+          "nombre": "vp_vdpa.c",
+          "base": "17a19a728c9cb29ad1757b49db16b15427090664",
+          "destino": "f2eb654b1665a136dd099f8cd587872b997e62fd"
+        }
+      ]
+    },
+    {
+      "ruta": "drivers/virtio",
+      "entradas_base": 24,
+      "entradas_destino": 24,
+      "metodo": "Inventario filtrado a referencias pertinentes; no lectura de todo el directorio",
+      "sha_por_entrada": [
+        {
+          "nombre": "Kconfig",
+          "base": "6db5235a7693d6d09caba949dfe85e6a7313f826",
+          "destino": "ce5bc0d9ea2873c04461fd28cca845be020b4ac2"
+        },
+        {
+          "nombre": "Makefile",
+          "base": "eefcfe90d6b8b07737075792c59018705976b065",
+          "destino": "eefcfe90d6b8b07737075792c59018705976b065"
+        },
+        {
+          "nombre": "virtio.c",
+          "base": "d85cb55247ba33a7fd1d45aec8a2ba42b18f3c31",
+          "destino": "c8be1a3f479d6abf1249f5fde66b6c93cb260d0d"
+        },
+        {
+          "nombre": "virtio_debug.c",
+          "base": "ccf1955a1183aba260c36bdf7837720ad40509e6",
+          "destino": "ccf1955a1183aba260c36bdf7837720ad40509e6"
+        },
+        {
+          "nombre": "virtio_dma_buf.c",
+          "base": "95c10632f84a7d3845df94b1945e08c7ee747829",
+          "destino": "901282d82f0f2d66ab5524b79cbfa50a054fead1"
+        },
+        {
+          "nombre": "virtio_mmio.c",
+          "base": "607e27b1feb2935c4a5c5a975c74daf140bdb461",
+          "destino": "faae58e3401a63e3f39a7ab7ffe54118f2922938"
+        },
+        {
+          "nombre": "virtio_pci_admin_legacy_io.c",
+          "base": "819cfbbc67c3bd0cf8e4c6d61828d3fb8deb7193",
+          "destino": "e3a9d261812aa9c3577eb432e8501ca58b41a272"
+        },
+        {
+          "nombre": "virtio_pci_common.c",
+          "base": "9d4f0f0d70879fdd5f48cb563ab95414ce9e768e",
+          "destino": "24af84b0c6adf7eb7c428ffe3548f21c54524886"
+        },
+        {
+          "nombre": "virtio_pci_common.h",
+          "base": "8cd01de27bafe2669ee65bcfb94d2715957b4113",
+          "destino": "8cd01de27bafe2669ee65bcfb94d2715957b4113"
+        },
+        {
+          "nombre": "virtio_pci_legacy.c",
+          "base": "d9cbb02b35a112e0940fa45999dd98261ba5e690",
+          "destino": "d9cbb02b35a112e0940fa45999dd98261ba5e690"
+        },
+        {
+          "nombre": "virtio_pci_legacy_dev.c",
+          "base": "bbbf89c22880a5cd70de16301a5fae4ad0efa499",
+          "destino": "bbbf89c22880a5cd70de16301a5fae4ad0efa499"
+        },
+        {
+          "nombre": "virtio_pci_modern.c",
+          "base": "ff714cf0128e316e918b8191edba360d509ebfbb",
+          "destino": "b4249afd7f5804c33f033dfaa257b538b4477029"
+        },
+        {
+          "nombre": "virtio_pci_modern_dev.c",
+          "base": "413a8c353463801e8579e981d2b477d64c0b05c0",
+          "destino": "413a8c353463801e8579e981d2b477d64c0b05c0"
+        },
+        {
+          "nombre": "virtio_ring.c",
+          "base": "5c0139f3b981113bca74ce1a22dc3a746fd2d997",
+          "destino": "122babb5b986823e39b5b907ea1780d70f4a121b"
+        },
+        {
+          "nombre": "virtio_vdpa.c",
+          "base": "0a801f67b599620471131a9c5d0fe2b805bb9052",
+          "destino": "6bcf4567a92928b674c48b88c3091e25dd9352ad"
+        }
+      ]
+    },
+    {
+      "ruta": "include/linux",
+      "entradas_base": 1000,
+      "entradas_destino": 1000,
+      "metodo": "Inventario filtrado a referencias pertinentes; no lectura de todo el directorio",
+      "sha_por_entrada": []
+    },
+    {
+      "ruta": "include/linux/virtio_features.h",
+      "entradas_base": 1,
+      "entradas_destino": 1,
+      "metodo": "Consulta individual de cabecera en ambas revisiones",
+      "sha_por_entrada": [
+        {
+          "nombre": "virtio_features.h",
+          "base": "ea2ad8717882e095f35ff60f2d0574b58720c4fd",
+          "destino": "ce59ea91f474a72cb331c7b7b8f98688d4f2f28c"
+        }
+      ]
+    },
+    {
+      "ruta": "include/linux/virtio_map.h",
+      "entradas_base": null,
+      "entradas_destino": null,
+      "metodo": "consulta no concluyente; no inferir ausencia",
+      "limitaciones": [
+        "Error: {\"content\":[{\"type\":\"text\",\"text\":\"GitHub API error 404: {\\\"message\\\":\\\"Not Found\\\",\\\"documentation_url\\\":\\\"https://docs.github.com/rest/repos/contents#get-repository-content\\\",\\\"status\\\":\\\"404\\\"}\"}],",
+        "Error: {\"content\":[{\"type\":\"text\",\"text\":\"GitHub API error 404: {\\\"message\\\":\\\"Not Found\\\",\\\"documentation_url\\\":\\\"https://docs.github.com/rest/repos/contents#get-repository-content\\\",\\\"status\\\":\\\"404\\\"}\"}],"
+      ]
+    },
+    {
+      "ruta": "include/linux/virtio_pci_admin.h",
+      "entradas_base": 1,
+      "entradas_destino": 1,
+      "metodo": "Consulta individual de cabecera en ambas revisiones",
+      "sha_por_entrada": [
+        {
+          "nombre": "virtio_pci_admin.h",
+          "base": "dffc92c17ad210e9ed98fa7e0c675ae577a8ad87",
+          "destino": "dffc92c17ad210e9ed98fa7e0c675ae577a8ad87"
+        }
+      ]
+    },
+    {
+      "ruta": "include/linux/virtio_pci_legacy.h",
+      "entradas_base": 1,
+      "entradas_destino": 1,
+      "metodo": "Consulta individual de cabecera en ambas revisiones",
+      "sha_por_entrada": [
+        {
+          "nombre": "virtio_pci_legacy.h",
+          "base": "a8dc757d0367015fa9056c9052c1cc21f4d2bce0",
+          "destino": "a8dc757d0367015fa9056c9052c1cc21f4d2bce0"
+        }
+      ]
+    },
+    {
+      "ruta": "include/linux/virtio_pci_modern.h",
+      "entradas_base": 1,
+      "entradas_destino": 1,
+      "metodo": "Consulta individual de cabecera en ambas revisiones",
+      "sha_por_entrada": [
+        {
+          "nombre": "virtio_pci_modern.h",
+          "base": "9a3f2fc53bd659abcdc61ea1870c4b4c0fc87abd",
+          "destino": "9a3f2fc53bd659abcdc61ea1870c4b4c0fc87abd"
+        }
+      ]
+    },
+    {
+      "ruta": "include/uapi/linux",
+      "entradas_base": 605,
+      "entradas_destino": 597,
+      "metodo": "Inventario filtrado a referencias pertinentes; no lectura de todo el directorio",
+      "sha_por_entrada": [
+        {
+          "nombre": "vdpa.h",
+          "base": "71edf2c70cc3da3500361b572f1ff8ceafdfe2ec",
+          "destino": "71edf2c70cc3da3500361b572f1ff8ceafdfe2ec"
+        },
+        {
+          "nombre": "vduse.h",
+          "base": "10ad71aa00d67b77bab3cbfcd2da9e1b6af583cd",
+          "destino": "b7f8c04a0a4443fa86b6ea3c5bdc3ad4b441a02b"
+        },
+        {
+          "nombre": "virtio_config.h",
+          "base": "2445f365bce74b4e926c6929322b269252ab6830",
+          "destino": "2445f365bce74b4e926c6929322b269252ab6830"
+        },
+        {
+          "nombre": "virtio_ids.h",
+          "base": "6c12db16faa3ad08ae687b89b0ff7e9bd7ceeb30",
+          "destino": "f9056af0c6223ff6433e3459801d199ba79b7f0e"
+        },
+        {
+          "nombre": "virtio_net.h",
+          "base": "1db45b01532b5824e2000b82915be0444dee94b8",
+          "destino": "1db45b01532b5824e2000b82915be0444dee94b8"
+        },
+        {
+          "nombre": "virtio_pci.h",
+          "base": "c691ac210ce2efee783d4bc49de374cc2a359980",
+          "destino": "e732e3456e275016f1326eb0fd6ca536035fd296"
+        },
+        {
+          "nombre": "virtio_ring.h",
+          "base": "f8c20d3de8da14fc092b8d08283f1b4a7de9451f",
+          "destino": "3c478582a3c242537c5e0be476e901b574ea72a2"
+        }
+      ]
+    },
+    {
+      "ruta": "include/uapi/linux/vduse.h",
+      "entradas_base": 1,
+      "entradas_destino": 1,
+      "metodo": "Consulta individual de cabecera en ambas revisiones",
+      "sha_por_entrada": [
+        {
+          "nombre": "vduse.h",
+          "base": "10ad71aa00d67b77bab3cbfcd2da9e1b6af583cd",
+          "destino": "b7f8c04a0a4443fa86b6ea3c5bdc3ad4b441a02b"
+        }
+      ]
+    },
+    {
+      "ruta": "tools/testing/selftests/virtio",
+      "entradas_base": null,
+      "entradas_destino": null,
+      "metodo": "consulta no concluyente; no inferir ausencia",
+      "limitaciones": [
+        "SyntaxError: \"undefined\" is not valid JSON",
+        "SyntaxError: \"undefined\" is not valid JSON"
+      ]
+    },
+    {
+      "ruta": "tools/virtio",
+      "entradas_base": 14,
+      "entradas_destino": 15,
+      "metodo": "Inventario completo de directorio; archivos seleccionables",
+      "sha_por_entrada": [
+        {
+          "nombre": ".gitignore",
+          "base": "7e47b281c44283e403cba3816732a3d912aa7284",
+          "destino": "7e47b281c44283e403cba3816732a3d912aa7284"
+        },
+        {
+          "nombre": "Makefile",
+          "base": "e25e99c1c3b7b98fef989b1f73115fdf885ba93b",
+          "destino": "2cac5fd4b97944dd6ef3cb42756210bb7137f057"
+        },
+        {
+          "nombre": "asm",
+          "base": "9e7e165ac1452fcbfa027584b00c14ff136ad83d",
+          "destino": "a49b88e20abe1ae062a736ef905ee729093234b3"
+        },
+        {
+          "nombre": "crypto",
+          "base": "385b6302304c7839ff642a7be266ab471fe43d0b",
+          "destino": "385b6302304c7839ff642a7be266ab471fe43d0b"
+        },
+        {
+          "nombre": "generated",
+          "base": "dc8b5c3f4a9a7ce5699e56650bcbacdda50baa83",
+          "destino": "dc8b5c3f4a9a7ce5699e56650bcbacdda50baa83"
+        },
+        {
+          "nombre": "linux",
+          "base": "0aeb4e465247e4f679d1359adb999cbaf0a7be38",
+          "destino": "87273da91b324e58f864327492af5361a3298e04"
+        },
+        {
+          "nombre": "oot-stubs.h",
+          "base": null,
+          "destino": "69e059cd14d685d636e908ccd05ae3c45ef0543c"
+        },
+        {
+          "nombre": "ringtest",
+          "base": "6e37caa07d898c9d82b731c3ad47268b3eec7cc4",
+          "destino": "6e37caa07d898c9d82b731c3ad47268b3eec7cc4"
+        },
+        {
+          "nombre": "uapi",
+          "base": "4036aeab07e48aad5fdfd2e9def047326079c053",
+          "destino": "4036aeab07e48aad5fdfd2e9def047326079c053"
+        },
+        {
+          "nombre": "vhost_net_test.c",
+          "base": "389d99a6d7c76dfe46bbd09ca7962465be8caf22",
+          "destino": "566e15420bb654a6331800b558d750380fa53917"
+        },
+        {
+          "nombre": "vhost_test",
+          "base": "eb9a258510953203da2aff2153c3610881d3b9e7",
+          "destino": "eb9a258510953203da2aff2153c3610881d3b9e7"
+        },
+        {
+          "nombre": "virtio-trace",
+          "base": "312e9bcf79efe3b49c55c11e31ddca5ea504854a",
+          "destino": "bbaeae6ad7e2567168254dc19f99191bdc3b0589"
+        },
+        {
+          "nombre": "virtio_test.c",
+          "base": "028f54e6854a824acd0b6c8c85d5d8e412c35846",
+          "destino": "b8deca893f122d5a5330a28f0c72341f0bce8d7c"
+        },
+        {
+          "nombre": "vringh_test.c",
+          "base": "5ea6d29bc992d299ba724c5b82644aa50e1a0c85",
+          "destino": "84961b9ab5ffd5bd5381139de96a4443a684cbc9"
+        },
+        {
+          "nombre": "xen",
+          "base": "e0e854229bb326850e8319458a601435b3b521af",
+          "destino": "e0e854229bb326850e8319458a601435b3b521af"
+        }
+      ]
+    }
+  ],
+  "contratos": [
+    {
+      "id": "L044-A",
+      "descripcion": "Negociación de versión explícita y compatibilidad por omisión",
+      "estado": "cambio-de-contrato-y-estado-confirmado",
+      "fuentes": [
+        "drivers/vdpa/vdpa_user/vduse_dev.c",
+        "include/uapi/linux/vduse.h",
+        "Documentation/userspace-api/vduse.rst",
+        "include/linux/vdpa.h"
+      ],
+      "ficha": "virt-vduse-version-control.md"
+    },
+    {
+      "id": "L044-B",
+      "descripcion": "GET/SET_FEATURES: capacidades y modalidades optativas del proveedor",
+      "estado": "incorporacion-uapi-confirmada",
+      "fuentes": [
+        "drivers/vdpa/vdpa_user/vduse_dev.c",
+        "include/uapi/linux/vduse.h"
+      ],
+      "ficha": "virt-vduse-version-control.md"
+    },
+    {
+      "id": "L044-C",
+      "descripcion": "Configuración de grupos de cola y traslado de ASID confirmado por userspace",
+      "estado": "cambio-de-admision-y-protocolo-confirmado",
+      "fuentes": [
+        "drivers/vdpa/vdpa_user/vduse_dev.c",
+        "include/uapi/linux/vduse.h",
+        "include/linux/vdpa.h",
+        "include/uapi/linux/vdpa.h"
+      ],
+      "ficha": "virt-vduse-version-control.md"
+    },
+    {
+      "id": "L044-D",
+      "descripcion": "IOTLB_GET_FD2 y distinción entre rango, espacio y descriptor transferido",
+      "estado": "incorporacion-y-validacion-uapi-confirmada",
+      "fuentes": [
+        "drivers/vdpa/vdpa_user/vduse_dev.c",
+        "include/uapi/linux/vduse.h",
+        "drivers/vdpa/vdpa_user/iova_domain.c",
+        "drivers/vdpa/vdpa_user/iova_domain.h",
+        "Documentation/userspace-api/vduse.rst"
+      ],
+      "ficha": "virt-vduse-iotlb.md"
+    },
+    {
+      "id": "L044-E",
+      "descripcion": "Dominios y UMEM por ASID: recursos, referencias y liberación",
+      "estado": "cambio-de-recursos-y-vida-confirmado",
+      "fuentes": [
+        "drivers/vdpa/vdpa_user/vduse_dev.c",
+        "drivers/vdpa/vdpa_user/iova_domain.c",
+        "drivers/vdpa/vdpa_user/iova_domain.h",
+        "include/uapi/linux/vduse.h",
+        "include/linux/vdpa.h"
+      ],
+      "ficha": "virt-vduse-iotlb.md"
+    },
+    {
+      "id": "L044-F",
+      "descripcion": "Compat de estructuras y discrepancia de documentación técnica",
+      "estado": "cambio-de-compat-y-discrepancia-documental-confirmados",
+      "fuentes": [
+        "drivers/vdpa/vdpa_user/vduse_dev.c",
+        "include/uapi/linux/vduse.h",
+        "Documentation/userspace-api/vduse.rst"
+      ],
+      "ficha": "virt-vduse-iotlb.md"
+    },
+    {
+      "id": "L044-G",
+      "descripcion": "Reconocimiento de ready y fallo del proveedor",
+      "estado": "cambio-de-protocolo-y-reaccion-confirmado",
+      "fuentes": [
+        "drivers/vdpa/vdpa_user/vduse_dev.c",
+        "include/uapi/linux/vduse.h"
+      ],
+      "ficha": "virt-vduse-reaccion.md"
+    },
+    {
+      "id": "L044-H",
+      "descripcion": "SUSPEND optativo, barreras de actividad y reinicio",
+      "estado": "cambio-de-fases-y-concurrencia-confirmado",
+      "fuentes": [
+        "drivers/vdpa/vdpa_user/vduse_dev.c",
+        "include/uapi/linux/vduse.h",
+        "include/linux/vdpa.h"
+      ],
+      "ficha": "virt-vduse-reaccion.md"
+    },
+    {
+      "id": "L044-I",
+      "descripcion": "Cambio MAC management condicionado por estado y efectos parciales",
+      "estado": "cambio-de-admision-y-actuacion-confirmado",
+      "fuentes": [
+        "drivers/vdpa/mlx5/net/mlx5_vnet.c",
+        "drivers/vdpa/mlx5/net/mlx5_vnet.h",
+        "include/uapi/linux/vdpa.h",
+        "include/uapi/linux/virtio_net.h"
+      ],
+      "ficha": "virt-vdpa-mlx5.md"
+    },
+    {
+      "id": "L044-J",
+      "descripcion": "MTT: representación de reserva y alineación de memoria",
+      "estado": "cambio-de-recursos-localizado",
+      "fuentes": [
+        "drivers/vdpa/mlx5/core/mr.c",
+        "drivers/vdpa/mlx5/core/mlx5_vdpa.h",
+        "drivers/vdpa/mlx5/net/mlx5_vnet.c"
+      ],
+      "ficha": "virt-vdpa-mlx5.md"
+    },
+    {
+      "id": "L044-K",
+      "descripcion": "Eventos ADD/DEL de firmware y reconocimiento de estado",
+      "estado": "cambio-de-protocolo-y-vida-confirmado",
+      "fuentes": [
+        "drivers/vdpa/octeon_ep/octep_vdpa.h",
+        "drivers/vdpa/octeon_ep/octep_vdpa_main.c",
+        "drivers/vdpa/octeon_ep/octep_vdpa_hw.c",
+        "include/uapi/linux/vdpa.h"
+      ],
+      "ficha": "virt-vdpa-octep.md"
+    },
+    {
+      "id": "L044-L",
+      "descripcion": "IRQ de gestión y datos, cambios de estado y limpieza",
+      "estado": "cambio-de-recursos-y-uncertainty-estatica",
+      "fuentes": [
+        "drivers/vdpa/octeon_ep/octep_vdpa.h",
+        "drivers/vdpa/octeon_ep/octep_vdpa_main.c"
+      ],
+      "ficha": "virt-vdpa-octep.md"
+    },
+    {
+      "id": "L044-M",
+      "descripcion": "Admisión por IRQ de Alibaba y mapeo de notificación PDS",
+      "estado": "cambio-de-error-y-recursos-confirmado",
+      "fuentes": [
+        "drivers/vdpa/alibaba/eni_vdpa.c",
+        "drivers/vdpa/pds/aux_drv.c",
+        "drivers/vdpa/pds/vdpa_dev.c",
+        "drivers/vdpa/pds/vdpa_dev.h"
+      ],
+      "ficha": "virt-vdpa-proveedores.md"
+    },
+    {
+      "id": "L044-N",
+      "descripcion": "Cambios localizados sin nueva semántica externa demostrada",
+      "estado": "cribado-de-proveedores-y-observacion",
+      "fuentes": [
+        "drivers/vdpa/ifcvf/ifcvf_main.c",
+        "drivers/vdpa/ifcvf/ifcvf_base.c",
+        "drivers/vdpa/solidrun/snet_main.c",
+        "drivers/vdpa/solidrun/snet_ctrl.c",
+        "drivers/vdpa/virtio_pci/vp_vdpa.c",
+        "include/linux/virtio_pci_modern.h"
+      ],
+      "ficha": "virt-vdpa-proveedores.md"
+    },
+    {
+      "id": "L044-O",
+      "descripcion": "Negociación IN_ORDER y cuatro disposiciones de cola",
+      "estado": "cambio-de-protocolo-y-reaccion-confirmado",
+      "fuentes": [
+        "drivers/virtio/virtio_ring.c",
+        "include/uapi/linux/virtio_config.h",
+        "include/uapi/linux/virtio_ring.h",
+        "include/linux/virtio.h"
+      ],
+      "ficha": "virt-transporte-rings.md"
+    },
+    {
+      "id": "L044-P",
+      "descripcion": "Observación concurrente y reconocimiento de progreso",
+      "estado": "cambio-de-concurrencia-localizado",
+      "fuentes": [
+        "drivers/virtio/virtio_ring.c",
+        "include/uapi/linux/virtio_ring.h"
+      ],
+      "ficha": "virt-transporte-rings.md"
+    },
+    {
+      "id": "L044-Q",
+      "descripcion": "Atributo DMA de entrada y garantías del llamante",
+      "estado": "incorporacion-api-interna-no-syscall",
+      "fuentes": [
+        "drivers/virtio/virtio_ring.c",
+        "include/linux/virtio.h",
+        "include/uapi/linux/virtio_ring.h"
+      ],
+      "ficha": "virt-transporte-rings.md"
+    },
+    {
+      "id": "L044-R",
+      "descripcion": "Vida del nodo, número de VF y reset de MMIO",
+      "estado": "cambio-de-vida-y-transporte-confirmado",
+      "fuentes": [
+        "drivers/virtio/virtio.c",
+        "drivers/virtio/virtio_mmio.c",
+        "drivers/virtio/virtio_vdpa.c",
+        "include/linux/virtio.h"
+      ],
+      "ficha": "virt-transporte-vida.md"
+    },
+    {
+      "id": "L044-S",
+      "descripcion": "PCI, identificación, herramientas y límites del ensayo",
+      "estado": "cribado-de-uapi-y-ensayos-localizado",
+      "fuentes": [
+        "drivers/virtio/virtio_pci_common.c",
+        "drivers/virtio/virtio_pci_modern.c",
+        "drivers/virtio/virtio_pci_admin_legacy_io.c",
+        "include/uapi/linux/virtio_pci.h",
+        "include/uapi/linux/virtio_ids.h",
+        "drivers/virtio/Kconfig",
+        "tools/virtio/Makefile",
+        "tools/virtio/oot-stubs.h",
+        "tools/virtio/virtio_test.c",
+        "tools/virtio/vringh_test.c",
+        "drivers/virtio/virtio_dma_buf.c",
+        "include/linux/virtio_features.h"
+      ],
+      "ficha": "virt-transporte-vida.md"
+    }
+  ],
+  "man_pages": {
+    "manifiesto_previo_sha256": "cf108b92b2f47a050c5c7d3046b663918005db1d2d2b8bc255c2f0155b6784df",
+    "archivos_sha256_registrados_previamente": {
+      "6.20": "180f0d16a2142dd9671760ac0afeadcc25e861f695eb420293e1206a87ca083f",
+      "6.21": "074b40760c7cf9ad5c8c26e92616435d433870a5d78cbaf6269aeea11b833aa6"
+    },
+    "tarballs_revalidados_en_lote": false,
+    "firma_verificada": false,
+    "originales_seleccionados": 16,
+    "originales_base_verificados_localmente": 0,
+    "originales_comunes_reutilizados": 16,
+    "identicos_cribado_previo": 7,
+    "normalizados_identicos_cribado_previo": 7,
+    "residuos_contenido_cribado_previo": 2,
+    "paginas": [
+      {
+        "path": "man/man2/bind.2",
+        "translation": "bind.md",
+        "old_sha256": "abeb928055d935a0913d14cd196f644cced1804482ccf5f703144754de4e7f01",
+        "new_sha256": "35d197fc49544275cd496ff8e422acafea9bd943c9b188b6c5b3db6aa99e4e10",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "GPL-2.0-or-later",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft",
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "GPL-2.0-or-later",
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": true,
+          "attribution_changed": false,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lotes 018/019, reutilizados en 038–043",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_036": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_038": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_039": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_044": "Huellas y clasificación coinciden con manifiesto general; reutilizado sin duplicar cotejo"
+      },
+      {
+        "path": "man/man2/close.2",
+        "translation": "close.md",
+        "old_sha256": "e0c8f89f4339b77600a4da4466332de612fb4b54b98ff6051c469d1b7d62667e",
+        "new_sha256": "e0c8f89f4339b77600a4da4466332de612fb4b54b98ff6051c469d1b7d62667e",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lotes 018/019, reutilizados en 038–043",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_036": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_038": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_039": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_044": "Huellas y clasificación coinciden con manifiesto general; reutilizado sin duplicar cotejo"
+      },
+      {
+        "path": "man/man2/connect.2",
+        "translation": "connect.md",
+        "old_sha256": "e7d84d39d3e0ff5bd779e3e86431f3110023cf8bce118a6915e3055ad7704c07",
+        "new_sha256": "4a25af0a7ae6823867080ff7f3899ad3cfc03fe25ed480e319e5c685a69ec0fd",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "GPL-2.0-or-later",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft",
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "GPL-2.0-or-later",
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": true,
+          "attribution_changed": false,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lotes 018/019, reutilizados en 038–043",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_036": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_038": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_039": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_044": "Huellas y clasificación coinciden con manifiesto general; reutilizado sin duplicar cotejo"
+      },
+      {
+        "path": "man/man2/getpeername.2",
+        "translation": "getpeername.md",
+        "old_sha256": "af27de4c3088c0cf79993707c4631c3524e93e0ae2b29165808f7610d78640d7",
+        "new_sha256": "af27de4c3088c0cf79993707c4631c3524e93e0ae2b29165808f7610d78640d7",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "estado_lote_029": "evidencia reutilizada de lote 018, huellas coincidentes con manifiesto general",
+        "procedencia": "lotes 018/019, reutilizados en 038–043",
+        "estado_lote_036": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_038": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_039": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_044": "Huellas y clasificación coinciden con manifiesto general; reutilizado sin duplicar cotejo"
+      },
+      {
+        "path": "man/man2/getsockname.2",
+        "translation": "getsockname.md",
+        "old_sha256": "a0edb6539150033b8e665bab175c5ef624ff5028aa00b1ed5646890cabcf7f32",
+        "new_sha256": "a0edb6539150033b8e665bab175c5ef624ff5028aa00b1ed5646890cabcf7f32",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "estado_lote_029": "evidencia reutilizada de lote 018, huellas coincidentes con manifiesto general",
+        "procedencia": "lotes 018/019, reutilizados en 038–043",
+        "estado_lote_036": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_038": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_039": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_044": "Huellas y clasificación coinciden con manifiesto general; reutilizado sin duplicar cotejo"
+      },
+      {
+        "path": "man/man2/getsockopt.2",
+        "translation": "getsockopt.md",
+        "old_sha256": "14a25b55a4b98e08908042ac026e2885d30c5ccc7a072dbf19fd1d154b217b77",
+        "new_sha256": "f526940bdc76883822984cbe5cc14a0c2e3485419c6de0dfbf4b6e35284384ce",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lotes 018/019, reutilizados en 038–043",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_036": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_038": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_039": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_044": "Huellas y clasificación coinciden con manifiesto general; reutilizado sin duplicar cotejo"
+      },
+      {
+        "path": "man/man2/ioctl.2",
+        "translation": "ioctl.md",
+        "old_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "new_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lotes 018/019, reutilizados en 038–043",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_036": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_038": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_039": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_044": "Huellas y clasificación coinciden con manifiesto general; reutilizado sin duplicar cotejo"
+      },
+      {
+        "path": "man/man2/poll.2",
+        "translation": "poll.md",
+        "old_sha256": "5b25095965996ebe6d115af4d4086892bd1774a0dc3215fa223630359b081b57",
+        "new_sha256": "d6e65ced5ca8dbdb41b1ee0cb546b3821993913dcbc7213fc32bfe2c0040863f",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lotes 018/019, reutilizados en 038–043",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_036": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_038": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_039": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_044": "Huellas y clasificación coinciden con manifiesto general; reutilizado sin duplicar cotejo"
+      },
+      {
+        "path": "man/man2/read.2",
+        "translation": "read.md",
+        "old_sha256": "338ffacab563d4ba3b5a13918a108bc564f8d285d7a06eca15e487447202d697",
+        "new_sha256": "8b97a7009d27f23b331d7d46c15fffbcacd660ccb11f802b8ab1d89552e6d4dc",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lotes 018/019, reutilizados en 038–043",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_036": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_038": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_039": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_044": "Huellas y clasificación coinciden con manifiesto general; reutilizado sin duplicar cotejo"
+      },
+      {
+        "path": "man/man2/recv.2",
+        "translation": "recv.md",
+        "old_sha256": "84ce49863514a05a9ef076b50bb1f2fefb878c7757e4688c21b458a41ab9593f",
+        "new_sha256": "808c11ae2737f4603ee488d9c3cee24da043d3b5727d293a27af2358563d3d65",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lotes 018/019, reutilizados en 038–043",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_036": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_038": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_039": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_044": "Huellas y clasificación coinciden con manifiesto general; reutilizado sin duplicar cotejo"
+      },
+      {
+        "path": "man/man2/send.2",
+        "translation": "send.md",
+        "old_sha256": "e94809fae5e60c5cf288b232ab3f76c64b1beb920b5fd55d444ea74e270ec508",
+        "new_sha256": "93c10d96586648f6984a883bb9adb15289eb52d394ca6cd5bbac2a11770a92ee",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lotes 018/019, reutilizados en 038–043",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_036": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_038": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_039": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_044": "Huellas y clasificación coinciden con manifiesto general; reutilizado sin duplicar cotejo"
+      },
+      {
+        "path": "man/man2/shutdown.2",
+        "translation": "shutdown.md",
+        "old_sha256": "4f119617fd5e3b2d734189fc977baba4f289f74a19ae8031712311ff9d011dfa",
+        "new_sha256": "4f119617fd5e3b2d734189fc977baba4f289f74a19ae8031712311ff9d011dfa",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lotes 018/019, reutilizados en 038–043",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_036": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_038": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_039": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_044": "Huellas y clasificación coinciden con manifiesto general; reutilizado sin duplicar cotejo"
+      },
+      {
+        "path": "man/man2/socket.2",
+        "translation": "socket.md",
+        "old_sha256": "24c3e05fe0d95a1079e47df7d2a5f777335f0418cc0b0ee507f6772e50108f54",
+        "new_sha256": "24c3e05fe0d95a1079e47df7d2a5f777335f0418cc0b0ee507f6772e50108f54",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC",
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lotes 018/019, reutilizados en 038–043",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_036": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_038": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_039": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_044": "Huellas y clasificación coinciden con manifiesto general; reutilizado sin duplicar cotejo"
+      },
+      {
+        "path": "man/man2/socketcall.2",
+        "translation": "socketcall.md",
+        "old_sha256": "54fe50bd90962c1e66eff7c97e853f950dca9274ab2961efe170e78a18073303",
+        "new_sha256": "54fe50bd90962c1e66eff7c97e853f950dca9274ab2961efe170e78a18073303",
+        "status": "identical",
+        "new_license": "GPL-2.0-or-later",
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lotes 018/019, reutilizados en 038–043",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_036": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_038": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_039": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_044": "Huellas y clasificación coinciden con manifiesto general; reutilizado sin duplicar cotejo"
+      },
+      {
+        "path": "man/man2/write.2",
+        "translation": "write.md",
+        "old_sha256": "4bec21b46f12e201aa448bd637bdd2301f3a9a687462c21c6647e5a3c138e4d0",
+        "new_sha256": "ee1deb458d54a57ea5f0ad0b3e6ff734d05fc5030c340b374e89bb5aec2f496a",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lotes 018/019, reutilizados en 038–043",
+        "estado_lote_035": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_036": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_038": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_039": "huellas y clasificación coinciden con manifiesto general; reutilizado sin repetir cotejo",
+        "estado_lote_044": "Huellas y clasificación coinciden con manifiesto general; reutilizado sin duplicar cotejo"
+      },
+      {
+        "path": "man/man2/mmap.2",
+        "translation": "mmap.md",
+        "old_sha256": "8446f9f8951047c799c484662a38bcac83b57a2b25524ae308046502856969c5",
+        "new_sha256": "7bce2d74f79812712a5aa3b727215eb7339ff9681f92661ef294a1ed98855ce6",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        },
+        "verificacion": "Acreditación histórica de ambos tarballs y original; no nueva lectura de tarballs",
+        "procedencia": "lote 022",
+        "estado_lote_044": "Huellas y clasificación coinciden con manifiesto general; reutilizado sin duplicar cotejo"
+      }
+    ],
+    "complementarias_reutilizadas_fuera_501": [
+      {
+        "path": "man/man7/netlink.7",
+        "old_sha256": "793e11f12da410152a387abb28349a38db8f8d500494bfdd4eaf0c638aefb8df",
+        "new_sha256": "fdbe6e2f3431c9d4e2d985bc4834e32a685952616cef1c923dc03e1da0c3ef70",
+        "status": "changed",
+        "scope": "fuera de selección 501; presencia y bytes, no revisión textual integral"
+      },
+      {
+        "path": "man/man7/socket.7",
+        "old_sha256": "fe1706001b00b1b2e0cf5bb49ce563bdee49a8d5350970cd3a228f9b2f600ecb",
+        "new_sha256": "c379f32f79a0527613247086ca855de0fc1063702ef8c34a8b04f8b7f7774025",
+        "status": "changed",
+        "scope": "fuera de selección 501; presencia y bytes, no revisión textual integral"
+      }
+    ],
+    "pendiente": "L044-T: revisión textual integral, avisos/licencias/traducción, residuos bind.2 y mmap.2, netlink.7/socket.7, alcance mmap/munmap, documentación específica VDUSE (group/asid, campos planos FD2 frente al ejemplo y comentario), virtio/vDPA; verificar tarballs/firma según disponibilidad, revisión humana y ensayos; preservar todos los anteriores."
+  },
+  "control_uapi": {
+    "rutas": [
+      "include/uapi/linux/vdpa.h",
+      "include/uapi/linux/vduse.h",
+      "include/uapi/linux/virtio_config.h",
+      "include/uapi/linux/virtio_ids.h",
+      "include/uapi/linux/virtio_net.h",
+      "include/uapi/linux/virtio_pci.h",
+      "include/uapi/linux/virtio_ring.h"
+    ],
+    "metodo": "Igualdad SHA Git y SHA-256 en ambas versiones y lectura de diferencias focalizadas.",
+    "resultado": "vdpa.h, virtio_net.h y virtio_config.h idénticos; vduse.h añade API 1, ioctls de capacidades, IOTLB_GET_FD2 y estructuras/mensajes. virtio_ids.h incorpora MEDIA; virtio_pci.h y virtio_ring.h cambian includes o tipo de inicialización. No nueva syscall demostrada.",
+    "limite": "No preprocesado, compilación ni certificación de ABI; discrepancias VDUSE doc/código registradas en L044-F."
+  },
+  "incertidumbres_abiertas": [
+    "L044-A–C: negociación v0/v1, GET con efecto de selección, features opcionales, autoridad FD, grupos y ASID, secuencias inválidas, estados, compat y pruebas.",
+    "L044-D–F: IOTLB_GET_FD2, precedencia errno, transferencia de FD, mmap, UMEM, contabilidad, compat i386, discrepancias documentación/código y compilación headers/ejemplo.",
+    "L044-G–H: ready, ACK/rechazo/timeout, suspensión, trabajos/locks, reset, continuidad, pérdida de proveedor y efecto efectivo.",
+    "L044-I–J: mlx5 estado/MAC, reglas/restauración parcial, MTT alineación y recursos, perfil hardware y fallos.",
+    "L044-K–N: eventos OCTEP ACK/no-op, vida/IRQ y límites de reserva/liberación, retorno de solicitud IRQ ignorado, Alibaba/PDS admisión, alocación y diagnóstico, firmware y ensayos.",
+    "L044-O–Q: IN_ORDER split/packed, completado por lotes, longitud, wrap, sincronización, READ_ONCE, DMA_ATTR y garantía del llamante, cabeceras/compat, pruebas.",
+    "L044-R–S: vida DT, VF, espera reset MMIO v3, afinidad vDPA, PCI, VIRTIO_ID_MEDIA, BALLOON y cadencia herramientas, compilación/perfiles/hardware; demás dispositivos/backends fuera de alcance.",
+    "L044-T: revisión textual integral, avisos/licencias/traducción, residuos bind.2 y mmap.2, netlink.7/socket.7, alcance mmap/munmap, documentación específica VDUSE (group/asid, campos planos FD2 frente al ejemplo y comentario), virtio/vDPA; verificar tarballs/firma según disponibilidad, revisión humana y ensayos; preservar todos los anteriores.",
+    "L043-A–C: autoridad devlink/debugfs, ciclo vida PF/VF, límite VF, recursos de puerto, default runtime y driverinit, notifiers, locking, operaciones abiertas, recarga y pruebas.",
+    "L043-D–G: loopback/carrier, significado RX/GRO, filtros VLAN/offload simulado, BPF/Flower/ETS/TAPRIO, PSP SPI/rotación/RCU y fallo de recreación, estadísticas, rastrear reemplazos de pruebas ethtool-ring/MACsec, perfiles y ejecución.",
+    "L043-H–I: page pool, referencias DMA/SKB/XDP, modo big/mergeable/XSK, no coherencia, validación de tamaños, unwind, recursos, transporte, fallos y hardware.",
+    "L043-J–L: progreso/refill NAPI, necesidad wakeup AF_XDP, contadores TX, negociación GRO HW, failover, notificador, migración y autoridad, concurrencia, perfiles y ensayos.",
+    "L043-M–N: VHOST_VDPA_SET_GROUP_ASID admisión y precedencia de errno, ASID, autoridad/IOMMU, reset kick, registro management, vdpa providers físicos, VDUSE, virtio-pci, fallos y ensayos.",
+    "L043-O–P: backend TUN/TAP, locks, disponibilidad, IOTLB mensajes y poll/read/UPDATE/INVALIDATE, reset, rangos, owner, recursos, compat y ejecución.",
+    "L043-Q–R: used ring, count/nheads, efectos parciales, get_user/put_user, compat de cabeceras, negociación features, pruebas y proveedores fuera de este alcance.",
+    "L043-T: cotejo textual integral, avisos/licencias/traducción, residuo bind.2, netlink.7/socket.7 y existencia de documentación específica netdevsim, virtio/vhost/vDPA, failover; verificar tarballs/firma según disponibilidad, revisión humana y ensayos; preservar todos los anteriores.",
+    "L042-A–C: planificador netdev_work y cancelación, MTU, link-state, features, loose/bridge binding, QoS RCU, dumps/proc, ENOBUFS, promisc/allmulti, autoridades, filtros, topologías y ensayos.",
+    "L042-D–E: proveedores skb y consumidores, metadata, XDP, VLAN apilada, offset y profundidad, EtherType cero, fallback, compat y offload; no doble acreditación 040.",
+    "L042-F–H: vida SA/SC, RCU/workqueue y unload, crypto, replay XPN, cambio parcial, visibilidad y autoridad, rollback offload, contadores, hardware/PHY/MAC, compat y pruebas.",
+    "L042-I–K: admisión interlink PRP e índice inexistente, namespaces y autoridad, SAN/DANP, TLV/EOT, clasificación, filtros, dumps y secuencias/ifindex, restauración MAC, notificación, iproute2, perfiles y concurrencia.",
+    "L042-L–M: deduplicación, reordenamiento, memoria, caducidad/evicción, wrap, reinicio, fusión, asignaciones fallidas, locks/RCU, estado por puerto, carga y ensayos; no afirmar conformidad IEC.",
+    "L042-N: ejecutar KUnit y selftests por configuración y dependencias, netdevsim y hardware; distinguir FAIL/SKIP, no atribuir éxito ni repetir prueba bond_vlan_real_dev acreditada.",
+    "L042-T: cotejo textual integral, avisos/licencias/traducción, residuo bind.2, netlink.7/socket.7 y existencia de documentación específica VLAN, MACsec, HSR/PRP; tarballs/firma según disponibilidad, revisión humana y ensayos; preservar todos los anteriores.",
+    "L041-A–C: autoridad inicial, namespace del lowerdev y autoridad efectiva; MACVTAP, multicast MAC compartida, duplicados, backlog, extack, serialización, RCU, perfiles, concurrencia, recursos y ensayos.",
+    "L041-D–G: IPv4/IPv6/ARP/NS, entrega, cola, modo/flags compartidos, refcount_t, pnodes_lock, IPVTAP y módulos, vida de FDs TAP, migración, lockdep, compat y pruebas.",
+    "L041-H–L: admisión tipos de puerto, extack, visibilidad netlink/sysfs/proc, LACP/velocidades, XDP, memoria, netpoll, monitor y notificaciones, autoridad, hardware, concurrencia y perfiles.",
+    "L041-M–O: compatibilidad nominal team y clientes previos, RX/TX separados, eventos, longitudes, éxito parcial, permisos, modos, recursos, carga modular, concurrencia, hardware y ensayos.",
+    "L041-P: vida de dst IPv4/IPv6, proveedor dst_dev_put, configuración, fallos init, concurrencia/retirada de VRF, autoridad y pruebas.",
+    "L041-Q: ejecutar selftests registrados por perfil y dependencias; estudiar proveedores de header_ops/VLAN, distinguir FAIL/SKIP, no atribuir fixes sin cotejo ni repetir mérito.",
+    "L041-T: cotejo textual integral, avisos/licencias/traducción, residuo bind.2, netlink.7/socket.7 y existencia de documentación específica de MACVLAN/IPVLAN/TAP, bonding, team, VRF; tarballs/firma según disponibilidad, revisión humana y ensayos; preservar todos los anteriores.",
+    "L040-A–C: UAPI/esquemas, compatibilidad de símbolos y clientes, autoridad efectiva, recursos de datapath y tabla/caché, memoria, semilla hash, concurrencia, perfiles y ensayos.",
+    "L040-D–G: offset transporte IPv6, errores y representación de claves, reescritura IP, checksums y punteros ante skb no lineal/compartido, fragmentación, perfiles IPv6, offload/hardware, rollback no acreditado y ensayos.",
+    "L040-H–J: CT skb/zonas/refs, RCU y lockdep, reservas y contabilidad, meter flexible con counted_by, compilador, límites, coerción y estadísticas, permisos y ejecución.",
+    "L040-K: psample, grupos, multicast/autoridad efectiva, metadatos de muestras, truncamiento, receptores, pérdidas, perfiles y pruebas.",
+    "L040-L–N: distinguir SET sin acciones de reemplazo, UFID, representación y validación de cliente VLAN/TTL/ENCAP, claves ICMPv6/SCTP, diagnóstico, dependencias, FAIL/SKIP, ejecución y reproducibilidad; precisa L039-S sin duplicar mérito.",
+    "L040-T: conservar revisión textual integral, avisos/licencias/traducción, bind.2, netlink.7/socket.7 y originales específicos OVS/psample, tarballs/firma según disponibilidad, revisión humana y ensayos.",
+    "L039-A–D: VXLAN, vida de sockets/RCU, IPv6 y resolución de vecinos, doble encapsulación, GSO, checksum, autoridad, perfiles, concurrencia, hardware y ensayos.",
+    "L039-E–F: MDB VNI, asignación, estadísticas, notificaciones, consistencia y errores; validar clientes/herramientas y ejecución.",
+    "L039-G–J: BareUDP, mutex por red, vida de sockets, cabeceras, metadatos de protocolo efectivo, IPv4/IPv6, MPLS, concurrencia/autoridad y ejecución.",
+    "L039-K–M: GTP, vida de sockets, contexto PDP, Echo y skb->dev, permisos, compatibilidad IPv4/IPv6, concurrencia y ensayos; no concluir equivalencia por control idéntico.",
+    "L039-N–S: migración vports legacy OVS a netdev, números UAPI y discrepancia de ovs_vport.yaml, opciones NEW/SET/GET, proveedor packet/upcall, skb no legible, clientes, herramientas, tests VXLAN/OVS, perfiles y autoridad; restantes flows/acciones/upcalls/psample por cotejar.",
+    "L039-T: preservar revisión textual integral, avisos/licencias/traducción, bind.2, netlink.7/socket.7 y presencia de originales específicos VXLAN/BareUDP/GTP/OVS, tarballs/firma según disponibilidad, revisión humana y ensayos.",
+    "L038-A–E: regeneración YNL, compatibilidad de símbolos UAPI y clientes, GET/SET y validación de cabecera/anidados, extack, permisos de red receptora/creación, coherencia, claves, efectos parciales y ensayos.",
+    "L038-F–I: WireGuard AllowedIPs/RCU, vida de peer/sockets, proveedor BLAKE2s/Noise, perfiles, memoria, estados, compat y ejecución de selftests.",
+    "L038-J–M: IPIP/GRE, MTU, contadores ICMP/recepción, cabeceras, migración OVS GRE legacy, herramientas, autoridad, compat, módulos externos y ejecución; no reabrir L021.",
+    "L038-N–P: SIT/PRL/6rd, TLV, PMTU, cabeceras GRE IPv6 y ERSPAN, nombres, headroom, contadores, concurrencia, perfiles y ensayos.",
+    "L038-Q–S: FOU/GUE+UDP, skb, multicast, longitudes grandes, GRO/GSO, checksum, NIC, herramientas, autoridad, capacidades y pruebas no ejecutadas; proveedores restantes.",
+    "L038-T: preservar revisión textual integral, avisos/licencias/traducción, bind.2, netlink.7/socket.7 y presencia de originales específicos, tarballs/firma según disponibilidad, revisión humana y ensayos.",
+    "L037-A–D: ATM USB, configuración, selección de dispositivo/firmware, AAL5, VCC, URB, memoria, errores/copyout, vida de referencia, hot-unplug, autoridad, compat, hardware y ensayos.",
+    "L037-E–J: CXACRU cancelación y sysfs, SpeedTouch firmware, UEagle índice sync_wait y nombre CMV, XUSBATM parámetros y selección de interfaz; efectos parciales, permisos, concurrencia, hardware/firmware y ensayos.",
+    "L037-K/L: documentos retirados FORE200E/Interphase; sch_atm ausencia bilateral, identificadores TC/CAKE, consumidores externos y documentos específicos; no retirada diferencial de sch_atm ni nuevo cotejo CAKE.",
+    "L037-M–P: TTY PPP sync/async, TIOCSETD, ldisc y autoridad, ioctls de canal, MRU, framing/error, compat, scheduling y hardware/ensayos; preservar controles PPP previos.",
+    "L037-Q–S: PPP BSD/Deflate/MPPE, CCP, FIPS y dependencias, errores de admisión, estado y buffers, compat, autoridad y pruebas; no cierre criptográfico, ni de todos los proveedores PPP.",
+    "L037-T: preservar revisión textual integral, avisos/licencias/traducción, bind.2, socket.7 y originales específicos, tarballs y firma según disponibilidad, revisión humana y ensayos.",
+    "L036-A–E: AF_ATMPVC, perfil, autoridad/LSM, dirección, VPI/VCI, disponibilidad, QoS/AAL3/4, copy-out SO_SETCLP int/long y compat, errores parciales, poll, referencias, memoria, concurrencia, hardware y ensayos.",
+    "L036-F–I: retirada AF_ATMSVC, as_connect/listen/accept, señalización, dirección, multipunto, autoridad histórica y compat, posibles módulos externos, migración y pruebas.",
+    "L036-J–M: retirada CLIP/LANE/MPOA, dummy/ATMTCP y drivers seleccionados; verificar consumidores, módulos y perfiles, hardware/firmware, ejecución y otros proveedores ATM (USB, sch_atm); no cotejados cuerpos de otros drivers retirados.",
+    "L036-N–P: PPPoATM y BR2684, canal, filtros, autoridad, MTU, encapsulación, buffers, compat, concurrencia, perfiles y hardware; resto PPP no cerrado.",
+    "L036-Q–S: ioctl nativo/compat y precedencia de error sioc_len, SONET, proveedores, callbacks, proc/sysfs, UAPI/identificadores supervivientes; herramientas, permisos y ejecución.",
+    "L036-T: conservar revisión textual bilingüe, avisos/licencias y traducción, bind.2, complementarias, alias y originales específicos, tarballs y firma según disponibilidad, revisión humana y ensayos.",
+    "L035-A–D: AF_IUCV, z/VM, HiperSockets, Kconfig/registro, autoridad CP, netns, opciones y longitud/copia/errores, compat, DMA/referencias/IRQ, hardware y ensayos.",
+    "L035-E–H: AF_PHONET/PEP, admisión, GPRS, tramas, tamaños, copia parcial, inode, netlink/proc, autoridad, compat, dispositivos y ensayos.",
+    "L035-I–M: L2TP, Kconfig, UDP, multicast y escucha inter-netns, política IPv6, flowlabel, debugfs parsers, nombres y dispositivos, autoridad y ejecución.",
+    "L035-N–S: PPPoL2TP (headroom y opciones), PPPoX Kconfig, reenvío PPPoE retirado, GRO/GSO, cola PPTP, PPP /dev/ppp y proveedores externos, carreras/RCU/locks/refcount, compat, HW y ensayos; pendiente PPPoATM, TTY, compresión y multilink no exhaustivos.",
+    "L035-T: recuperar tarballs y firmas, revisión textual de bind.2, complementarias y originales específicos si existen, traducción/licencias; revisión humana y ensayos.",
+    "L034-A–G: AppleTalk, autoridad histórica y compat frente a comprobación nativa, efectos, configuración, namespace, identificadores, soporte SNAP y hardware; contrastar errores según proveedor, módulos externos y ejecución.",
+    "L034-H–M: CAIF, autoridad, conexión/flujo, protocolo/opciones, RTNL, namespace, cabeceras exportadas, efectos y compat; ensayos.",
+    "L034-N–O: transportes CAIF TTY/virtio/USB, registros, configuración, módulos externos, consumidores y hardware; compat y pruebas.",
+    "L034-P–S: HIPPI, tipo de dispositivo, RoadRunner, firmware y controles privados, auxiliares, identificadores UAPI remanentes, libc/toolchain, módulos externos, hardware, compat y ejecución; no inventar familia AF.",
+    "L034-T: recuperar tarballs y firmas, revisión textual de bind.2, complementarias y originales específicos si existen, traducción/licencias; revisión humana y ensayos.",
+    "L033-A–F: KCM BPF, perfil, autoridad, admisión raw/stream, concurrencia de callbacks, exclusión TLS y otros ULP, fd/copyout, longitud/compat y pruebas.",
+    "L033-G–M: X25 bind, ruta/vecino en EINPROGRESS, LSM y accept, copia de opciones, asignaciones, representación inode y proc, drivers/LAPB, controles y compat.",
+    "L033-N–Q: retirada AX25/ROSE/NETROM, configuración base/destino, cabezas de registro, autoridad/compat, interfaces, toolchain y módulos externos; no certificar ejecución de proveedor.",
+    "L033-R–S: drivers hamradio, disciplinas TTY, UAPI remanente o retirada, libc, error de apertura condicionado, consumidores/hardware; demás proveedores de retirada detectados no cotejados.",
+    "L033-T: recuperar tarballs/firmas, revisión textual y páginas específicas si existen, traducción/licencias, revisión humana y ensayos.",
+    "L032-A–G: Kconfig, BPF/verificador, permisos/namespace, herencia/RCU, SYN/SYN-ACK y fallback, precedencias, errores de conexión asíncrona, compat y ejecución.",
+    "L032-H–L: valores efectivos WR/QP, ENOMEM, unidades y tallas de buffers, perfil de memoria, RDMA/PNET/ISM, concurrencia, hardware y documentación.",
+    "L032-M–O: longitudes, autoridad, copyout y errores, compat, tags/ioctl, filtros, extensiones y entrega MCTP.",
+    "L032-P–S: cambios de EID, rutas/gateway, refcount/RCU, destino nulo, umbrales MTU, errores parciales y KUnit no ejecutado.",
+    "L032-T: recuperación de tarballs/firma, cotejo textual, avisos/licencias/traducción y páginas específicas si existen; contraste humano y pruebas.",
+    "L031-A–C: disponibilidad, permisos, compat, copia parcial y estado posterior de sesión BNEP.",
+    "L031-D–G: compat HIDP, descarga concurrente, dev_init, semáforo y refs, recepción de orden por par, compilación CONTEXT_ANALYSIS y asignaciones.",
+    "L031-H–K: propiedad skb, errores, créditos y contadores, orden de locks, RCU, cierre listener, debugfs y autoridad/hardware.",
+    "L031-L–N: identidad de dispositivo y autoconfiguración, warning de longitud UDP y extremos, fragmentos duplicados/desordenados, cuotas, vencimiento y pruebas.",
+    "L031-O–R: asignación y registro de proveedores NFC, TTY/ldisc, drivers, SE/LLCP, perfil/compat, firmware y hardware.",
+    "L031-T: revisión textual, firmas, licencias y referencias específicas; pruebas y contraste humano.",
+    "L030-A–C: autoridad y compat, discrepancia de descubrimiento READ_COMMANDS, SCI, éxito parcial de carga y resultado asíncrono.",
+    "L030-D–E: destinatarios, nivel/tipo, orden de eventos, errores y desconexión, seguridad efectiva y controladores.",
+    "L030-F–J: rangos y autoridad de configuración, creación de parámetros, identidad, Mesh handles y carreras, anuncios y hardware.",
+    "L030-K–N: HCI comandos, correlación de handle, PHY/PAST, features, debugfs y autoridad, hardware y ensayos.",
+    "L030-O–S: proveedor AES/CMAC, ECDH, claves, OOB, RCU, registro BR/EDR, autoensayos sin ejecutar, perfiles de seguridad y validación por controlador/par.",
+    "L030-T: cruce textual y firma, complementarias, revisión humana integral; rectificación L029-B pendiente ejecución y compat de anchura/optlen.",
+    "Conservar L029-A–R/T, HCI/Management restantes, SMP y otros proveedores, BNEP/HIDP/6LoWPAN/NFC; L028-A–R/T, FIPS/Kconfig, KUnit y otros; L027-A–T, SCTP restante, L026-C/D, H/I, R/T, L025-D/E/T e I/O, L024-E/H y compat Q/R, BPF/verificador/JIT, TC/offloads, L020-H, TCP_INFO compat, dispositivos/FS, URING_CMD, MM/VFS, epoll y otros."
+  ],
+  "limites": [
+    "Cotejo estático localizado sin compilación, ejecución, compat certificada, autoridad efectiva, hardware, rendimiento ni certificación de seguridad. Distinguir cambios de código/recursos, contrato de admisión, observación y pruebas; no equivalen a APIs nuevas por número de archivos.",
+    "78 rutas examinadas por hash y 19 contratos focalizados; modificaciones restantes no acreditadas semánticamente. Excluir otros dispositivos virtio y backends vhost restantes; no reiterar acreditación 025/043.",
+    "15 rutas comunes sin doble acreditación; sin nueva lectura de tarballs man-pages ni firma; preserva trabajo textual/humano y ensayos. T-001/GCC-R01, semilla, postulados y anillos no cambian. T-015 programado tras cierre documental T-002 y antes de review humana, sin adelantar cribado. No porcentaje semántico por número de rutas."
+  ],
+  "siguiente": "045: restantes dispositivos virtio con superficie externa (balloon, mem, input, RTC, media y otros según inventario) y backends vhost pendientes; delimitar por evidencia sin reiterar 025, 043, 044 ni confundir API interna con contrato. No cerrar T-002 por estimación de lotes."
+}
