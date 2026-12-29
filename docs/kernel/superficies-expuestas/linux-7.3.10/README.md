@@ -99,6 +99,8 @@
 
 - Lote 039: [VXLAN sockets/datos](revision-semantica/red-vxlan-socket-datos.md), [MDB/VNI](revision-semantica/red-vxlan-mdb-vni.md), [BareUDP](revision-semantica/red-bareudp.md), [GTP](revision-semantica/red-gtp.md), [OVS vports legacy](revision-semantica/red-ovs-vports-legacy.md), [pruebas](revision-semantica/red-vxlan-ovs-pruebas.md) y [cruce man-pages](revision-semantica/man-pages-lote-039.md). RCU, vecinos IPv6, GSO, VNI, metadato de protocolo, recepción Echo, retirada de vports VXLAN/Geneve, diferencia esquema/proveedor y ampliación de pruebas; [evidencia](revision-semantica/lote-039.json). L039-A–S/T y revisión integral pendientes.
 
+- Lote 040: [OVS UAPI/datapath/flows](revision-semantica/red-ovs-datapath-flows.md), [acciones IP](revision-semantica/red-ovs-acciones-ip.md), [conntrack/meter](revision-semantica/red-ovs-ct-meter.md), [psample](revision-semantica/red-ovs-psample.md), [clientes y pruebas](revision-semantica/red-ovs-clientes-control.md) y [cruce man-pages](revision-semantica/man-pages-lote-040.md). Offset de transporte, escrituras y checksum, referencias CT, recursos, representación UAPI y precisión de pruebas; [evidencia](revision-semantica/lote-040.json). L040-A–N/T y revisión integral pendientes.
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.

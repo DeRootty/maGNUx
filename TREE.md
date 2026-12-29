@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2106 entradas: 1990 archivos, 116 directorios y 0 submódulos. 1225 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `42e885bc5a035e62a4e95e5e4b7863143ce953d96acd08454e3909b9a9911381`.
+**Inventario generado de las rutas versionadas.** 2113 entradas: 1997 archivos, 116 directorios y 0 submódulos. 1231 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `6ace3914e3f8e66bb90eac10f66d22eee871ace1af6c858e0bd4de9347e9278e`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1622,6 +1622,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-037.json
 │   │       │   │   ├── lote-038.json
 │   │       │   │   ├── lote-039.json
+│   │       │   │   ├── lote-040.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── man-pages-lote-002.md
@@ -1661,6 +1662,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-037.md
 │   │       │   │   ├── man-pages-lote-038.md
 │   │       │   │   ├── man-pages-lote-039.md
+│   │       │   │   ├── man-pages-lote-040.md
 │   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── memoria.md
 │   │       │   │   ├── montajes.md
@@ -1704,6 +1706,11 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── red-l2tp.md
 │   │       │   │   ├── red-namespaces-nsid.md
 │   │       │   │   ├── red-netdev-genl.md
+│   │       │   │   ├── red-ovs-acciones-ip.md
+│   │       │   │   ├── red-ovs-clientes-control.md
+│   │       │   │   ├── red-ovs-ct-meter.md
+│   │       │   │   ├── red-ovs-datapath-flows.md
+│   │       │   │   ├── red-ovs-psample.md
 │   │       │   │   ├── red-ovs-vports-legacy.md
 │   │       │   │   ├── red-ppp-compresores.md
 │   │       │   │   ├── red-ppp-proveedor.md
@@ -3095,6 +3102,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-037.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-037.md)
 - [man-pages-lote-038.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-038.md)
 - [man-pages-lote-039.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-039.md)
+- [man-pages-lote-040.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-040.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [memoria.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memoria.md)
 - [montajes.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/montajes.md)
@@ -3138,6 +3146,11 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [red-l2tp.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-l2tp.md)
 - [red-namespaces-nsid.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-namespaces-nsid.md)
 - [red-netdev-genl.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-netdev-genl.md)
+- [red-ovs-acciones-ip.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-ovs-acciones-ip.md)
+- [red-ovs-clientes-control.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-ovs-clientes-control.md)
+- [red-ovs-ct-meter.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-ovs-ct-meter.md)
+- [red-ovs-datapath-flows.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-ovs-datapath-flows.md)
+- [red-ovs-psample.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-ovs-psample.md)
 - [red-ovs-vports-legacy.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-ovs-vports-legacy.md)
 - [red-ppp-compresores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-ppp-compresores.md)
 - [red-ppp-proveedor.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-ppp-proveedor.md)
