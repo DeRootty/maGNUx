@@ -684,5 +684,15 @@
     "Media no acreditada; proveedores físicos y otras superficies pendientes. No cierre porcentual.",
     "Auditorías globales del repositorio pendientes."
   ],
-  "siguiente": "048: continuar proveedores restantes y revisar inventario de superficie aún no cotejada (otros dispositivos char, proveedores RNG físicos y subsistemas según mérito anterior); media sigue indeterminada, sin reiterar 025, 043–047."
+  "siguiente": "048: continuar proveedores restantes y revisar inventario de superficie aún no cotejada (otros dispositivos char, proveedores RNG físicos y subsistemas según mérito anterior); media sigue indeterminada, sin reiterar 025, 043–047.",
+  "control_publicacion": {
+    "commit_candidato": "efd89e28e075d42342bdb207f224263630e9e18c",
+    "arbol": "31538b39691aeb96eac47ff89274c3d8d7746aab",
+    "archivos_candidato_verificados": 11,
+    "comparacion": "11 rutas previstas, 11/11 contenidos remotos iguales al candidato; master confirmado en candidato; recuperación conserva los mismos 11 contenidos.",
+    "inventario": "Reconstruido inventario TREE previo, render previo idéntico y hash previo coincidente; 2050 archivos, 116 directorios, 1277 Markdown. No ejecutada auditoría de grafo completo.",
+    "auditoria_global": "No ejecutados document-graph, audit-navigation, audit-gcc-corpus ni HTTP en checkout completo; conservar como comprobación pendiente.",
+    "rama_investigacion": "0b408232d0ef1b823306de354942e91ad27d5e88",
+    "retirada": "Rama recuperacion/T-002-lote-047 contiene únicamente checkpoint temporal adicional al candidato publicado; retirada manual pendiente. 046 ausente al inicio; conservar cuatro ramas permanentes."
+  }
 }
