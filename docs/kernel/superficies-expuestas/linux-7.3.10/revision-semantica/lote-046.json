@@ -761,5 +761,15 @@
     "Media: no acreditada implementación; no agotar proveedores restantes ni afirmar cobertura de toda la superficie. No cierre porcentual.",
     "Pendiente auditoría global del repositorio, ya registrada 045."
   ],
-  "siguiente": "047: continuar proveedores virtio restantes de interfaz pública (p. ej. sonido, crypto, consola, otros según inventario y mérito previo), mantener media indeterminada, sin reiterar 025, 043–046."
+  "siguiente": "047: continuar proveedores virtio restantes de interfaz pública (p. ej. sonido, crypto, consola, otros según inventario y mérito previo), mantener media indeterminada, sin reiterar 025, 043–046.",
+  "control_publicacion": {
+    "commit_candidato": "17cedc021740318e4fa5a516886bb8af354d1c20",
+    "arbol": "fa5a2b469aa3f73552d18afbed3ce20d69d6aeb6",
+    "archivos_candidato_verificados": 11,
+    "comparacion": "Exactamente 11 rutas previstas; contenidos remotos 11/11 iguales al candidato; master confirmado en commit candidato; recuperación conserva los mismos 11 blobs.",
+    "inventario": "Reconstruido inventario por rutas TREE previo, huella previa coincide; 2044 archivos, 116 directorios, 1272 Markdown. Enlaces locales de fichas nuevas verificados contra inventario.",
+    "auditoria_global": "No ejecutados document-graph, audit-navigation, audit-gcc-corpus ni HTTP en checkout completo; conservar como comprobación pendiente; no atribuir éxito.",
+    "rama_investigacion": "986e286385b995b54f6381187bf16f4608726921",
+    "retirada": "Rama recuperacion/T-002-lote-046 solo contiene checkpoint temporal adicional; retirada manual pendiente. 045 no existe al inicio/final del corte; conservar master, archivo histórico, export GCC, investigación."
+  }
 }
