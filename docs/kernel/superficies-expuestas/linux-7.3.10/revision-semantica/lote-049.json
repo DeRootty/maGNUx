@@ -1739,5 +1739,15 @@
     "No convertir ausencia de consulta en inexistencia; la hipótesis L049-M requiere prueba de recuperación, no afirmar defecto definitivo. Mantener el resto de interfaces y contratos abiertos; ningún porcentaje de cierre.",
     "No ejecutar auditorías globales en checkout completo; conservar como pendiente."
   ],
-  "siguiente": "050: continuar instrumentación de espacio de usuario con IIO (tipos UAPI y cambios Documentation/ABI) y GPIO (índice userspace-api), acotar proveedores por implementación y mérito previo. Considerar Comedi si se acredita delta relevante; conservar GPIB restante, asignaciones ioctl (alloc_tag/liveupdate/Synclink), QCE/crypto físicos, media y otras superficies pendientes."
+  "siguiente": "050: continuar instrumentación de espacio de usuario con IIO (tipos UAPI y cambios Documentation/ABI) y GPIO (índice userspace-api), acotar proveedores por implementación y mérito previo. Considerar Comedi si se acredita delta relevante; conservar GPIB restante, asignaciones ioctl (alloc_tag/liveupdate/Synclink), QCE/crypto físicos, media y otras superficies pendientes.",
+  "control_publicacion": {
+    "commit_candidato": "2464e1ee313bcd421342888c6a7e2e945ad4c3bd",
+    "arbol": "a880442c65328605115da1d0927c146bb907eead",
+    "archivos_candidato_verificados": 12,
+    "comparacion": "12 rutas previstas, 12/12 contenidos remotos iguales al candidato; master confirmado en candidato; recuperación conserva los mismos 12 contenidos y solo una ruta adicional de checkpoint.",
+    "inventario": "Reconstruido inventario TREE previo, render previo idéntico y hash previo coincidente; 2063 archivos, 116 directorios, 1288 Markdown. 24 enlaces locales de fichas/cruce verificados contra inventario. 114 bloques previos íntegros, seis nuevos.",
+    "auditoria_global": "No ejecutados document-graph completo, audit-navigation, audit-gcc-corpus ni HTTP en checkout completo; conservar como comprobación pendiente.",
+    "rama_investigacion": "ffd17a803341d6965ef97e269d3ff6c47066e7de",
+    "retirada": "Al inicio 047 y 048 ausentes de inventario remoto. Recuperación 049 contiene todo el candidato publicado y solo checkpoint adicional, sin evidencia necesaria exclusiva; retirada manual pendiente. Conservar master, archivo histórico, exportación GCC y rama de investigación."
+  }
 }
