@@ -86,6 +86,10 @@ El lote 052 mantiene el alcance previsto (Synclink y demás pendientes) y es el 
 
 [Manifiesto 052](lote-052.json). Residual literal 408/514; 106 rutas referenciadas; tres nuevas (Synclink, SCC, serial_core). Últimos diez lotes: 25 primeras referencias, 149 contratos/cambios declarativos, media 2,5 y 14,9 por lote. Previsión principal 164 lotes adicionales (horizonte 216), frente a 187 (horizonte 238) al corte 051. Ventanas 5/15: 120 y 212 lotes adicionales (172–264). Sin denominador contractual acreditado ni fecha. No cerrar T-002 por la proyección. Recuperación 051 ausente al iniciar 052; se preservan ramas permanentes. Recuperación 052 queda sujeta al cotejo candidato/master antes de poder retirarse.
 
+### Informe de previsión — corte 053
+
+[Manifiesto 053](lote-053.json). Residual literal 407/514; 107 rutas referenciadas; una nueva (i2c.h, cambio editorial). Últimos diez lotes: 25 primeras referencias, 142 entradas focalizadas, media 2,5 y 14,2 por lote. Previsión principal 163 lotes adicionales (horizonte 216), frente a 164 (horizonte 216) al corte 052. Ventanas 5/15: 120 y 227 lotes adicionales (173–280). Sin denominador contractual acreditado ni fecha. No cerrar T-002 por la proyección. Recuperación 052 ausente al iniciar 053; se preservan ramas permanentes. Recuperación 053 queda sujeta al cotejo candidato/master antes de poder retirarse.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../../../README.md)

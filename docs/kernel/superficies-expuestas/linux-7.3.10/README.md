@@ -122,6 +122,8 @@ Lote 051: [Allocinfo: interfaz binaria, observación y cursor](revision-semantic
 
 Lote 052: [SyncLink GT/AC: retirada específica TTY/HDLC](revision-semantica/synclink-retirada.md), [SCC de radio e identificadores serie](revision-semantica/scc-serie-identificadores.md), [cruce man-pages](revision-semantica/man-pages-lote-052.md) y [manifiesto 052](revision-semantica/lote-052.json). Siete contratos/cambios declarativos focalizados; límites de autoridad, compatibilidad y retirada específica de proveedor. No cierre ni afirmación de ejecución.
 
+Lote 053: [Proveedores de la interfaz serie: Moxa MUEx50 y UART sobre bus](revision-semantica/serie-proveedores-moxa-bus.md), [I2C: cambio editorial de UAPI, identidad del adaptador y recuperación](revision-semantica/i2c-identidad-recuperacion.md), [cruce man-pages](revision-semantica/man-pages-lote-053.md) y [manifiesto 053](revision-semantica/lote-053.json). Once entradas focalizadas: proveedores concretos, admisión, ciclo de vida, autoridad y recuperación; delta editorial en i2c.h. No cierre ni afirmación de ejecución.
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.
