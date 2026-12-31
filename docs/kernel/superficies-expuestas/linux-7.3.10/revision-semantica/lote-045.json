@@ -788,5 +788,15 @@
     "No compilación, ejecución, pruebas hardware, autoridad efectiva, seguridad o validación humana/textual; sin auditoría de toda superficie y sin cierre porcentual.",
     "Rutas de implementación MEDIA consultadas no concluyentes, no afirmar ausencia; pendientes otros dispositivos virtio (fs, GPU, etc.) y proveedores."
   ],
-  "siguiente": "046: continuar dispositivos virtio no contrastados (fs, GPU, media según inventarios, otros) y proveedores pendientes, delimitar sin reiterar 025, 043–045; no cerrar T-002 por número de lotes."
+  "siguiente": "046: continuar dispositivos virtio no contrastados (fs, GPU, media según inventarios, otros) y proveedores pendientes, delimitar sin reiterar 025, 043–045; no cerrar T-002 por número de lotes.",
+  "control_publicacion": {
+    "commit_candidato": "df65c8d3bae14cd1bd2b298c63574f8beedad518",
+    "arbol": "dbc5f74742f86bac24deed519a1f4dd3935f72e2",
+    "archivos_candidato_verificados": 11,
+    "comparacion": "Exactamente 11 rutas previstas; contenidos remotos 11/11 iguales al candidato; master confirmado en commit candidato; recuperación conserva los mismos 11 blobs.",
+    "inventario": "Reconstruido inventario por rutas del TREE previo; huella previa coincide, 2038 archivos, 116 directorios, 1267 Markdown. Enlaces locales de fichas nuevas verificados contra inventario.",
+    "auditoria_global": "No ejecutados scripts document-graph, audit-navigation, audit-gcc-corpus ni HTTP en checkout completo; conservar como comprobación pendiente; no se atribuye éxito de esos scripts.",
+    "rama_investigacion": "e5ac2808ca868bc35d5af14d9d7b50936b2a1533",
+    "retirada": "Rama recuperacion/T-002-lote-045 contiene solo checkpoint temporal como artefacto adicional; retirada manual pendiente. 044 no existe al inicio/final del corte; conservar master, archivo histórico, export GCC, investigación."
+  }
 }
