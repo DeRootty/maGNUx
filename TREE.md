@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2160 entradas: 2044 archivos, 116 directorios y 0 submódulos. 1272 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `9fba42a88bc634b87ad1c09f082a06b82b3e89e2de844befc9bfcaaf6f65cb8f`.
+**Inventario generado de las rutas versionadas.** 2166 entradas: 2050 archivos, 116 directorios y 0 submódulos. 1277 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `3e9d708d08e9c074c4c10224884a07d205c6fa44770cb95706f75da59ece834a`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1629,6 +1629,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-044.json
 │   │       │   │   ├── lote-045.json
 │   │       │   │   ├── lote-046.json
+│   │       │   │   ├── lote-047.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── man-pages-lote-002.md
@@ -1675,6 +1676,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-044.md
 │   │       │   │   ├── man-pages-lote-045.md
 │   │       │   │   ├── man-pages-lote-046.md
+│   │       │   │   ├── man-pages-lote-047.md
 │   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── memoria.md
 │   │       │   │   ├── montajes.md
@@ -1814,12 +1816,16 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── ublk-control.md
 │   │       │   │   ├── ublk-datos.md
 │   │       │   │   ├── virt-balloon-reporting.md
+│   │       │   │   ├── virt-consola-vida.md
+│   │       │   │   ├── virt-crypto-finalizacion.md
+│   │       │   │   ├── virt-entropia-pm.md
 │   │       │   │   ├── virt-fs-colas-vida.md
 │   │       │   │   ├── virt-gpu-blob.md
 │   │       │   │   ├── virt-gpu-observacion.md
 │   │       │   │   ├── virt-gpu-restauracion.md
 │   │       │   │   ├── virt-mem-input-rtc.md
 │   │       │   │   ├── virt-pmem-flush.md
+│   │       │   │   ├── virt-sonido-alcance.md
 │   │       │   │   ├── virt-transporte-rings.md
 │   │       │   │   ├── virt-transporte-vida.md
 │   │       │   │   ├── virt-vdpa-mlx5.md
@@ -3156,6 +3162,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-044.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-044.md)
 - [man-pages-lote-045.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-045.md)
 - [man-pages-lote-046.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-046.md)
+- [man-pages-lote-047.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-047.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [memoria.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memoria.md)
 - [montajes.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/montajes.md)
@@ -3295,12 +3302,16 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [ublk-control.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/ublk-control.md)
 - [ublk-datos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/ublk-datos.md)
 - [virt-balloon-reporting.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/virt-balloon-reporting.md)
+- [virt-consola-vida.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/virt-consola-vida.md)
+- [virt-crypto-finalizacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/virt-crypto-finalizacion.md)
+- [virt-entropia-pm.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/virt-entropia-pm.md)
 - [virt-fs-colas-vida.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/virt-fs-colas-vida.md)
 - [virt-gpu-blob.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/virt-gpu-blob.md)
 - [virt-gpu-observacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/virt-gpu-observacion.md)
 - [virt-gpu-restauracion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/virt-gpu-restauracion.md)
 - [virt-mem-input-rtc.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/virt-mem-input-rtc.md)
 - [virt-pmem-flush.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/virt-pmem-flush.md)
+- [virt-sonido-alcance.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/virt-sonido-alcance.md)
 - [virt-transporte-rings.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/virt-transporte-rings.md)
 - [virt-transporte-vida.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/virt-transporte-vida.md)
 - [virt-vdpa-mlx5.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/virt-vdpa-mlx5.md)

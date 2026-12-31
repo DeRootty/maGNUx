@@ -1,0 +1,688 @@
+{
+  "lote": "047",
+  "fecha": "2026-12-31",
+  "base": {
+    "version": "6.18.66",
+    "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776"
+  },
+  "destino": {
+    "version": "7.3.10",
+    "commit": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+  },
+  "estado": "cotejo-estatico-focalizado",
+  "base_maGNUx": "2cb67bb726c398db913b6ef242f27ae36ebe1f28",
+  "recuperacion": {
+    "protocolo": "recuperacion-lotes.md",
+    "inicio": "046 publicado; rama 046 ausente. 047 nueva.",
+    "checkpoints": "Selección, fuentes 22 y ampliación a 27, candidato."
+  },
+  "fuentes": [
+    {
+      "path": "drivers/char/Kconfig",
+      "base_blob": "d2cfc584e2023e98a681b00a59d5828a5c39d791",
+      "target_blob": "9865227af167d07de8eba0191c728b74d12d1e82",
+      "base_sha256": "ec31c94068ac76c3267ab2d7f6eb67aeea95ed9f7661be27fb2388e555808030",
+      "target_sha256": "a3fcadd547783c286eee799be9eb955dd2cb415a27adcbdc094fdb9ae3d0b952",
+      "estado": "modificada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/char/hw_random/Kconfig",
+      "base_blob": "492a2a61a65be8bd9e46b0a70f3e43703973512e",
+      "target_blob": "1bf5e3f8a557bbfe4bcd5269b11a1a3b2e4ba765",
+      "base_sha256": "770cf4c116ac0c0a61fe247b3b1f9d12d4ffa7f46310ded14ff13988335ca3ae",
+      "target_sha256": "1462274568f260e0fa5a5ef74e838048892cb5660190817e601981dae8c3283a",
+      "estado": "modificada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/char/hw_random/core.c",
+      "base_blob": "6412bfa792a29cab28a90da69be75073b493df45",
+      "target_blob": "1f9e31cdc7f00c8c3f5000650a5778e946bb9ef3",
+      "base_sha256": "b08229271b4bdef22fdbc5747c9647bd741f2458f052b917a6ccf59c37bd7120",
+      "target_sha256": "9bc0b0c68a9ec6d43b7002b767807931999d0baa24bee4efd7d74c60d35f5a05",
+      "estado": "modificada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/char/hw_random/virtio-rng.c",
+      "base_blob": "fcb60d4deaacd3692469493f0c8a5c698d13ce76",
+      "target_blob": "a9ff520975a7c6a2fd514de40a732ab484e01521",
+      "base_sha256": "2e4452f42223021dc2ea53e0272108d50b6b928761754c5468026ab8ab32dbc7",
+      "target_sha256": "e2a31b3ab1ff99c01b5cdbfa8c6f99caaea5a4e3ebac4970ebc162aec06a44c3",
+      "estado": "modificada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/char/virtio_console.c",
+      "base_blob": "750c15966d00e31d718c192efa3cf80748809e69",
+      "target_blob": "c5b3a6c0ff3d70b96ac1f95ce1678edf400e8172",
+      "base_sha256": "76f9ef97efa80463f251de628cbd6afbd81a2cdd8c4aa437636752f3eada8257",
+      "target_sha256": "aac005345726ffe400489560d90774bfa7df5f55bcd835898145d862032c6eff",
+      "estado": "modificada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/crypto/virtio/Makefile",
+      "base_blob": "bfa6cbae342e0fa8d52758e24b7317b841b13542",
+      "target_blob": "bfa6cbae342e0fa8d52758e24b7317b841b13542",
+      "base_sha256": "bbb77e19208660c2ffb06b22df56b8afa6b19e400f11b450a732e1df7ae53761",
+      "target_sha256": "bbb77e19208660c2ffb06b22df56b8afa6b19e400f11b450a732e1df7ae53761",
+      "estado": "idéntica",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/crypto/virtio/virtio_crypto_akcipher_algs.c",
+      "base_blob": "090280af6b0cdbe24b43bc9513f57f24c02f64ca",
+      "target_blob": "9078f22978b7be8dcde633bb2b6a923da77c231a",
+      "base_sha256": "58b4c7340838bdfda7fec8978ecb8ab82b4a64def7032b358316e3ae20d9ce06",
+      "target_sha256": "2b05353a1782a5bece0866f3322ff8bd1bb630bdf497e49d2a8dbff6e4d4d700",
+      "estado": "modificada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/crypto/virtio/virtio_crypto_common.h",
+      "base_blob": "19c934af3df6bfc186f40dbfc8faa64e3504f77b",
+      "target_blob": "0c2efdc8325785ea3edb36b2326d0225592c0d76",
+      "base_sha256": "96327b3115e0557682244f2cd61ba49c11b5fafb16659c96ba37b03b6dc527c0",
+      "target_sha256": "3a01b7d66a85e0bce7063c0804da0691ca0611b35d7db04200a773ef8693ce08",
+      "estado": "modificada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/crypto/virtio/virtio_crypto_core.c",
+      "base_blob": "ccc6b5c1b24b37e0adf8532d2a44746fbd98b10b",
+      "target_blob": "ee83bf6568f049c57b6ead333e1181980a12e4d7",
+      "base_sha256": "50b6ab5f0279d40d6ccdd2e4a4a708a712f1e0a8b6858edf800ae80fce26b198",
+      "target_sha256": "ffa406128f31f22173d8f97e843b77d1b6ac99c6eec9bb2338d4460bc4d1ecb0",
+      "estado": "modificada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/crypto/virtio/virtio_crypto_mgr.c",
+      "base_blob": "06c74fa132cdda040338a0d4415823876ea7f841",
+      "target_blob": "06c74fa132cdda040338a0d4415823876ea7f841",
+      "base_sha256": "c25e84de74b45a4fd05cb1aa00cc1f5cc7daeb423734395cba305461edd1a197",
+      "target_sha256": "c25e84de74b45a4fd05cb1aa00cc1f5cc7daeb423734395cba305461edd1a197",
+      "estado": "idéntica",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/crypto/virtio/virtio_crypto_skcipher_algs.c",
+      "base_blob": "11053d1786d4d2e4bb29c92b20173bc9d9541880",
+      "target_blob": "3ca441ae2759828ad126187f2422c9417edd9ab8",
+      "base_sha256": "628b8ca8bad6392dce45dbe411756f4808ecef20312c18dfe32b3cf128817032",
+      "target_sha256": "192a8ce75108da8f7b887e8b313bffd998a946dda41f002c776934f062bc706d",
+      "estado": "modificada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/tty/hvc/hvc_console.c",
+      "base_blob": "6b58f340f210f7c02e52cb78f55ea287de9247cd",
+      "target_blob": "45d090bf090e102da451c58cc92ff6e9af89832b",
+      "base_sha256": "69fb3de81e04e9897d6add781541f461e0fe239e31288611205039fa6f929e42",
+      "target_sha256": "b21dcfebf888dfe9b2d1d439f0ac08316160e8921b23091b627a78fbf5d8e3ae",
+      "estado": "modificada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "include/linux/dma-mapping.h",
+      "base_blob": "f46a0848cb24713f7cc56c88b388c4ba9277432f",
+      "target_blob": "a3e880649fa41ad552ce2f33fda81e4381bd4f76",
+      "base_sha256": "d8e6f160eff91019bdc96dbaa5a2bc0837dec915fea5731b958f6328366c54d3",
+      "target_sha256": "96bd5e48a245cd37280d1b1a2de303190aa90b42b22dbeb4d131a09e5cdb912e",
+      "estado": "modificada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "include/linux/slab.h",
+      "base_blob": "a12601cc93a1bef3136010608f1ffef2c3cb3f80",
+      "target_blob": "cda126def67afd81b2fbfd3ed878e932863ded7f",
+      "base_sha256": "d3a7999286cbba4e0bb51db023dd5926ce13a355a574e4bbe86d638e6183fed1",
+      "target_sha256": "337952d0d5b16edc62f1b6c039e4fc5f298bd9a5cc2fc6975d2a7914639e3051",
+      "estado": "modificada",
+      "acreditacion_previa": [
+        "lote-017",
+        "lote-028",
+        "lote-029",
+        "lote-031",
+        "lote-032",
+        "lote-033",
+        "lote-034",
+        "lote-035",
+        "lote-036",
+        "lote-037",
+        "lote-038",
+        "lote-039",
+        "lote-040"
+      ]
+    },
+    {
+      "path": "include/uapi/linux/virtio_console.h",
+      "base_blob": "7e6ec2ff0560600cce23e31d85bef6132f49d773",
+      "target_blob": "0506539e6553a54229442fb926f86b68367979ea",
+      "base_sha256": "7a5ae801dfadbdade004989fc421d81858da0db6682dcb38dc32d7129d7f82b5",
+      "target_sha256": "e1962c6f598bb045abee9295eba86180b14773df0ca01143db27dab96370bd32",
+      "estado": "modificada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "include/uapi/linux/virtio_crypto.h",
+      "base_blob": "2fccb64c9d6bfdd3966105589fb44114e02e1b66",
+      "target_blob": "2fccb64c9d6bfdd3966105589fb44114e02e1b66",
+      "base_sha256": "bcdeab98d9713198d27f8d98ac146db99ff7de25dcf9f579704ce5f1ea968361",
+      "target_sha256": "bcdeab98d9713198d27f8d98ac146db99ff7de25dcf9f579704ce5f1ea968361",
+      "estado": "idéntica",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "include/uapi/linux/virtio_snd.h",
+      "base_blob": "a4cfb9f6561ab834f0f14b07f242c855bee43a3c",
+      "target_blob": "a4cfb9f6561ab834f0f14b07f242c855bee43a3c",
+      "base_sha256": "b8f946cadae4f447cd31eaf44ec19570cb0adfe5e137630fa653876e22a970a7",
+      "target_sha256": "b8f946cadae4f447cd31eaf44ec19570cb0adfe5e137630fa653876e22a970a7",
+      "estado": "idéntica",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "sound/virtio/Makefile",
+      "base_blob": "3ca41b3c8b95bffc615d4cfa75a601b6a3183401",
+      "target_blob": "3ca41b3c8b95bffc615d4cfa75a601b6a3183401",
+      "base_sha256": "9379a64396372c4e523a71613faeabf211e7ad8a9087101819daeed8d659180a",
+      "target_sha256": "9379a64396372c4e523a71613faeabf211e7ad8a9087101819daeed8d659180a",
+      "estado": "idéntica",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "sound/virtio/virtio_card.c",
+      "base_blob": "a3e69a460b85faf09447b5343d9e9c137cadac21",
+      "target_blob": "6f35276416fedd635b1464a08b2b4269544c2a09",
+      "base_sha256": "bd0132ea2d4e20a2204a2c469f1ea13838047318dc482459ddad87f60580be20",
+      "target_sha256": "610d12cdd57143c13fd35118938e288fa53b7a2e4105894fae1de651bbc1c3d4",
+      "estado": "modificada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "sound/virtio/virtio_card.h",
+      "base_blob": "3ceee4e416fc7be8c016064bfe08f26f8fe86fb8",
+      "target_blob": "3ceee4e416fc7be8c016064bfe08f26f8fe86fb8",
+      "base_sha256": "79eb9974ae93ced665d6bffa8d766ff0cb9a779618112e7c21e37191955274cc",
+      "target_sha256": "79eb9974ae93ced665d6bffa8d766ff0cb9a779618112e7c21e37191955274cc",
+      "estado": "idéntica",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "sound/virtio/virtio_chmap.c",
+      "base_blob": "5bc924933a59fb2cea6985b334fa177a583601a3",
+      "target_blob": "5bc924933a59fb2cea6985b334fa177a583601a3",
+      "base_sha256": "2c6ae3de0f67ee85842296a5205c276421678dcde0d7189e232dbaf0e53ee128",
+      "target_sha256": "2c6ae3de0f67ee85842296a5205c276421678dcde0d7189e232dbaf0e53ee128",
+      "estado": "idéntica",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "sound/virtio/virtio_ctl_msg.c",
+      "base_blob": "6433c870f271a7a222dd08dc184dab6e8795d754",
+      "target_blob": "6433c870f271a7a222dd08dc184dab6e8795d754",
+      "base_sha256": "74c21a7a505f37c36ec970fa75447c0ab32671a24bd94873517234f477ab3222",
+      "target_sha256": "74c21a7a505f37c36ec970fa75447c0ab32671a24bd94873517234f477ab3222",
+      "estado": "idéntica",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "sound/virtio/virtio_jack.c",
+      "base_blob": "c69f1dcdcc845638bb123a04e022d09fc211faff",
+      "target_blob": "68e40c7f5039e58cb3b40385eb879b29d2278b23",
+      "base_sha256": "8554357818b4857736039c3db26f00b5bb202fc4f271b2cf84a923c0d7e9d795",
+      "target_sha256": "58776791a4fdf2b216346d93b12be6833be7a159fa4acae3448e357b44612a8a",
+      "estado": "modificada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "sound/virtio/virtio_pcm.c",
+      "base_blob": "67b8020d2d5a7f6f3dc6f1e55885c6ec939d6299",
+      "target_blob": "be3893de40a5594bdf7bb40b3ff63771719404e1",
+      "base_sha256": "1bd63833867f4d5bc87ab1d6a22037e97d044d36a87b7dc11e80ab546ca7ad35",
+      "target_sha256": "6da0817073a496345d00538b4d1e291cd4996249678881b72c3838dba61e9a1a",
+      "estado": "modificada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "sound/virtio/virtio_pcm.h",
+      "base_blob": "0f3a433175e49a27e50ab8897329b765406a3958",
+      "target_blob": "8837dfc12828914583631ecb86e3eef5087cf683",
+      "base_sha256": "7bdb8d7e650ad4361c8d138bc88d8d4ea29e6061551276440942689100d65eef",
+      "target_sha256": "cd8e9dd70e5f0358a2a40c0a3265d833a062e72b0fd28724b3cb872ed92918b6",
+      "estado": "modificada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "sound/virtio/virtio_pcm_msg.c",
+      "base_blob": "d04763aba507ecd3a1e87c3a4a0f1ef585345820",
+      "target_blob": "72103f606716921a6a7877b40b9ce540063f774b",
+      "base_sha256": "9c89ae91240f1ed3417b233fec34502c57a1f0e4843d08d853d32610e7c8580b",
+      "target_sha256": "e4a0b77332c9d160053bd4672f06cd5b71919a55f513480d95af6f86a7c43d32",
+      "estado": "modificada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "sound/virtio/virtio_pcm_ops.c",
+      "base_blob": "1091100a4c982b90e6a682e8a6e2548217b1012a",
+      "target_blob": "1091100a4c982b90e6a682e8a6e2548217b1012a",
+      "base_sha256": "8de3c4879f2c9a66927e6fb72a3dba791d8553e27190c3fe417dfc95e0cb740f",
+      "target_sha256": "8de3c4879f2c9a66927e6fb72a3dba791d8553e27190c3fe417dfc95e0cb740f",
+      "estado": "idéntica",
+      "acreditacion_previa": []
+    }
+  ],
+  "control_fuentes": {
+    "pares": 27,
+    "instancias": 54,
+    "modificadas": 18,
+    "identicas": 9,
+    "previas": 1,
+    "verificacion": "SHA-1 Git blob y SHA-256 de cada instancia; 54/54 SHA Git coincidentes.",
+    "consultas_no_resueltas": [
+      "sound/virtio/virtio_ctl.c",
+      "sound/virtio/virtio.h",
+      "drivers/crypto/virtio/virtio_crypto_algs.c"
+    ],
+    "contexto": "Kconfig char y hwrng: cambios ajenos a virtio quedan fuera de mérito. slab.h referencia previa. No usar 404 como prueba de ausencia."
+  },
+  "contratos": [
+    {
+      "id": "L047-A",
+      "descripcion": "Consola: admisión de TX y descarte durante freeze",
+      "estado": "cambio-observable-condicionado",
+      "fuentes": [
+        "drivers/char/virtio_console.c"
+      ],
+      "ficha": "virt-consola-vida.md"
+    },
+    {
+      "id": "L047-B",
+      "descripcion": "Consola: propiedad y liberación de buffer TX",
+      "estado": "cambio-de-vida",
+      "fuentes": [
+        "drivers/char/virtio_console.c"
+      ],
+      "ficha": "virt-consola-vida.md"
+    },
+    {
+      "id": "L047-C",
+      "descripcion": "Consola: orden de freeze y restauración multiport",
+      "estado": "cambio-de-orden",
+      "fuentes": [
+        "drivers/char/virtio_console.c"
+      ],
+      "ficha": "virt-consola-vida.md"
+    },
+    {
+      "id": "L047-D",
+      "descripcion": "Consola: hot-unplug y sondeo HVC diferido",
+      "estado": "cambio-de-concurrencia",
+      "fuentes": [
+        "drivers/char/virtio_console.c",
+        "drivers/tty/hvc/hvc_console.c"
+      ],
+      "ficha": "virt-consola-vida.md"
+    },
+    {
+      "id": "L047-E",
+      "descripcion": "Consola: representación diagnóstica y UAPI",
+      "estado": "diagnostico-sin-delta-uapi",
+      "fuentes": [
+        "drivers/char/virtio_console.c",
+        "include/uapi/linux/virtio_console.h"
+      ],
+      "ficha": "virt-consola-vida.md"
+    },
+    {
+      "id": "L047-F",
+      "descripcion": "Crypto: finalización de cola en workqueue BH",
+      "estado": "cambio-de-contexto-y-vida",
+      "fuentes": [
+        "drivers/crypto/virtio/virtio_crypto_core.c",
+        "drivers/crypto/virtio/virtio_crypto_common.h"
+      ],
+      "ficha": "virt-crypto-finalizacion.md"
+    },
+    {
+      "id": "L047-G",
+      "descripcion": "Crypto: selección por nodo NUMA",
+      "estado": "cambio-de-seleccion",
+      "fuentes": [
+        "drivers/crypto/virtio/virtio_crypto_common.h",
+        "drivers/crypto/virtio/virtio_crypto_mgr.c",
+        "drivers/crypto/virtio/virtio_crypto_skcipher_algs.c",
+        "drivers/crypto/virtio/virtio_crypto_akcipher_algs.c"
+      ],
+      "ficha": "virt-crypto-finalizacion.md"
+    },
+    {
+      "id": "L047-H",
+      "descripcion": "Crypto: representación del identificador y estabilidad UAPI",
+      "estado": "diagnostico-sin-delta-uapi",
+      "fuentes": [
+        "drivers/crypto/virtio/virtio_crypto_skcipher_algs.c",
+        "drivers/crypto/virtio/virtio_crypto_akcipher_algs.c",
+        "include/uapi/linux/virtio_crypto.h"
+      ],
+      "ficha": "virt-crypto-finalizacion.md"
+    },
+    {
+      "id": "L047-I",
+      "descripcion": "Entropía: aislamiento de grupo DMA",
+      "estado": "cambio-de-disposicion-interna",
+      "fuentes": [
+        "drivers/char/hw_random/virtio-rng.c",
+        "include/linux/dma-mapping.h"
+      ],
+      "ficha": "virt-entropia-pm.md"
+    },
+    {
+      "id": "L047-J",
+      "descripcion": "Entropía: pausa del alimentador HWRNG y sysfs",
+      "estado": "cambio-de-ciclo-de-vida",
+      "fuentes": [
+        "drivers/char/hw_random/core.c"
+      ],
+      "ficha": "virt-entropia-pm.md"
+    },
+    {
+      "id": "L047-K",
+      "descripcion": "Sonido: asignaciones y estabilidad de protocolo",
+      "estado": "sin-delta-publico-localizado",
+      "fuentes": [
+        "sound/virtio/virtio_card.c",
+        "sound/virtio/virtio_pcm.c",
+        "sound/virtio/virtio_pcm_msg.c",
+        "sound/virtio/virtio_jack.c",
+        "sound/virtio/virtio_pcm.h",
+        "sound/virtio/virtio_pcm_ops.c",
+        "sound/virtio/virtio_ctl_msg.c",
+        "sound/virtio/virtio_chmap.c",
+        "include/uapi/linux/virtio_snd.h",
+        "include/linux/slab.h"
+      ],
+      "ficha": "virt-sonido-alcance.md"
+    }
+  ],
+  "man_pages": {
+    "manifiesto_previo_blob": "7a21118db6d583089f09f4fdce69ee82f6018f3b",
+    "archivos_sha256_registrados_previamente": [
+      {
+        "file": "man-pages-6.20.tar.xz",
+        "sha256": "180f0d16a2142dd9671760ac0afeadcc25e861f695eb420293e1206a87ca083f"
+      },
+      {
+        "file": "man-pages-6.21.tar.xz",
+        "sha256": "074b40760c7cf9ad5c8c26e92616435d433870a5d78cbaf6269aeea11b833aa6"
+      }
+    ],
+    "tarballs_revalidados_en_lote": false,
+    "firma_verificada": false,
+    "paginas": [
+      {
+        "path": "man/man2/close.2",
+        "translation": "close.md",
+        "old_sha256": "e0c8f89f4339b77600a4da4466332de612fb4b54b98ff6051c469d1b7d62667e",
+        "new_sha256": "e0c8f89f4339b77600a4da4466332de612fb4b54b98ff6051c469d1b7d62667e",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/getrandom.2",
+        "translation": "getrandom.md",
+        "old_sha256": "ee1629873f274b274a5ca5d0f90cb09aa9f9a8a5b24ee2aff1fe4d0de11badae",
+        "new_sha256": "bab1fb4bd3b8eae0795b8eb507c372edad9ea27d9f429cce945e645b400997b7",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/ioctl.2",
+        "translation": "ioctl.md",
+        "old_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "new_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC"
+      },
+      {
+        "path": "man/man2/open.2",
+        "translation": "open.md",
+        "old_sha256": "145a6f784af3c7dbeb92dd3905e8f2bd202a456d3d0207b8705e5d4a6c7d591e",
+        "new_sha256": "79370d9a92723f1ef29f4163e94ed35a49fb1db722a02e6e912347b830d66956",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/poll.2",
+        "translation": "poll.md",
+        "old_sha256": "5b25095965996ebe6d115af4d4086892bd1774a0dc3215fa223630359b081b57",
+        "new_sha256": "d6e65ced5ca8dbdb41b1ee0cb546b3821993913dcbc7213fc32bfe2c0040863f",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/read.2",
+        "translation": "read.md",
+        "old_sha256": "338ffacab563d4ba3b5a13918a108bc564f8d285d7a06eca15e487447202d697",
+        "new_sha256": "8b97a7009d27f23b331d7d46c15fffbcacd660ccb11f802b8ab1d89552e6d4dc",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/socket.2",
+        "translation": "socket.md",
+        "old_sha256": "24c3e05fe0d95a1079e47df7d2a5f777335f0418cc0b0ee507f6772e50108f54",
+        "new_sha256": "24c3e05fe0d95a1079e47df7d2a5f777335f0418cc0b0ee507f6772e50108f54",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC"
+      },
+      {
+        "path": "man/man2/splice.2",
+        "translation": "splice.md",
+        "old_sha256": "f3c832e9ce611078d7f44c386dd7798bd2ec47f96e79be01bededa4a49e72ad8",
+        "new_sha256": "f3c832e9ce611078d7f44c386dd7798bd2ec47f96e79be01bededa4a49e72ad8",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/write.2",
+        "translation": "write.md",
+        "old_sha256": "4bec21b46f12e201aa448bd637bdd2301f3a9a687462c21c6647e5a3c138e4d0",
+        "new_sha256": "ee1deb458d54a57ea5f0ad0b3e6ff734d05fc5030c340b374e89bb5aec2f496a",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      }
+    ],
+    "pendiente": "L047-T"
+  },
+  "incertidumbres_abiertas": [
+    "L047-A–E: consola HVC/virtio-ports, freeze/restore, hot-unplug, propiedad y confirmación de entrega; probar errores, autoridad, concurrencia, virtqueue y host.",
+    "L047-F–H: crypto BH, selección NUMA, cierre de sesión, PM, autoridad, perfil y backend; comprobar AF_ALG indirecto sin duplicar 026.",
+    "L047-I/J: alineación DMA, hwrng PM y sysfs, calidad y crédito de entropía, acceso directo, otros RNG físicos; validar arquitectura, host y fallos.",
+    "L047-K: ALSA PCM/eventos/jack, asignación, compat y proveedores; no concluir equivalencia de sonido completo.",
+    "L047-T: cruce textual y humano, licencias, firma, ensayos, complementarias; media sigue no acreditada.",
+    "L046-A–E: tag/canal y vida, ENOSPC/-ENOMEM, evidencia de respuesta no escrita, FORGET, DAX, concurrencia, perfiles y autoridad; no repetir 006.",
+    "L046-F–H: alineación válida y offsets, negociación, ioctl 48→56 y compat, validación de hints, mapeo diferido y retorno/estado ante fallos.",
+    "L046-I–L: PM/VIRGL, reset, drain y restitución parcial, vida lógica/material, recursos importados/exportados, host y compat.",
+    "L046-M–N: vblank lógico vs efecto físico, timing, modoset, blend, errores y hardware.",
+    "L046-T: revisión textual/humana, tarballs/firma, residuos mmap/mount, media sin implementación localizada (ID 044-S), proveedores virtio restantes; conservar todos los anteriores.",
+    "L045-A–E: tamaños de ring, orden, delay, contabilidad/migración, OOM, ciclo de vida, estadísticas y fallos; revisar nuevo proveedor balloon y perfiles.",
+    "L045-F–H: kdump sin/con VMCORE, compat, DMA no coherente, reloj/clocksource, perfil hardware y pruebas de observación.",
+    "L045-I–K: admission broken, carreras ACK/done, errores, durabilidad física, refs, freeze/restore y retirada.",
+    "L045-L–O: autoridad parameter sysfs, límites/recurso, selección de completion fabric, máscaras de features y pruebas test/SCSI; no contabilidad repetida de 025/043.",
+    "L045-T: cruce textual man-pages, firma/tarballs, revisión humana/bilingüe y documentación específica; restantes media, fs, GPU y otros dispositivos virtio y proveedores no revisados.",
+    "L044-A–C: negociación v0/v1, GET con efecto de selección, features opcionales, autoridad FD, grupos y ASID, secuencias inválidas, estados, compat y pruebas.",
+    "L044-D–F: IOTLB_GET_FD2, precedencia errno, transferencia de FD, mmap, UMEM, contabilidad, compat i386, discrepancias documentación/código y compilación headers/ejemplo.",
+    "L044-G–H: ready, ACK/rechazo/timeout, suspensión, trabajos/locks, reset, continuidad, pérdida de proveedor y efecto efectivo.",
+    "L044-I–J: mlx5 estado/MAC, reglas/restauración parcial, MTT alineación y recursos, perfil hardware y fallos.",
+    "L044-K–N: eventos OCTEP ACK/no-op, vida/IRQ y límites de reserva/liberación, retorno de solicitud IRQ ignorado, Alibaba/PDS admisión, alocación y diagnóstico, firmware y ensayos.",
+    "L044-O–Q: IN_ORDER split/packed, completado por lotes, longitud, wrap, sincronización, READ_ONCE, DMA_ATTR y garantía del llamante, cabeceras/compat, pruebas.",
+    "L044-R–S: vida DT, VF, espera reset MMIO v3, afinidad vDPA, PCI, VIRTIO_ID_MEDIA, BALLOON y cadencia herramientas, compilación/perfiles/hardware; demás dispositivos/backends fuera de alcance.",
+    "L044-T: revisión textual integral, avisos/licencias/traducción, residuos bind.2 y mmap.2, netlink.7/socket.7, alcance mmap/munmap, documentación específica VDUSE (group/asid, campos planos FD2 frente al ejemplo y comentario), virtio/vDPA; verificar tarballs/firma según disponibilidad, revisión humana y ensayos; preservar todos los anteriores.",
+    "L043-A–C: autoridad devlink/debugfs, ciclo vida PF/VF, límite VF, recursos de puerto, default runtime y driverinit, notifiers, locking, operaciones abiertas, recarga y pruebas.",
+    "L043-D–G: loopback/carrier, significado RX/GRO, filtros VLAN/offload simulado, BPF/Flower/ETS/TAPRIO, PSP SPI/rotación/RCU y fallo de recreación, estadísticas, rastrear reemplazos de pruebas ethtool-ring/MACsec, perfiles y ejecución.",
+    "L043-H–I: page pool, referencias DMA/SKB/XDP, modo big/mergeable/XSK, no coherencia, validación de tamaños, unwind, recursos, transporte, fallos y hardware.",
+    "L043-J–L: progreso/refill NAPI, necesidad wakeup AF_XDP, contadores TX, negociación GRO HW, failover, notificador, migración y autoridad, concurrencia, perfiles y ensayos.",
+    "L043-M–N: VHOST_VDPA_SET_GROUP_ASID admisión y precedencia de errno, ASID, autoridad/IOMMU, reset kick, registro management, vdpa providers físicos, VDUSE, virtio-pci, fallos y ensayos.",
+    "L043-O–P: backend TUN/TAP, locks, disponibilidad, IOTLB mensajes y poll/read/UPDATE/INVALIDATE, reset, rangos, owner, recursos, compat y ejecución.",
+    "L043-Q–R: used ring, count/nheads, efectos parciales, get_user/put_user, compat de cabeceras, negociación features, pruebas y proveedores fuera de este alcance.",
+    "L043-T: cotejo textual integral, avisos/licencias/traducción, residuo bind.2, netlink.7/socket.7 y existencia de documentación específica netdevsim, virtio/vhost/vDPA, failover; verificar tarballs/firma según disponibilidad, revisión humana y ensayos; preservar todos los anteriores.",
+    "L042-A–C: planificador netdev_work y cancelación, MTU, link-state, features, loose/bridge binding, QoS RCU, dumps/proc, ENOBUFS, promisc/allmulti, autoridades, filtros, topologías y ensayos.",
+    "L042-D–E: proveedores skb y consumidores, metadata, XDP, VLAN apilada, offset y profundidad, EtherType cero, fallback, compat y offload; no doble acreditación 040.",
+    "L042-F–H: vida SA/SC, RCU/workqueue y unload, crypto, replay XPN, cambio parcial, visibilidad y autoridad, rollback offload, contadores, hardware/PHY/MAC, compat y pruebas.",
+    "L042-I–K: admisión interlink PRP e índice inexistente, namespaces y autoridad, SAN/DANP, TLV/EOT, clasificación, filtros, dumps y secuencias/ifindex, restauración MAC, notificación, iproute2, perfiles y concurrencia.",
+    "L042-L–M: deduplicación, reordenamiento, memoria, caducidad/evicción, wrap, reinicio, fusión, asignaciones fallidas, locks/RCU, estado por puerto, carga y ensayos; no afirmar conformidad IEC.",
+    "L042-N: ejecutar KUnit y selftests por configuración y dependencias, netdevsim y hardware; distinguir FAIL/SKIP, no atribuir éxito ni repetir prueba bond_vlan_real_dev acreditada.",
+    "L042-T: cotejo textual integral, avisos/licencias/traducción, residuo bind.2, netlink.7/socket.7 y existencia de documentación específica VLAN, MACsec, HSR/PRP; tarballs/firma según disponibilidad, revisión humana y ensayos; preservar todos los anteriores.",
+    "L041-A–C: autoridad inicial, namespace del lowerdev y autoridad efectiva; MACVTAP, multicast MAC compartida, duplicados, backlog, extack, serialización, RCU, perfiles, concurrencia, recursos y ensayos.",
+    "L041-D–G: IPv4/IPv6/ARP/NS, entrega, cola, modo/flags compartidos, refcount_t, pnodes_lock, IPVTAP y módulos, vida de FDs TAP, migración, lockdep, compat y pruebas.",
+    "L041-H–L: admisión tipos de puerto, extack, visibilidad netlink/sysfs/proc, LACP/velocidades, XDP, memoria, netpoll, monitor y notificaciones, autoridad, hardware, concurrencia y perfiles.",
+    "L041-M–O: compatibilidad nominal team y clientes previos, RX/TX separados, eventos, longitudes, éxito parcial, permisos, modos, recursos, carga modular, concurrencia, hardware y ensayos.",
+    "L041-P: vida de dst IPv4/IPv6, proveedor dst_dev_put, configuración, fallos init, concurrencia/retirada de VRF, autoridad y pruebas.",
+    "L041-Q: ejecutar selftests registrados por perfil y dependencias; estudiar proveedores de header_ops/VLAN, distinguir FAIL/SKIP, no atribuir fixes sin cotejo ni repetir mérito.",
+    "L041-T: cotejo textual integral, avisos/licencias/traducción, residuo bind.2, netlink.7/socket.7 y existencia de documentación específica de MACVLAN/IPVLAN/TAP, bonding, team, VRF; tarballs/firma según disponibilidad, revisión humana y ensayos; preservar todos los anteriores.",
+    "L040-A–C: UAPI/esquemas, compatibilidad de símbolos y clientes, autoridad efectiva, recursos de datapath y tabla/caché, memoria, semilla hash, concurrencia, perfiles y ensayos.",
+    "L040-D–G: offset transporte IPv6, errores y representación de claves, reescritura IP, checksums y punteros ante skb no lineal/compartido, fragmentación, perfiles IPv6, offload/hardware, rollback no acreditado y ensayos.",
+    "L040-H–J: CT skb/zonas/refs, RCU y lockdep, reservas y contabilidad, meter flexible con counted_by, compilador, límites, coerción y estadísticas, permisos y ejecución.",
+    "L040-K: psample, grupos, multicast/autoridad efectiva, metadatos de muestras, truncamiento, receptores, pérdidas, perfiles y pruebas.",
+    "L040-L–N: distinguir SET sin acciones de reemplazo, UFID, representación y validación de cliente VLAN/TTL/ENCAP, claves ICMPv6/SCTP, diagnóstico, dependencias, FAIL/SKIP, ejecución y reproducibilidad; precisa L039-S sin duplicar mérito.",
+    "L040-T: conservar revisión textual integral, avisos/licencias/traducción, bind.2, netlink.7/socket.7 y originales específicos OVS/psample, tarballs/firma según disponibilidad, revisión humana y ensayos.",
+    "L039-A–D: VXLAN, vida de sockets/RCU, IPv6 y resolución de vecinos, doble encapsulación, GSO, checksum, autoridad, perfiles, concurrencia, hardware y ensayos.",
+    "L039-E–F: MDB VNI, asignación, estadísticas, notificaciones, consistencia y errores; validar clientes/herramientas y ejecución.",
+    "L039-G–J: BareUDP, mutex por red, vida de sockets, cabeceras, metadatos de protocolo efectivo, IPv4/IPv6, MPLS, concurrencia/autoridad y ejecución.",
+    "L039-K–M: GTP, vida de sockets, contexto PDP, Echo y skb->dev, permisos, compatibilidad IPv4/IPv6, concurrencia y ensayos; no concluir equivalencia por control idéntico.",
+    "L039-N–S: migración vports legacy OVS a netdev, números UAPI y discrepancia de ovs_vport.yaml, opciones NEW/SET/GET, proveedor packet/upcall, skb no legible, clientes, herramientas, tests VXLAN/OVS, perfiles y autoridad; restantes flows/acciones/upcalls/psample por cotejar.",
+    "L039-T: preservar revisión textual integral, avisos/licencias/traducción, bind.2, netlink.7/socket.7 y presencia de originales específicos VXLAN/BareUDP/GTP/OVS, tarballs/firma según disponibilidad, revisión humana y ensayos.",
+    "L038-A–E: regeneración YNL, compatibilidad de símbolos UAPI y clientes, GET/SET y validación de cabecera/anidados, extack, permisos de red receptora/creación, coherencia, claves, efectos parciales y ensayos.",
+    "L038-F–I: WireGuard AllowedIPs/RCU, vida de peer/sockets, proveedor BLAKE2s/Noise, perfiles, memoria, estados, compat y ejecución de selftests.",
+    "L038-J–M: IPIP/GRE, MTU, contadores ICMP/recepción, cabeceras, migración OVS GRE legacy, herramientas, autoridad, compat, módulos externos y ejecución; no reabrir L021.",
+    "L038-N–P: SIT/PRL/6rd, TLV, PMTU, cabeceras GRE IPv6 y ERSPAN, nombres, headroom, contadores, concurrencia, perfiles y ensayos.",
+    "L038-Q–S: FOU/GUE+UDP, skb, multicast, longitudes grandes, GRO/GSO, checksum, NIC, herramientas, autoridad, capacidades y pruebas no ejecutadas; proveedores restantes.",
+    "L038-T: preservar revisión textual integral, avisos/licencias/traducción, bind.2, netlink.7/socket.7 y presencia de originales específicos, tarballs/firma según disponibilidad, revisión humana y ensayos.",
+    "L037-A–D: ATM USB, configuración, selección de dispositivo/firmware, AAL5, VCC, URB, memoria, errores/copyout, vida de referencia, hot-unplug, autoridad, compat, hardware y ensayos.",
+    "L037-E–J: CXACRU cancelación y sysfs, SpeedTouch firmware, UEagle índice sync_wait y nombre CMV, XUSBATM parámetros y selección de interfaz; efectos parciales, permisos, concurrencia, hardware/firmware y ensayos.",
+    "L037-K/L: documentos retirados FORE200E/Interphase; sch_atm ausencia bilateral, identificadores TC/CAKE, consumidores externos y documentos específicos; no retirada diferencial de sch_atm ni nuevo cotejo CAKE.",
+    "L037-M–P: TTY PPP sync/async, TIOCSETD, ldisc y autoridad, ioctls de canal, MRU, framing/error, compat, scheduling y hardware/ensayos; preservar controles PPP previos.",
+    "L037-Q–S: PPP BSD/Deflate/MPPE, CCP, FIPS y dependencias, errores de admisión, estado y buffers, compat, autoridad y pruebas; no cierre criptográfico, ni de todos los proveedores PPP.",
+    "L037-T: preservar revisión textual integral, avisos/licencias/traducción, bind.2, socket.7 y originales específicos, tarballs y firma según disponibilidad, revisión humana y ensayos.",
+    "L036-A–E: AF_ATMPVC, perfil, autoridad/LSM, dirección, VPI/VCI, disponibilidad, QoS/AAL3/4, copy-out SO_SETCLP int/long y compat, errores parciales, poll, referencias, memoria, concurrencia, hardware y ensayos.",
+    "L036-F–I: retirada AF_ATMSVC, as_connect/listen/accept, señalización, dirección, multipunto, autoridad histórica y compat, posibles módulos externos, migración y pruebas.",
+    "L036-J–M: retirada CLIP/LANE/MPOA, dummy/ATMTCP y drivers seleccionados; verificar consumidores, módulos y perfiles, hardware/firmware, ejecución y otros proveedores ATM (USB, sch_atm); no cotejados cuerpos de otros drivers retirados.",
+    "L036-N–P: PPPoATM y BR2684, canal, filtros, autoridad, MTU, encapsulación, buffers, compat, concurrencia, perfiles y hardware; resto PPP no cerrado.",
+    "L036-Q–S: ioctl nativo/compat y precedencia de error sioc_len, SONET, proveedores, callbacks, proc/sysfs, UAPI/identificadores supervivientes; herramientas, permisos y ejecución.",
+    "L036-T: conservar revisión textual bilingüe, avisos/licencias y traducción, bind.2, complementarias, alias y originales específicos, tarballs y firma según disponibilidad, revisión humana y ensayos.",
+    "L035-A–D: AF_IUCV, z/VM, HiperSockets, Kconfig/registro, autoridad CP, netns, opciones y longitud/copia/errores, compat, DMA/referencias/IRQ, hardware y ensayos.",
+    "L035-E–H: AF_PHONET/PEP, admisión, GPRS, tramas, tamaños, copia parcial, inode, netlink/proc, autoridad, compat, dispositivos y ensayos.",
+    "L035-I–M: L2TP, Kconfig, UDP, multicast y escucha inter-netns, política IPv6, flowlabel, debugfs parsers, nombres y dispositivos, autoridad y ejecución.",
+    "L035-N–S: PPPoL2TP (headroom y opciones), PPPoX Kconfig, reenvío PPPoE retirado, GRO/GSO, cola PPTP, PPP /dev/ppp y proveedores externos, carreras/RCU/locks/refcount, compat, HW y ensayos; pendiente PPPoATM, TTY, compresión y multilink no exhaustivos.",
+    "L035-T: recuperar tarballs y firmas, revisión textual de bind.2, complementarias y originales específicos si existen, traducción/licencias; revisión humana y ensayos.",
+    "L034-A–G: AppleTalk, autoridad histórica y compat frente a comprobación nativa, efectos, configuración, namespace, identificadores, soporte SNAP y hardware; contrastar errores según proveedor, módulos externos y ejecución.",
+    "L034-H–M: CAIF, autoridad, conexión/flujo, protocolo/opciones, RTNL, namespace, cabeceras exportadas, efectos y compat; ensayos.",
+    "L034-N–O: transportes CAIF TTY/virtio/USB, registros, configuración, módulos externos, consumidores y hardware; compat y pruebas.",
+    "L034-P–S: HIPPI, tipo de dispositivo, RoadRunner, firmware y controles privados, auxiliares, identificadores UAPI remanentes, libc/toolchain, módulos externos, hardware, compat y ejecución; no inventar familia AF.",
+    "L034-T: recuperar tarballs y firmas, revisión textual de bind.2, complementarias y originales específicos si existen, traducción/licencias; revisión humana y ensayos.",
+    "L033-A–F: KCM BPF, perfil, autoridad, admisión raw/stream, concurrencia de callbacks, exclusión TLS y otros ULP, fd/copyout, longitud/compat y pruebas.",
+    "L033-G–M: X25 bind, ruta/vecino en EINPROGRESS, LSM y accept, copia de opciones, asignaciones, representación inode y proc, drivers/LAPB, controles y compat.",
+    "L033-N–Q: retirada AX25/ROSE/NETROM, configuración base/destino, cabezas de registro, autoridad/compat, interfaces, toolchain y módulos externos; no certificar ejecución de proveedor.",
+    "L033-R–S: drivers hamradio, disciplinas TTY, UAPI remanente o retirada, libc, error de apertura condicionado, consumidores/hardware; demás proveedores de retirada detectados no cotejados.",
+    "L033-T: recuperar tarballs/firmas, revisión textual y páginas específicas si existen, traducción/licencias, revisión humana y ensayos.",
+    "L032-A–G: Kconfig, BPF/verificador, permisos/namespace, herencia/RCU, SYN/SYN-ACK y fallback, precedencias, errores de conexión asíncrona, compat y ejecución.",
+    "L032-H–L: valores efectivos WR/QP, ENOMEM, unidades y tallas de buffers, perfil de memoria, RDMA/PNET/ISM, concurrencia, hardware y documentación.",
+    "L032-M–O: longitudes, autoridad, copyout y errores, compat, tags/ioctl, filtros, extensiones y entrega MCTP.",
+    "L032-P–S: cambios de EID, rutas/gateway, refcount/RCU, destino nulo, umbrales MTU, errores parciales y KUnit no ejecutado.",
+    "L032-T: recuperación de tarballs/firma, cotejo textual, avisos/licencias/traducción y páginas específicas si existen; contraste humano y pruebas.",
+    "L031-A–C: disponibilidad, permisos, compat, copia parcial y estado posterior de sesión BNEP.",
+    "L031-D–G: compat HIDP, descarga concurrente, dev_init, semáforo y refs, recepción de orden por par, compilación CONTEXT_ANALYSIS y asignaciones.",
+    "L031-H–K: propiedad skb, errores, créditos y contadores, orden de locks, RCU, cierre listener, debugfs y autoridad/hardware.",
+    "L031-L–N: identidad de dispositivo y autoconfiguración, warning de longitud UDP y extremos, fragmentos duplicados/desordenados, cuotas, vencimiento y pruebas.",
+    "L031-O–R: asignación y registro de proveedores NFC, TTY/ldisc, drivers, SE/LLCP, perfil/compat, firmware y hardware.",
+    "L031-T: revisión textual, firmas, licencias y referencias específicas; pruebas y contraste humano.",
+    "L030-A–C: autoridad y compat, discrepancia de descubrimiento READ_COMMANDS, SCI, éxito parcial de carga y resultado asíncrono.",
+    "L030-D–E: destinatarios, nivel/tipo, orden de eventos, errores y desconexión, seguridad efectiva y controladores.",
+    "L030-F–J: rangos y autoridad de configuración, creación de parámetros, identidad, Mesh handles y carreras, anuncios y hardware.",
+    "L030-K–N: HCI comandos, correlación de handle, PHY/PAST, features, debugfs y autoridad, hardware y ensayos.",
+    "L030-O–S: proveedor AES/CMAC, ECDH, claves, OOB, RCU, registro BR/EDR, autoensayos sin ejecutar, perfiles de seguridad y validación por controlador/par.",
+    "L030-T: cruce textual y firma, complementarias, revisión humana integral; rectificación L029-B pendiente ejecución y compat de anchura/optlen.",
+    "Conservar L029-A–R/T, HCI/Management restantes, SMP y otros proveedores, BNEP/HIDP/6LoWPAN/NFC; L028-A–R/T, FIPS/Kconfig, KUnit y otros; L027-A–T, SCTP restante, L026-C/D, H/I, R/T, L025-D/E/T e I/O, L024-E/H y compat Q/R, BPF/verificador/JIT, TC/offloads, L020-H, TCP_INFO compat, dispositivos/FS, URING_CMD, MM/VFS, epoll y otros."
+  ],
+  "limites": [
+    "27 pares, 11 contratos focalizados; no duplicar AF_ALG 026, 025, 043–046 ni mérito slab anterior.",
+    "No compilación, ejecución, pruebas hardware, autoridad efectiva, seguridad o validación humana/textual.",
+    "Media no acreditada; proveedores físicos y otras superficies pendientes. No cierre porcentual.",
+    "Auditorías globales del repositorio pendientes."
+  ],
+  "siguiente": "048: continuar proveedores restantes y revisar inventario de superficie aún no cotejada (otros dispositivos char, proveedores RNG físicos y subsistemas según mérito anterior); media sigue indeterminada, sin reiterar 025, 043–047."
+}

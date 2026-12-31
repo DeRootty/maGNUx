@@ -1481,3 +1481,11 @@ Se obtuvo el árbol recursivo no truncado; se recuperó el contenido por revisi�
 **Inferencia (I):** el tamaño de respuesta comunicado no prueba escritura material del contenido; un handle creado con mapeo diferido no acredita disponibilidad de recurso, y una señal de evento de pantalla no prueba efecto físico. Relacionar NA-0114, NA-0122 y NA-0123: separar identificación, aceptación, reacción observable y confirmación de efecto; el error de restitución parcial requiere testigo independiente. Sensibilidades candidatas, no postulado ni acreditación experimental.
 
 **Estado:** estático focalizado; validación del autor y experimental pendientes. 103 bloques de incertidumbre (98 previos y cinco nuevos), revisión humana/textual conservada. Siguiente 047; T-015 después del cierre explícito de T-002 y antes de revisión humana; T-001/GCC-R01, PD-001 diferido y prioridad de semilla sin cambios.
+
+### NA-0125 — T-002: lote 047 consola, crypto, entropía y sonido virtio
+
+**Fecha y procedencia:** 31-12-2026, continuación solicitada por el autor. [Manifiesto 047](../kernel/superficies-expuestas/linux-7.3.10/revision-semantica/lote-047.json): 27 pares, 54 instancias verificadas, 11 contratos focalizados, 108 bloques de incertidumbre conservados.
+
+**Inferencia (I):** aceptar una salida y devolver longitud no demuestra su entrega; la consola puede descartarla expresamente bajo freeze. La identidad topológica de paquete no equivale a nodo NUMA; finalización del backend no equivale a garantía de contexto y vida. Pausar un alimentador de entropía no demuestra ausencia de lectura directa ni calidad del dato. Referir NA-0124 y factores existentes; no constituir axioma.
+
+**Estado:** estático focalizado, sin ensayo ni revisión humana/textual. Siguiente 048; T-015 condicionado al cierre T-002, PD-001 tras revisión humana, GCC y prioridad semilla intactos.
