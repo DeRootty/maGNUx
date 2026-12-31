@@ -1497,3 +1497,11 @@ Se obtuvo el árbol recursivo no truncado; se recuperó el contenido por revisi�
 **Inferencia (I):** una reserva nominal puede sobrevivir a la retirada del proveedor (AC_MINOR), el traslado de una implementación no acredita aparición de capacidad nueva y un bind correcto puede no materializar servicio alguno (Qualcomm sin TRNG). La calidad declarada de un generador no es medición de la calidad del dato; la longitud devuelta debe corresponder al material efectivamente acreditado (Xilinx). Relacionar NA-0124 y NA-0125, y distinguir selección, disponibilidad, acción, reacción, efecto y testigo. No postulado ni certificación criptográfica.
 
 **Estado:** estático focalizado; ensayos y revisión humana/textual pendientes. Siguiente 049, GPIB y otras superficies según inventario; T-015 después del cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.
+
+### NA-0127 — T-002: lote 049, GPIB y promoción de interfaz
+
+**Fecha y procedencia:** 31-12-2026; continuación solicitada por el autor. [Manifiesto 049](../kernel/superficies-expuestas/linux-7.3.10/revision-semantica/lote-049.json): 50 pares de comparación (46 cruzados), 100 instancias verificadas; 15 contratos focalizados, cuatro de contexto conservado; 120 bloques de incertidumbre preservados. Ramas de recuperación 047/048 ya ausentes.
+
+**Inferencia (I):** la publicación formal de una cabecera no acredita creación de una capacidad; abrir un nodo no demuestra proveedor disponible ni que esté online. Longitud y estado lógicos no acreditan el efecto físico. En Ines, el aparente desequilibrio de restitución exige contrastar los registros realmente adquiridos y liberados ante error. Relacionar NA-0124–0126 y factores existentes; separar identidad, admisión, acción, reacción, continuidad y testigo. No postulado, ni diagnóstico de defecto confirmado.
+
+**Estado:** estático focalizado; ensayos y revisión humana/textual pendientes. Siguiente 050, IIO/GPIO y otros contratos según fuentes. T-015 después del cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, GCC y semilla intactos.

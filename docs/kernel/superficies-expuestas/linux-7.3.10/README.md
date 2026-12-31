@@ -115,6 +115,8 @@ Lote 047: [consola](revision-semantica/virt-consola-vida.md), [crypto](revision-
 
 Lote 048: [retiros de proveedores char](revision-semantica/char-retiradas-legacy.md), [admisión y servicio HWRNG](revision-semantica/rng-fisicos-admision.md), [traslados y retirada Exynos](revision-semantica/rng-traslados.md), [semilla y lectura Xilinx](revision-semantica/rng-xilinx-semantica.md) y [cruce man-pages](revision-semantica/man-pages-lote-048.md). 14 contratos (12 de cambio/traslado y dos de contexto), [manifiesto 048](revision-semantica/lote-048.json). No cierre de T-002.
 
+Lote 049: [GPIB: promoción de subsistema y continuidad de UAPI](revision-semantica/gpib-promocion-uapi.md), [GPIB: apertura, autoridad y ciclo de vida](revision-semantica/gpib-admision-vida.md), [GPIB: transferencias, espera y observabilidad](revision-semantica/gpib-transferencias-estado.md), [GPIB: proveedores USB y frontera de enlace](revision-semantica/gpib-proveedores-usb.md), [GPIB: selección de variante Ines y otros proveedores](revision-semantica/gpib-proveedores-bus.md), [cruce man-pages](revision-semantica/man-pages-lote-049.md) y [manifiesto 049](revision-semantica/lote-049.json). Promoción GPIB, vida y autoridad, transferencias, selección USB y variante Ines PCI XL; 15 contratos focalizados (cuatro de contexto). No cierre ni afirmación de ejecución.
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.

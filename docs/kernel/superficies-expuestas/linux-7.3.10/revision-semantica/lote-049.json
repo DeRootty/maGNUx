@@ -1,0 +1,1743 @@
+{
+  "lote": "049",
+  "fecha": "2026-12-31",
+  "base": {
+    "version": "6.18.66",
+    "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776"
+  },
+  "destino": {
+    "version": "7.3.10",
+    "commit": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+  },
+  "estado": "documentado-estatico-focalizado",
+  "base_maGNUx": "8980d0aa257491eb387cc405b2c695d756325c4f",
+  "recuperacion": {
+    "protocolo": "recuperacion-lotes.md",
+    "inicio": "048 confirmado en master; ramas temporales 047 y 048 ausentes de inventario remoto; conservar cuatro ramas permanentes. Rama 049 nueva.",
+    "checkpoints": "Selección, fuentes, ampliaciones, verificación de 100 instancias y cinco fichas por grupos, candidato."
+  },
+  "fuentes": [
+    {
+      "path": "drivers/Kconfig",
+      "base_blob": "4915a63866b0165940208c83b568e2e67c09523b",
+      "target_blob": "f2bed2ddeb6628236103586574d2d61ff7a37c84",
+      "base_sha256": "9e43ef8fc6377e2097a8eaaca3b92a635d854a5cc3f8b16cf991f7f75e22f7d7",
+      "target_sha256": "a2ea5782e18f872374cf7872b691868fe11ad09856b460faf58bcf423dc4782b",
+      "estado": "modificada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/Makefile",
+      "base_blob": "8e1ffa4358d5f1aadb0b1559ba3b41b44de6daa4",
+      "target_blob": "0841ea851847e8d3466b5459ee29d2a0efbe11c8",
+      "base_sha256": "32d5e6823a71712aaab73276e574a8c24c386602c2c05a4085d1e2abfa381d01",
+      "target_sha256": "b87326eda226c6e66008ed850c9f195ff4e846f22e97088d149058b599d5766a",
+      "estado": "modificada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/Kconfig",
+      "base_blob": null,
+      "target_blob": "d43a28c62ed7b4ddf3f6d4fef9d7ab2ca5e32eba",
+      "base_sha256": null,
+      "target_sha256": "e3b6ddc41c836024209cfafa36bf7368f4d35d89e8d8221c308e8584b1005a27",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/Makefile",
+      "base_blob": null,
+      "target_blob": "2d44fed2a743f83d2e90d67818d10c267db25b61",
+      "base_sha256": null,
+      "target_sha256": "6e257383aa2ef6da89b5ae975bfdef6a406ada84c4a7653b016f1fc1852a6294",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/agilent_82350b/Makefile",
+      "base_blob": null,
+      "target_blob": "f24e1e713a63c7f3e3e0da96f0fee00ad65df771",
+      "base_sha256": null,
+      "target_sha256": "e941b47894c7c12dd43c1d2652af40092724133523a554000e3b0c25bab05dfe",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/agilent_82350b/agilent_82350b.c",
+      "base_blob": null,
+      "target_blob": "490d44ad1b50f3a9850c89a7ea5062924c7c5228",
+      "base_sha256": null,
+      "target_sha256": "abd5e43fd1d02d7ecaba2bf86d4d3bd6986cdfb0255e3a75f5c401748d615320",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/agilent_82357a/Makefile",
+      "base_blob": null,
+      "target_blob": "81a55c257a6eeaa0b78c598a80cfa089fee6410d",
+      "base_sha256": null,
+      "target_sha256": "486e3b73e4fc7389e41f252ba4e1a65efa5ac848aecae014059eb8fb405fe964",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/agilent_82357a/agilent_82357a.c",
+      "base_blob": null,
+      "target_blob": "2468a471d175590897690f4f90405b34ace14e21",
+      "base_sha256": null,
+      "target_sha256": "b66eefe0999d5b0484b28b932cb7cf138fa3e97b0a535bf1d326ea399201368d",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/cb7210/Makefile",
+      "base_blob": null,
+      "target_blob": "d239ae80b4154fb2c7a75795fe7a7e22a61b32a7",
+      "base_sha256": null,
+      "target_sha256": "8eda07a71301a99392dda7525c86acdab4fa119bd52ceeaac4c54fbd2e5cd5b7",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/cb7210/cb7210.c",
+      "base_blob": null,
+      "target_blob": "c62c30fc34726a0427eb26cd99e83341ffc6a5e5",
+      "base_sha256": null,
+      "target_sha256": "3a68c6884abc1e9ed28cedcdf166076f60d32af6428167a513d6b212cd2d2b37",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/cec/Makefile",
+      "base_blob": null,
+      "target_blob": "b7141e23d4e092b8e5ee6ba6d885a6084463b092",
+      "base_sha256": null,
+      "target_sha256": "6140beff1404612481ca0b4ba999de21986a921db7466554d81babfd8adb4d3f",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/cec/cec_gpib.c",
+      "base_blob": null,
+      "target_blob": "530a777b1384e10b5f70251658fc2709c13b6079",
+      "base_sha256": null,
+      "target_sha256": "bcf75abbf8258e009242d76b9cb8d980cceb677935ef9576a1f3e57022218dd5",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/common/Makefile",
+      "base_blob": null,
+      "target_blob": "460586edb5741b2efcde32faf017e38f89a7893d",
+      "base_sha256": null,
+      "target_sha256": "a243a9c4e346b444073632230eeaae1072045f692461c7ca1ce3fb6cd4f4a1a3",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/common/gpib_os.c",
+      "base_blob": null,
+      "target_blob": "384800e6bf975a8515b068ddf444e9216d4237f3",
+      "base_sha256": null,
+      "target_sha256": "ce21b7dca32eac40a2211f89283747f9af3c925f3b41b428edad4a38615cb6e4",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/common/iblib.c",
+      "base_blob": null,
+      "target_blob": "511e1d61c1fb24046916de061573847c4fae9077",
+      "base_sha256": null,
+      "target_sha256": "ac9fdd23412aafe1ed2693b7447fbb1821b71952b5444b2ce4b828f293e7b5d7",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/common/ibsys.h",
+      "base_blob": null,
+      "target_blob": "e5a148f513a82645ad251525bf8dbd40c7bc538a",
+      "base_sha256": null,
+      "target_sha256": "b8c0f0c703b8bff205404465b9f53e53b379d1a28fcf19dcddb389f3427b833a",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/eastwood/Makefile",
+      "base_blob": null,
+      "target_blob": "384825195f77c89b8e5ec88332b531ee0c8095d7",
+      "base_sha256": null,
+      "target_sha256": "41be1075b0d74a4e7f3b3d56efaeb945346c4ad0121eccd7fb0d0110418eeb42",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/eastwood/fluke_gpib.c",
+      "base_blob": null,
+      "target_blob": "1363f0a1f570102f6585aa88119f1ee222df7a80",
+      "base_sha256": null,
+      "target_sha256": "77ff9261795844891a25152f74015c021710f7e79a77ddc5b5ea6012aeb049a3",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/fmh_gpib/Makefile",
+      "base_blob": null,
+      "target_blob": "cc4d9e7cd5cdc674a82ad645bf7fde75e7fbc88d",
+      "base_sha256": null,
+      "target_sha256": "7c4bbd917598065904c6c2b777a3711368ff279b33060703e6fe1afc8ce0ff18",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/fmh_gpib/fmh_gpib.c",
+      "base_blob": null,
+      "target_blob": "5e10e9353fedd603b065fe423dbc25ba35cce18b",
+      "base_sha256": null,
+      "target_sha256": "e1a1c841d4261fe7abf597d36143818782a3258c6fde6d3885979e1bb105bddd",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/gpio/Makefile",
+      "base_blob": null,
+      "target_blob": "00ea52abdda760d25207d6562d55e2775737c203",
+      "base_sha256": null,
+      "target_sha256": "16132eae42dd284fe563f1f079c02c895eb48a95e3a9568e2748838b42f3aed7",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/gpio/gpib_bitbang.c",
+      "base_blob": null,
+      "target_blob": "34d14b94a0b8b068bd1a8a0b39d44dc1beb6d5bf",
+      "base_sha256": null,
+      "target_sha256": "92c6adf6fcbf58c3384d634b3325e971a7883fd912ce521aa2625abcbdbe1665",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/hp_82335/Makefile",
+      "base_blob": null,
+      "target_blob": "305ce44ee48affe98b356753d5004778eb3e4bd0",
+      "base_sha256": null,
+      "target_sha256": "fd79c8ec2cffa4d91076cfd2f816e739d35ef70b676e92e37aee2af70bdc4d29",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/hp_82335/hp82335.c",
+      "base_blob": null,
+      "target_blob": "b7544b3c15c6a91692d4f3c146af87d08753c080",
+      "base_sha256": null,
+      "target_sha256": "a7ffb1f226c5e5c4898a7f3cda9a65ff5a909e67bc3af3d61349f9902e4f0793",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/hp_82341/Makefile",
+      "base_blob": null,
+      "target_blob": "21367310a17ee9428803d2b86dd9e4509e96ecf9",
+      "base_sha256": null,
+      "target_sha256": "d177bab7fb16287b501ff75fa5a8d322a4e0d56ebff8f9a11e60e97606eb291c",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/hp_82341/hp_82341.c",
+      "base_blob": null,
+      "target_blob": "e98cf5aea99f3f65c49407db998390bed16d3667",
+      "base_sha256": null,
+      "target_sha256": "2a34a15b90ad79c78a9bb81cfd008ac429eaa3ec18d70dc1b7deff83d6989042",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/include/gpibP.h",
+      "base_blob": null,
+      "target_blob": "e3938ada3e0d6c12911c8a40fd338ea2b1bd7164",
+      "base_sha256": null,
+      "target_sha256": "799d7ac56d0cd17695e451a1e2f7ddf4dec3589549168d3733e7656e3dbfcad6",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/include/gpib_cmd.h",
+      "base_blob": null,
+      "target_blob": "9e96a3bfa22d045a7053b57925e171e477ed79d9",
+      "base_sha256": null,
+      "target_sha256": "4e0f6cd929f4322be14e4ab6a159c223e0090a50714843ce2506f5909b538116",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/include/gpib_proto.h",
+      "base_blob": null,
+      "target_blob": "42e736e3b7cdefaaf499a007bd8b8eab7cf047af",
+      "base_sha256": null,
+      "target_sha256": "7378766feef3e8a1acd187ddfd5a48f0a32585b75c1631f03544c2ebdf56bb97",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/include/gpib_types.h",
+      "base_blob": null,
+      "target_blob": "28b73157ffb7e87a6966a90ce16fe8731ff82e94",
+      "base_sha256": null,
+      "target_sha256": "f16eeb4a13ec84a11a94d58da2224f273059cad1a2b93ab2ae849bfd680ccf05",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/ines/Makefile",
+      "base_blob": null,
+      "target_blob": "88241f15eceabe9e90ba1c2e3ebe539cd34ede3b",
+      "base_sha256": null,
+      "target_sha256": "93218a0a90d8746020af4a849a32e2de8428b44f23c2512d9e3eca3188f4306d",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/ines/ines_gpib.c",
+      "base_blob": null,
+      "target_blob": "6cd6ff596fdab9543f34c09af32ea07f27a3fa1a",
+      "base_sha256": null,
+      "target_sha256": "1fcf1dc515621d0b826f14468b884d9a17c7364d8a159b1ace3f307accab0648",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/lpvo_usb_gpib/Makefile",
+      "base_blob": null,
+      "target_blob": "360553488e6d3ecfc4d08e6800fc3ba923917017",
+      "base_sha256": null,
+      "target_sha256": "d074c1099d98a56921d9f68689444e1eea782a2577a50d3e84954eab2efea45f",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/lpvo_usb_gpib/lpvo_usb_gpib.c",
+      "base_blob": null,
+      "target_blob": "dfb8f3ebc27fa3334fbfdbf7bb9579dbefccbdc0",
+      "base_sha256": null,
+      "target_sha256": "38a24c0ad10b6dc06afb3e70a77ee31834d1ef87872ac1b2a0d4849d399a393e",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/nec7210/Makefile",
+      "base_blob": null,
+      "target_blob": "64330f2e89d10e9fa521bb8ea5d036aa282a1edc",
+      "base_sha256": null,
+      "target_sha256": "a4a96ce4535d834615e540f064e7441a9a033213c1d4be4637f1be367ff1766f",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/nec7210/nec7210.c",
+      "base_blob": null,
+      "target_blob": "f15d38dfa4ccb01293ad3aafff74561bf6e7e20f",
+      "base_sha256": null,
+      "target_sha256": "c1aae392b734b7700999f0ae030f86b54927789065f21054f1f8fc873fa3faeb",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/ni_usb/Makefile",
+      "base_blob": null,
+      "target_blob": "469c5d16add3798120b749497ceab1b78a623693",
+      "base_sha256": null,
+      "target_sha256": "974818d6e9f7d0dad3784e8c0754c97621b45e439b17b5fa150152294c69e000",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/ni_usb/ni_usb_gpib.c",
+      "base_blob": null,
+      "target_blob": "28de1d543ad6d9cfa69489d52a36f7ccf38f1d20",
+      "base_sha256": null,
+      "target_sha256": "af06dbeb908233b7eb4065cdddf77e076733688cc26fce03d9d1068b986721cd",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/pc2/Makefile",
+      "base_blob": null,
+      "target_blob": "481ee4296e1b85af595f761f63525127bf10a34f",
+      "base_sha256": null,
+      "target_sha256": "d909fb48f400adf49df733382b42d858f930e7f84977ca5f3e79a967edd520d8",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/pc2/pc2_gpib.c",
+      "base_blob": null,
+      "target_blob": "d7260181925f0b029114b6fa54be8cc14f6bfdb2",
+      "base_sha256": null,
+      "target_sha256": "a9cd886b6002f3bb3cffe929f1fe33dde43fe5ba5a48c54c9c910e19ce232988",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/tms9914/Makefile",
+      "base_blob": null,
+      "target_blob": "4705ab07f413d11005076808418095200996a156",
+      "base_sha256": null,
+      "target_sha256": "98181fa61dec3f3da5c5c8ec9f3ce11c5b4e8c418d80cdc39b5d99c8218f12ad",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/tms9914/tms9914.c",
+      "base_blob": null,
+      "target_blob": "1411297e621783ff7afcad4026355f9efa09edfc",
+      "base_sha256": null,
+      "target_sha256": "ef8bf11ac210216acdd39f4de11859c919dfa526d2c6aca4ee2367dcd3f3292d",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/tnt4882/Makefile",
+      "base_blob": null,
+      "target_blob": "fa1687ad0d1b4e860515bac85c03f17ea65c715a",
+      "base_sha256": null,
+      "target_sha256": "d8a5cbbdb273d6583032c94c1953e3459064b2ceffefe0b7a59ef2169e938640",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/tnt4882/mite.c",
+      "base_blob": null,
+      "target_blob": "c75c45cdf03f1b494a971e3c4b80be893d439f3e",
+      "base_sha256": null,
+      "target_sha256": "5e6535c859d8f9fa4618d28b967d0170e2f8d5f3c5274a6b9fe7c8d06878ab3e",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/tnt4882/tnt4882_gpib.c",
+      "base_blob": null,
+      "target_blob": "3cd13f637ed4acf90c6afa8950632f90ea749ee9",
+      "base_sha256": null,
+      "target_sha256": "990c4ce08342d4c815f469ca6330cc2c840394e07def604b7c566ece6df6ebbd",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/Kconfig",
+      "base_blob": "075e775d3868b3449922a25df1f79dec5a83a42d",
+      "target_blob": "2f92cd698bef6d501702dad7413a6fc5b42071b4",
+      "base_sha256": "780dc93d4b29ac0b091f51c8f64c4a95a4a8d8d2704d52c29e83a4954ce9a86b",
+      "target_sha256": "0e5b1817ff37a794078c246889ea0280492d0a9bbd1e2211c85c4f08712891be",
+      "estado": "modificada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/Makefile",
+      "base_blob": "e681e403509ce271d388a5b0e70b296c41474f40",
+      "target_blob": "f5b8876aa536fdd5afcf8214eaf148ed2c100bb6",
+      "base_sha256": "794df7b62db08d8c2cd7b5477eb7134bf417d3736939ce656a34c47c28be3e8c",
+      "target_sha256": "f523b06a7a9c5cca70b25a6f72ff22f598fb7363e6e95a4375780f53a2433875",
+      "estado": "modificada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/Kconfig",
+      "base_blob": "75418c58a16809da0040a4b7c67d115b99deed55",
+      "target_blob": null,
+      "base_sha256": "38e7190c17d172e903a1b802c2ef4d1ca81d74395dadbb556c92941c5b335731",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/Makefile",
+      "base_blob": "d0e88f5c08444ddb477e26f40fa26dcdc20bcd92",
+      "target_blob": null,
+      "base_sha256": "cb134b4ac3edb15302d81bc57de5b736ba60e5e968f1423b55328798b8d850b9",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/agilent_82350b/Makefile",
+      "base_blob": "f24e1e713a63c7f3e3e0da96f0fee00ad65df771",
+      "target_blob": null,
+      "base_sha256": "e941b47894c7c12dd43c1d2652af40092724133523a554000e3b0c25bab05dfe",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/agilent_82350b/agilent_82350b.c",
+      "base_blob": "01a5bb43cd2d3e420555db160737b952dd3fc716",
+      "target_blob": null,
+      "base_sha256": "34df51230fc3667d9ee1e50b7771bee93ddc35021173912aacfd108212385bc2",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/agilent_82357a/Makefile",
+      "base_blob": "81a55c257a6eeaa0b78c598a80cfa089fee6410d",
+      "target_blob": null,
+      "base_sha256": "486e3b73e4fc7389e41f252ba4e1a65efa5ac848aecae014059eb8fb405fe964",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/agilent_82357a/agilent_82357a.c",
+      "base_blob": "77c8e549b2080047eda0db6fadf2c08ba828c1fd",
+      "target_blob": null,
+      "base_sha256": "fc6f4a7ba41f42952ac5e09c48c87953d34c83be3a75063830b487ad513aea10",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/cb7210/Makefile",
+      "base_blob": "d239ae80b4154fb2c7a75795fe7a7e22a61b32a7",
+      "target_blob": null,
+      "base_sha256": "8eda07a71301a99392dda7525c86acdab4fa119bd52ceeaac4c54fbd2e5cd5b7",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/cb7210/cb7210.c",
+      "base_blob": "3e2397898a9ba29506ed5beb4d353fbd0d768e78",
+      "target_blob": null,
+      "base_sha256": "0b2d2f34a624bdbf7975f49554b0390597703c92fdbb6ea40cc8830113129bff",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/cec/Makefile",
+      "base_blob": "b7141e23d4e092b8e5ee6ba6d885a6084463b092",
+      "target_blob": null,
+      "base_sha256": "6140beff1404612481ca0b4ba999de21986a921db7466554d81babfd8adb4d3f",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/cec/cec_gpib.c",
+      "base_blob": "dbf9b95baabc937f61d3960ea29948715f47a396",
+      "target_blob": null,
+      "base_sha256": "8cb2e6da5834d610d1ca66d15aeb62c1cb23e6620fbd7335c6d6b29c993dba51",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/common/Makefile",
+      "base_blob": "460586edb5741b2efcde32faf017e38f89a7893d",
+      "target_blob": null,
+      "base_sha256": "a243a9c4e346b444073632230eeaae1072045f692461c7ca1ce3fb6cd4f4a1a3",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/common/gpib_os.c",
+      "base_blob": "b223bd23a8422509eb76277235a1a406393e55cf",
+      "target_blob": null,
+      "base_sha256": "1e6512032fea7caffe316dacb4e7806905f32211846c91c960fe34a44e1b0a89",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/common/iblib.c",
+      "base_blob": "511e1d61c1fb24046916de061573847c4fae9077",
+      "target_blob": null,
+      "base_sha256": "ac9fdd23412aafe1ed2693b7447fbb1821b71952b5444b2ce4b828f293e7b5d7",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/common/ibsys.h",
+      "base_blob": "e5a148f513a82645ad251525bf8dbd40c7bc538a",
+      "target_blob": null,
+      "base_sha256": "b8c0f0c703b8bff205404465b9f53e53b379d1a28fcf19dcddb389f3427b833a",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/eastwood/Makefile",
+      "base_blob": "384825195f77c89b8e5ec88332b531ee0c8095d7",
+      "target_blob": null,
+      "base_sha256": "41be1075b0d74a4e7f3b3d56efaeb945346c4ad0121eccd7fb0d0110418eeb42",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/eastwood/fluke_gpib.c",
+      "base_blob": "3ae848e3f7386b6e502caa2e911688d54df2cbcd",
+      "target_blob": null,
+      "base_sha256": "476056ef8cdab5307a0fb8c042e4ebd2b3409f4688147c6834b759dde15a7e55",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/fmh_gpib/Makefile",
+      "base_blob": "cc4d9e7cd5cdc674a82ad645bf7fde75e7fbc88d",
+      "target_blob": null,
+      "base_sha256": "7c4bbd917598065904c6c2b777a3711368ff279b33060703e6fe1afc8ce0ff18",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/fmh_gpib/fmh_gpib.c",
+      "base_blob": "f7bfb4a8e5536a29d1dadf2d14d8a30c8377ef7d",
+      "target_blob": null,
+      "base_sha256": "170412d2876a7e1016e4ec463443b5ce29edac5813838ef33226602a116d46e1",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/gpio/Makefile",
+      "base_blob": "00ea52abdda760d25207d6562d55e2775737c203",
+      "target_blob": null,
+      "base_sha256": "16132eae42dd284fe563f1f079c02c895eb48a95e3a9568e2748838b42f3aed7",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/gpio/gpib_bitbang.c",
+      "base_blob": "374cd61355e9ce4fddd81ab535685b6134356c38",
+      "target_blob": null,
+      "base_sha256": "a2097636a762bc1f491f823313e862bc7e3fefdb6de665f2b68d62ae572c5b9a",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/hp_82335/Makefile",
+      "base_blob": "305ce44ee48affe98b356753d5004778eb3e4bd0",
+      "target_blob": null,
+      "base_sha256": "fd79c8ec2cffa4d91076cfd2f816e739d35ef70b676e92e37aee2af70bdc4d29",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/hp_82335/hp82335.c",
+      "base_blob": "d0e47ef77c87ef34cda864c923370957ee23a0f9",
+      "target_blob": null,
+      "base_sha256": "1187cd6bfed12432c6e59e17d56112d0d7c02573caec43ca50e6a0f98208c0e4",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/hp_82341/Makefile",
+      "base_blob": "21367310a17ee9428803d2b86dd9e4509e96ecf9",
+      "target_blob": null,
+      "base_sha256": "d177bab7fb16287b501ff75fa5a8d322a4e0d56ebff8f9a11e60e97606eb291c",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/hp_82341/hp_82341.c",
+      "base_blob": "1a2ad0560e1416190115a968ad8a35612f98a2d1",
+      "target_blob": null,
+      "base_sha256": "23286906a43fc877ea759febf67fe840f0f7f0a07b6983af121f7b4504d70006",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/include/gpibP.h",
+      "base_blob": "1b27f37e0ba07d13d686d6c6a037fc5c9bb88937",
+      "target_blob": null,
+      "base_sha256": "bee256c6d6117d0ef5fb3650bb810900b812964b387cfb02c9726e7d46d27ad6",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/include/gpib_cmd.h",
+      "base_blob": "9e96a3bfa22d045a7053b57925e171e477ed79d9",
+      "target_blob": null,
+      "base_sha256": "4e0f6cd929f4322be14e4ab6a159c223e0090a50714843ce2506f5909b538116",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/include/gpib_proto.h",
+      "base_blob": "42e736e3b7cdefaaf499a007bd8b8eab7cf047af",
+      "target_blob": null,
+      "base_sha256": "7378766feef3e8a1acd187ddfd5a48f0a32585b75c1631f03544c2ebdf56bb97",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/include/gpib_types.h",
+      "base_blob": "f9b5be1dc3663a402d92016c9c5379a9a4b4e347",
+      "target_blob": null,
+      "base_sha256": "a75ca0e00f78ee37e4a840063b0d2aa31d40909cb5b60af2b1a61e894959ed02",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/ines/Makefile",
+      "base_blob": "88241f15eceabe9e90ba1c2e3ebe539cd34ede3b",
+      "target_blob": null,
+      "base_sha256": "93218a0a90d8746020af4a849a32e2de8428b44f23c2512d9e3eca3188f4306d",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/ines/ines_gpib.c",
+      "base_blob": "a3cf846fd0f942529b93e85903d9256b08495725",
+      "target_blob": null,
+      "base_sha256": "d2c3b729fbd4a05065cd5490d3491b6aa3c2c84188c6856ef6c12735b4924bcc",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/lpvo_usb_gpib/Makefile",
+      "base_blob": "360553488e6d3ecfc4d08e6800fc3ba923917017",
+      "target_blob": null,
+      "base_sha256": "d074c1099d98a56921d9f68689444e1eea782a2577a50d3e84954eab2efea45f",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/lpvo_usb_gpib/lpvo_usb_gpib.c",
+      "base_blob": "e13d56c301e535e39ffecd04b34cb80acefccca6",
+      "target_blob": null,
+      "base_sha256": "396baf940afe94a3e432849ad30d4e985197c112c53743180f808abf5a60f170",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/nec7210/Makefile",
+      "base_blob": "64330f2e89d10e9fa521bb8ea5d036aa282a1edc",
+      "target_blob": null,
+      "base_sha256": "a4a96ce4535d834615e540f064e7441a9a033213c1d4be4637f1be367ff1766f",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/nec7210/nec7210.c",
+      "base_blob": "bbf39367f5e4f055a0cc0e2d0fe5e9279cfd7be7",
+      "target_blob": null,
+      "base_sha256": "887492dc04e35d81d3736ba6a94e4bf5271cd096f4cf649a46d3798c40cbe65b",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/ni_usb/Makefile",
+      "base_blob": "469c5d16add3798120b749497ceab1b78a623693",
+      "target_blob": null,
+      "base_sha256": "974818d6e9f7d0dad3784e8c0754c97621b45e439b17b5fa150152294c69e000",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/ni_usb/ni_usb_gpib.c",
+      "base_blob": "67cc3398e2831b07a5e0ce8e88f51f75f3748139",
+      "target_blob": null,
+      "base_sha256": "ba2105f78ca2b0ba7847b6e6c47cc28596c53f47b16410ae0ff5d5aed0a36f12",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/pc2/Makefile",
+      "base_blob": "481ee4296e1b85af595f761f63525127bf10a34f",
+      "target_blob": null,
+      "base_sha256": "d909fb48f400adf49df733382b42d858f930e7f84977ca5f3e79a967edd520d8",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/pc2/pc2_gpib.c",
+      "base_blob": "9f3943d1df666cb20817b12843a272e6cfd56bd1",
+      "target_blob": null,
+      "base_sha256": "b21ee581255b6f2a73cebf1bbb464ca15818058eb99112e5a5a2c2d517b04f97",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/tms9914/Makefile",
+      "base_blob": "4705ab07f413d11005076808418095200996a156",
+      "target_blob": null,
+      "base_sha256": "98181fa61dec3f3da5c5c8ec9f3ce11c5b4e8c418d80cdc39b5d99c8218f12ad",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/tms9914/tms9914.c",
+      "base_blob": "0d11b80bb9829dbce2c47fd34976e58d0ab1bb30",
+      "target_blob": null,
+      "base_sha256": "6c39bcfa988b2292d24dd089557f5c63cdca1eb756d1e215313ad6a04788f6a4",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/tnt4882/Makefile",
+      "base_blob": "fa1687ad0d1b4e860515bac85c03f17ea65c715a",
+      "target_blob": null,
+      "base_sha256": "d8a5cbbdb273d6583032c94c1953e3459064b2ceffefe0b7a59ef2169e938640",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/tnt4882/mite.c",
+      "base_blob": "847b96f411bd5baaacf2f8e52dbe2ebb09f43b74",
+      "target_blob": null,
+      "base_sha256": "cf930218d0c16f649eb19e46fd4359fcb804ba285d23471aa5531727bd22a975",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/tnt4882/tnt4882_gpib.c",
+      "base_blob": "c03a976b738009efb1e23d06a07513ee79022f31",
+      "target_blob": null,
+      "base_sha256": "b3f5d740842127fe5a817476dae9cffa27cb3c30004b340a1fc22ecc23ff9412",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/uapi/gpib.h",
+      "base_blob": "ddf82a4d989f321e416654650b90c7dc6ca7fdbd",
+      "target_blob": null,
+      "base_sha256": "def52ef1f860a4b3c33b3305d87997f6721b2082595ceea04b7586316c811259",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/uapi/gpib_ioctl.h",
+      "base_blob": "55bf5e55507afee30f1626c9ddfead6d3db311ab",
+      "target_blob": null,
+      "base_sha256": "b3e80b1abd0a7f62c2f5292d1a0ed70bb8abba2c3007accb1d6d7e967c0e3282",
+      "target_sha256": null,
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "include/uapi/linux/gpib.h",
+      "base_blob": null,
+      "target_blob": "2a7f5eeb9777e7d8e88a30b22c104d8ebd91a339",
+      "base_sha256": null,
+      "target_sha256": "a55d84daccf0abdb2f46d97fb90f67b62dcd84f77933275ae124eaa1e115ab3b",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "include/uapi/linux/gpib_ioctl.h",
+      "base_blob": null,
+      "target_blob": "d544d8e4362c04163db301c34be572250a045a43",
+      "base_sha256": null,
+      "target_sha256": "9d37f66d011fec8c98f5285aa158da084516801bce67ccfc3f8f0d42df605c43",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/staging/gpib/ines/ines.h",
+      "base_blob": "6ad57e9a121669a65a22723bd6eabff944f665ee",
+      "base_sha256": "48581a8ccd0972eb3da607e884d528691a7d1b1b31564db1070e85de12491218",
+      "estado": "solo-base-consultada",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "drivers/gpib/ines/ines.h",
+      "target_blob": "22af596828700c1c57702a3ad289305971c61657",
+      "target_sha256": "d7b79eb0549f9114e8fcb7a34806b0c387e99977a1cfc78fcd02e7dbd75ee0a4",
+      "estado": "solo-destino-consultada",
+      "acreditacion_previa": []
+    }
+  ],
+  "control_fuentes": {
+    "rutas_con_contenido": 96,
+    "pares_misma_ruta": 4,
+    "pares_cruzados": [
+      {
+        "base": "drivers/staging/gpib/Kconfig",
+        "destino": "drivers/gpib/Kconfig",
+        "resultado": "modificado"
+      },
+      {
+        "base": "drivers/staging/gpib/Makefile",
+        "destino": "drivers/gpib/Makefile",
+        "resultado": "modificado"
+      },
+      {
+        "base": "drivers/staging/gpib/common/gpib_os.c",
+        "destino": "drivers/gpib/common/gpib_os.c",
+        "resultado": "modificado"
+      },
+      {
+        "base": "drivers/staging/gpib/uapi/gpib.h",
+        "destino": "include/uapi/linux/gpib.h",
+        "resultado": "modificado"
+      },
+      {
+        "base": "drivers/staging/gpib/uapi/gpib_ioctl.h",
+        "destino": "include/uapi/linux/gpib_ioctl.h",
+        "resultado": "modificado"
+      },
+      {
+        "base": "drivers/staging/gpib/common/Makefile",
+        "destino": "drivers/gpib/common/Makefile",
+        "resultado": "identico"
+      },
+      {
+        "base": "drivers/staging/gpib/include/gpibP.h",
+        "destino": "drivers/gpib/include/gpibP.h",
+        "resultado": "modificado"
+      },
+      {
+        "base": "drivers/staging/gpib/include/gpib_types.h",
+        "destino": "drivers/gpib/include/gpib_types.h",
+        "resultado": "modificado"
+      },
+      {
+        "base": "drivers/staging/gpib/common/ibsys.h",
+        "destino": "drivers/gpib/common/ibsys.h",
+        "resultado": "identico"
+      },
+      {
+        "base": "drivers/staging/gpib/common/iblib.c",
+        "destino": "drivers/gpib/common/iblib.c",
+        "resultado": "identico"
+      },
+      {
+        "base": "drivers/staging/gpib/include/gpib_proto.h",
+        "destino": "drivers/gpib/include/gpib_proto.h",
+        "resultado": "identico"
+      },
+      {
+        "base": "drivers/staging/gpib/include/gpib_cmd.h",
+        "destino": "drivers/gpib/include/gpib_cmd.h",
+        "resultado": "identico"
+      },
+      {
+        "base": "drivers/staging/gpib/ni_usb/Makefile",
+        "destino": "drivers/gpib/ni_usb/Makefile",
+        "resultado": "identico"
+      },
+      {
+        "base": "drivers/staging/gpib/agilent_82357a/Makefile",
+        "destino": "drivers/gpib/agilent_82357a/Makefile",
+        "resultado": "identico"
+      },
+      {
+        "base": "drivers/staging/gpib/gpio/Makefile",
+        "destino": "drivers/gpib/gpio/Makefile",
+        "resultado": "identico"
+      },
+      {
+        "base": "drivers/staging/gpib/nec7210/Makefile",
+        "destino": "drivers/gpib/nec7210/Makefile",
+        "resultado": "identico"
+      },
+      {
+        "base": "drivers/staging/gpib/tms9914/Makefile",
+        "destino": "drivers/gpib/tms9914/Makefile",
+        "resultado": "identico"
+      },
+      {
+        "base": "drivers/staging/gpib/tnt4882/Makefile",
+        "destino": "drivers/gpib/tnt4882/Makefile",
+        "resultado": "identico"
+      },
+      {
+        "base": "drivers/staging/gpib/lpvo_usb_gpib/Makefile",
+        "destino": "drivers/gpib/lpvo_usb_gpib/Makefile",
+        "resultado": "identico"
+      },
+      {
+        "base": "drivers/staging/gpib/agilent_82350b/Makefile",
+        "destino": "drivers/gpib/agilent_82350b/Makefile",
+        "resultado": "identico"
+      },
+      {
+        "base": "drivers/staging/gpib/cec/Makefile",
+        "destino": "drivers/gpib/cec/Makefile",
+        "resultado": "identico"
+      },
+      {
+        "base": "drivers/staging/gpib/fmh_gpib/Makefile",
+        "destino": "drivers/gpib/fmh_gpib/Makefile",
+        "resultado": "identico"
+      },
+      {
+        "base": "drivers/staging/gpib/ni_usb/ni_usb_gpib.c",
+        "destino": "drivers/gpib/ni_usb/ni_usb_gpib.c",
+        "resultado": "modificado"
+      },
+      {
+        "base": "drivers/staging/gpib/agilent_82357a/agilent_82357a.c",
+        "destino": "drivers/gpib/agilent_82357a/agilent_82357a.c",
+        "resultado": "modificado"
+      },
+      {
+        "base": "drivers/staging/gpib/gpio/gpib_bitbang.c",
+        "destino": "drivers/gpib/gpio/gpib_bitbang.c",
+        "resultado": "modificado"
+      },
+      {
+        "base": "drivers/staging/gpib/nec7210/nec7210.c",
+        "destino": "drivers/gpib/nec7210/nec7210.c",
+        "resultado": "modificado"
+      },
+      {
+        "base": "drivers/staging/gpib/tms9914/tms9914.c",
+        "destino": "drivers/gpib/tms9914/tms9914.c",
+        "resultado": "modificado"
+      },
+      {
+        "base": "drivers/staging/gpib/tnt4882/tnt4882_gpib.c",
+        "destino": "drivers/gpib/tnt4882/tnt4882_gpib.c",
+        "resultado": "modificado"
+      },
+      {
+        "base": "drivers/staging/gpib/tnt4882/mite.c",
+        "destino": "drivers/gpib/tnt4882/mite.c",
+        "resultado": "modificado"
+      },
+      {
+        "base": "drivers/staging/gpib/lpvo_usb_gpib/lpvo_usb_gpib.c",
+        "destino": "drivers/gpib/lpvo_usb_gpib/lpvo_usb_gpib.c",
+        "resultado": "modificado"
+      },
+      {
+        "base": "drivers/staging/gpib/agilent_82350b/agilent_82350b.c",
+        "destino": "drivers/gpib/agilent_82350b/agilent_82350b.c",
+        "resultado": "modificado"
+      },
+      {
+        "base": "drivers/staging/gpib/cec/cec_gpib.c",
+        "destino": "drivers/gpib/cec/cec_gpib.c",
+        "resultado": "modificado"
+      },
+      {
+        "base": "drivers/staging/gpib/fmh_gpib/fmh_gpib.c",
+        "destino": "drivers/gpib/fmh_gpib/fmh_gpib.c",
+        "resultado": "modificado"
+      },
+      {
+        "base": "drivers/staging/gpib/eastwood/Makefile",
+        "destino": "drivers/gpib/eastwood/Makefile",
+        "resultado": "identico"
+      },
+      {
+        "base": "drivers/staging/gpib/hp_82335/Makefile",
+        "destino": "drivers/gpib/hp_82335/Makefile",
+        "resultado": "identico"
+      },
+      {
+        "base": "drivers/staging/gpib/hp_82341/Makefile",
+        "destino": "drivers/gpib/hp_82341/Makefile",
+        "resultado": "identico"
+      },
+      {
+        "base": "drivers/staging/gpib/ines/Makefile",
+        "destino": "drivers/gpib/ines/Makefile",
+        "resultado": "identico"
+      },
+      {
+        "base": "drivers/staging/gpib/pc2/Makefile",
+        "destino": "drivers/gpib/pc2/Makefile",
+        "resultado": "identico"
+      },
+      {
+        "base": "drivers/staging/gpib/cb7210/Makefile",
+        "destino": "drivers/gpib/cb7210/Makefile",
+        "resultado": "identico"
+      },
+      {
+        "base": "drivers/staging/gpib/eastwood/fluke_gpib.c",
+        "destino": "drivers/gpib/eastwood/fluke_gpib.c",
+        "resultado": "modificado"
+      },
+      {
+        "base": "drivers/staging/gpib/hp_82335/hp82335.c",
+        "destino": "drivers/gpib/hp_82335/hp82335.c",
+        "resultado": "modificado"
+      },
+      {
+        "base": "drivers/staging/gpib/hp_82341/hp_82341.c",
+        "destino": "drivers/gpib/hp_82341/hp_82341.c",
+        "resultado": "modificado"
+      },
+      {
+        "base": "drivers/staging/gpib/ines/ines_gpib.c",
+        "destino": "drivers/gpib/ines/ines_gpib.c",
+        "resultado": "modificado"
+      },
+      {
+        "base": "drivers/staging/gpib/pc2/pc2_gpib.c",
+        "destino": "drivers/gpib/pc2/pc2_gpib.c",
+        "resultado": "modificado"
+      },
+      {
+        "base": "drivers/staging/gpib/cb7210/cb7210.c",
+        "destino": "drivers/gpib/cb7210/cb7210.c",
+        "resultado": "modificado"
+      },
+      {
+        "base": "drivers/staging/gpib/ines/ines.h",
+        "destino": "drivers/gpib/ines/ines.h",
+        "resultado": "modificado"
+      }
+    ],
+    "pares_comparacion_totales": 50,
+    "instancias": 100,
+    "pares_modificados": 29,
+    "pares_identicos": 21,
+    "previas": 0,
+    "verificacion": "SHA-1 Git blob y SHA-256 por instancia: 100/100 blobs coinciden. Cruce de fuentes y fuentes_consultadas de manifiestos 001–048 mediante rutas literales; no acredita cobertura de contratos.",
+    "consultas_no_resueltas": [
+      "drivers/char/gpib/Kconfig",
+      "drivers/char/gpib/Makefile",
+      "drivers/staging/gpib/include/gpib.h",
+      "drivers/staging/gpib/include/gpib_ioctl.h",
+      "drivers/staging/gpib/include/ibsys.h",
+      "drivers/gpib/include/ibsys.h",
+      "drivers/staging/gpib/common/ibutil.c",
+      "drivers/gpib/common/ibutil.c",
+      "drivers/staging/gpib/common/ibBoard.c",
+      "drivers/gpib/common/ibBoard.c",
+      "drivers/staging/gpib/common/ibInit.c",
+      "drivers/gpib/common/ibInit.c",
+      "drivers/staging/gpib/common/ibRead.c",
+      "drivers/gpib/common/ibRead.c",
+      "drivers/staging/gpib/common/ibWrite.c",
+      "drivers/gpib/common/ibWrite.c",
+      "drivers/staging/gpib/common/ibWait.c",
+      "drivers/gpib/common/ibWait.c",
+      "drivers/staging/gpib/common/ibCmd.c",
+      "drivers/gpib/common/ibCmd.c",
+      "drivers/staging/gpib/common/ibAutopoll.c",
+      "drivers/gpib/common/ibAutopoll.c",
+      "drivers/staging/gpib/common/ibPoll.c",
+      "drivers/gpib/common/ibPoll.c",
+      "drivers/staging/gpib/common/ibConf.c",
+      "drivers/gpib/common/ibConf.c",
+      "drivers/staging/gpib/common/ibstatus.c",
+      "drivers/gpib/common/ibstatus.c",
+      "drivers/staging/gpib/common/ibwatchdog.c",
+      "drivers/gpib/common/ibwatchdog.c",
+      "drivers/staging/gpib/common/ibDev.c",
+      "drivers/gpib/common/ibDev.c",
+      "drivers/staging/gpib/common/gpib_proto.c",
+      "drivers/gpib/common/gpib_proto.c",
+      "drivers/staging/gpib/common/ibgio.c",
+      "drivers/gpib/common/ibgio.c",
+      "drivers/staging/gpib/common/gpib_common.c",
+      "drivers/gpib/common/gpib_common.c",
+      "drivers/staging/gpib/common/ibBoard.h",
+      "drivers/gpib/common/ibBoard.h",
+      "drivers/staging/gpib/common/ibutil.h",
+      "drivers/gpib/common/ibutil.h",
+      "drivers/staging/gpib/include/ines.h",
+      "drivers/gpib/include/ines.h"
+    ],
+    "contexto": "La consulta sin contenido no prueba ausencia. Parejas cruzadas por correspondencia de ruta y texto, no por una inferencia de adición/retirada de capacidad; rutas de un único extremo no se contabilizan como 92 nuevos o retirados. No revisión exhaustiva del directorio GPIB."
+  },
+  "contratos": [
+    {
+      "id": "L049-A",
+      "descripcion": "Promoción de integración y configuración",
+      "estado": "traslado-confirmado",
+      "fuentes": [
+        "drivers/Kconfig",
+        "drivers/Makefile",
+        "drivers/staging/Kconfig",
+        "drivers/staging/Makefile",
+        "drivers/staging/gpib/Kconfig",
+        "drivers/gpib/Kconfig",
+        "drivers/staging/gpib/Makefile",
+        "drivers/gpib/Makefile"
+      ],
+      "ficha": "gpib-promocion-uapi.md"
+    },
+    {
+      "id": "L049-B",
+      "descripcion": "Identificadores ioctl, estructuras y cabeceras públicas",
+      "estado": "traslado-uapi-con-representacion-conservada",
+      "fuentes": [
+        "drivers/staging/gpib/uapi/gpib.h",
+        "drivers/staging/gpib/uapi/gpib_ioctl.h",
+        "include/uapi/linux/gpib.h",
+        "include/uapi/linux/gpib_ioctl.h",
+        "drivers/staging/gpib/include/gpibP.h",
+        "drivers/gpib/include/gpibP.h",
+        "drivers/staging/gpib/include/gpib_types.h",
+        "drivers/gpib/include/gpib_types.h"
+      ],
+      "ficha": "gpib-promocion-uapi.md"
+    },
+    {
+      "id": "L049-C",
+      "descripcion": "Apertura sin solicitud automática gpibN",
+      "estado": "cambio-de-admision",
+      "fuentes": [
+        "drivers/staging/gpib/common/gpib_os.c",
+        "drivers/gpib/common/gpib_os.c"
+      ],
+      "ficha": "gpib-admision-vida.md"
+    },
+    {
+      "id": "L049-D",
+      "descripcion": "Registro de clase y nodos",
+      "estado": "cambio-de-ciclo-vida",
+      "fuentes": [
+        "drivers/staging/gpib/common/gpib_os.c",
+        "drivers/gpib/common/gpib_os.c"
+      ],
+      "ficha": "gpib-admision-vida.md"
+    },
+    {
+      "id": "L049-E",
+      "descripcion": "Separación de autoridad de configuración y control de placa",
+      "estado": "contexto-conservado",
+      "fuentes": [
+        "drivers/staging/gpib/common/gpib_os.c",
+        "drivers/gpib/common/gpib_os.c",
+        "drivers/staging/gpib/uapi/gpib.h",
+        "drivers/staging/gpib/uapi/gpib_ioctl.h",
+        "include/uapi/linux/gpib.h",
+        "include/uapi/linux/gpib_ioctl.h"
+      ],
+      "ficha": "gpib-admision-vida.md"
+    },
+    {
+      "id": "L049-F",
+      "descripcion": "Identidad de descriptor, referencias y restitución",
+      "estado": "contexto-conservado",
+      "fuentes": [
+        "drivers/staging/gpib/common/gpib_os.c",
+        "drivers/gpib/common/gpib_os.c",
+        "drivers/staging/gpib/common/iblib.c",
+        "drivers/gpib/common/iblib.c",
+        "drivers/staging/gpib/common/ibsys.h",
+        "drivers/gpib/common/ibsys.h"
+      ],
+      "ficha": "gpib-admision-vida.md"
+    },
+    {
+      "id": "L049-G",
+      "descripcion": "Longitud solicitada y material comunicado",
+      "estado": "contexto-conservado",
+      "fuentes": [
+        "drivers/staging/gpib/common/gpib_os.c",
+        "drivers/gpib/common/gpib_os.c",
+        "drivers/staging/gpib/uapi/gpib.h",
+        "drivers/staging/gpib/uapi/gpib_ioctl.h",
+        "include/uapi/linux/gpib.h",
+        "include/uapi/linux/gpib_ioctl.h",
+        "drivers/staging/gpib/common/iblib.c",
+        "drivers/gpib/common/iblib.c"
+      ],
+      "ficha": "gpib-transferencias-estado.md"
+    },
+    {
+      "id": "L049-H",
+      "descripcion": "Espera, estado y cola de eventos",
+      "estado": "contexto-conservado",
+      "fuentes": [
+        "drivers/staging/gpib/common/gpib_os.c",
+        "drivers/gpib/common/gpib_os.c",
+        "drivers/staging/gpib/common/iblib.c",
+        "drivers/gpib/common/iblib.c"
+      ],
+      "ficha": "gpib-transferencias-estado.md"
+    },
+    {
+      "id": "L049-I",
+      "descripcion": "Vida de dispositivos USB NI y Agilent",
+      "estado": "cambio-de-gestion-de-referencia",
+      "fuentes": [
+        "drivers/staging/gpib/ni_usb/ni_usb_gpib.c",
+        "drivers/gpib/ni_usb/ni_usb_gpib.c",
+        "drivers/staging/gpib/agilent_82357a/agilent_82357a.c",
+        "drivers/gpib/agilent_82357a/agilent_82357a.c"
+      ],
+      "ficha": "gpib-proveedores-usb.md"
+    },
+    {
+      "id": "L049-J",
+      "descripcion": "Agilent 82357a: coincidencia de identidad",
+      "estado": "cambio-de-seleccion",
+      "fuentes": [
+        "drivers/staging/gpib/agilent_82357a/agilent_82357a.c",
+        "drivers/gpib/agilent_82357a/agilent_82357a.c"
+      ],
+      "ficha": "gpib-proveedores-usb.md"
+    },
+    {
+      "id": "L049-K",
+      "descripcion": "LPVO USB: retiro de coincidencia estática y ruta raw",
+      "estado": "cambio-de-enlace",
+      "fuentes": [
+        "drivers/staging/gpib/lpvo_usb_gpib/lpvo_usb_gpib.c",
+        "drivers/gpib/lpvo_usb_gpib/lpvo_usb_gpib.c"
+      ],
+      "ficha": "gpib-proveedores-usb.md"
+    },
+    {
+      "id": "L049-L",
+      "descripcion": "Ines PCI XL: nuevo proveedor seleccionable",
+      "estado": "incorporacion-de-variante",
+      "fuentes": [
+        "drivers/staging/gpib/ines/ines_gpib.c",
+        "drivers/gpib/ines/ines_gpib.c",
+        "drivers/staging/gpib/ines/ines.h",
+        "drivers/gpib/ines/ines.h",
+        "drivers/staging/gpib/common/gpib_os.c",
+        "drivers/gpib/common/gpib_os.c"
+      ],
+      "ficha": "gpib-proveedores-bus.md"
+    },
+    {
+      "id": "L049-M",
+      "descripcion": "Ines: restitución de registros fallida",
+      "estado": "incertidumbre-de-restitucion",
+      "fuentes": [
+        "drivers/staging/gpib/ines/ines_gpib.c",
+        "drivers/gpib/ines/ines_gpib.c",
+        "drivers/staging/gpib/ines/ines.h",
+        "drivers/gpib/ines/ines.h",
+        "drivers/staging/gpib/common/gpib_os.c",
+        "drivers/gpib/common/gpib_os.c"
+      ],
+      "ficha": "gpib-proveedores-bus.md"
+    },
+    {
+      "id": "L049-N",
+      "descripcion": "Reservas de recursos y propagación de error en proveedores",
+      "estado": "cambio-interno-acotado",
+      "fuentes": [
+        "drivers/staging/gpib/agilent_82350b/agilent_82350b.c",
+        "drivers/gpib/agilent_82350b/agilent_82350b.c",
+        "drivers/staging/gpib/cec/cec_gpib.c",
+        "drivers/gpib/cec/cec_gpib.c",
+        "drivers/staging/gpib/fmh_gpib/fmh_gpib.c",
+        "drivers/gpib/fmh_gpib/fmh_gpib.c",
+        "drivers/staging/gpib/gpio/gpib_bitbang.c",
+        "drivers/gpib/gpio/gpib_bitbang.c",
+        "drivers/staging/gpib/tnt4882/tnt4882_gpib.c",
+        "drivers/gpib/tnt4882/tnt4882_gpib.c",
+        "drivers/staging/gpib/tnt4882/mite.c",
+        "drivers/gpib/tnt4882/mite.c",
+        "drivers/staging/gpib/eastwood/fluke_gpib.c",
+        "drivers/gpib/eastwood/fluke_gpib.c",
+        "drivers/staging/gpib/hp_82335/hp82335.c",
+        "drivers/gpib/hp_82335/hp82335.c",
+        "drivers/staging/gpib/hp_82341/hp_82341.c",
+        "drivers/gpib/hp_82341/hp_82341.c",
+        "drivers/staging/gpib/pc2/pc2_gpib.c",
+        "drivers/gpib/pc2/pc2_gpib.c",
+        "drivers/staging/gpib/cb7210/cb7210.c",
+        "drivers/gpib/cb7210/cb7210.c",
+        "drivers/staging/gpib/ines/ines_gpib.c",
+        "drivers/gpib/ines/ines_gpib.c"
+      ],
+      "ficha": "gpib-proveedores-bus.md"
+    },
+    {
+      "id": "L049-O",
+      "descripcion": "Bibliotecas 7210/9914 y continuidad de compilación",
+      "estado": "cambio-interno-acotado",
+      "fuentes": [
+        "drivers/staging/gpib/nec7210/nec7210.c",
+        "drivers/gpib/nec7210/nec7210.c",
+        "drivers/staging/gpib/tms9914/tms9914.c",
+        "drivers/gpib/tms9914/tms9914.c",
+        "drivers/staging/gpib/nec7210/Makefile",
+        "drivers/gpib/nec7210/Makefile",
+        "drivers/staging/gpib/tms9914/Makefile",
+        "drivers/gpib/tms9914/Makefile"
+      ],
+      "ficha": "gpib-proveedores-bus.md"
+    }
+  ],
+  "control_inventario": {
+    "manifiesto": "../inventario.json",
+    "metodo": "Cruce exacto de path de inventario con las fuentes y fuentes_consultadas 001–048 y las de este lote; ni coincidencia ni ausencia literal prueban mérito, deltas externos o cobertura global.",
+    "rutas_distintas_referenciadas_001_048": 2072,
+    "grupos": [
+      {
+        "familia": "Documentation/ABI",
+        "rutas_inventario": 103,
+        "sin_referencia_literal_001_048": 103,
+        "sin_referencia_literal_001_049": 103
+      },
+      {
+        "familia": "Documentation/userspace-api",
+        "rutas_inventario": 167,
+        "sin_referencia_literal_001_048": 164,
+        "sin_referencia_literal_001_049": 164
+      },
+      {
+        "familia": "include/uapi",
+        "rutas_inventario": 235,
+        "sin_referencia_literal_001_048": 152,
+        "sin_referencia_literal_001_049": 150
+      },
+      {
+        "familia": "arch/x86/include/uapi",
+        "rutas_inventario": 7,
+        "sin_referencia_literal_001_048": 5,
+        "sin_referencia_literal_001_049": 5
+      },
+      {
+        "familia": "arch/x86/entry/syscalls",
+        "rutas_inventario": 2,
+        "sin_referencia_literal_001_048": 0,
+        "sin_referencia_literal_001_049": 0
+      }
+    ],
+    "gpib": [
+      {
+        "path": "include/uapi/linux/gpib.h",
+        "estado_inventario": "added",
+        "sha_inventario": "2a7f5eeb9777e7d8e88a30b22c104d8ebd91a339",
+        "sha_cotejo": "2a7f5eeb9777e7d8e88a30b22c104d8ebd91a339"
+      },
+      {
+        "path": "include/uapi/linux/gpib_ioctl.h",
+        "estado_inventario": "added",
+        "sha_inventario": "d544d8e4362c04163db301c34be572250a045a43",
+        "sha_cotejo": "d544d8e4362c04163db301c34be572250a045a43"
+      }
+    ],
+    "eleccion_siguiente": "050: continuar instrumentación de espacio de usuario con IIO (tipos UAPI y cambios Documentation/ABI) y GPIO (índice userspace-api), acotar proveedores por implementación y mérito previo. Considerar Comedi si se acredita delta relevante; conservar GPIB restante, asignaciones ioctl (alloc_tag/liveupdate/Synclink), QCE/crypto físicos, media y otras superficies pendientes."
+  },
+  "man_pages": {
+    "manifiesto_previo_blob": "7a21118db6d583089f09f4fdce69ee82f6018f3b",
+    "archivos_sha256_registrados_previamente": [
+      {
+        "file": "man-pages-6.20.tar.xz",
+        "sha256": "180f0d16a2142dd9671760ac0afeadcc25e861f695eb420293e1206a87ca083f"
+      },
+      {
+        "file": "man-pages-6.21.tar.xz",
+        "sha256": "074b40760c7cf9ad5c8c26e92616435d433870a5d78cbaf6269aeea11b833aa6"
+      }
+    ],
+    "tarballs_revalidados_en_lote": false,
+    "firma_verificada": false,
+    "paginas": [
+      {
+        "path": "man/man2/capget.2",
+        "translation": "capget.md",
+        "old_sha256": "e2bd9b1c43506c7c71bdbd38c62a6640f7e86a59191219d93c7b34380fa9b330",
+        "new_sha256": "9e9cc8fde0bd58c19eb83fcc57481239290a54d9d693d97e068d14bfe6445538",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "GPL-1.0-or-later",
+        "notice_review": {
+          "old_license": [
+            "GPL-1.0-or-later"
+          ],
+          "new_license": [
+            "GPL-1.0-or-later"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/close.2",
+        "translation": "close.md",
+        "old_sha256": "e0c8f89f4339b77600a4da4466332de612fb4b54b98ff6051c469d1b7d62667e",
+        "new_sha256": "e0c8f89f4339b77600a4da4466332de612fb4b54b98ff6051c469d1b7d62667e",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/dup.2",
+        "translation": "dup.md",
+        "old_sha256": "15c3141bc6d7bca96d0823d289e85df3b3cd9059ba8c46ddada890e87a77ade3",
+        "new_sha256": "15c3141bc6d7bca96d0823d289e85df3b3cd9059ba8c46ddada890e87a77ade3",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/fcntl.2",
+        "translation": "fcntl.md",
+        "old_sha256": "b3e3b0d231a19c02c83a274287826e6c4f591df33ecf96ee0c2c64403e9c0be7",
+        "new_sha256": "71cdcea55575846c987ad5af326a06842d622a63af4cb7722049c5e0a5839045",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/ioctl.2",
+        "translation": "ioctl.md",
+        "old_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "new_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC"
+      },
+      {
+        "path": "man/man2/open.2",
+        "translation": "open.md",
+        "old_sha256": "145a6f784af3c7dbeb92dd3905e8f2bd202a456d3d0207b8705e5d4a6c7d591e",
+        "new_sha256": "79370d9a92723f1ef29f4163e94ed35a49fb1db722a02e6e912347b830d66956",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/poll.2",
+        "translation": "poll.md",
+        "old_sha256": "5b25095965996ebe6d115af4d4086892bd1774a0dc3215fa223630359b081b57",
+        "new_sha256": "d6e65ced5ca8dbdb41b1ee0cb546b3821993913dcbc7213fc32bfe2c0040863f",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/read.2",
+        "translation": "read.md",
+        "old_sha256": "338ffacab563d4ba3b5a13918a108bc564f8d285d7a06eca15e487447202d697",
+        "new_sha256": "8b97a7009d27f23b331d7d46c15fffbcacd660ccb11f802b8ab1d89552e6d4dc",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/write.2",
+        "translation": "write.md",
+        "old_sha256": "4bec21b46f12e201aa448bd637bdd2301f3a9a687462c21c6647e5a3c138e4d0",
+        "new_sha256": "ee1deb458d54a57ea5f0ad0b3e6ff734d05fc5030c340b374e89bb5aec2f496a",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      }
+    ],
+    "pendiente": "L049-T"
+  },
+  "incertidumbres_abiertas": [
+    "L049-A/B: promoción de GPIB y cabeceras públicas, verificar exportación, layouts y comandos por ABI x86-64/i386/x32, endianness, perfiles, integración y licencias; no acreditar nueva capacidad por traslado.",
+    "L049-C–F: autoload, circuito clase/nodos, permisos, capacidades, locking_pid, selección e interfaz online, descriptor/file y fallo de copia; probar hotplug, compat, concurrencia, restitución y autoridad efectiva.",
+    "L049-G/H: longitud solicitada, parcial y entregada, error, IBCMD y status, espera y descarte de eventos; probar datos, límites/copia, tiempo, sincronización y efecto en bus independiente.",
+    "L049-I–K: referencias en USB NI/Agilent, serial ausente, exclusión de coincidencia estática LPVO y raw; verificar selección, enlace, autoridad de nodo, desconexión, errores y transporte real.",
+    "L049-L–O: proveedor Ines XL y lectura de señales, hipótesis de restitución asimétrica en fallo de registro, otros proveedores/reservas/macros PCI y carga/descarga; contrastar cabeceras restantes, hardware y fallos; no declarar defecto confirmado.",
+    "L049-T: cotejo textual/humano y legal, firmas, pruebas, complementarias; conservar GPIB auxiliar no consultado, IIO/GPIO/Comedi según inventario, alloc_tag/liveupdate/Synclink, media, QCE/crypto y restantes superficies, análisis de autoridad y auditorías globales.",
+    "L048-A–C: DTLK/Applicom/Mwave, retirar integración sin atribuir desaparición general de números, syscalls ni sustitutos. Confirmar módulos externos, nodos, autoridad, compat, hardware, cambios de perfiles y números reservados; AC_MINOR residual.",
+    "L048-D–G/N: OMAP/RZ-N1, secuencia de restitución PM/clock, HiSilicon V2, calidad, acceso y lectura HWRNG; validar binding, no bloqueo, tiempo de respuesta, autoridad, selección/medición, hardware y crédito; no duplicar L047-J.",
+    "L048-H/I: Qualcomm traslado (símbolo, autoload, perfiles), bind sin servicio, clock, lectura/errores y autoridad; no elevar contrato conservado a nuevo delta.",
+    "L048-J–L: Xilinx traslado, dependencia SHA512, reseed, borrado, estado de salud, contador acumulado, perfiles y fallos; no certificar calidad ni no bloqueo.",
+    "L048-M: Exynos PRNG y exclusión HASH, selección de Crypto API/AF_ALG y TRNG separado; limpieza y diagnóstico S5P, otros drivers crypto/QCE y cambios Kconfig pendientes; no duplicar política 026.",
+    "L048-T: cotejo textual y humano, licencias y firma, ensayos, complementarias; consultas sin contenido, inventario literal sin cobertura por contrato, otros registros ioctl (alloc_tag, liveupdate y retirada Synclink), documentación de nombre SCSI CD-ROM, GPIB, media y superficies restantes no concluidas.",
+    "L047-A–E: consola HVC/virtio-ports, freeze/restore, hot-unplug, propiedad y confirmación de entrega; probar errores, autoridad, concurrencia, virtqueue y host.",
+    "L047-F–H: crypto BH, selección NUMA, cierre de sesión, PM, autoridad, perfil y backend; comprobar AF_ALG indirecto sin duplicar 026.",
+    "L047-I/J: alineación DMA, hwrng PM y sysfs, calidad y crédito de entropía, acceso directo, otros RNG físicos; validar arquitectura, host y fallos.",
+    "L047-K: ALSA PCM/eventos/jack, asignación, compat y proveedores; no concluir equivalencia de sonido completo.",
+    "L047-T: cruce textual y humano, licencias, firma, ensayos, complementarias; media sigue no acreditada.",
+    "L046-A–E: tag/canal y vida, ENOSPC/-ENOMEM, evidencia de respuesta no escrita, FORGET, DAX, concurrencia, perfiles y autoridad; no repetir 006.",
+    "L046-F–H: alineación válida y offsets, negociación, ioctl 48→56 y compat, validación de hints, mapeo diferido y retorno/estado ante fallos.",
+    "L046-I–L: PM/VIRGL, reset, drain y restitución parcial, vida lógica/material, recursos importados/exportados, host y compat.",
+    "L046-M–N: vblank lógico vs efecto físico, timing, modoset, blend, errores y hardware.",
+    "L046-T: revisión textual/humana, tarballs/firma, residuos mmap/mount, media sin implementación localizada (ID 044-S), proveedores virtio restantes; conservar todos los anteriores.",
+    "L045-A–E: tamaños de ring, orden, delay, contabilidad/migración, OOM, ciclo de vida, estadísticas y fallos; revisar nuevo proveedor balloon y perfiles.",
+    "L045-F–H: kdump sin/con VMCORE, compat, DMA no coherente, reloj/clocksource, perfil hardware y pruebas de observación.",
+    "L045-I–K: admission broken, carreras ACK/done, errores, durabilidad física, refs, freeze/restore y retirada.",
+    "L045-L–O: autoridad parameter sysfs, límites/recurso, selección de completion fabric, máscaras de features y pruebas test/SCSI; no contabilidad repetida de 025/043.",
+    "L045-T: cruce textual man-pages, firma/tarballs, revisión humana/bilingüe y documentación específica; restantes media, fs, GPU y otros dispositivos virtio y proveedores no revisados.",
+    "L044-A–C: negociación v0/v1, GET con efecto de selección, features opcionales, autoridad FD, grupos y ASID, secuencias inválidas, estados, compat y pruebas.",
+    "L044-D–F: IOTLB_GET_FD2, precedencia errno, transferencia de FD, mmap, UMEM, contabilidad, compat i386, discrepancias documentación/código y compilación headers/ejemplo.",
+    "L044-G–H: ready, ACK/rechazo/timeout, suspensión, trabajos/locks, reset, continuidad, pérdida de proveedor y efecto efectivo.",
+    "L044-I–J: mlx5 estado/MAC, reglas/restauración parcial, MTT alineación y recursos, perfil hardware y fallos.",
+    "L044-K–N: eventos OCTEP ACK/no-op, vida/IRQ y límites de reserva/liberación, retorno de solicitud IRQ ignorado, Alibaba/PDS admisión, alocación y diagnóstico, firmware y ensayos.",
+    "L044-O–Q: IN_ORDER split/packed, completado por lotes, longitud, wrap, sincronización, READ_ONCE, DMA_ATTR y garantía del llamante, cabeceras/compat, pruebas.",
+    "L044-R–S: vida DT, VF, espera reset MMIO v3, afinidad vDPA, PCI, VIRTIO_ID_MEDIA, BALLOON y cadencia herramientas, compilación/perfiles/hardware; demás dispositivos/backends fuera de alcance.",
+    "L044-T: revisión textual integral, avisos/licencias/traducción, residuos bind.2 y mmap.2, netlink.7/socket.7, alcance mmap/munmap, documentación específica VDUSE (group/asid, campos planos FD2 frente al ejemplo y comentario), virtio/vDPA; verificar tarballs/firma según disponibilidad, revisión humana y ensayos; preservar todos los anteriores.",
+    "L043-A–C: autoridad devlink/debugfs, ciclo vida PF/VF, límite VF, recursos de puerto, default runtime y driverinit, notifiers, locking, operaciones abiertas, recarga y pruebas.",
+    "L043-D–G: loopback/carrier, significado RX/GRO, filtros VLAN/offload simulado, BPF/Flower/ETS/TAPRIO, PSP SPI/rotación/RCU y fallo de recreación, estadísticas, rastrear reemplazos de pruebas ethtool-ring/MACsec, perfiles y ejecución.",
+    "L043-H–I: page pool, referencias DMA/SKB/XDP, modo big/mergeable/XSK, no coherencia, validación de tamaños, unwind, recursos, transporte, fallos y hardware.",
+    "L043-J–L: progreso/refill NAPI, necesidad wakeup AF_XDP, contadores TX, negociación GRO HW, failover, notificador, migración y autoridad, concurrencia, perfiles y ensayos.",
+    "L043-M–N: VHOST_VDPA_SET_GROUP_ASID admisión y precedencia de errno, ASID, autoridad/IOMMU, reset kick, registro management, vdpa providers físicos, VDUSE, virtio-pci, fallos y ensayos.",
+    "L043-O–P: backend TUN/TAP, locks, disponibilidad, IOTLB mensajes y poll/read/UPDATE/INVALIDATE, reset, rangos, owner, recursos, compat y ejecución.",
+    "L043-Q–R: used ring, count/nheads, efectos parciales, get_user/put_user, compat de cabeceras, negociación features, pruebas y proveedores fuera de este alcance.",
+    "L043-T: cotejo textual integral, avisos/licencias/traducción, residuo bind.2, netlink.7/socket.7 y existencia de documentación específica netdevsim, virtio/vhost/vDPA, failover; verificar tarballs/firma según disponibilidad, revisión humana y ensayos; preservar todos los anteriores.",
+    "L042-A–C: planificador netdev_work y cancelación, MTU, link-state, features, loose/bridge binding, QoS RCU, dumps/proc, ENOBUFS, promisc/allmulti, autoridades, filtros, topologías y ensayos.",
+    "L042-D–E: proveedores skb y consumidores, metadata, XDP, VLAN apilada, offset y profundidad, EtherType cero, fallback, compat y offload; no doble acreditación 040.",
+    "L042-F–H: vida SA/SC, RCU/workqueue y unload, crypto, replay XPN, cambio parcial, visibilidad y autoridad, rollback offload, contadores, hardware/PHY/MAC, compat y pruebas.",
+    "L042-I–K: admisión interlink PRP e índice inexistente, namespaces y autoridad, SAN/DANP, TLV/EOT, clasificación, filtros, dumps y secuencias/ifindex, restauración MAC, notificación, iproute2, perfiles y concurrencia.",
+    "L042-L–M: deduplicación, reordenamiento, memoria, caducidad/evicción, wrap, reinicio, fusión, asignaciones fallidas, locks/RCU, estado por puerto, carga y ensayos; no afirmar conformidad IEC.",
+    "L042-N: ejecutar KUnit y selftests por configuración y dependencias, netdevsim y hardware; distinguir FAIL/SKIP, no atribuir éxito ni repetir prueba bond_vlan_real_dev acreditada.",
+    "L042-T: cotejo textual integral, avisos/licencias/traducción, residuo bind.2, netlink.7/socket.7 y existencia de documentación específica VLAN, MACsec, HSR/PRP; tarballs/firma según disponibilidad, revisión humana y ensayos; preservar todos los anteriores.",
+    "L041-A–C: autoridad inicial, namespace del lowerdev y autoridad efectiva; MACVTAP, multicast MAC compartida, duplicados, backlog, extack, serialización, RCU, perfiles, concurrencia, recursos y ensayos.",
+    "L041-D–G: IPv4/IPv6/ARP/NS, entrega, cola, modo/flags compartidos, refcount_t, pnodes_lock, IPVTAP y módulos, vida de FDs TAP, migración, lockdep, compat y pruebas.",
+    "L041-H–L: admisión tipos de puerto, extack, visibilidad netlink/sysfs/proc, LACP/velocidades, XDP, memoria, netpoll, monitor y notificaciones, autoridad, hardware, concurrencia y perfiles.",
+    "L041-M–O: compatibilidad nominal team y clientes previos, RX/TX separados, eventos, longitudes, éxito parcial, permisos, modos, recursos, carga modular, concurrencia, hardware y ensayos.",
+    "L041-P: vida de dst IPv4/IPv6, proveedor dst_dev_put, configuración, fallos init, concurrencia/retirada de VRF, autoridad y pruebas.",
+    "L041-Q: ejecutar selftests registrados por perfil y dependencias; estudiar proveedores de header_ops/VLAN, distinguir FAIL/SKIP, no atribuir fixes sin cotejo ni repetir mérito.",
+    "L041-T: cotejo textual integral, avisos/licencias/traducción, residuo bind.2, netlink.7/socket.7 y existencia de documentación específica de MACVLAN/IPVLAN/TAP, bonding, team, VRF; tarballs/firma según disponibilidad, revisión humana y ensayos; preservar todos los anteriores.",
+    "L040-A–C: UAPI/esquemas, compatibilidad de símbolos y clientes, autoridad efectiva, recursos de datapath y tabla/caché, memoria, semilla hash, concurrencia, perfiles y ensayos.",
+    "L040-D–G: offset transporte IPv6, errores y representación de claves, reescritura IP, checksums y punteros ante skb no lineal/compartido, fragmentación, perfiles IPv6, offload/hardware, rollback no acreditado y ensayos.",
+    "L040-H–J: CT skb/zonas/refs, RCU y lockdep, reservas y contabilidad, meter flexible con counted_by, compilador, límites, coerción y estadísticas, permisos y ejecución.",
+    "L040-K: psample, grupos, multicast/autoridad efectiva, metadatos de muestras, truncamiento, receptores, pérdidas, perfiles y pruebas.",
+    "L040-L–N: distinguir SET sin acciones de reemplazo, UFID, representación y validación de cliente VLAN/TTL/ENCAP, claves ICMPv6/SCTP, diagnóstico, dependencias, FAIL/SKIP, ejecución y reproducibilidad; precisa L039-S sin duplicar mérito.",
+    "L040-T: conservar revisión textual integral, avisos/licencias/traducción, bind.2, netlink.7/socket.7 y originales específicos OVS/psample, tarballs/firma según disponibilidad, revisión humana y ensayos.",
+    "L039-A–D: VXLAN, vida de sockets/RCU, IPv6 y resolución de vecinos, doble encapsulación, GSO, checksum, autoridad, perfiles, concurrencia, hardware y ensayos.",
+    "L039-E–F: MDB VNI, asignación, estadísticas, notificaciones, consistencia y errores; validar clientes/herramientas y ejecución.",
+    "L039-G–J: BareUDP, mutex por red, vida de sockets, cabeceras, metadatos de protocolo efectivo, IPv4/IPv6, MPLS, concurrencia/autoridad y ejecución.",
+    "L039-K–M: GTP, vida de sockets, contexto PDP, Echo y skb->dev, permisos, compatibilidad IPv4/IPv6, concurrencia y ensayos; no concluir equivalencia por control idéntico.",
+    "L039-N–S: migración vports legacy OVS a netdev, números UAPI y discrepancia de ovs_vport.yaml, opciones NEW/SET/GET, proveedor packet/upcall, skb no legible, clientes, herramientas, tests VXLAN/OVS, perfiles y autoridad; restantes flows/acciones/upcalls/psample por cotejar.",
+    "L039-T: preservar revisión textual integral, avisos/licencias/traducción, bind.2, netlink.7/socket.7 y presencia de originales específicos VXLAN/BareUDP/GTP/OVS, tarballs/firma según disponibilidad, revisión humana y ensayos.",
+    "L038-A–E: regeneración YNL, compatibilidad de símbolos UAPI y clientes, GET/SET y validación de cabecera/anidados, extack, permisos de red receptora/creación, coherencia, claves, efectos parciales y ensayos.",
+    "L038-F–I: WireGuard AllowedIPs/RCU, vida de peer/sockets, proveedor BLAKE2s/Noise, perfiles, memoria, estados, compat y ejecución de selftests.",
+    "L038-J–M: IPIP/GRE, MTU, contadores ICMP/recepción, cabeceras, migración OVS GRE legacy, herramientas, autoridad, compat, módulos externos y ejecución; no reabrir L021.",
+    "L038-N–P: SIT/PRL/6rd, TLV, PMTU, cabeceras GRE IPv6 y ERSPAN, nombres, headroom, contadores, concurrencia, perfiles y ensayos.",
+    "L038-Q–S: FOU/GUE+UDP, skb, multicast, longitudes grandes, GRO/GSO, checksum, NIC, herramientas, autoridad, capacidades y pruebas no ejecutadas; proveedores restantes.",
+    "L038-T: preservar revisión textual integral, avisos/licencias/traducción, bind.2, netlink.7/socket.7 y presencia de originales específicos, tarballs/firma según disponibilidad, revisión humana y ensayos.",
+    "L037-A–D: ATM USB, configuración, selección de dispositivo/firmware, AAL5, VCC, URB, memoria, errores/copyout, vida de referencia, hot-unplug, autoridad, compat, hardware y ensayos.",
+    "L037-E–J: CXACRU cancelación y sysfs, SpeedTouch firmware, UEagle índice sync_wait y nombre CMV, XUSBATM parámetros y selección de interfaz; efectos parciales, permisos, concurrencia, hardware/firmware y ensayos.",
+    "L037-K/L: documentos retirados FORE200E/Interphase; sch_atm ausencia bilateral, identificadores TC/CAKE, consumidores externos y documentos específicos; no retirada diferencial de sch_atm ni nuevo cotejo CAKE.",
+    "L037-M–P: TTY PPP sync/async, TIOCSETD, ldisc y autoridad, ioctls de canal, MRU, framing/error, compat, scheduling y hardware/ensayos; preservar controles PPP previos.",
+    "L037-Q–S: PPP BSD/Deflate/MPPE, CCP, FIPS y dependencias, errores de admisión, estado y buffers, compat, autoridad y pruebas; no cierre criptográfico, ni de todos los proveedores PPP.",
+    "L037-T: preservar revisión textual integral, avisos/licencias/traducción, bind.2, socket.7 y originales específicos, tarballs y firma según disponibilidad, revisión humana y ensayos.",
+    "L036-A–E: AF_ATMPVC, perfil, autoridad/LSM, dirección, VPI/VCI, disponibilidad, QoS/AAL3/4, copy-out SO_SETCLP int/long y compat, errores parciales, poll, referencias, memoria, concurrencia, hardware y ensayos.",
+    "L036-F–I: retirada AF_ATMSVC, as_connect/listen/accept, señalización, dirección, multipunto, autoridad histórica y compat, posibles módulos externos, migración y pruebas.",
+    "L036-J–M: retirada CLIP/LANE/MPOA, dummy/ATMTCP y drivers seleccionados; verificar consumidores, módulos y perfiles, hardware/firmware, ejecución y otros proveedores ATM (USB, sch_atm); no cotejados cuerpos de otros drivers retirados.",
+    "L036-N–P: PPPoATM y BR2684, canal, filtros, autoridad, MTU, encapsulación, buffers, compat, concurrencia, perfiles y hardware; resto PPP no cerrado.",
+    "L036-Q–S: ioctl nativo/compat y precedencia de error sioc_len, SONET, proveedores, callbacks, proc/sysfs, UAPI/identificadores supervivientes; herramientas, permisos y ejecución.",
+    "L036-T: conservar revisión textual bilingüe, avisos/licencias y traducción, bind.2, complementarias, alias y originales específicos, tarballs y firma según disponibilidad, revisión humana y ensayos.",
+    "L035-A–D: AF_IUCV, z/VM, HiperSockets, Kconfig/registro, autoridad CP, netns, opciones y longitud/copia/errores, compat, DMA/referencias/IRQ, hardware y ensayos.",
+    "L035-E–H: AF_PHONET/PEP, admisión, GPRS, tramas, tamaños, copia parcial, inode, netlink/proc, autoridad, compat, dispositivos y ensayos.",
+    "L035-I–M: L2TP, Kconfig, UDP, multicast y escucha inter-netns, política IPv6, flowlabel, debugfs parsers, nombres y dispositivos, autoridad y ejecución.",
+    "L035-N–S: PPPoL2TP (headroom y opciones), PPPoX Kconfig, reenvío PPPoE retirado, GRO/GSO, cola PPTP, PPP /dev/ppp y proveedores externos, carreras/RCU/locks/refcount, compat, HW y ensayos; pendiente PPPoATM, TTY, compresión y multilink no exhaustivos.",
+    "L035-T: recuperar tarballs y firmas, revisión textual de bind.2, complementarias y originales específicos si existen, traducción/licencias; revisión humana y ensayos.",
+    "L034-A–G: AppleTalk, autoridad histórica y compat frente a comprobación nativa, efectos, configuración, namespace, identificadores, soporte SNAP y hardware; contrastar errores según proveedor, módulos externos y ejecución.",
+    "L034-H–M: CAIF, autoridad, conexión/flujo, protocolo/opciones, RTNL, namespace, cabeceras exportadas, efectos y compat; ensayos.",
+    "L034-N–O: transportes CAIF TTY/virtio/USB, registros, configuración, módulos externos, consumidores y hardware; compat y pruebas.",
+    "L034-P–S: HIPPI, tipo de dispositivo, RoadRunner, firmware y controles privados, auxiliares, identificadores UAPI remanentes, libc/toolchain, módulos externos, hardware, compat y ejecución; no inventar familia AF.",
+    "L034-T: recuperar tarballs y firmas, revisión textual de bind.2, complementarias y originales específicos si existen, traducción/licencias; revisión humana y ensayos.",
+    "L033-A–F: KCM BPF, perfil, autoridad, admisión raw/stream, concurrencia de callbacks, exclusión TLS y otros ULP, fd/copyout, longitud/compat y pruebas.",
+    "L033-G–M: X25 bind, ruta/vecino en EINPROGRESS, LSM y accept, copia de opciones, asignaciones, representación inode y proc, drivers/LAPB, controles y compat.",
+    "L033-N–Q: retirada AX25/ROSE/NETROM, configuración base/destino, cabezas de registro, autoridad/compat, interfaces, toolchain y módulos externos; no certificar ejecución de proveedor.",
+    "L033-R–S: drivers hamradio, disciplinas TTY, UAPI remanente o retirada, libc, error de apertura condicionado, consumidores/hardware; demás proveedores de retirada detectados no cotejados.",
+    "L033-T: recuperar tarballs/firmas, revisión textual y páginas específicas si existen, traducción/licencias, revisión humana y ensayos.",
+    "L032-A–G: Kconfig, BPF/verificador, permisos/namespace, herencia/RCU, SYN/SYN-ACK y fallback, precedencias, errores de conexión asíncrona, compat y ejecución.",
+    "L032-H–L: valores efectivos WR/QP, ENOMEM, unidades y tallas de buffers, perfil de memoria, RDMA/PNET/ISM, concurrencia, hardware y documentación.",
+    "L032-M–O: longitudes, autoridad, copyout y errores, compat, tags/ioctl, filtros, extensiones y entrega MCTP.",
+    "L032-P–S: cambios de EID, rutas/gateway, refcount/RCU, destino nulo, umbrales MTU, errores parciales y KUnit no ejecutado.",
+    "L032-T: recuperación de tarballs/firma, cotejo textual, avisos/licencias/traducción y páginas específicas si existen; contraste humano y pruebas.",
+    "L031-A–C: disponibilidad, permisos, compat, copia parcial y estado posterior de sesión BNEP.",
+    "L031-D–G: compat HIDP, descarga concurrente, dev_init, semáforo y refs, recepción de orden por par, compilación CONTEXT_ANALYSIS y asignaciones.",
+    "L031-H–K: propiedad skb, errores, créditos y contadores, orden de locks, RCU, cierre listener, debugfs y autoridad/hardware.",
+    "L031-L–N: identidad de dispositivo y autoconfiguración, warning de longitud UDP y extremos, fragmentos duplicados/desordenados, cuotas, vencimiento y pruebas.",
+    "L031-O–R: asignación y registro de proveedores NFC, TTY/ldisc, drivers, SE/LLCP, perfil/compat, firmware y hardware.",
+    "L031-T: revisión textual, firmas, licencias y referencias específicas; pruebas y contraste humano.",
+    "L030-A–C: autoridad y compat, discrepancia de descubrimiento READ_COMMANDS, SCI, éxito parcial de carga y resultado asíncrono.",
+    "L030-D–E: destinatarios, nivel/tipo, orden de eventos, errores y desconexión, seguridad efectiva y controladores.",
+    "L030-F–J: rangos y autoridad de configuración, creación de parámetros, identidad, Mesh handles y carreras, anuncios y hardware.",
+    "L030-K–N: HCI comandos, correlación de handle, PHY/PAST, features, debugfs y autoridad, hardware y ensayos.",
+    "L030-O–S: proveedor AES/CMAC, ECDH, claves, OOB, RCU, registro BR/EDR, autoensayos sin ejecutar, perfiles de seguridad y validación por controlador/par.",
+    "L030-T: cruce textual y firma, complementarias, revisión humana integral; rectificación L029-B pendiente ejecución y compat de anchura/optlen.",
+    "Conservar L029-A–R/T, HCI/Management restantes, SMP y otros proveedores, BNEP/HIDP/6LoWPAN/NFC; L028-A–R/T, FIPS/Kconfig, KUnit y otros; L027-A–T, SCTP restante, L026-C/D, H/I, R/T, L025-D/E/T e I/O, L024-E/H y compat Q/R, BPF/verificador/JIT, TC/offloads, L020-H, TCP_INFO compat, dispositivos/FS, URING_CMD, MM/VFS, epoll y otros."
+  ],
+  "limites": [
+    "50 pares (4 misma ruta y 46 cruzados), 100 instancias y 15 contratos focalizados: 11 de cambios, traslados o incertidumbre diferencial y 4 de contexto conservado L049-E–H. Las consultas y grupos no prueban cobertura total de GPIB.",
+    "No compilación, ejecución, pruebas hardware, autoridad efectiva, seguridad o validación humana/textual.",
+    "No convertir ausencia de consulta en inexistencia; la hipótesis L049-M requiere prueba de recuperación, no afirmar defecto definitivo. Mantener el resto de interfaces y contratos abiertos; ningún porcentaje de cierre.",
+    "No ejecutar auditorías globales en checkout completo; conservar como pendiente."
+  ],
+  "siguiente": "050: continuar instrumentación de espacio de usuario con IIO (tipos UAPI y cambios Documentation/ABI) y GPIO (índice userspace-api), acotar proveedores por implementación y mérito previo. Considerar Comedi si se acredita delta relevante; conservar GPIB restante, asignaciones ioctl (alloc_tag/liveupdate/Synclink), QCE/crypto físicos, media y otras superficies pendientes."
+}
