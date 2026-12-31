@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2186 entradas: 2070 archivos, 116 directorios y 0 submódulos. 1294 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `33d6168f1c85fc1ccd0d98e1482e8877cd1bbaf7b7d572e48aa41d03e73b4627`.
+**Inventario generado de las rutas versionadas.** 2192 entradas: 2076 archivos, 116 directorios y 0 submódulos. 1299 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `e70a90784675c37788d5c91355e5c7c9a705b7bd7c07305213755cab5beeb1ef`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1593,7 +1593,9 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── ioctl-despacho.md
 │   │       │   │   ├── ioctl-dispositivos.md
 │   │       │   │   ├── ioctl-fs-compat.md
+│   │       │   │   ├── kho-liveupdate-transicion.md
 │   │       │   │   ├── landlock.md
+│   │       │   │   ├── liveupdate-sesiones-ioctl.md
 │   │       │   │   ├── lote-001.json
 │   │       │   │   ├── lote-002.json
 │   │       │   │   ├── lote-003.json
@@ -1644,6 +1646,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-048.json
 │   │       │   │   ├── lote-049.json
 │   │       │   │   ├── lote-050.json
+│   │       │   │   ├── lote-051.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── man-pages-lote-002.md
@@ -1694,8 +1697,11 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-048.md
 │   │       │   │   ├── man-pages-lote-049.md
 │   │       │   │   ├── man-pages-lote-050.md
+│   │       │   │   ├── man-pages-lote-051.md
 │   │       │   │   ├── mapeos-mm-vfs.md
+│   │       │   │   ├── memfd-liveupdate-preservacion.md
 │   │       │   │   ├── memoria.md
+│   │       │   │   ├── mm-allocinfo-ioctl.md
 │   │       │   │   ├── montajes.md
 │   │       │   │   ├── namespaces-visibilidad.md
 │   │       │   │   ├── netfilter-conntrack.md
@@ -3146,7 +3152,9 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [ioctl-despacho.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/ioctl-despacho.md)
 - [ioctl-dispositivos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/ioctl-dispositivos.md)
 - [ioctl-fs-compat.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/ioctl-fs-compat.md)
+- [kho-liveupdate-transicion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/kho-liveupdate-transicion.md)
 - [landlock.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/landlock.md)
+- [liveupdate-sesiones-ioctl.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/liveupdate-sesiones-ioctl.md)
 - [madvise-efectos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/madvise-efectos.md)
 - [madvise-validacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/madvise-validacion.md)
 - [man-pages-lote-002.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-002.md)
@@ -3197,8 +3205,11 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-048.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-048.md)
 - [man-pages-lote-049.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-049.md)
 - [man-pages-lote-050.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-050.md)
+- [man-pages-lote-051.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-051.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
+- [memfd-liveupdate-preservacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memfd-liveupdate-preservacion.md)
 - [memoria.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memoria.md)
+- [mm-allocinfo-ioctl.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mm-allocinfo-ioctl.md)
 - [montajes.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/montajes.md)
 - [namespaces-visibilidad.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/namespaces-visibilidad.md)
 - [netfilter-conntrack.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/netfilter-conntrack.md)
