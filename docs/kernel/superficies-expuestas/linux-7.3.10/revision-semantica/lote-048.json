@@ -893,5 +893,15 @@
     "No concluir 404 como ausencia; no agotar proveedores físicos, crypto, dispositivos u otras superficies. Ningún porcentaje de cierre.",
     "No ejecutar auditorías globales del repositorio en checkout completo; conservar como pendiente."
   ],
-  "siguiente": "049: seguir dispositivos char y contratos del inventario, comenzando por GPIB (dos cabeceras públicas nuevas y proveedores según implementación); mantener asignaciones ioctl restantes, QCE/crypto físicos, media y otras superficies pendientes, sin reiterar 025–026 ni 043–048."
+  "siguiente": "049: seguir dispositivos char y contratos del inventario, comenzando por GPIB (dos cabeceras públicas nuevas y proveedores según implementación); mantener asignaciones ioctl restantes, QCE/crypto físicos, media y otras superficies pendientes, sin reiterar 025–026 ni 043–048.",
+  "control_publicacion": {
+    "commit_candidato": "139c8afe816abc2da146cbb4b453e33451f7d173",
+    "arbol": "47c4ca22c3b3f16a5b3500847e49f0aab797ddd4",
+    "archivos_candidato_verificados": 11,
+    "comparacion": "11 rutas previstas, 11/11 contenidos remotos iguales al candidato; master confirmado en candidato; recuperación conserva los mismos 11 contenidos y solo la ruta adicional del checkpoint.",
+    "inventario": "Reconstruido inventario TREE previo, render previo idéntico y hash previo coincidente; 2056 archivos, 116 directorios, 1282 Markdown. 20 enlaces locales de fichas nuevas verificados contra inventario. 108 bloques previos íntegros, 6 nuevos.",
+    "auditoria_global": "No ejecutados document-graph, audit-navigation, audit-gcc-corpus ni HTTP en checkout completo; conservar como comprobación pendiente.",
+    "rama_investigacion": "914427ed2cc297b4f2c8afe63d3ac1a61e01b203",
+    "retirada": "Rama recuperacion/T-002-lote-048 contiene solamente checkpoint temporal adicional al candidato publicado; retirada manual pendiente. Al inicio se verificó 047: 10 blobs idénticos y manifiesto equivalente salvo acta; 047 es igualmente prescindible, no borrada por el asistente. Conservar cuatro ramas permanentes."
+  }
 }
