@@ -104,6 +104,12 @@ El lote 052 mantiene el alcance previsto (Synclink y demás pendientes) y es el 
 
 Residual literal 399/514; 115 rutas referenciadas; una nueva (kvm.h). Últimos diez lotes: 27 primeras referencias y 136 entradas documentales (incluidas las dos contextuales de L056), medias 2,7 y 13,6. Previsión principal 148 adicionales (horizonte 204), frente a 138 (horizonte 193) al corte 055. Ventanas 5/15: 167 y 177 adicionales (horizontes 223 y 233). Sin denominador contractual acreditado ni fecha. No cerrar T-002 por la proyección.
 
+### Informe de previsión y recuperación — corte 057
+
+[Manifiesto 057](lote-057.json). Recuperación 056 presente al inicio, retirada comprobada por 404 de referencia y listado remoto sin rama tras apertura 057; master conserva la publicación íntegra verificada. Se mantuvieron checkpoints de 32 y 59 instancias, retirada/observabilidad, descriptores y heaps; checkpoint de fichas `8f861e4c0906762ac30fbe4a6536e76bfc74987c`; cadena en manifiesto. Se preservan ramas permanentes. Recuperación 057 queda sujeta al cotejo candidato/master antes de poder retirarse.
+
+Residual literal 397/514; 117 rutas referenciadas; dos nuevas (ABI estadísticas DMA-BUF retirada y guía heaps modificada). Últimos diez lotes: 28 primeras referencias y 142 entradas documentales, medias 2,8 y 14,2. Previsión principal 142 adicionales (horizonte 199), frente a 148 (horizonte 204) al corte 056. Ventanas 5/15: 181 y 166 adicionales (horizontes 238 y 223); rango de tres ventanas 142–181. Sin denominador contractual acreditado ni fecha. No cerrar T-002 por la proyección.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../../../README.md)

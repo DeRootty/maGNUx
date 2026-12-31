@@ -130,6 +130,8 @@ Lote 055: [CacheFiles: retirada del modo on-demand y continuidad de la caché or
 
 Lote 056: [Configfs](revision-semantica/configfs-identidad-atributos.md), [guest_memfd](revision-semantica/guest-memfd-identidad-vistas.md), [nullfs/failfs](revision-semantica/nullfs-failfs-identidades.md), [cruce man-pages](revision-semantica/man-pages-lote-056.md) y [manifiesto 056](revision-semantica/lote-056.json). Doce entradas focales y dos confirmaciones contextuales de L003; cuatro proveedores de magic.h contrastados en alcance focalizado. Una ruta UAPI de primera referencia. 115/514 rutas referenciadas; 399 residuales, media móvil 2,7 y 148 lotes adicionales (horizonte literal 204), no cierre T-002.
 
+Lote 057: [DMA-BUF: estadísticas y observabilidad](revision-semantica/dmabuf-estadisticas-observabilidad.md), [descriptores y sincronización](revision-semantica/dmabuf-descriptores-sincronizacion.md), [heaps y proveedores](revision-semantica/dmabuf-heaps-proveedores.md), [cruce man-pages](revision-semantica/man-pages-lote-057.md) y [manifiesto 057](revision-semantica/lote-057.json). Diecisiete entradas focalizadas: retirada efectiva de estadísticas sysfs, no de DMA-BUF, continuidad de observaciones por fd/debug, tracepoints, revocación y proveedores de memoria; dos primeras referencias literales. 117/514 rutas referenciadas; 397 residuales, media móvil 2,8 y 142 lotes adicionales (horizonte literal 199), no cierre T-002.
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.

@@ -1579,3 +1579,13 @@ Se obtuvo el árbol recursivo no truncado; se recuperó el contenido por revisi�
 **Previsión de planificación:** 115/514 rutas de referencia literal, residual 399; últimas diez publicaciones 27 primeras referencias y 136 entradas documentales, medias 2,7 y 13,6 por lote. Proyección literal 148 adicionales, horizonte 204; ventanas 5/15: 167 y 177 adicionales (horizontes 223 y 233). Frente a 055, diez lotes adicionales más. No existe denominador de contratos residuales, fecha ni cierre semántico.
 
 **Estado:** estático focalizado; siguiente 057. T-015 sigue bloqueada hasta cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.
+
+### NA-0136 — T-002: lote 057, observabilidad, autoridad y persistencia de recursos DMA-BUF
+
+**Fecha:** 31-12-2026. **Origen:** contraste del [lote 057](../kernel/superficies-expuestas/linux-7.3.10/revision-semantica/lote-057.json), checkpoints por adquisición y grupo. Diecisiete entradas focalizadas, 59 instancias, 197 incertidumbres previas conservadas y dieciocho adiciones. Dos primeras referencias literales.
+
+**Inferencia I (no mandato del autor):** una interfaz estadística puede retirarse aun permaneciendo objeto, UAPI y proveedores. El alcance del testigo difiere entre sysfs global, fdinfo sujeto a fd y permisos, debugfs y eventos de traza; una traza de intento no certifica el estado final ni sustituye un inventario. La operación sync de caché, la señal de fence, el aviso de invalidación y la cesación efectiva de acceso de dispositivo son testigos diferentes; no confundir retorno del callback con revocación concluida. La identidad mutable por nombre y la selección por nombre de heap no constituyen autoridad. El proveedor system_cc_shared y su manejo de recifrado ilustran que una propiedad nominal depende de plataforma, política y resultado material. Relacionar NA-0134/0135 y L020/L046/L050 como candidatos para cribado T-015, sin reparto de competencias ni garantías y preservando discrepancias de comentarios/manual, ensayos de hardware y permisos.
+
+**Previsión de planificación:** 117/514 rutas con referencia literal, residual 397; últimas diez publicaciones 28 primeras referencias y 142 entradas documentales, medias 2,8 y 14,2 por lote. Proyección literal 142 adicionales, horizonte 199; ventanas 5/15: 181 y 166 adicionales (horizontes 238 y 223). Frente a 056, seis lotes adicionales menos. No existe denominador de contratos residuales, fecha ni cierre semántico.
+
+**Estado:** estático focalizado; siguiente 058. T-015 sigue bloqueada hasta cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.
