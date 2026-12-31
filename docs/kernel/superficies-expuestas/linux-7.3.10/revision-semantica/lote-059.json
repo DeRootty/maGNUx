@@ -1,0 +1,2930 @@
+{
+  "lote": "059",
+  "fecha": "2026-12-31",
+  "base": {
+    "version": "6.18.66",
+    "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776"
+  },
+  "destino": {
+    "version": "7.3.10",
+    "commit": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+  },
+  "estado": "documentado-estatico-focalizado",
+  "base_maGNUx": "b429cc6a9cfd1a6670500003d64742ee13857fa5",
+  "recuperacion": {
+    "rama": "recuperacion/T-002-lote-059",
+    "checkpoint": "ee026d56f7b5ad9ad3f45f0d5f79150338ddbcb5",
+    "checkpoints": [
+      "e51dbc80e08439caf50da08b1cd569e07cd6343b",
+      "070d5050a624d28ee867caf0c352f07c9c3387bd",
+      "6497e902f0ec52e2ae2d2b4dad1be8b91a743062",
+      "b115756f272b02d381b60f9a64f924c2eef57889",
+      "c332b176ee189d22a78e88c954b9fcd4944b5735",
+      "fd64bd374644aed6881de820d30bb92c9fc83795",
+      "ee026d56f7b5ad9ad3f45f0d5f79150338ddbcb5"
+    ],
+    "criterio": "Guardado por adquisición y grupo; conservar hasta cotejar candidato/master y ausencia de evidencia necesaria exclusiva."
+  },
+  "fuentes": [
+    {
+      "path": "include/uapi/sound/snd_ar_tokens.h",
+      "estado": "modificada",
+      "base_blob": "6b8102eaa121f100aefc47487f44f6863744534b",
+      "base_sha256": "5fc026e5d314fdd8c0bf97d9e8fc083aa4563ef80de9c596fa3a17fc99b9699b",
+      "target_blob": "cf8ab6b85e34eea086bfac7b9249f3dc83229a08",
+      "target_sha256": "8290a1c3a6ac408f92743d7665c988060cddf38e4ca29de947a46bf856be0a6a",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "sound/soc/qcom/qdsp6/topology.c",
+      "estado": "modificada",
+      "base_blob": "93e40a05920f70b1cb1c7c046620b169d9aea61e",
+      "base_sha256": "81427d09225986a7ffc4e8d70c4fda00091a73dc976a4e0b22851d53c24cada7",
+      "target_blob": "aa2ab2b058d0fcdb04e0acae8ba69df236088369",
+      "target_sha256": "36e10da47e23ccbe12edf1d885e2104a5f85ef07415edb80d06c1789302200d9",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "sound/soc/qcom/qdsp6/audioreach.h",
+      "estado": "modificada",
+      "base_blob": "d1b60b36468a86301601b61a7f8e7f6051561c3e",
+      "base_sha256": "ca109958386642d098ed6b2f64a1164eb55a9e740bef525c1045b53e5cbadfa5",
+      "target_blob": "35541b2d8c99840563ec63a5bb584568b87a3135",
+      "target_sha256": "864a1500142ecd67f8408a90985879832893353cbea0337408cbe4b608a12bf9",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "sound/soc/qcom/qdsp6/audioreach.c",
+      "estado": "modificada",
+      "base_blob": "2365424a9b42bf59ad941ad69071b7bbfaf2002b",
+      "base_sha256": "cba42638954afb8ebddaa8adaec50462a7d5fbc73303e438bfcd761039bfcefa",
+      "target_blob": "c498e6aa066763bd47c8cee47e72733d5339202c",
+      "target_sha256": "ff924aeae2d5f4c5a4fbdd72d1900cd4249eec5ec1efc215b23591c2545bc689",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "sound/soc/qcom/qdsp6/q6apm.c",
+      "estado": "modificada",
+      "base_blob": "f12ae90c0a842e210b3d6a93d7c727c4bbefcc0e",
+      "base_sha256": "36840884dec7d125ced00ce3d1cd175e31bb6868f44bdf08ed80966e538fd0fa",
+      "target_blob": "dea1dc2a79358271b541d42727323b042d6bb84f",
+      "target_sha256": "cd59c3d4ed06f99346df1b859fe6ec1e1f56eabb0f232506e4826d8ba81aca19",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "sound/soc/qcom/qdsp6/q6apm.h",
+      "estado": "modificada",
+      "base_blob": "5cf538397841a7fdbace6fea6b02c8fd3a5230c4",
+      "base_sha256": "1e1004fc7829431a0940acc4c27733b83f818675e72e7aa8da8e054810c09c10",
+      "target_blob": "5cb51ca491dc4fac7d910c3e26ea36d9831de1ca",
+      "target_sha256": "28185888ceba34671c5c12283efabfdd87b86a8f5148d70ce1e1a5214ddadde6",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "sound/soc/qcom/qdsp6/q6apm-dai.c",
+      "estado": "modificada",
+      "base_blob": "4ea2c9869d5a133081d07afc8077af8e58630532",
+      "base_sha256": "651c64a7038034ecb6f5554ba9cf558ae7340a781efc8ba11159d5ee985afa42",
+      "target_blob": "f7c41f6119946fa5f893ad3194c3bae5fff1a105",
+      "target_sha256": "c923e342bfbdd1b885b287c699920c2c840fcdada192462d2af9f2719fbea702",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "sound/soc/qcom/qdsp6/q6apm-lpass-dais.c",
+      "estado": "modificada",
+      "base_blob": "ba64117b8cfe1381bec6ea4d7f0acf50f3407861",
+      "base_sha256": "172705e7e14b0dfa45a8b7874162f61f9082786b73e12817a3c1066d469ca90c",
+      "target_blob": "e204fd59e5129f42ee967b06979f12b164810d82",
+      "target_sha256": "40a0edb5cc7ba4e2288d320bb8e551cd8e181b218e9a0331d7ebb403afc91c23",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "sound/soc/qcom/qdsp6/Makefile",
+      "estado": "identica",
+      "base_blob": "67267304e7e920aa25f6ba7e34f859fa272f0d9b",
+      "base_sha256": "fb813101f0f911b0ad4c84fb0c7fd796a481a9d5f8c283c237f0aa451688ebd9",
+      "target_blob": "67267304e7e920aa25f6ba7e34f859fa272f0d9b",
+      "target_sha256": "fb813101f0f911b0ad4c84fb0c7fd796a481a9d5f8c283c237f0aa451688ebd9",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "sound/soc/qcom/Kconfig",
+      "estado": "identica",
+      "base_blob": "e6e24f3b99222d32e81a292af8f31db9db0a55eb",
+      "base_sha256": "f5b353ff824894dd5377ecb40c2c9464880fb69b381440ed9099c7a2ff83d065",
+      "target_blob": "e6e24f3b99222d32e81a292af8f31db9db0a55eb",
+      "target_sha256": "f5b353ff824894dd5377ecb40c2c9464880fb69b381440ed9099c7a2ff83d065",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "sound/soc/qcom/Makefile",
+      "estado": "identica",
+      "base_blob": "985ce2ae286ba1860f338b37aaff0825e659f486",
+      "base_sha256": "66e08feb93423816f10f2df24135dbbaaac625205aa6e7812a0b953027519bd0",
+      "target_blob": "985ce2ae286ba1860f338b37aaff0825e659f486",
+      "target_sha256": "66e08feb93423816f10f2df24135dbbaaac625205aa6e7812a0b953027519bd0",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "include/uapi/sound/asound.h",
+      "estado": "modificada",
+      "base_blob": "d3ce75ba938a84971edb6417160b2bdc2ec175b9",
+      "base_sha256": "385128b181838629772b810045139d62748ed3d8b7e5725806f4f25cf21de59c",
+      "target_blob": "c11da9656e3811d2be42c81bebf650f724f72560",
+      "target_sha256": "092b214856e547b08415ebc1602ee2e0a84ceedc8ba34681ace776ce76c87e47",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "include/uapi/sound/asequencer.h",
+      "estado": "modificada",
+      "base_blob": "a5c41f771e059b0fa456e8508378bb3ed4f2ed78",
+      "base_sha256": "d9ad50782f92b344278c7834d45f4bbb4c1ce19b835c70c02c12f37c48561115",
+      "target_blob": "c2e3d079c51ec72dd4e679036baedfd8b99c29ad",
+      "target_sha256": "e923727c5f1296ba3cfc1fed7ad7767646dab3aa1569d3232652815d93849dd0",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "include/uapi/sound/firewire.h",
+      "estado": "modificada",
+      "base_blob": "1e86872c151f5d0db7402e2f051effe8f2267d50",
+      "base_sha256": "6a16827383248e976f557301ec310ec7b21146520b300c24a2999500ba9da9e7",
+      "target_blob": "1235d89d2bff7d7fa165c2347fce68cff3360971",
+      "target_sha256": "561c022b6f08c0a4e00b5474e39cea4c984bc3e5e95c6a81fd2b5fd54e8b8910",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "sound/core/control.c",
+      "estado": "modificada",
+      "base_blob": "cf601ad1a70be3a5cce6aac2c6147daf233d53cc",
+      "base_sha256": "77fe7481c074606991247836e969864235bfa35bfe6fcfb4a380944859a1ab61",
+      "target_blob": "535ceba294acf8cee9fb3ba75fe1c306ad1dc2d7",
+      "target_sha256": "335018bc426336cb9b6b6e45507968646a3d421e13e36f18805b43b0fe279b7c",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "sound/core/control_compat.c",
+      "estado": "modificada",
+      "base_blob": "b8988a4bcd9b5bd9c1420b3d507f5d8aae5e5e0c",
+      "base_sha256": "f31a537d677ae53bd440ffb0783a47fecd8f7404addebc61069d06916b012fa2",
+      "target_blob": "87f7ad5ab739112e870f3237e4461331b8b837a1",
+      "target_sha256": "bde00ff98997768c936508406d5814cf0868b090ccd0f906d9f81a1d7b7657f4",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "sound/core/init.c",
+      "estado": "modificada",
+      "base_blob": "c7036c968f8a748191a5f01c2aa137e253649d00",
+      "base_sha256": "962f953ba43a17c5d32b59fda5207c6ca7641b7efbce7dd5f74c0ac9461351d3",
+      "target_blob": "972db4a8cea67ed42478bb9e422a0a9ebdfe3435",
+      "target_sha256": "e30e65a28370f478bf3915e5d8e6406291c2156bfa98b7e27962fbbb51d1a11b",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "include/sound/core.h",
+      "estado": "modificada",
+      "base_blob": "34111373f629a5785a4debe8c34d33143ef2e6bb",
+      "base_sha256": "d1db97e94d6db2b239064fabf39cd70beff652478a6dbf3bea0ea6866d14a39a",
+      "target_blob": "043e2f957e7f12dabc9d47f86928cda98250cde9",
+      "target_sha256": "a34872da0395c0c4a13db505b9cd6dae0b7492f9783546ac932d0317e122d2e4",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "include/sound/control.h",
+      "estado": "modificada",
+      "base_blob": "34e67419a24c7f3fa0f5854abbe3e76eb8aaaa5a",
+      "base_sha256": "b3e70e81160f65b39e3a3253fcab2d902bc2adacfb6f06e68eba2193dbaf033d",
+      "target_blob": "8e24b668d7965fdd5a15ac360066b68befd7c7fc",
+      "target_sha256": "0efc03f68d63a298546c8bedf9409064eb3017d361ac43d37a46bbc2b182a5a9",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "sound/core/seq/seq_clientmgr.c",
+      "estado": "modificada",
+      "base_blob": "9a92a3760258681866584be28b4a245fba65d81b",
+      "base_sha256": "fee234fc51d5d5ec226d8aa85b89fa60c218ae286459199d7ea3dbe543610f4a",
+      "target_blob": "ff33f6d727288903a155b573a5bf459b7265c538",
+      "target_sha256": "9e50c27aba5301f42c012785c1ee33c6bcaee8133cd728dc8941c736f4fb7fc3",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "include/sound/seq_kernel.h",
+      "estado": "identica",
+      "base_blob": "00c32eed2124bfef9a6e61327f5ab8a1839fde18",
+      "base_sha256": "9f7b827c8a962ecb3fffc8ac7fdb97476e36d071e26eae22ed71ea316d307828",
+      "target_blob": "00c32eed2124bfef9a6e61327f5ab8a1839fde18",
+      "target_sha256": "9f7b827c8a962ecb3fffc8ac7fdb97476e36d071e26eae22ed71ea316d307828",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "sound/core/seq/seq_memory.c",
+      "estado": "modificada",
+      "base_blob": "60afe351bbca81d89e2f070f71592ea523066686",
+      "base_sha256": "956d9660110880ef40e7cc3eb59bb4eac72d709ff5005d10cb208597eac9cd5b",
+      "target_blob": "209b08c2a94088e6c61710a9a714f5fbe3e330ac",
+      "target_sha256": "80c458fbf0edc1ab213c6bd213414efff502449fe28ebc52b14777e3d05d0098",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "sound/core/seq/seq_clientmgr.h",
+      "estado": "modificada",
+      "base_blob": "feea8bb7d9870a6dbf033f41b0bd77972cc3c8a5",
+      "base_sha256": "b9d50840058136597c2a4f3193f171c7230bdf1457ada4d056038dae81c67d7c",
+      "target_blob": "d7ffc5c1ed61a7e347ca41180ccc86094e2e98e4",
+      "target_sha256": "1b5a87bcfb558c76ea6147459e89dbfa6df722114c286b7bf6ca39dcd6c2ae74",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "include/sound/pcm.h",
+      "estado": "modificada",
+      "base_blob": "8d877231e8b2eafc52f639e4fce818469e6e5865",
+      "base_sha256": "d487b981296be88ae56f70985930f382b2f487bab7b04c63a4039363a38f8ae4",
+      "target_blob": "1cf511f8d880ea53e9309721ea7efaa625304b22",
+      "target_sha256": "05d67125d1e54447f7b2806b513f718971e68a6a7134399c74c3e3e16df5aecb",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "sound/core/pcm_native.c",
+      "estado": "modificada",
+      "base_blob": "aac72020b3737197407bf31c6c6d5a1ef8d08dc0",
+      "base_sha256": "da9d4076aa3844a991d065728c21388b7b74bbab4d4005fc16623a2eed185d39",
+      "target_blob": "15b7d5cf2f4c5f697d4f08a2835a9f4aa490c5ea",
+      "target_sha256": "c73565d540e04f3ee4fe3059be85afe0e4512eafc618405a74cca1fbf1efb8fe",
+      "acreditacion_previa": []
+    }
+  ],
+  "control_fuentes": {
+    "rutas_con_contenido": 25,
+    "pares": 25,
+    "instancias": 50,
+    "modificadas": 21,
+    "identicas": 4,
+    "unilaterales": 0,
+    "previas": 0,
+    "verificacion": "50/50 instancias comprobadas SHA-1 Git y SHA-256 recalculados; comparación de firewire.h sin comentarios ni whitespace igual. Sin ejecución ni compilación.",
+    "consultas_no_resueltas": [
+      "sound/soc/qcom/qdsp6/audioreach no es un directorio; audioreach.c/h presentes en ambos extremos."
+    ],
+    "delimitacion": "14 entradas focalizadas; no revisión completa de dependencias, PCM, secuenciador, firmware, otros codecs/controladores, seguridad ni pruebas de hardware/ABI. L047 Virtio sonido y L058 topología Intel/SOF no repetidos.",
+    "acreditacion_previa_contextual": [
+      {
+        "lote": "047",
+        "ficha": "virt-sonido-alcance.md",
+        "reutilizacion": "contexto independiente, no doble mérito"
+      },
+      {
+        "lote": "058",
+        "ficha": "skylake-uapi-retirada.md",
+        "reutilizacion": "envoltura ASoC L058-D y separacion token/proveedor; no doble mérito"
+      }
+    ],
+    "inventarios_directorio": [
+      {
+        "extremo": "base",
+        "path": "include/uapi/sound",
+        "estado": "listado completo recibido (<1000)",
+        "entradas": [
+          {
+            "name": "asequencer.h",
+            "type": "file",
+            "sha": "a5c41f771e059b0fa456e8508378bb3ed4f2ed78"
+          },
+          {
+            "name": "asoc.h",
+            "type": "file",
+            "sha": "c117672d44394c8493a5629a26b3ebbbab60ce87"
+          },
+          {
+            "name": "asound.h",
+            "type": "file",
+            "sha": "d3ce75ba938a84971edb6417160b2bdc2ec175b9"
+          },
+          {
+            "name": "asound_fm.h",
+            "type": "file",
+            "sha": "25ec5e38af5c15c6928159627b758f9264b46397"
+          },
+          {
+            "name": "compress_offload.h",
+            "type": "file",
+            "sha": "b610683fd8dbe4cb60489874fe94aca167ac7abb"
+          },
+          {
+            "name": "compress_params.h",
+            "type": "file",
+            "sha": "d7db6b4e116663fc52a778f0887ff457d9e6d0b2"
+          },
+          {
+            "name": "emu10k1.h",
+            "type": "file",
+            "sha": "4c32a116e7add4a6a6808516a1d20ab1703ad553"
+          },
+          {
+            "name": "fcp.h",
+            "type": "file",
+            "sha": "aea428956d8fd6752d24ebf45080bd30d3b51f39"
+          },
+          {
+            "name": "firewire.h",
+            "type": "file",
+            "sha": "1e86872c151f5d0db7402e2f051effe8f2267d50"
+          },
+          {
+            "name": "hdsp.h",
+            "type": "file",
+            "sha": "0961954658d64fd55bedaf98497bb3b412c5b54f"
+          },
+          {
+            "name": "hdspm.h",
+            "type": "file",
+            "sha": "7043bb3d435a9461148dbd73e49621e6244944cf"
+          },
+          {
+            "name": "intel",
+            "type": "dir",
+            "sha": "a7c0e8c8b3bef5ff8e4871daa74a64fdabdd3ff6"
+          },
+          {
+            "name": "sb16_csp.h",
+            "type": "file",
+            "sha": "5a80f5ec02ee156a4648a9509aa369ba040d3197"
+          },
+          {
+            "name": "scarlett2.h",
+            "type": "file",
+            "sha": "91467ab0ed7031e75573975d217779277dffeff3"
+          },
+          {
+            "name": "sfnt_info.h",
+            "type": "file",
+            "sha": "f2b5e13fb5a7e01f31f9c0048af285376b4add4c"
+          },
+          {
+            "name": "skl-tplg-interface.h",
+            "type": "file",
+            "sha": "940c4269322bdf6f3832916da87aa69a375b345b"
+          },
+          {
+            "name": "snd_ar_tokens.h",
+            "type": "file",
+            "sha": "6b8102eaa121f100aefc47487f44f6863744534b"
+          },
+          {
+            "name": "snd_sst_tokens.h",
+            "type": "file",
+            "sha": "defeb0c6ed2084654213974f58150be003121a72"
+          },
+          {
+            "name": "sof",
+            "type": "dir",
+            "sha": "a4701cef08f01085bf69fc467fa1802bd0685498"
+          },
+          {
+            "name": "tlv.h",
+            "type": "file",
+            "sha": "5bb55c80e0954c75075d2b1b49f5483832a22ed6"
+          },
+          {
+            "name": "usb_stream.h",
+            "type": "file",
+            "sha": "50609016185aea4e21768e1cfbd98d47a8b635dd"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "include/uapi/sound",
+        "estado": "listado completo recibido (<1000)",
+        "entradas": [
+          {
+            "name": "asequencer.h",
+            "type": "file",
+            "sha": "c2e3d079c51ec72dd4e679036baedfd8b99c29ad"
+          },
+          {
+            "name": "asoc.h",
+            "type": "file",
+            "sha": "c117672d44394c8493a5629a26b3ebbbab60ce87"
+          },
+          {
+            "name": "asound.h",
+            "type": "file",
+            "sha": "c11da9656e3811d2be42c81bebf650f724f72560"
+          },
+          {
+            "name": "asound_fm.h",
+            "type": "file",
+            "sha": "25ec5e38af5c15c6928159627b758f9264b46397"
+          },
+          {
+            "name": "compress_offload.h",
+            "type": "file",
+            "sha": "b610683fd8dbe4cb60489874fe94aca167ac7abb"
+          },
+          {
+            "name": "compress_params.h",
+            "type": "file",
+            "sha": "d7db6b4e116663fc52a778f0887ff457d9e6d0b2"
+          },
+          {
+            "name": "emu10k1.h",
+            "type": "file",
+            "sha": "4c32a116e7add4a6a6808516a1d20ab1703ad553"
+          },
+          {
+            "name": "fcp.h",
+            "type": "file",
+            "sha": "aea428956d8fd6752d24ebf45080bd30d3b51f39"
+          },
+          {
+            "name": "firewire.h",
+            "type": "file",
+            "sha": "1235d89d2bff7d7fa165c2347fce68cff3360971"
+          },
+          {
+            "name": "hdsp.h",
+            "type": "file",
+            "sha": "0961954658d64fd55bedaf98497bb3b412c5b54f"
+          },
+          {
+            "name": "hdspm.h",
+            "type": "file",
+            "sha": "7043bb3d435a9461148dbd73e49621e6244944cf"
+          },
+          {
+            "name": "intel",
+            "type": "dir",
+            "sha": "a7c0e8c8b3bef5ff8e4871daa74a64fdabdd3ff6"
+          },
+          {
+            "name": "sb16_csp.h",
+            "type": "file",
+            "sha": "5a80f5ec02ee156a4648a9509aa369ba040d3197"
+          },
+          {
+            "name": "scarlett2.h",
+            "type": "file",
+            "sha": "91467ab0ed7031e75573975d217779277dffeff3"
+          },
+          {
+            "name": "sfnt_info.h",
+            "type": "file",
+            "sha": "f2b5e13fb5a7e01f31f9c0048af285376b4add4c"
+          },
+          {
+            "name": "snd_ar_tokens.h",
+            "type": "file",
+            "sha": "cf8ab6b85e34eea086bfac7b9249f3dc83229a08"
+          },
+          {
+            "name": "sof",
+            "type": "dir",
+            "sha": "7db7acd46176e8a08dc608c2219767a23a6b5e56"
+          },
+          {
+            "name": "tlv.h",
+            "type": "file",
+            "sha": "5bb55c80e0954c75075d2b1b49f5483832a22ed6"
+          },
+          {
+            "name": "usb_stream.h",
+            "type": "file",
+            "sha": "50609016185aea4e21768e1cfbd98d47a8b635dd"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "sound/soc/qcom",
+        "estado": "listado completo recibido (<1000)",
+        "entradas": [
+          {
+            "name": "Kconfig",
+            "type": "file",
+            "sha": "e6e24f3b99222d32e81a292af8f31db9db0a55eb"
+          },
+          {
+            "name": "Makefile",
+            "type": "file",
+            "sha": "985ce2ae286ba1860f338b37aaff0825e659f486"
+          },
+          {
+            "name": "apq8016_sbc.c",
+            "type": "file",
+            "sha": "3023cf180a755661cf484d635fddf57654d9a05a"
+          },
+          {
+            "name": "apq8096.c",
+            "type": "file",
+            "sha": "4f6594cc723ce592b668fe82a581594eb1d511c6"
+          },
+          {
+            "name": "common.c",
+            "type": "file",
+            "sha": "71cbdd1a44ca22af7933287574b2b8d6fcae483d"
+          },
+          {
+            "name": "common.h",
+            "type": "file",
+            "sha": "6705e135ccd77a944793fcb531e855b0a9bfbcba"
+          },
+          {
+            "name": "lpass-apq8016.c",
+            "type": "file",
+            "sha": "b8f23414eb77702b67eacc40b1e31ccc6a4f03f6"
+          },
+          {
+            "name": "lpass-cdc-dma.c",
+            "type": "file",
+            "sha": "2dc8c75c4bf08ceab9f0bdb3810dcd0031762285"
+          },
+          {
+            "name": "lpass-cpu.c",
+            "type": "file",
+            "sha": "079177a6d81e795ad512ad1d88058c0b69a2f94e"
+          },
+          {
+            "name": "lpass-hdmi.c",
+            "type": "file",
+            "sha": "6d9795306cfa91b2d69511f4c624c60c7a88b7da"
+          },
+          {
+            "name": "lpass-hdmi.h",
+            "type": "file",
+            "sha": "ee74d783027a2dd822e4c5e3435f869397e8c0d4"
+          },
+          {
+            "name": "lpass-ipq806x.c",
+            "type": "file",
+            "sha": "e57d29ea4ce7c53bbb57551a38217ea54500394e"
+          },
+          {
+            "name": "lpass-lpaif-reg.h",
+            "type": "file",
+            "sha": "6d9d9d1f6a4d94905639dbea4a02b5cc3273365e"
+          },
+          {
+            "name": "lpass-platform.c",
+            "type": "file",
+            "sha": "b456e096f138fda92c088565ac8a27b827460dbc"
+          },
+          {
+            "name": "lpass-sc7180.c",
+            "type": "file",
+            "sha": "7c6a9b0fda891b2b79661cf1adb3c897bd391918"
+          },
+          {
+            "name": "lpass-sc7280.c",
+            "type": "file",
+            "sha": "817c824f91791d2c2c2036d8fda95999920e6065"
+          },
+          {
+            "name": "lpass.h",
+            "type": "file",
+            "sha": "68b71039b9814e524da7b098022e49c9f181c039"
+          },
+          {
+            "name": "qdsp6",
+            "type": "dir",
+            "sha": "cb736d8bdcde71ac6483eb080cdfcae73d74d88c"
+          },
+          {
+            "name": "sc7180.c",
+            "type": "file",
+            "sha": "84b6ac5d2a2052a574f2300a24b87dec5fea040f"
+          },
+          {
+            "name": "sc7280.c",
+            "type": "file",
+            "sha": "c444dae563c75dbf662e9c3af9ecb0c963c247c5"
+          },
+          {
+            "name": "sc8280xp.c",
+            "type": "file",
+            "sha": "b3f2558c9fb8f07e06f1c69fb4fcb780c4e425d6"
+          },
+          {
+            "name": "sdm845.c",
+            "type": "file",
+            "sha": "77229d9048ee5805333c2b8d1ec4fa716702af21"
+          },
+          {
+            "name": "sdw.c",
+            "type": "file",
+            "sha": "6576b47a4c8c354e18037f0d38bad4302b5f6441"
+          },
+          {
+            "name": "sdw.h",
+            "type": "file",
+            "sha": "061a63f1ac523a0cd7e96f33ebfa5fc396da945b"
+          },
+          {
+            "name": "sm8250.c",
+            "type": "file",
+            "sha": "203a8705a42fe24046b588fbaee57aaab01b89f8"
+          },
+          {
+            "name": "storm.c",
+            "type": "file",
+            "sha": "c8d5ac43a176683da70f792477ef601a29e3d778"
+          },
+          {
+            "name": "usb_offload_utils.c",
+            "type": "file",
+            "sha": "0a24b278fcdfcaf2fc873dd13bd45ef2d1f00dd4"
+          },
+          {
+            "name": "usb_offload_utils.h",
+            "type": "file",
+            "sha": "c3f411f565b0c1d5bd9656088716d37c849fbd51"
+          },
+          {
+            "name": "x1e80100.c",
+            "type": "file",
+            "sha": "f9a1dfe3e6ae124a7f5ede2f4635c6d429d755e3"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "sound/soc/qcom",
+        "estado": "listado completo recibido (<1000)",
+        "entradas": [
+          {
+            "name": "Kconfig",
+            "type": "file",
+            "sha": "e6e24f3b99222d32e81a292af8f31db9db0a55eb"
+          },
+          {
+            "name": "Makefile",
+            "type": "file",
+            "sha": "985ce2ae286ba1860f338b37aaff0825e659f486"
+          },
+          {
+            "name": "apq8016_sbc.c",
+            "type": "file",
+            "sha": "3023cf180a755661cf484d635fddf57654d9a05a"
+          },
+          {
+            "name": "apq8096.c",
+            "type": "file",
+            "sha": "cfd6438dbcb300eca35c40e780fcf970783e335d"
+          },
+          {
+            "name": "common.c",
+            "type": "file",
+            "sha": "83b745f617a86a00d9514f7d2adaabf7e89ffcd5"
+          },
+          {
+            "name": "common.h",
+            "type": "file",
+            "sha": "b6204a32bd64cacc689187b3c1d833197bcdb2c8"
+          },
+          {
+            "name": "lpass-apq8016.c",
+            "type": "file",
+            "sha": "b8f23414eb77702b67eacc40b1e31ccc6a4f03f6"
+          },
+          {
+            "name": "lpass-cdc-dma.c",
+            "type": "file",
+            "sha": "2dc8c75c4bf08ceab9f0bdb3810dcd0031762285"
+          },
+          {
+            "name": "lpass-cpu.c",
+            "type": "file",
+            "sha": "079177a6d81e795ad512ad1d88058c0b69a2f94e"
+          },
+          {
+            "name": "lpass-hdmi.c",
+            "type": "file",
+            "sha": "6d9795306cfa91b2d69511f4c624c60c7a88b7da"
+          },
+          {
+            "name": "lpass-hdmi.h",
+            "type": "file",
+            "sha": "ee74d783027a2dd822e4c5e3435f869397e8c0d4"
+          },
+          {
+            "name": "lpass-ipq806x.c",
+            "type": "file",
+            "sha": "e57d29ea4ce7c53bbb57551a38217ea54500394e"
+          },
+          {
+            "name": "lpass-lpaif-reg.h",
+            "type": "file",
+            "sha": "6d9d9d1f6a4d94905639dbea4a02b5cc3273365e"
+          },
+          {
+            "name": "lpass-platform.c",
+            "type": "file",
+            "sha": "e162627d6f86e5448959e9fb146c5b65327751fd"
+          },
+          {
+            "name": "lpass-sc7180.c",
+            "type": "file",
+            "sha": "7c6a9b0fda891b2b79661cf1adb3c897bd391918"
+          },
+          {
+            "name": "lpass-sc7280.c",
+            "type": "file",
+            "sha": "817c824f91791d2c2c2036d8fda95999920e6065"
+          },
+          {
+            "name": "lpass.h",
+            "type": "file",
+            "sha": "68b71039b9814e524da7b098022e49c9f181c039"
+          },
+          {
+            "name": "qdsp6",
+            "type": "dir",
+            "sha": "f4bfdd88703610d6b20acc96427a38248db32ac2"
+          },
+          {
+            "name": "sc7180.c",
+            "type": "file",
+            "sha": "bc5a18883479317324994918f2a29f8b9b10b49a"
+          },
+          {
+            "name": "sc7280.c",
+            "type": "file",
+            "sha": "d3d8a6e83268b344b5b3c33fa4271752264f4ac2"
+          },
+          {
+            "name": "sc8280xp.c",
+            "type": "file",
+            "sha": "4d48e1012cd4b17af536da4b410d48ffbff26ee3"
+          },
+          {
+            "name": "sdm845.c",
+            "type": "file",
+            "sha": "a777b3b83775bb8e33b1c0e42615aff02dc24c5c"
+          },
+          {
+            "name": "sdw.c",
+            "type": "file",
+            "sha": "6576b47a4c8c354e18037f0d38bad4302b5f6441"
+          },
+          {
+            "name": "sdw.h",
+            "type": "file",
+            "sha": "061a63f1ac523a0cd7e96f33ebfa5fc396da945b"
+          },
+          {
+            "name": "sm8250.c",
+            "type": "file",
+            "sha": "76dc3a3f4a312aad630e9a33189c469f72cb6f9f"
+          },
+          {
+            "name": "storm.c",
+            "type": "file",
+            "sha": "6b42fbfd27ca5b90a442c3ecce0bcff719367f57"
+          },
+          {
+            "name": "usb_offload_utils.c",
+            "type": "file",
+            "sha": "0a24b278fcdfcaf2fc873dd13bd45ef2d1f00dd4"
+          },
+          {
+            "name": "usb_offload_utils.h",
+            "type": "file",
+            "sha": "c3f411f565b0c1d5bd9656088716d37c849fbd51"
+          },
+          {
+            "name": "x1e80100.c",
+            "type": "file",
+            "sha": "213d7f45198cbd7183c562ba0162806089502cff"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "sound/soc/qcom/qdsp6",
+        "estado": "listado completo recibido (<1000)",
+        "entradas": [
+          {
+            "name": "Makefile",
+            "type": "file",
+            "sha": "67267304e7e920aa25f6ba7e34f859fa272f0d9b"
+          },
+          {
+            "name": "audioreach.c",
+            "type": "file",
+            "sha": "2365424a9b42bf59ad941ad69071b7bbfaf2002b"
+          },
+          {
+            "name": "audioreach.h",
+            "type": "file",
+            "sha": "d1b60b36468a86301601b61a7f8e7f6051561c3e"
+          },
+          {
+            "name": "q6adm.c",
+            "type": "file",
+            "sha": "75a029a696ac92b949ec74008734fdc2b11001a1"
+          },
+          {
+            "name": "q6adm.h",
+            "type": "file",
+            "sha": "4f56999b7fabe4def787affff221e02b5257128e"
+          },
+          {
+            "name": "q6afe-clocks.c",
+            "type": "file",
+            "sha": "84b9018c36bab39d214a7392cfee0900db07a820"
+          },
+          {
+            "name": "q6afe-dai.c",
+            "type": "file",
+            "sha": "0f47aadaabe171bcab42de260609b832557f74f5"
+          },
+          {
+            "name": "q6afe.c",
+            "type": "file",
+            "sha": "d2cb0ccd34562008c77173c33da38b595de94f61"
+          },
+          {
+            "name": "q6afe.h",
+            "type": "file",
+            "sha": "0b8c3ec1315caf23f31037011cb9bf34e5aadfd9"
+          },
+          {
+            "name": "q6apm-dai.c",
+            "type": "file",
+            "sha": "4ea2c9869d5a133081d07afc8077af8e58630532"
+          },
+          {
+            "name": "q6apm-lpass-dais.c",
+            "type": "file",
+            "sha": "ba64117b8cfe1381bec6ea4d7f0acf50f3407861"
+          },
+          {
+            "name": "q6apm.c",
+            "type": "file",
+            "sha": "f12ae90c0a842e210b3d6a93d7c727c4bbefcc0e"
+          },
+          {
+            "name": "q6apm.h",
+            "type": "file",
+            "sha": "5cf538397841a7fdbace6fea6b02c8fd3a5230c4"
+          },
+          {
+            "name": "q6asm-dai.c",
+            "type": "file",
+            "sha": "bf093393bbad093eac062738cf8dcdc1870217b8"
+          },
+          {
+            "name": "q6asm.c",
+            "type": "file",
+            "sha": "60c81edd945d5247edbcdcc89817dc50976a170f"
+          },
+          {
+            "name": "q6asm.h",
+            "type": "file",
+            "sha": "519e1b3a3f7c66d5a9c3d3f1c696be05de8f446a"
+          },
+          {
+            "name": "q6core.c",
+            "type": "file",
+            "sha": "49cfb32cd20917cea2fe51c4c513fcfadc2a972d"
+          },
+          {
+            "name": "q6core.h",
+            "type": "file",
+            "sha": "4105b1d730be886087d3dcbd10923819a0b86e05"
+          },
+          {
+            "name": "q6dsp-common.c",
+            "type": "file",
+            "sha": "f74585d88bd656442fb322cf2167854173ea9eb7"
+          },
+          {
+            "name": "q6dsp-common.h",
+            "type": "file",
+            "sha": "9e704db5f604952bacd8aa06e342d8f716ffca4e"
+          },
+          {
+            "name": "q6dsp-errno.h",
+            "type": "file",
+            "sha": "1ec00ff8c1d299420cddb8ea00b2c9eaeaa2b291"
+          },
+          {
+            "name": "q6dsp-lpass-clocks.c",
+            "type": "file",
+            "sha": "03838582aeade389d9a2d90cf9f03fad835f0733"
+          },
+          {
+            "name": "q6dsp-lpass-clocks.h",
+            "type": "file",
+            "sha": "3770d81f2bd6458a500574338b8173b2414416f7"
+          },
+          {
+            "name": "q6dsp-lpass-ports.c",
+            "type": "file",
+            "sha": "4eed54b071a5c48bc20675b7efd05cd1e1f5c105"
+          },
+          {
+            "name": "q6dsp-lpass-ports.h",
+            "type": "file",
+            "sha": "d8dde6dd0aca7192769b246bdc42d26f776a075e"
+          },
+          {
+            "name": "q6prm-clocks.c",
+            "type": "file",
+            "sha": "4c574b48ab0040bc39ae16ec324b41dfc152b408"
+          },
+          {
+            "name": "q6prm.c",
+            "type": "file",
+            "sha": "22e2a174a3871a372f24b165708b8e0cc91c10a3"
+          },
+          {
+            "name": "q6prm.h",
+            "type": "file",
+            "sha": "a988a32086fe105e32c4fd713b8e0a3d17b83bca"
+          },
+          {
+            "name": "q6routing.c",
+            "type": "file",
+            "sha": "f49243daa517f2f4d42e5e30e94ac1581118fd54"
+          },
+          {
+            "name": "q6routing.h",
+            "type": "file",
+            "sha": "35514e6511305ffd81f6536851f1143821695100"
+          },
+          {
+            "name": "q6usb.c",
+            "type": "file",
+            "sha": "ebe0c242592779672eaf53fa6246630aacd91320"
+          },
+          {
+            "name": "topology.c",
+            "type": "file",
+            "sha": "93e40a05920f70b1cb1c7c046620b169d9aea61e"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "sound/soc/qcom/qdsp6",
+        "estado": "listado completo recibido (<1000)",
+        "entradas": [
+          {
+            "name": "Makefile",
+            "type": "file",
+            "sha": "67267304e7e920aa25f6ba7e34f859fa272f0d9b"
+          },
+          {
+            "name": "audioreach.c",
+            "type": "file",
+            "sha": "c498e6aa066763bd47c8cee47e72733d5339202c"
+          },
+          {
+            "name": "audioreach.h",
+            "type": "file",
+            "sha": "35541b2d8c99840563ec63a5bb584568b87a3135"
+          },
+          {
+            "name": "q6adm.c",
+            "type": "file",
+            "sha": "db0ae71f29831fbbd04d68cdf0551523d4ea231d"
+          },
+          {
+            "name": "q6adm.h",
+            "type": "file",
+            "sha": "4f56999b7fabe4def787affff221e02b5257128e"
+          },
+          {
+            "name": "q6afe-clocks.c",
+            "type": "file",
+            "sha": "84b9018c36bab39d214a7392cfee0900db07a820"
+          },
+          {
+            "name": "q6afe-dai.c",
+            "type": "file",
+            "sha": "920345609d2c833e7aba4f4aa85b194109624250"
+          },
+          {
+            "name": "q6afe.c",
+            "type": "file",
+            "sha": "9ac51c304ead018394a8dfec44691446499f37cd"
+          },
+          {
+            "name": "q6afe.h",
+            "type": "file",
+            "sha": "0b8c3ec1315caf23f31037011cb9bf34e5aadfd9"
+          },
+          {
+            "name": "q6apm-dai.c",
+            "type": "file",
+            "sha": "f7c41f6119946fa5f893ad3194c3bae5fff1a105"
+          },
+          {
+            "name": "q6apm-lpass-dais.c",
+            "type": "file",
+            "sha": "e204fd59e5129f42ee967b06979f12b164810d82"
+          },
+          {
+            "name": "q6apm.c",
+            "type": "file",
+            "sha": "dea1dc2a79358271b541d42727323b042d6bb84f"
+          },
+          {
+            "name": "q6apm.h",
+            "type": "file",
+            "sha": "5cb51ca491dc4fac7d910c3e26ea36d9831de1ca"
+          },
+          {
+            "name": "q6asm-dai.c",
+            "type": "file",
+            "sha": "2866fcf0004d47b9290e5d5a60caeafdbd559f2c"
+          },
+          {
+            "name": "q6asm.c",
+            "type": "file",
+            "sha": "8dde9a3b9c7624a82b3aa3495254e308be103b10"
+          },
+          {
+            "name": "q6asm.h",
+            "type": "file",
+            "sha": "6fafda5bd8498ec33ad046660e2ad14167462af7"
+          },
+          {
+            "name": "q6core.c",
+            "type": "file",
+            "sha": "48825756a7abb52ffc3c63c547800e14581ddd8e"
+          },
+          {
+            "name": "q6core.h",
+            "type": "file",
+            "sha": "4105b1d730be886087d3dcbd10923819a0b86e05"
+          },
+          {
+            "name": "q6dsp-common.c",
+            "type": "file",
+            "sha": "f74585d88bd656442fb322cf2167854173ea9eb7"
+          },
+          {
+            "name": "q6dsp-common.h",
+            "type": "file",
+            "sha": "9e704db5f604952bacd8aa06e342d8f716ffca4e"
+          },
+          {
+            "name": "q6dsp-errno.h",
+            "type": "file",
+            "sha": "1ec00ff8c1d299420cddb8ea00b2c9eaeaa2b291"
+          },
+          {
+            "name": "q6dsp-lpass-clocks.c",
+            "type": "file",
+            "sha": "28e5044c8f6d7c4469958086b8f440b2361bc74f"
+          },
+          {
+            "name": "q6dsp-lpass-clocks.h",
+            "type": "file",
+            "sha": "3770d81f2bd6458a500574338b8173b2414416f7"
+          },
+          {
+            "name": "q6dsp-lpass-ports.c",
+            "type": "file",
+            "sha": "c3d8116ad50352e203ce09b8ccd8b06c5e394a4b"
+          },
+          {
+            "name": "q6dsp-lpass-ports.h",
+            "type": "file",
+            "sha": "d8dde6dd0aca7192769b246bdc42d26f776a075e"
+          },
+          {
+            "name": "q6prm-clocks.c",
+            "type": "file",
+            "sha": "b4f9abbe02cb0bb1ca8d7e5de0237f8a8e8270e8"
+          },
+          {
+            "name": "q6prm.c",
+            "type": "file",
+            "sha": "bcc73127d54db1b29e34f18f8ab0648e53610e6a"
+          },
+          {
+            "name": "q6prm.h",
+            "type": "file",
+            "sha": "cf619ef6561a119e765d2082dd89f49ce4eb8305"
+          },
+          {
+            "name": "q6routing.c",
+            "type": "file",
+            "sha": "d076c99f197fb1ce2a754ed18e25c54a6a13b5ee"
+          },
+          {
+            "name": "q6routing.h",
+            "type": "file",
+            "sha": "35514e6511305ffd81f6536851f1143821695100"
+          },
+          {
+            "name": "q6usb.c",
+            "type": "file",
+            "sha": "6381b289c55cf2e6f078e048ecaaa461bac36a39"
+          },
+          {
+            "name": "topology.c",
+            "type": "file",
+            "sha": "aa2ab2b058d0fcdb04e0acae8ba69df236088369"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "sound/core",
+        "estado": "listado completo recibido (<1000)",
+        "entradas": [
+          {
+            "name": ".kunitconfig",
+            "type": "file",
+            "sha": "440f974ba0b76c662a6b9da34649adb0b846f651"
+          },
+          {
+            "name": "Kconfig",
+            "type": "file",
+            "sha": "48db44fa56feb142111bb6c75e41085e9a2981cc"
+          },
+          {
+            "name": "Makefile",
+            "type": "file",
+            "sha": "31a0623cc89d1273376ade5297ca0cdea3d0f57c"
+          },
+          {
+            "name": "compress_offload.c",
+            "type": "file",
+            "sha": "b965eabf968441580a61853ef950c05d19ae7508"
+          },
+          {
+            "name": "control.c",
+            "type": "file",
+            "sha": "cf601ad1a70be3a5cce6aac2c6147daf233d53cc"
+          },
+          {
+            "name": "control_compat.c",
+            "type": "file",
+            "sha": "b8988a4bcd9b5bd9c1420b3d507f5d8aae5e5e0c"
+          },
+          {
+            "name": "control_led.c",
+            "type": "file",
+            "sha": "415b186561152e8e151de25fd10258c4f4b09337"
+          },
+          {
+            "name": "ctljack.c",
+            "type": "file",
+            "sha": "e6b0d98ca480e24ead6d7a70a28b27625005fef0"
+          },
+          {
+            "name": "device.c",
+            "type": "file",
+            "sha": "cdc5af526739366dfa1fcb58b9f9d2694c84b62c"
+          },
+          {
+            "name": "hrtimer.c",
+            "type": "file",
+            "sha": "2d5f4d47071f79d7db24c8f004f0f4154808fdd8"
+          },
+          {
+            "name": "hwdep.c",
+            "type": "file",
+            "sha": "4334162bc0b22fc0176282925f351a055aaeb462"
+          },
+          {
+            "name": "hwdep_compat.c",
+            "type": "file",
+            "sha": "a0b76706c0836a2acb7af4379f8ad4bf1c2f9bf2"
+          },
+          {
+            "name": "info.c",
+            "type": "file",
+            "sha": "ce5caf28f041b0da2b6ddb6695330cb6f19271be"
+          },
+          {
+            "name": "info_oss.c",
+            "type": "file",
+            "sha": "0dbbb80055700ed3509f5f7f991e226a3b256b68"
+          },
+          {
+            "name": "init.c",
+            "type": "file",
+            "sha": "c7036c968f8a748191a5f01c2aa137e253649d00"
+          },
+          {
+            "name": "isadma.c",
+            "type": "file",
+            "sha": "28768061d769eb9ca9ef0f0b088ec8bfaf6e0d91"
+          },
+          {
+            "name": "jack.c",
+            "type": "file",
+            "sha": "ddee40de720e8e2b4e42c6b685805832fa2ef950"
+          },
+          {
+            "name": "memalloc.c",
+            "type": "file",
+            "sha": "e2887c9a24631a3dc78b19148d8fdf2a4d0fbed9"
+          },
+          {
+            "name": "memory.c",
+            "type": "file",
+            "sha": "d683442b4c978c2dfe7c87b76900d38d44acd87d"
+          },
+          {
+            "name": "misc.c",
+            "type": "file",
+            "sha": "9d59e95222ae12c1f32a0134dae9a1482dec5d05"
+          },
+          {
+            "name": "oss",
+            "type": "dir",
+            "sha": "e10162460830bb8a566f9c388fc226dcdcf026fe"
+          },
+          {
+            "name": "pcm.c",
+            "type": "file",
+            "sha": "7a494b17c9cd177d63d830c83eb1a88fbdf12bec"
+          },
+          {
+            "name": "pcm_compat.c",
+            "type": "file",
+            "sha": "8b6247b7dcef97b3223c6a195d4bc2773db7463e"
+          },
+          {
+            "name": "pcm_dmaengine.c",
+            "type": "file",
+            "sha": "f0c17503df425dbedc15189218047a4025a99f5f"
+          },
+          {
+            "name": "pcm_drm_eld.c",
+            "type": "file",
+            "sha": "688eefce82fa3d336fcf6458335b75422bddd47b"
+          },
+          {
+            "name": "pcm_iec958.c",
+            "type": "file",
+            "sha": "7a1b816f67ccac32b89af0e9aef6a8b983a7f7e5"
+          },
+          {
+            "name": "pcm_lib.c",
+            "type": "file",
+            "sha": "fc9cb30f1189bef55e990a2bbf1337e33f0eacd0"
+          },
+          {
+            "name": "pcm_local.h",
+            "type": "file",
+            "sha": "4b134d435c24f3249f28015bfc64bd2cd635d4ad"
+          },
+          {
+            "name": "pcm_memory.c",
+            "type": "file",
+            "sha": "56725d36825b45edde585a25397174095aa64d26"
+          },
+          {
+            "name": "pcm_misc.c",
+            "type": "file",
+            "sha": "71eec32a7a0a7bb5dd47d56b21276c52eccfb634"
+          },
+          {
+            "name": "pcm_native.c",
+            "type": "file",
+            "sha": "aac72020b3737197407bf31c6c6d5a1ef8d08dc0"
+          },
+          {
+            "name": "pcm_param_trace.h",
+            "type": "file",
+            "sha": "08abba3133abddb3f387affa62974e9cc23e7a6f"
+          },
+          {
+            "name": "pcm_timer.c",
+            "type": "file",
+            "sha": "18bedd66435dc8b8267703f3bea1f75b1c679127"
+          },
+          {
+            "name": "pcm_trace.h",
+            "type": "file",
+            "sha": "adb9b1f3bbfa3ed1864412f024b045285847ac4c"
+          },
+          {
+            "name": "rawmidi.c",
+            "type": "file",
+            "sha": "efbc9ff4c1150eaa84ba9a74317392c977a5bd90"
+          },
+          {
+            "name": "rawmidi_compat.c",
+            "type": "file",
+            "sha": "2c6de6e113e4487ce0f3eead11b1fe7880ccfb13"
+          },
+          {
+            "name": "seq",
+            "type": "dir",
+            "sha": "08d24aab59d6e8f99d7c0dfe5c6163a41cac5401"
+          },
+          {
+            "name": "seq_device.c",
+            "type": "file",
+            "sha": "bac9f860373425199074215232af591f4fb6da96"
+          },
+          {
+            "name": "sound.c",
+            "type": "file",
+            "sha": "5ce042db47559ab76da4054ffc28a50dfb9b26f5"
+          },
+          {
+            "name": "sound_kunit.c",
+            "type": "file",
+            "sha": "84e337ecbddd0a7182a245adb8c7f4e6741aed1f"
+          },
+          {
+            "name": "sound_oss.c",
+            "type": "file",
+            "sha": "d65cc6fee2e60ce6d10ba817e5e7fbcaf9e887e2"
+          },
+          {
+            "name": "timer.c",
+            "type": "file",
+            "sha": "37c298aa287c0a2bbc5f9ac5d4c5a654e76d33c7"
+          },
+          {
+            "name": "timer_compat.c",
+            "type": "file",
+            "sha": "7b648edcb9cba3d381aa4a7bb77cc9b3c6b985fa"
+          },
+          {
+            "name": "ump.c",
+            "type": "file",
+            "sha": "50e0d8d7f04e7491d31deb8f67a3324853153675"
+          },
+          {
+            "name": "ump_convert.c",
+            "type": "file",
+            "sha": "ecbd894f4c83aebd7f3fa097ed2290efea47eb2c"
+          },
+          {
+            "name": "vmaster.c",
+            "type": "file",
+            "sha": "a06fdd3ac40f6538eb166a7b42731e960c83c269"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "sound/core",
+        "estado": "listado completo recibido (<1000)",
+        "entradas": [
+          {
+            "name": ".kunitconfig",
+            "type": "file",
+            "sha": "440f974ba0b76c662a6b9da34649adb0b846f651"
+          },
+          {
+            "name": "Kconfig",
+            "type": "file",
+            "sha": "4e7bc370ffd7f2f073d7cd970690fb4a9f07acfb"
+          },
+          {
+            "name": "Makefile",
+            "type": "file",
+            "sha": "fdd3bb6e81a993da1f3a27ab676cc35fe390286b"
+          },
+          {
+            "name": "compress_offload.c",
+            "type": "file",
+            "sha": "20eb4e95c20063e33a413a41494b277408c7697c"
+          },
+          {
+            "name": "control.c",
+            "type": "file",
+            "sha": "535ceba294acf8cee9fb3ba75fe1c306ad1dc2d7"
+          },
+          {
+            "name": "control_compat.c",
+            "type": "file",
+            "sha": "87f7ad5ab739112e870f3237e4461331b8b837a1"
+          },
+          {
+            "name": "control_led.c",
+            "type": "file",
+            "sha": "501387287ae693e3be5b76ade4936cb952fa25d0"
+          },
+          {
+            "name": "control_trace.h",
+            "type": "file",
+            "sha": "d30e654b08602428b0e4db343c92bd29650f2aef"
+          },
+          {
+            "name": "ctljack.c",
+            "type": "file",
+            "sha": "36700fda79f3c027e84bad416c4dcc3d5da1c6bd"
+          },
+          {
+            "name": "device.c",
+            "type": "file",
+            "sha": "5f2aa476d89b3052399062c5c39157e0118d3ad8"
+          },
+          {
+            "name": "hrtimer.c",
+            "type": "file",
+            "sha": "92c585f8eeb1094a80f9621d85d98964713a923d"
+          },
+          {
+            "name": "hwdep.c",
+            "type": "file",
+            "sha": "fb9034897c561b2df01c655728afad550f010c85"
+          },
+          {
+            "name": "hwdep_compat.c",
+            "type": "file",
+            "sha": "a0b76706c0836a2acb7af4379f8ad4bf1c2f9bf2"
+          },
+          {
+            "name": "info.c",
+            "type": "file",
+            "sha": "c4d57d0809adff80732fdb741832c92b9b68f387"
+          },
+          {
+            "name": "info_oss.c",
+            "type": "file",
+            "sha": "0dbbb80055700ed3509f5f7f991e226a3b256b68"
+          },
+          {
+            "name": "init.c",
+            "type": "file",
+            "sha": "972db4a8cea67ed42478bb9e422a0a9ebdfe3435"
+          },
+          {
+            "name": "isadma.c",
+            "type": "file",
+            "sha": "28768061d769eb9ca9ef0f0b088ec8bfaf6e0d91"
+          },
+          {
+            "name": "jack.c",
+            "type": "file",
+            "sha": "b14db9fe864fde77e2918d7640f253ebaf94cd35"
+          },
+          {
+            "name": "memalloc.c",
+            "type": "file",
+            "sha": "c77880899904ed8dd3f3d0635d126e632a152298"
+          },
+          {
+            "name": "memory.c",
+            "type": "file",
+            "sha": "d683442b4c978c2dfe7c87b76900d38d44acd87d"
+          },
+          {
+            "name": "misc.c",
+            "type": "file",
+            "sha": "6fe199e76e83735be403f0e48186452faaa92db8"
+          },
+          {
+            "name": "oss",
+            "type": "dir",
+            "sha": "d6eb520fc6b62158db651c96d0174620ebcaf28a"
+          },
+          {
+            "name": "pcm.c",
+            "type": "file",
+            "sha": "7e2874cf2ff27970fa1a8818e11f792b9654f751"
+          },
+          {
+            "name": "pcm_compat.c",
+            "type": "file",
+            "sha": "359197aa607602a80c6ddc0ede25ba1e9569eef8"
+          },
+          {
+            "name": "pcm_dmaengine.c",
+            "type": "file",
+            "sha": "1306b04be171ae8d15b1edc3e8f8ef67ab59c7b8"
+          },
+          {
+            "name": "pcm_drm_eld.c",
+            "type": "file",
+            "sha": "1941ee520063973fd84a201a80aa758b29635282"
+          },
+          {
+            "name": "pcm_iec958.c",
+            "type": "file",
+            "sha": "7a1b816f67ccac32b89af0e9aef6a8b983a7f7e5"
+          },
+          {
+            "name": "pcm_lib.c",
+            "type": "file",
+            "sha": "bd1774799a16b673c8764f0318ef883303523eac"
+          },
+          {
+            "name": "pcm_local.h",
+            "type": "file",
+            "sha": "4b134d435c24f3249f28015bfc64bd2cd635d4ad"
+          },
+          {
+            "name": "pcm_memory.c",
+            "type": "file",
+            "sha": "7aaa45f3bac1441b82be980c4451d5b59e0dc3f8"
+          },
+          {
+            "name": "pcm_misc.c",
+            "type": "file",
+            "sha": "13de3b02aa3406555f435800422395beb586eded"
+          },
+          {
+            "name": "pcm_native.c",
+            "type": "file",
+            "sha": "15b7d5cf2f4c5f697d4f08a2835a9f4aa490c5ea"
+          },
+          {
+            "name": "pcm_param_trace.h",
+            "type": "file",
+            "sha": "08abba3133abddb3f387affa62974e9cc23e7a6f"
+          },
+          {
+            "name": "pcm_timer.c",
+            "type": "file",
+            "sha": "18bedd66435dc8b8267703f3bea1f75b1c679127"
+          },
+          {
+            "name": "pcm_trace.h",
+            "type": "file",
+            "sha": "adb9b1f3bbfa3ed1864412f024b045285847ac4c"
+          },
+          {
+            "name": "rawmidi.c",
+            "type": "file",
+            "sha": "9ef2c0e95b673b8b3160a4886f0ca4637e782c7f"
+          },
+          {
+            "name": "rawmidi_compat.c",
+            "type": "file",
+            "sha": "2c6de6e113e4487ce0f3eead11b1fe7880ccfb13"
+          },
+          {
+            "name": "seq",
+            "type": "dir",
+            "sha": "511d4f7443de9fbc350236418c7e87cc0cdf5122"
+          },
+          {
+            "name": "seq_device.c",
+            "type": "file",
+            "sha": "8be1f3ab5b63c9aa03b284d88389455901a72492"
+          },
+          {
+            "name": "sound.c",
+            "type": "file",
+            "sha": "24f40763a20c394dbd0fc64f61b736263688b32e"
+          },
+          {
+            "name": "sound_kunit.c",
+            "type": "file",
+            "sha": "0376112cc67e0d2319472636cf355c52823b1eff"
+          },
+          {
+            "name": "sound_oss.c",
+            "type": "file",
+            "sha": "f36c413bbf5663b3e48fe0ac57007097db6ddef0"
+          },
+          {
+            "name": "timer.c",
+            "type": "file",
+            "sha": "50e31827d9ffdd696c072b934290e2e42dbd8c48"
+          },
+          {
+            "name": "timer_compat.c",
+            "type": "file",
+            "sha": "5bab00466de7f9809ac8fd1b6f9cda31b454e062"
+          },
+          {
+            "name": "ump.c",
+            "type": "file",
+            "sha": "20cae15e76fcf5ae5a757c8f8052df2fec99cba3"
+          },
+          {
+            "name": "ump_convert.c",
+            "type": "file",
+            "sha": "ecbd894f4c83aebd7f3fa097ed2290efea47eb2c"
+          },
+          {
+            "name": "vmaster.c",
+            "type": "file",
+            "sha": "f43144ba279788951f027c34bc813b8508dd5e42"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "sound/firewire",
+        "estado": "listado completo recibido (<1000)",
+        "entradas": [
+          {
+            "name": "Kconfig",
+            "type": "file",
+            "sha": "5973c25c2add62c84df89547fad9f8598f1c3e56"
+          },
+          {
+            "name": "Makefile",
+            "type": "file",
+            "sha": "45018a5c224febed77cba019d68e428a7fb6fb18"
+          },
+          {
+            "name": "amdtp-am824.c",
+            "type": "file",
+            "sha": "3660c312bf334fb440117a17a9d651a364056f01"
+          },
+          {
+            "name": "amdtp-am824.h",
+            "type": "file",
+            "sha": "2b092b1061bafbb8c4f1a637fe10fbce490bf763"
+          },
+          {
+            "name": "amdtp-stream-trace.h",
+            "type": "file",
+            "sha": "208f97cf8de60ae18bb7203785a20056a596aae1"
+          },
+          {
+            "name": "amdtp-stream.c",
+            "type": "file",
+            "sha": "76cc2b0801c9f6c47ee2b382c6baf9fe352dba27"
+          },
+          {
+            "name": "amdtp-stream.h",
+            "type": "file",
+            "sha": "ec10270c2cce3d6332e1cce8eac8bf5c23b806a4"
+          },
+          {
+            "name": "bebob",
+            "type": "dir",
+            "sha": "0bcf69b21b11eb813005eb4a33a3190762183cf9"
+          },
+          {
+            "name": "cmp.c",
+            "type": "file",
+            "sha": "b2b76c7c71b3418799dc4584f0993c523733dfd5"
+          },
+          {
+            "name": "cmp.h",
+            "type": "file",
+            "sha": "66fc08b742d2e0c939e680b6999744eaca276ea2"
+          },
+          {
+            "name": "dice",
+            "type": "dir",
+            "sha": "8e65a3aff27c17aae79cbdaf5185ddf218a72475"
+          },
+          {
+            "name": "digi00x",
+            "type": "dir",
+            "sha": "2a859a06b47aa45a548a7a94e56632abe84fc822"
+          },
+          {
+            "name": "fcp.c",
+            "type": "file",
+            "sha": "e60bfd0ee4accc036e54457e90064dd58a11f481"
+          },
+          {
+            "name": "fcp.h",
+            "type": "file",
+            "sha": "512f7c40903ace761bafd7b5eb5af346d824c28c"
+          },
+          {
+            "name": "fireface",
+            "type": "dir",
+            "sha": "f95d4624abf948fa627e6cd8fe7d6cc40177b571"
+          },
+          {
+            "name": "fireworks",
+            "type": "dir",
+            "sha": "8ee65c1ed75c7aa2bffb4f4705c7d23ec24022e6"
+          },
+          {
+            "name": "isight.c",
+            "type": "file",
+            "sha": "33c9dd48b3b0bb4e48984777568e080290edd897"
+          },
+          {
+            "name": "iso-resources.c",
+            "type": "file",
+            "sha": "4f63279225c513f106d2d4f6967a4d42469bfa6e"
+          },
+          {
+            "name": "iso-resources.h",
+            "type": "file",
+            "sha": "34f85e9e8830d90236d402865f8467bad3e68401"
+          },
+          {
+            "name": "lib.c",
+            "type": "file",
+            "sha": "654e1a6050a9349a24182c76cce4ced172ea4b78"
+          },
+          {
+            "name": "lib.h",
+            "type": "file",
+            "sha": "664dfdb9e58df5ea442e6093a1336db66a6a95a4"
+          },
+          {
+            "name": "motu",
+            "type": "dir",
+            "sha": "7f8dffaeb1584bd2d642d29b92aa95111edbad35"
+          },
+          {
+            "name": "oxfw",
+            "type": "dir",
+            "sha": "aca40d31d47642a713ef9be061750f5c755b7968"
+          },
+          {
+            "name": "packets-buffer.c",
+            "type": "file",
+            "sha": "0ecafd0c672271d08d844fe09c78c63fd5fccddf"
+          },
+          {
+            "name": "packets-buffer.h",
+            "type": "file",
+            "sha": "99e963c271e13f06e3ac9114be584a2670666347"
+          },
+          {
+            "name": "tascam",
+            "type": "dir",
+            "sha": "123490d9fd3f78ad3e58b3486f49f45120a5520f"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "sound/firewire",
+        "estado": "listado completo recibido (<1000)",
+        "entradas": [
+          {
+            "name": "Kconfig",
+            "type": "file",
+            "sha": "5973c25c2add62c84df89547fad9f8598f1c3e56"
+          },
+          {
+            "name": "Makefile",
+            "type": "file",
+            "sha": "45018a5c224febed77cba019d68e428a7fb6fb18"
+          },
+          {
+            "name": "amdtp-am824.c",
+            "type": "file",
+            "sha": "3660c312bf334fb440117a17a9d651a364056f01"
+          },
+          {
+            "name": "amdtp-am824.h",
+            "type": "file",
+            "sha": "2b092b1061bafbb8c4f1a637fe10fbce490bf763"
+          },
+          {
+            "name": "amdtp-stream-trace.h",
+            "type": "file",
+            "sha": "208f97cf8de60ae18bb7203785a20056a596aae1"
+          },
+          {
+            "name": "amdtp-stream.c",
+            "type": "file",
+            "sha": "8e70da850fac09eb62f9e730b17859decaa39962"
+          },
+          {
+            "name": "amdtp-stream.h",
+            "type": "file",
+            "sha": "ec10270c2cce3d6332e1cce8eac8bf5c23b806a4"
+          },
+          {
+            "name": "bebob",
+            "type": "dir",
+            "sha": "128aa0c286cec66b432e263877f32d538674c0e9"
+          },
+          {
+            "name": "cmp.c",
+            "type": "file",
+            "sha": "b2b76c7c71b3418799dc4584f0993c523733dfd5"
+          },
+          {
+            "name": "cmp.h",
+            "type": "file",
+            "sha": "66fc08b742d2e0c939e680b6999744eaca276ea2"
+          },
+          {
+            "name": "dice",
+            "type": "dir",
+            "sha": "7367fd75359d62456005794e66d354b4946dc736"
+          },
+          {
+            "name": "digi00x",
+            "type": "dir",
+            "sha": "efc0c1d69af364a4ec52744bbb64b98fb73c6692"
+          },
+          {
+            "name": "fcp.c",
+            "type": "file",
+            "sha": "b8e7e2c907912b2b49dd6090cd8dc2e42c615741"
+          },
+          {
+            "name": "fcp.h",
+            "type": "file",
+            "sha": "512f7c40903ace761bafd7b5eb5af346d824c28c"
+          },
+          {
+            "name": "fireface",
+            "type": "dir",
+            "sha": "f6783a8d51e92b3c716b52816b56faf077842c29"
+          },
+          {
+            "name": "fireworks",
+            "type": "dir",
+            "sha": "3c8dbc60b74d1c759c00d628fe26341b757cb0f7"
+          },
+          {
+            "name": "isight.c",
+            "type": "file",
+            "sha": "f16e2e2234942043756c5bd05aa06c1e6e4f307d"
+          },
+          {
+            "name": "iso-resources.c",
+            "type": "file",
+            "sha": "4f63279225c513f106d2d4f6967a4d42469bfa6e"
+          },
+          {
+            "name": "iso-resources.h",
+            "type": "file",
+            "sha": "34f85e9e8830d90236d402865f8467bad3e68401"
+          },
+          {
+            "name": "lib.c",
+            "type": "file",
+            "sha": "654e1a6050a9349a24182c76cce4ced172ea4b78"
+          },
+          {
+            "name": "lib.h",
+            "type": "file",
+            "sha": "664dfdb9e58df5ea442e6093a1336db66a6a95a4"
+          },
+          {
+            "name": "motu",
+            "type": "dir",
+            "sha": "66c628f0af3c1566a84a968d7b4f50272426e858"
+          },
+          {
+            "name": "oxfw",
+            "type": "dir",
+            "sha": "24c8b65a12baf911cc34b0f58841b4177f325193"
+          },
+          {
+            "name": "packets-buffer.c",
+            "type": "file",
+            "sha": "2093a5fbd81d7d95ddf7acfc140475106e694e19"
+          },
+          {
+            "name": "packets-buffer.h",
+            "type": "file",
+            "sha": "99e963c271e13f06e3ac9114be584a2670666347"
+          },
+          {
+            "name": "tascam",
+            "type": "dir",
+            "sha": "5bc694cf7bf689b4019b9afd5cb5a24afb6351dd"
+          }
+        ]
+      }
+    ]
+  },
+  "contratos": [
+    {
+      "id": "L059-A",
+      "descripcion": "Quince tokens QAIF de topología",
+      "estado": "incorporación literal UAPI",
+      "fuentes": [
+        "include/uapi/sound/snd_ar_tokens.h",
+        "sound/soc/qcom/Kconfig",
+        "sound/soc/qcom/qdsp6/Makefile"
+      ],
+      "ficha": "audioreach-topologia-qaif.md",
+      "pendiente": "Contrastar generador de blobs, configuración de plataforma y firmware; identificar valores admitidos por cada dispositivo y conservar identidad del namespace."
+    },
+    {
+      "id": "L059-B",
+      "descripcion": "Parser de tokens y módulos source/sink",
+      "estado": "incorporación de consumidor; validación parcial demostrada",
+      "fuentes": [
+        "sound/soc/qcom/qdsp6/topology.c",
+        "sound/soc/qcom/qdsp6/audioreach.h"
+      ],
+      "ficha": "audioreach-topologia-qaif.md",
+      "pendiente": "Fixtures por token y tipo, duplicados, ausentes, valores fuera de ancho, valores reservados, combinaciones y arrays truncados; validar retorno y vida de recursos."
+    },
+    {
+      "id": "L059-C",
+      "descripcion": "Configuración IPC de interfaz, formato y duración",
+      "estado": "nuevo camino de materialización DSP",
+      "fuentes": [
+        "sound/soc/qcom/qdsp6/audioreach.h",
+        "sound/soc/qcom/qdsp6/audioreach.c"
+      ],
+      "ficha": "audioreach-topologia-qaif.md",
+      "pendiente": "Contrastar empaquetado, endianness, identificación de instancia, respuesta y estado efectivo DSP por clocks/slots/lanes; considerar normalización sin inferir latencia."
+    },
+    {
+      "id": "L059-D",
+      "descripcion": "TDM: parámetros de DAI y precedencia",
+      "estado": "validación focal y composición de valores",
+      "fuentes": [
+        "sound/soc/qcom/qdsp6/q6apm-lpass-dais.c",
+        "sound/soc/qcom/qdsp6/audioreach.c"
+      ],
+      "ficha": "audioreach-topologia-qaif.md",
+      "pendiente": "Probar slots/anchos válidos y no válidos, máscaras tx/rx y cero, precedencia, límites y traducción de ID de DAI; observar DSP y señal física."
+    },
+    {
+      "id": "L059-E",
+      "descripcion": "Topología común y frontera de validación",
+      "estado": "continuidad focal de envoltura; análisis de dependencias pendiente",
+      "fuentes": [
+        "sound/soc/qcom/qdsp6/topology.c"
+      ],
+      "ficha": "audioreach-topologia-qaif.md",
+      "pendiente": "Probar ausencia de array, tamaño cero, num_elems cero y recuento no consistente mediante fixtures controlados; comprobar garantías de la capa común y error efectivo, no clasificar vulnerabilidad sin prueba."
+    },
+    {
+      "id": "L059-F",
+      "descripcion": "Clocks LPASS y arranque de grafo ligado a trigger",
+      "estado": "cambio de fase y control de proveedor",
+      "fuentes": [
+        "sound/soc/qcom/qdsp6/q6apm-lpass-dais.c"
+      ],
+      "ficha": "audioreach-flujo-dsp.md",
+      "pendiente": "Matriz prepare/trigger/start/stop/pause/resume, fallos de clk_set_rate y clk_prepare_enable, presencia de clocks, concurrencia y shutdown; observar materialización."
+    },
+    {
+      "id": "L059-G",
+      "descripcion": "Modo compartido push/pull y selección por dirección",
+      "estado": "nuevo camino condicionado por módulos de grafo",
+      "fuentes": [
+        "sound/soc/qcom/qdsp6/q6apm.c",
+        "sound/soc/qcom/qdsp6/q6apm-dai.c",
+        "sound/soc/qcom/qdsp6/audioreach.h",
+        "sound/soc/qcom/qdsp6/q6apm.h"
+      ],
+      "ficha": "audioreach-flujo-dsp.md",
+      "pendiente": "Prueba por tipo de módulo y dirección; repetir prepare con tamaños iguales y cambios de periodos; comprobar errores, ownership, cierre y recuperación."
+    },
+    {
+      "id": "L059-H",
+      "descripcion": "Mapeo de datos y posición; propagación de error",
+      "estado": "nuevas regiones y discrepancia de retorno pendiente",
+      "fuentes": [
+        "sound/soc/qcom/qdsp6/q6apm.c",
+        "sound/soc/qcom/qdsp6/q6apm-dai.c",
+        "sound/soc/qcom/qdsp6/audioreach.h"
+      ],
+      "ficha": "audioreach-flujo-dsp.md",
+      "pendiente": "Inyectar fallo de primer mapeo y éxito del segundo y viceversa, confirmar precondiciones/callers, handle, limpieza, atribución IOMMU/SID, tamaños/alineación y retorno; no corregir upstream sin prueba."
+    },
+    {
+      "id": "L059-I",
+      "descripcion": "Posición PCM y watermark, protección de altavoz",
+      "estado": "nuevas vías de observación y petición DSP; garantía no probada",
+      "fuentes": [
+        "sound/soc/qcom/qdsp6/q6apm-dai.c",
+        "sound/soc/qcom/qdsp6/q6apm.c",
+        "sound/soc/qcom/qdsp6/audioreach.c"
+      ],
+      "ficha": "audioreach-flujo-dsp.md",
+      "pendiente": "Simular lecturas concurrentes, reinicio de contador, tamaño e índice, pérdida de watermark, operación VI y canal; medir flujo/hardware y validar firmware; dividir protección en revisión posterior si exige ingeniería especializada."
+    },
+    {
+      "id": "L059-J",
+      "descripcion": "CARD_BYTES: nueva consulta de componentes",
+      "estado": "incorporación UAPI con implementación nativa y compat",
+      "fuentes": [
+        "include/uapi/sound/asound.h",
+        "sound/core/control.c",
+        "sound/core/control_compat.c"
+      ],
+      "ficha": "alsa-control-seq-firewire.md",
+      "pendiente": "Prueba nativa/compat de layout y número ioctl, consulta de longitud, NUL, insuficiente y reintento, tipo/reserved, punteros inválidos, cambio entre dos lecturas, permisos y desconexión."
+    },
+    {
+      "id": "L059-K",
+      "descripcion": "Card components: almacenamiento y testigo heredado",
+      "estado": "cambio de límite y representación observable",
+      "fuentes": [
+        "include/sound/core.h",
+        "sound/core/init.c",
+        "include/sound/control.h",
+        "include/uapi/sound/asound.h",
+        "sound/core/control.c"
+      ],
+      "ficha": "alsa-control-seq-firewire.md",
+      "pendiente": "Probar 127/128/512 límites, duplicados, strings con prefijo/sufijo, exactitud de truncamiento y NUL, asignación fallida, alta concurrente, liberación y lectura previa/tras desconexión."
+    },
+    {
+      "id": "L059-L",
+      "descripcion": "Tipos PCM y control sin anotación sparse; helpers de estado",
+      "estado": "cambio declarativo de tipo y refactor interno focal",
+      "fuentes": [
+        "include/uapi/sound/asound.h",
+        "sound/core/pcm_native.c",
+        "include/sound/pcm.h"
+      ],
+      "ficha": "alsa-control-seq-firewire.md",
+      "pendiente": "Compilar consumidores C y sparse con ambas cabeceras; verificar valores, tamaño y layout en arquitecturas, secuencia PCM, locks y estado observado concurrentemente."
+    },
+    {
+      "id": "L059-M",
+      "descripcion": "Secuenciador: retirada de estructura bounce y rebote reiterado",
+      "estado": "retirada literal UAPI con continuidad de evento; cambio de control",
+      "fuentes": [
+        "include/uapi/sound/asequencer.h",
+        "sound/core/seq/seq_clientmgr.c",
+        "include/sound/seq_kernel.h",
+        "sound/core/seq/seq_memory.c"
+      ],
+      "ficha": "alsa-control-seq-firewire.md",
+      "pendiente": "Identificar clientes externos, prueba compilación y layout, eventos de error con/sin filtro, no re-bounce, sanitización de variable y pérdida de evento; no afirmar cobertura global del secuenciador."
+    },
+    {
+      "id": "L059-N",
+      "descripcion": "FireWire: cambio editorial de documentación de estructuras",
+      "estado": "cambio literal exclusivamente de comentarios en cabecera cotejada",
+      "fuentes": [
+        "include/uapi/sound/firewire.h"
+      ],
+      "ficha": "alsa-control-seq-firewire.md",
+      "pendiente": "Verificación humana de documentación y FIXME, comparar preprocesado/tamaño ABI y proveedores/hardware FireWire antes de afirmar equivalencia operacional."
+    }
+  ],
+  "control_inventario": {
+    "manifiesto": "../inventario.json",
+    "metodo": "Relectura de los 58 manifiestos fijados en master por SHA Git: evidencia[].ruta (001–003), fuentes_consultadas[].path (004–006), fuentes[].path (007–058), cruce exacto de rutas con fuentes 059; coincidencia no es cobertura/delta semántico. Cinco referencias antiguas netas recuperadas y siete primeras referencias reasignadas, no mérito 059.",
+    "rutas_distintas_referenciadas_001_058": 2514,
+    "rectificacion_historica": {
+      "motivo": "Los lotes 001–003 usan evidencia[].ruta y 004–006 fuentes_consultadas[].path; serie previa omitía las primeras. Se agregan cinco rutas únicamente referenciadas en 001–003 sin atribuir mérito 059, y se reasigna la primera referencia de otras siete, incluida include/uapi/linux/magic.h (055 → 003).",
+      "rutas_adicionales": [
+        {
+          "path": "Documentation/userspace-api/landlock.rst",
+          "lotes": [
+            1
+          ]
+        },
+        {
+          "path": "include/uapi/asm-generic/fcntl.h",
+          "lotes": [
+            3
+          ]
+        },
+        {
+          "path": "include/uapi/linux/mount.h",
+          "lotes": [
+            3
+          ]
+        },
+        {
+          "path": "include/uapi/linux/prctl.h",
+          "lotes": [
+            2
+          ]
+        },
+        {
+          "path": "include/uapi/linux/sched.h",
+          "lotes": [
+            2
+          ]
+        }
+      ],
+      "recuento_lotes_001_058": 125,
+      "recuento_previo": 120,
+      "serie_anterior_en_corte_059": {
+        "referenciadas": 124,
+        "residual": 390,
+        "media_rutas": 3.2,
+        "lotes_adicionales": 122,
+        "horizonte": 181
+      },
+      "cambios_primera_referencia": [
+        {
+          "lote": 1,
+          "antes": 0,
+          "despues": 3
+        },
+        {
+          "lote": 2,
+          "antes": 0,
+          "despues": 3
+        },
+        {
+          "lote": 3,
+          "antes": 0,
+          "despues": 6
+        },
+        {
+          "lote": 9,
+          "antes": 2,
+          "despues": 0
+        },
+        {
+          "lote": 10,
+          "antes": 6,
+          "despues": 4
+        },
+        {
+          "lote": 13,
+          "antes": 1,
+          "despues": 0
+        },
+        {
+          "lote": 18,
+          "antes": 3,
+          "despues": 2
+        },
+        {
+          "lote": 55,
+          "antes": 3,
+          "despues": 2
+        }
+      ],
+      "corte_058_recalculado": {
+        "referenciadas": 125,
+        "residual": 389,
+        "media_rutas": 2.9,
+        "lotes_adicionales": 135,
+        "horizonte": 193
+      }
+    },
+    "grupos": [
+      {
+        "familia": "Documentation/ABI",
+        "rutas_inventario": 103,
+        "sin_referencia_literal_001_058": 96,
+        "sin_referencia_literal_001_059": 96
+      },
+      {
+        "familia": "Documentation/userspace-api",
+        "rutas_inventario": 167,
+        "sin_referencia_literal_001_058": 160,
+        "sin_referencia_literal_001_059": 160
+      },
+      {
+        "familia": "include/uapi",
+        "rutas_inventario": 235,
+        "sin_referencia_literal_001_058": 128,
+        "sin_referencia_literal_001_059": 124
+      },
+      {
+        "familia": "arch/x86/include/uapi",
+        "rutas_inventario": 7,
+        "sin_referencia_literal_001_058": 5,
+        "sin_referencia_literal_001_059": 5
+      },
+      {
+        "familia": "arch/x86/entry/syscalls",
+        "rutas_inventario": 2,
+        "sin_referencia_literal_001_058": 0,
+        "sin_referencia_literal_001_059": 0
+      }
+    ],
+    "coincidencias": [
+      {
+        "path": "include/uapi/sound/asequencer.h",
+        "estado_inventario": "modified",
+        "base_inventario": "a5c41f771e059b0fa456e8508378bb3ed4f2ed78",
+        "base_cotejo": "a5c41f771e059b0fa456e8508378bb3ed4f2ed78",
+        "destino_inventario": "c2e3d079c51ec72dd4e679036baedfd8b99c29ad",
+        "destino_cotejo": "c2e3d079c51ec72dd4e679036baedfd8b99c29ad"
+      },
+      {
+        "path": "include/uapi/sound/asound.h",
+        "estado_inventario": "modified",
+        "base_inventario": "d3ce75ba938a84971edb6417160b2bdc2ec175b9",
+        "base_cotejo": "d3ce75ba938a84971edb6417160b2bdc2ec175b9",
+        "destino_inventario": "c11da9656e3811d2be42c81bebf650f724f72560",
+        "destino_cotejo": "c11da9656e3811d2be42c81bebf650f724f72560"
+      },
+      {
+        "path": "include/uapi/sound/firewire.h",
+        "estado_inventario": "modified",
+        "base_inventario": "1e86872c151f5d0db7402e2f051effe8f2267d50",
+        "base_cotejo": "1e86872c151f5d0db7402e2f051effe8f2267d50",
+        "destino_inventario": "1235d89d2bff7d7fa165c2347fce68cff3360971",
+        "destino_cotejo": "1235d89d2bff7d7fa165c2347fce68cff3360971"
+      },
+      {
+        "path": "include/uapi/sound/snd_ar_tokens.h",
+        "estado_inventario": "modified",
+        "base_inventario": "6b8102eaa121f100aefc47487f44f6863744534b",
+        "base_cotejo": "6b8102eaa121f100aefc47487f44f6863744534b",
+        "destino_inventario": "cf8ab6b85e34eea086bfac7b9249f3dc83229a08",
+        "destino_cotejo": "cf8ab6b85e34eea086bfac7b9249f3dc83229a08"
+      }
+    ],
+    "eleccion_siguiente": "060: iniciar familia media/V4L2 ISP: contrastar include/uapi/linux/media/v4l2-isp.h y Documentation/userspace-api/media/v4l/v4l2-isp.rst incorporados, distinguir contrato común, proveedor y formatos de metadatos; seleccionar Mali-C55 y RPPX1 como siguientes candidatos según alcance, sin repetir lotes 046/047. Conservar L059-H retorno de mapeo, L059-J/K control de tarjeta, L058-K 211/212, otros proveedores de audio, VFS/fs_context/netfs, QCE/crypto físicos, GPIB, IIO/GPIO/Comedi, DMA-BUF, revisión humana/textual y pruebas. No cerrar T-002 por estimación."
+  },
+  "man_pages": {
+    "manifiesto_previo_blob": "7a21118db6d583089f09f4fdce69ee82f6018f3b",
+    "archivos_sha256_registrados_previamente": [
+      {
+        "file": "man-pages-6.20.tar.xz",
+        "sha256": "180f0d16a2142dd9671760ac0afeadcc25e861f695eb420293e1206a87ca083f"
+      },
+      {
+        "file": "man-pages-6.21.tar.xz",
+        "sha256": "074b40760c7cf9ad5c8c26e92616435d433870a5d78cbaf6269aeea11b833aa6"
+      }
+    ],
+    "tarballs_revalidados_en_lote": false,
+    "firma_verificada": false,
+    "paginas": [
+      {
+        "path": "man/man2/close.2",
+        "translation": "close.md",
+        "old_sha256": "e0c8f89f4339b77600a4da4466332de612fb4b54b98ff6051c469d1b7d62667e",
+        "new_sha256": "e0c8f89f4339b77600a4da4466332de612fb4b54b98ff6051c469d1b7d62667e",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/epoll_create.2",
+        "translation": "epoll_create.md",
+        "old_sha256": "255c560eafa071106b8b1bf7e867beb9a29225b4a6fa1f20b4f69b87c5413b66",
+        "new_sha256": "255c560eafa071106b8b1bf7e867beb9a29225b4a6fa1f20b4f69b87c5413b66",
+        "status": "identical",
+        "new_license": "GPL-2.0-or-later"
+      },
+      {
+        "path": "man/man2/epoll_ctl.2",
+        "translation": "epoll_ctl.md",
+        "old_sha256": "70ded9e2303bc1df155f881c5cea1178816d320b32f0de3189bb4a3f7fc1bd06",
+        "new_sha256": "ea2c98a1617950549a4bfcee70f4443226f570772a10c33b94e787a698de6396",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "GPL-2.0-or-later",
+        "notice_review": {
+          "old_license": [
+            "GPL-2.0-or-later"
+          ],
+          "new_license": [
+            "GPL-2.0-or-later"
+          ],
+          "license_changed": false,
+          "attribution_changed": true,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/epoll_wait.2",
+        "translation": "epoll_wait.md",
+        "old_sha256": "60f3ef8c85a711c54667f0ed21acfc5e00c1595588db966ce7b279aef4ccb95e",
+        "new_sha256": "7a7ddefe33ae5076f4d333b7928c04f17e04169275aebddbf962547a7eb5ad08",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "GPL-2.0-or-later",
+        "notice_review": {
+          "old_license": [
+            "GPL-2.0-or-later"
+          ],
+          "new_license": [
+            "GPL-2.0-or-later"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/fcntl.2",
+        "translation": "fcntl.md",
+        "old_sha256": "b3e3b0d231a19c02c83a274287826e6c4f591df33ecf96ee0c2c64403e9c0be7",
+        "new_sha256": "71cdcea55575846c987ad5af326a06842d622a63af4cb7722049c5e0a5839045",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/ioctl.2",
+        "translation": "ioctl.md",
+        "old_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "new_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC"
+      },
+      {
+        "path": "man/man2/mmap.2",
+        "translation": "mmap.md",
+        "old_sha256": "8446f9f8951047c799c484662a38bcac83b57a2b25524ae308046502856969c5",
+        "new_sha256": "7bce2d74f79812712a5aa3b727215eb7339ff9681f92661ef294a1ed98855ce6",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/open.2",
+        "translation": "open.md",
+        "old_sha256": "145a6f784af3c7dbeb92dd3905e8f2bd202a456d3d0207b8705e5d4a6c7d591e",
+        "new_sha256": "79370d9a92723f1ef29f4163e94ed35a49fb1db722a02e6e912347b830d66956",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/poll.2",
+        "translation": "poll.md",
+        "old_sha256": "5b25095965996ebe6d115af4d4086892bd1774a0dc3215fa223630359b081b57",
+        "new_sha256": "d6e65ced5ca8dbdb41b1ee0cb546b3821993913dcbc7213fc32bfe2c0040863f",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/read.2",
+        "translation": "read.md",
+        "old_sha256": "338ffacab563d4ba3b5a13918a108bc564f8d285d7a06eca15e487447202d697",
+        "new_sha256": "8b97a7009d27f23b331d7d46c15fffbcacd660ccb11f802b8ab1d89552e6d4dc",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/readlink.2",
+        "translation": "readlink.md",
+        "old_sha256": "40bb8eab2c01b841f08dd7fbeabd21676f964f8ec11bfa3d9f08e8c404373098",
+        "new_sha256": "ae0aec6f8dab76c23ff5e2f09f5bcbc672d6fdd7386a6baff0a6dbb768d7ac4c",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/select.2",
+        "translation": "select.md",
+        "old_sha256": "df79b108d6d8d02b36a2eea013f73f1488f5c7efb20ed2d682c687ea91041673",
+        "new_sha256": "be77b13ed9901e5cb30318bb44df2ca913105fd0610ddee6028047bf315131d4",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": true,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/stat.2",
+        "translation": "stat.md",
+        "old_sha256": "59683cf949320f4f1c72d878ed5a0fc7b2dbb94cf208701afa02abe8ee068ecb",
+        "new_sha256": "66129a5d4ab0bd66e92060bb6fbf05f6f70265e5794635c4938f1f3e23efbf07",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/write.2",
+        "translation": "write.md",
+        "old_sha256": "4bec21b46f12e201aa448bd637bdd2301f3a9a687462c21c6647e5a3c138e4d0",
+        "new_sha256": "ee1deb458d54a57ea5f0ad0b3e6ff734d05fc5030c340b374e89bb5aec2f496a",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      }
+    ],
+    "pendiente": "L059-T"
+  },
+  "incertidumbres_abiertas": [
+    "L051-A–D: disponibilidad 0400 y perfil, filtros allocinfo, cursor/lectura/errores, generación de ID, límites de representación, exactitud y concurrencia de contadores, credenciales/LSM, compat x86 y pruebas; no atribuir identidad fuerte al nombre ni contabilidad instantánea.",
+    "L051-E/F: admisión LUO y exclusividad del dispositivo, autoridad efectiva, ABI y tamaños, compat, código de retorno y discrepancia de registro 0xBA 00–0F frente a 40–43; revisión textual UAPI, pruebas y configuración.",
+    "L051-G–J: nombres de sesión, token aportado por usuario, selección de proveedores, referencias y publicación de fd, efecto parcial después de -EFAULT, cierre/repetición y discrepancia sobre retrieve implícito; riesgo de restitución parcial, autoridad/compat/concurrencia y pruebas.",
+    "L051-K–M: retirada control debugfs, KHO y kexec, autoridad/carga, serialización, locks, FLB, versión compatible y errores temprano vs primer open, rollback, hardware/DMA, recursos y ensayos; no afirmar continuidad global, ni imponer systemd o adjudicar dominio maGNUx.",
+    "L051-N–Q: admisión memfd, seals, huecos, pin/swap/CMA, mapping freeze frente a escrituras, restitución y memcg, limpieza, CLOEXEC de nuevo FD y posible alta de sellos posterior a preserve no registrada; hipótesis de discrepancia por contrastar, no fallo demostrado. Otros proveedores y compat/autoridad/hardware pendientes.",
+    "L051-T: cotejo textual integral, licencias/atribución, firma/tarballs man-pages, equivalencia frase a frase y revisión humana; cuatro consultas sin contenido no prueban ausencia, 22 instancias con acreditación histórica conservada; Synclink reservado 052, GPIB IIO/GPIO/Comedi, QCE/crypto físicos, media y otras superficies pendientes; ejecutar auditorías globales y conservar todos los registros previos.",
+    "L050-A–C: tipos IIO coverage/volumeflow/quaternionaxis, otros atributos nuevos/documentados y proveedores, representación float, decimal fijo signed64, truncamiento/desbordamiento, compat, licencias y parseadores; no inferir hardware por nombres.",
+    "L050-D/E: repeat/padding, posición timestamp, tamaño y retorno, DMA-BUF detach/fences, transición directa/buffer, disparador, errores de reserva, concurrencia, restitución y datos; validar binario y perfiles.",
+    "L050-F–I: SLF3S, identificación, CRC, escala, estado de medio y recuperación/PM, Cros EC calibración/firmware, traslado documental frecuencia, AD7192 y temporización; comprobar error, medición, firmware y hardware.",
+    "L050-J–N: GPIO v1/v2, nodo y chip, read/poll/epoll ante retirada, IRQ/HTE/desconexión, labels/flags/trace, FD_PREPARE, rollback y efecto de petición múltiple, autoridad/ACL/LSM, compat y ejecución.",
+    "L050-O–Q: hog/firmware, lookup, GPIO compartido y proxy, hipótesis de alta auxiliar incompleta, arbitraje usecnt/cfgcnt/votecnt y posible divergencia tras fallo de release/config, permisos y restitución. No diagnóstico de fallo sin contraste.",
+    "L050-R/S/T: mux y otros proveedores GPIO, Comedi solo cribado, documentación restante IIO/GPIO; cotejo textual/humano, licencias y firmas, ensayos, complementarias. Preservar GPIB restante, alloc_tag/liveupdate/Synclink, media, QCE/crypto y restantes superficies, auditorías globales.",
+    "L049-A/B: promoción de GPIB y cabeceras públicas, verificar exportación, layouts y comandos por ABI x86-64/i386/x32, endianness, perfiles, integración y licencias; no acreditar nueva capacidad por traslado.",
+    "L049-C–F: autoload, circuito clase/nodos, permisos, capacidades, locking_pid, selección e interfaz online, descriptor/file y fallo de copia; probar hotplug, compat, concurrencia, restitución y autoridad efectiva.",
+    "L049-G/H: longitud solicitada, parcial y entregada, error, IBCMD y status, espera y descarte de eventos; probar datos, límites/copia, tiempo, sincronización y efecto en bus independiente.",
+    "L049-I–K: referencias en USB NI/Agilent, serial ausente, exclusión de coincidencia estática LPVO y raw; verificar selección, enlace, autoridad de nodo, desconexión, errores y transporte real.",
+    "L049-L–O: proveedor Ines XL y lectura de señales, hipótesis de restitución asimétrica en fallo de registro, otros proveedores/reservas/macros PCI y carga/descarga; contrastar cabeceras restantes, hardware y fallos; no declarar defecto confirmado.",
+    "L049-T: cotejo textual/humano y legal, firmas, pruebas, complementarias; conservar GPIB auxiliar no consultado, IIO/GPIO/Comedi según inventario, alloc_tag/liveupdate/Synclink, media, QCE/crypto y restantes superficies, análisis de autoridad y auditorías globales.",
+    "L048-A–C: DTLK/Applicom/Mwave, retirar integración sin atribuir desaparición general de números, syscalls ni sustitutos. Confirmar módulos externos, nodos, autoridad, compat, hardware, cambios de perfiles y números reservados; AC_MINOR residual.",
+    "L048-D–G/N: OMAP/RZ-N1, secuencia de restitución PM/clock, HiSilicon V2, calidad, acceso y lectura HWRNG; validar binding, no bloqueo, tiempo de respuesta, autoridad, selección/medición, hardware y crédito; no duplicar L047-J.",
+    "L048-H/I: Qualcomm traslado (símbolo, autoload, perfiles), bind sin servicio, clock, lectura/errores y autoridad; no elevar contrato conservado a nuevo delta.",
+    "L048-J–L: Xilinx traslado, dependencia SHA512, reseed, borrado, estado de salud, contador acumulado, perfiles y fallos; no certificar calidad ni no bloqueo.",
+    "L048-M: Exynos PRNG y exclusión HASH, selección de Crypto API/AF_ALG y TRNG separado; limpieza y diagnóstico S5P, otros drivers crypto/QCE y cambios Kconfig pendientes; no duplicar política 026.",
+    "L048-T: cotejo textual y humano, licencias y firma, ensayos, complementarias; consultas sin contenido, inventario literal sin cobertura por contrato, otros registros ioctl (alloc_tag, liveupdate y retirada Synclink), documentación de nombre SCSI CD-ROM, GPIB, media y superficies restantes no concluidas.",
+    "L047-A–E: consola HVC/virtio-ports, freeze/restore, hot-unplug, propiedad y confirmación de entrega; probar errores, autoridad, concurrencia, virtqueue y host.",
+    "L047-F–H: crypto BH, selección NUMA, cierre de sesión, PM, autoridad, perfil y backend; comprobar AF_ALG indirecto sin duplicar 026.",
+    "L047-I/J: alineación DMA, hwrng PM y sysfs, calidad y crédito de entropía, acceso directo, otros RNG físicos; validar arquitectura, host y fallos.",
+    "L047-K: ALSA PCM/eventos/jack, asignación, compat y proveedores; no concluir equivalencia de sonido completo.",
+    "L047-T: cruce textual y humano, licencias, firma, ensayos, complementarias; media sigue no acreditada.",
+    "L046-A–E: tag/canal y vida, ENOSPC/-ENOMEM, evidencia de respuesta no escrita, FORGET, DAX, concurrencia, perfiles y autoridad; no repetir 006.",
+    "L046-F–H: alineación válida y offsets, negociación, ioctl 48→56 y compat, validación de hints, mapeo diferido y retorno/estado ante fallos.",
+    "L046-I–L: PM/VIRGL, reset, drain y restitución parcial, vida lógica/material, recursos importados/exportados, host y compat.",
+    "L046-M–N: vblank lógico vs efecto físico, timing, modoset, blend, errores y hardware.",
+    "L046-T: revisión textual/humana, tarballs/firma, residuos mmap/mount, media sin implementación localizada (ID 044-S), proveedores virtio restantes; conservar todos los anteriores.",
+    "L045-A–E: tamaños de ring, orden, delay, contabilidad/migración, OOM, ciclo de vida, estadísticas y fallos; revisar nuevo proveedor balloon y perfiles.",
+    "L045-F–H: kdump sin/con VMCORE, compat, DMA no coherente, reloj/clocksource, perfil hardware y pruebas de observación.",
+    "L045-I–K: admission broken, carreras ACK/done, errores, durabilidad física, refs, freeze/restore y retirada.",
+    "L045-L–O: autoridad parameter sysfs, límites/recurso, selección de completion fabric, máscaras de features y pruebas test/SCSI; no contabilidad repetida de 025/043.",
+    "L045-T: cruce textual man-pages, firma/tarballs, revisión humana/bilingüe y documentación específica; restantes media, fs, GPU y otros dispositivos virtio y proveedores no revisados.",
+    "L044-A–C: negociación v0/v1, GET con efecto de selección, features opcionales, autoridad FD, grupos y ASID, secuencias inválidas, estados, compat y pruebas.",
+    "L044-D–F: IOTLB_GET_FD2, precedencia errno, transferencia de FD, mmap, UMEM, contabilidad, compat i386, discrepancias documentación/código y compilación headers/ejemplo.",
+    "L044-G–H: ready, ACK/rechazo/timeout, suspensión, trabajos/locks, reset, continuidad, pérdida de proveedor y efecto efectivo.",
+    "L044-I–J: mlx5 estado/MAC, reglas/restauración parcial, MTT alineación y recursos, perfil hardware y fallos.",
+    "L044-K–N: eventos OCTEP ACK/no-op, vida/IRQ y límites de reserva/liberación, retorno de solicitud IRQ ignorado, Alibaba/PDS admisión, alocación y diagnóstico, firmware y ensayos.",
+    "L044-O–Q: IN_ORDER split/packed, completado por lotes, longitud, wrap, sincronización, READ_ONCE, DMA_ATTR y garantía del llamante, cabeceras/compat, pruebas.",
+    "L044-R–S: vida DT, VF, espera reset MMIO v3, afinidad vDPA, PCI, VIRTIO_ID_MEDIA, BALLOON y cadencia herramientas, compilación/perfiles/hardware; demás dispositivos/backends fuera de alcance.",
+    "L044-T: revisión textual integral, avisos/licencias/traducción, residuos bind.2 y mmap.2, netlink.7/socket.7, alcance mmap/munmap, documentación específica VDUSE (group/asid, campos planos FD2 frente al ejemplo y comentario), virtio/vDPA; verificar tarballs/firma según disponibilidad, revisión humana y ensayos; preservar todos los anteriores.",
+    "L043-A–C: autoridad devlink/debugfs, ciclo vida PF/VF, límite VF, recursos de puerto, default runtime y driverinit, notifiers, locking, operaciones abiertas, recarga y pruebas.",
+    "L043-D–G: loopback/carrier, significado RX/GRO, filtros VLAN/offload simulado, BPF/Flower/ETS/TAPRIO, PSP SPI/rotación/RCU y fallo de recreación, estadísticas, rastrear reemplazos de pruebas ethtool-ring/MACsec, perfiles y ejecución.",
+    "L043-H–I: page pool, referencias DMA/SKB/XDP, modo big/mergeable/XSK, no coherencia, validación de tamaños, unwind, recursos, transporte, fallos y hardware.",
+    "L043-J–L: progreso/refill NAPI, necesidad wakeup AF_XDP, contadores TX, negociación GRO HW, failover, notificador, migración y autoridad, concurrencia, perfiles y ensayos.",
+    "L043-M–N: VHOST_VDPA_SET_GROUP_ASID admisión y precedencia de errno, ASID, autoridad/IOMMU, reset kick, registro management, vdpa providers físicos, VDUSE, virtio-pci, fallos y ensayos.",
+    "L043-O–P: backend TUN/TAP, locks, disponibilidad, IOTLB mensajes y poll/read/UPDATE/INVALIDATE, reset, rangos, owner, recursos, compat y ejecución.",
+    "L043-Q–R: used ring, count/nheads, efectos parciales, get_user/put_user, compat de cabeceras, negociación features, pruebas y proveedores fuera de este alcance.",
+    "L043-T: cotejo textual integral, avisos/licencias/traducción, residuo bind.2, netlink.7/socket.7 y existencia de documentación específica netdevsim, virtio/vhost/vDPA, failover; verificar tarballs/firma según disponibilidad, revisión humana y ensayos; preservar todos los anteriores.",
+    "L042-A–C: planificador netdev_work y cancelación, MTU, link-state, features, loose/bridge binding, QoS RCU, dumps/proc, ENOBUFS, promisc/allmulti, autoridades, filtros, topologías y ensayos.",
+    "L042-D–E: proveedores skb y consumidores, metadata, XDP, VLAN apilada, offset y profundidad, EtherType cero, fallback, compat y offload; no doble acreditación 040.",
+    "L042-F–H: vida SA/SC, RCU/workqueue y unload, crypto, replay XPN, cambio parcial, visibilidad y autoridad, rollback offload, contadores, hardware/PHY/MAC, compat y pruebas.",
+    "L042-I–K: admisión interlink PRP e índice inexistente, namespaces y autoridad, SAN/DANP, TLV/EOT, clasificación, filtros, dumps y secuencias/ifindex, restauración MAC, notificación, iproute2, perfiles y concurrencia.",
+    "L042-L–M: deduplicación, reordenamiento, memoria, caducidad/evicción, wrap, reinicio, fusión, asignaciones fallidas, locks/RCU, estado por puerto, carga y ensayos; no afirmar conformidad IEC.",
+    "L042-N: ejecutar KUnit y selftests por configuración y dependencias, netdevsim y hardware; distinguir FAIL/SKIP, no atribuir éxito ni repetir prueba bond_vlan_real_dev acreditada.",
+    "L042-T: cotejo textual integral, avisos/licencias/traducción, residuo bind.2, netlink.7/socket.7 y existencia de documentación específica VLAN, MACsec, HSR/PRP; tarballs/firma según disponibilidad, revisión humana y ensayos; preservar todos los anteriores.",
+    "L041-A–C: autoridad inicial, namespace del lowerdev y autoridad efectiva; MACVTAP, multicast MAC compartida, duplicados, backlog, extack, serialización, RCU, perfiles, concurrencia, recursos y ensayos.",
+    "L041-D–G: IPv4/IPv6/ARP/NS, entrega, cola, modo/flags compartidos, refcount_t, pnodes_lock, IPVTAP y módulos, vida de FDs TAP, migración, lockdep, compat y pruebas.",
+    "L041-H–L: admisión tipos de puerto, extack, visibilidad netlink/sysfs/proc, LACP/velocidades, XDP, memoria, netpoll, monitor y notificaciones, autoridad, hardware, concurrencia y perfiles.",
+    "L041-M–O: compatibilidad nominal team y clientes previos, RX/TX separados, eventos, longitudes, éxito parcial, permisos, modos, recursos, carga modular, concurrencia, hardware y ensayos.",
+    "L041-P: vida de dst IPv4/IPv6, proveedor dst_dev_put, configuración, fallos init, concurrencia/retirada de VRF, autoridad y pruebas.",
+    "L041-Q: ejecutar selftests registrados por perfil y dependencias; estudiar proveedores de header_ops/VLAN, distinguir FAIL/SKIP, no atribuir fixes sin cotejo ni repetir mérito.",
+    "L041-T: cotejo textual integral, avisos/licencias/traducción, residuo bind.2, netlink.7/socket.7 y existencia de documentación específica de MACVLAN/IPVLAN/TAP, bonding, team, VRF; tarballs/firma según disponibilidad, revisión humana y ensayos; preservar todos los anteriores.",
+    "L040-A–C: UAPI/esquemas, compatibilidad de símbolos y clientes, autoridad efectiva, recursos de datapath y tabla/caché, memoria, semilla hash, concurrencia, perfiles y ensayos.",
+    "L040-D–G: offset transporte IPv6, errores y representación de claves, reescritura IP, checksums y punteros ante skb no lineal/compartido, fragmentación, perfiles IPv6, offload/hardware, rollback no acreditado y ensayos.",
+    "L040-H–J: CT skb/zonas/refs, RCU y lockdep, reservas y contabilidad, meter flexible con counted_by, compilador, límites, coerción y estadísticas, permisos y ejecución.",
+    "L040-K: psample, grupos, multicast/autoridad efectiva, metadatos de muestras, truncamiento, receptores, pérdidas, perfiles y pruebas.",
+    "L040-L–N: distinguir SET sin acciones de reemplazo, UFID, representación y validación de cliente VLAN/TTL/ENCAP, claves ICMPv6/SCTP, diagnóstico, dependencias, FAIL/SKIP, ejecución y reproducibilidad; precisa L039-S sin duplicar mérito.",
+    "L040-T: conservar revisión textual integral, avisos/licencias/traducción, bind.2, netlink.7/socket.7 y originales específicos OVS/psample, tarballs/firma según disponibilidad, revisión humana y ensayos.",
+    "L039-A–D: VXLAN, vida de sockets/RCU, IPv6 y resolución de vecinos, doble encapsulación, GSO, checksum, autoridad, perfiles, concurrencia, hardware y ensayos.",
+    "L039-E–F: MDB VNI, asignación, estadísticas, notificaciones, consistencia y errores; validar clientes/herramientas y ejecución.",
+    "L039-G–J: BareUDP, mutex por red, vida de sockets, cabeceras, metadatos de protocolo efectivo, IPv4/IPv6, MPLS, concurrencia/autoridad y ejecución.",
+    "L039-K–M: GTP, vida de sockets, contexto PDP, Echo y skb->dev, permisos, compatibilidad IPv4/IPv6, concurrencia y ensayos; no concluir equivalencia por control idéntico.",
+    "L039-N–S: migración vports legacy OVS a netdev, números UAPI y discrepancia de ovs_vport.yaml, opciones NEW/SET/GET, proveedor packet/upcall, skb no legible, clientes, herramientas, tests VXLAN/OVS, perfiles y autoridad; restantes flows/acciones/upcalls/psample por cotejar.",
+    "L039-T: preservar revisión textual integral, avisos/licencias/traducción, bind.2, netlink.7/socket.7 y presencia de originales específicos VXLAN/BareUDP/GTP/OVS, tarballs/firma según disponibilidad, revisión humana y ensayos.",
+    "L038-A–E: regeneración YNL, compatibilidad de símbolos UAPI y clientes, GET/SET y validación de cabecera/anidados, extack, permisos de red receptora/creación, coherencia, claves, efectos parciales y ensayos.",
+    "L038-F–I: WireGuard AllowedIPs/RCU, vida de peer/sockets, proveedor BLAKE2s/Noise, perfiles, memoria, estados, compat y ejecución de selftests.",
+    "L038-J–M: IPIP/GRE, MTU, contadores ICMP/recepción, cabeceras, migración OVS GRE legacy, herramientas, autoridad, compat, módulos externos y ejecución; no reabrir L021.",
+    "L038-N–P: SIT/PRL/6rd, TLV, PMTU, cabeceras GRE IPv6 y ERSPAN, nombres, headroom, contadores, concurrencia, perfiles y ensayos.",
+    "L038-Q–S: FOU/GUE+UDP, skb, multicast, longitudes grandes, GRO/GSO, checksum, NIC, herramientas, autoridad, capacidades y pruebas no ejecutadas; proveedores restantes.",
+    "L038-T: preservar revisión textual integral, avisos/licencias/traducción, bind.2, netlink.7/socket.7 y presencia de originales específicos, tarballs/firma según disponibilidad, revisión humana y ensayos.",
+    "L037-A–D: ATM USB, configuración, selección de dispositivo/firmware, AAL5, VCC, URB, memoria, errores/copyout, vida de referencia, hot-unplug, autoridad, compat, hardware y ensayos.",
+    "L037-E–J: CXACRU cancelación y sysfs, SpeedTouch firmware, UEagle índice sync_wait y nombre CMV, XUSBATM parámetros y selección de interfaz; efectos parciales, permisos, concurrencia, hardware/firmware y ensayos.",
+    "L037-K/L: documentos retirados FORE200E/Interphase; sch_atm ausencia bilateral, identificadores TC/CAKE, consumidores externos y documentos específicos; no retirada diferencial de sch_atm ni nuevo cotejo CAKE.",
+    "L037-M–P: TTY PPP sync/async, TIOCSETD, ldisc y autoridad, ioctls de canal, MRU, framing/error, compat, scheduling y hardware/ensayos; preservar controles PPP previos.",
+    "L037-Q–S: PPP BSD/Deflate/MPPE, CCP, FIPS y dependencias, errores de admisión, estado y buffers, compat, autoridad y pruebas; no cierre criptográfico, ni de todos los proveedores PPP.",
+    "L037-T: preservar revisión textual integral, avisos/licencias/traducción, bind.2, socket.7 y originales específicos, tarballs y firma según disponibilidad, revisión humana y ensayos.",
+    "L036-A–E: AF_ATMPVC, perfil, autoridad/LSM, dirección, VPI/VCI, disponibilidad, QoS/AAL3/4, copy-out SO_SETCLP int/long y compat, errores parciales, poll, referencias, memoria, concurrencia, hardware y ensayos.",
+    "L036-F–I: retirada AF_ATMSVC, as_connect/listen/accept, señalización, dirección, multipunto, autoridad histórica y compat, posibles módulos externos, migración y pruebas.",
+    "L036-J–M: retirada CLIP/LANE/MPOA, dummy/ATMTCP y drivers seleccionados; verificar consumidores, módulos y perfiles, hardware/firmware, ejecución y otros proveedores ATM (USB, sch_atm); no cotejados cuerpos de otros drivers retirados.",
+    "L036-N–P: PPPoATM y BR2684, canal, filtros, autoridad, MTU, encapsulación, buffers, compat, concurrencia, perfiles y hardware; resto PPP no cerrado.",
+    "L036-Q–S: ioctl nativo/compat y precedencia de error sioc_len, SONET, proveedores, callbacks, proc/sysfs, UAPI/identificadores supervivientes; herramientas, permisos y ejecución.",
+    "L036-T: conservar revisión textual bilingüe, avisos/licencias y traducción, bind.2, complementarias, alias y originales específicos, tarballs y firma según disponibilidad, revisión humana y ensayos.",
+    "L035-A–D: AF_IUCV, z/VM, HiperSockets, Kconfig/registro, autoridad CP, netns, opciones y longitud/copia/errores, compat, DMA/referencias/IRQ, hardware y ensayos.",
+    "L035-E–H: AF_PHONET/PEP, admisión, GPRS, tramas, tamaños, copia parcial, inode, netlink/proc, autoridad, compat, dispositivos y ensayos.",
+    "L035-I–M: L2TP, Kconfig, UDP, multicast y escucha inter-netns, política IPv6, flowlabel, debugfs parsers, nombres y dispositivos, autoridad y ejecución.",
+    "L035-N–S: PPPoL2TP (headroom y opciones), PPPoX Kconfig, reenvío PPPoE retirado, GRO/GSO, cola PPTP, PPP /dev/ppp y proveedores externos, carreras/RCU/locks/refcount, compat, HW y ensayos; pendiente PPPoATM, TTY, compresión y multilink no exhaustivos.",
+    "L035-T: recuperar tarballs y firmas, revisión textual de bind.2, complementarias y originales específicos si existen, traducción/licencias; revisión humana y ensayos.",
+    "L034-A–G: AppleTalk, autoridad histórica y compat frente a comprobación nativa, efectos, configuración, namespace, identificadores, soporte SNAP y hardware; contrastar errores según proveedor, módulos externos y ejecución.",
+    "L034-H–M: CAIF, autoridad, conexión/flujo, protocolo/opciones, RTNL, namespace, cabeceras exportadas, efectos y compat; ensayos.",
+    "L034-N–O: transportes CAIF TTY/virtio/USB, registros, configuración, módulos externos, consumidores y hardware; compat y pruebas.",
+    "L034-P–S: HIPPI, tipo de dispositivo, RoadRunner, firmware y controles privados, auxiliares, identificadores UAPI remanentes, libc/toolchain, módulos externos, hardware, compat y ejecución; no inventar familia AF.",
+    "L034-T: recuperar tarballs y firmas, revisión textual de bind.2, complementarias y originales específicos si existen, traducción/licencias; revisión humana y ensayos.",
+    "L033-A–F: KCM BPF, perfil, autoridad, admisión raw/stream, concurrencia de callbacks, exclusión TLS y otros ULP, fd/copyout, longitud/compat y pruebas.",
+    "L033-G–M: X25 bind, ruta/vecino en EINPROGRESS, LSM y accept, copia de opciones, asignaciones, representación inode y proc, drivers/LAPB, controles y compat.",
+    "L033-N–Q: retirada AX25/ROSE/NETROM, configuración base/destino, cabezas de registro, autoridad/compat, interfaces, toolchain y módulos externos; no certificar ejecución de proveedor.",
+    "L033-R–S: drivers hamradio, disciplinas TTY, UAPI remanente o retirada, libc, error de apertura condicionado, consumidores/hardware; demás proveedores de retirada detectados no cotejados.",
+    "L033-T: recuperar tarballs/firmas, revisión textual y páginas específicas si existen, traducción/licencias, revisión humana y ensayos.",
+    "L032-A–G: Kconfig, BPF/verificador, permisos/namespace, herencia/RCU, SYN/SYN-ACK y fallback, precedencias, errores de conexión asíncrona, compat y ejecución.",
+    "L032-H–L: valores efectivos WR/QP, ENOMEM, unidades y tallas de buffers, perfil de memoria, RDMA/PNET/ISM, concurrencia, hardware y documentación.",
+    "L032-M–O: longitudes, autoridad, copyout y errores, compat, tags/ioctl, filtros, extensiones y entrega MCTP.",
+    "L032-P–S: cambios de EID, rutas/gateway, refcount/RCU, destino nulo, umbrales MTU, errores parciales y KUnit no ejecutado.",
+    "L032-T: recuperación de tarballs/firma, cotejo textual, avisos/licencias/traducción y páginas específicas si existen; contraste humano y pruebas.",
+    "L031-A–C: disponibilidad, permisos, compat, copia parcial y estado posterior de sesión BNEP.",
+    "L031-D–G: compat HIDP, descarga concurrente, dev_init, semáforo y refs, recepción de orden por par, compilación CONTEXT_ANALYSIS y asignaciones.",
+    "L031-H–K: propiedad skb, errores, créditos y contadores, orden de locks, RCU, cierre listener, debugfs y autoridad/hardware.",
+    "L031-L–N: identidad de dispositivo y autoconfiguración, warning de longitud UDP y extremos, fragmentos duplicados/desordenados, cuotas, vencimiento y pruebas.",
+    "L031-O–R: asignación y registro de proveedores NFC, TTY/ldisc, drivers, SE/LLCP, perfil/compat, firmware y hardware.",
+    "L031-T: revisión textual, firmas, licencias y referencias específicas; pruebas y contraste humano.",
+    "L030-A–C: autoridad y compat, discrepancia de descubrimiento READ_COMMANDS, SCI, éxito parcial de carga y resultado asíncrono.",
+    "L030-D–E: destinatarios, nivel/tipo, orden de eventos, errores y desconexión, seguridad efectiva y controladores.",
+    "L030-F–J: rangos y autoridad de configuración, creación de parámetros, identidad, Mesh handles y carreras, anuncios y hardware.",
+    "L030-K–N: HCI comandos, correlación de handle, PHY/PAST, features, debugfs y autoridad, hardware y ensayos.",
+    "L030-O–S: proveedor AES/CMAC, ECDH, claves, OOB, RCU, registro BR/EDR, autoensayos sin ejecutar, perfiles de seguridad y validación por controlador/par.",
+    "L030-T: cruce textual y firma, complementarias, revisión humana integral; rectificación L029-B pendiente ejecución y compat de anchura/optlen.",
+    "Conservar L029-A–R/T, HCI/Management restantes, SMP y otros proveedores, BNEP/HIDP/6LoWPAN/NFC; L028-A–R/T, FIPS/Kconfig, KUnit y otros; L027-A–T, SCTP restante, L026-C/D, H/I, R/T, L025-D/E/T e I/O, L024-E/H y compat Q/R, BPF/verificador/JIT, TC/offloads, L020-H, TCP_INFO compat, dispositivos/FS, URING_CMD, MM/VFS, epoll y otros.",
+    "L052-A: Disponibilidad de configuraciones y tarjetas concretas, inventarios /dev y estrategia de migración externa; no se examinó proveedor fuera del árbol.",
+    "L052-B: No calculados layouts y números ioctl por arquitectura mediante compilación; no equiparar macros debatidas con comandos realmente despachados ni fijar errno universal tras la retirada.",
+    "L052-C: Sin hardware ni ensayo de carreras, señales, GPIO y resultados de syscall visibles; ERESTARTSYS es código interno y no errno público directo.",
+    "L052-D: No se prueba sustitución con otro adaptador, equivalencia del resto de proveedores, ni se afirma el alcance global de SIOCWANDEV.",
+    "L052-E: No se ha probado hardware, sustitución, redes aisladas ni equivalentes fuera del árbol. El mérito anterior L033-R sobre hamradio no se vuelve a contabilizar.",
+    "L052-F: No se ha trazado cada ruta externa desde el núcleo de red, autoridad efectiva en namespaces, layout compat de cada estructura ni errno tras retirada; no inferirlo del despachador interno.",
+    "L052-G: Rastrear proveedores, operaciones de lectura/escritura y exposición efectiva de ambos identificadores; no inferir nuevas capacidades, número de syscall ni disponibilidad universal. serial.h ya referida en 017.",
+    "L052-T: cotejo textual, avisos/licencias, revisión humana y firma de los tarballs; no se han revalidado los originales ni ejecutado las pruebas de hardware/ABI/autoridad.",
+    "L053-A: Hardware y configuración reales, correspondencia exacta de modelos/recursos y nombres de dispositivo; no afirmar disponibilidad universal a partir de PORT_MUEX50.",
+    "L053-B: Ensayar errores en cada registro y correspondencia ordinal físico ↔ port_id asignado ↔ línea, incluido reuso, retirada y reinserción; no se ha demostrado defecto ni equivalencia de identidades.",
+    "L053-C: Permisos efectivos, estado de hardware, concurrente y compat; pruebas de cada modelo/modo y copia al usuario después de aplicar una acción; no asumir soporte de todas las combinaciones.",
+    "L053-D: Probar valores frontera y semántica física de umbral, vida de dispositivo y sincronización; derechos reales del atributo y capacidades del hardware.",
+    "L053-E: No se garantiza vaciado, entrega de datos, temporización, integridad de errores ni respuesta de hardware sin ensayo bajo tráfico, hangup y desconexión.",
+    "L053-F: No inventario exhaustivo de proveedores, ni garantías de compatibilidad para aplicaciones que interpreten io_type; probar TIOCGSERIAL y observación procfs con hardware SPI/I2C y ajustes de TIOCSSERIAL.",
+    "L053-G: No certifica equivalencia funcional integral de i2c-dev, ABI de 32 bits ni todos los errores; ensayar límites RDWR, copia, flags de dirección, asignación y transferencias reales.",
+    "L053-H: Pruebas de competencia por ID, fallos de Host Notify, registro y reapertura durante retirada, orden de referencias y nodos de dispositivo; sin garantía de atomicidad global ni identidad persistente.",
+    "L053-I: Comparar alcance de device_match_fwnode y dev_fwnode, proveedores firmware, referencias y adaptación de clientes; no inferir que el cambio añade una nueva ruta UAPI ni que coincide universalmente con el comportamiento previo.",
+    "L053-J: GPIO single-ended, hardware, concurrencia, fallos y reintentos, arbitraje y retorno a estado operativo; el cambio de condición de instalación de callback no prueba recuperación exitosa.",
+    "L053-K: Sin reproducir lectura malformada, transferencia parcial, PEC, bloques dinámicos o efecto de un adaptador concreto; no declarar vulnerabilidad, fallo de datos ni corrección confirmados.",
+    "L053-T: cotejo textual frase a frase, avisos/licencias, revisión humana y firma de tarballs; no se han revalidado originales ni ejecutado pruebas de hardware/ABI/autoridad.",
+    "L054-A: Hardware, disponibilidad con configuraciones concretas, registro parcial, apertura y cierre de puertos y estrategia de sustitución externa; no inferir ausencia universal de AX.25 ni repetir mérito del directorio hamradio L033-R.",
+    "L054-B: No probar layouts exactos, compat y traducción de errno del núcleo de red, namespaces, efectos físicos o capacidades efectivas. -ENOIOCTLCMD es interno; no fijar errno único tras retirada.",
+    "L054-C: Ensayos de copias usuario, tamaños/representación 32/64, estado del módem y permisos efectivos en la ruta superior. No inferir que el estado de depuración certifique acción, ni que todas las variantes soporten el comando.",
+    "L054-D: No asegurar compat, calibración, límites y desbordamiento en todas las rutas; verificar configuración !64BIT, dispositivos, paralelismo y reacción material; no afirmar fallo confirmado.",
+    "L054-E: No probar disponibilidad/nodos de dispositivo por configuración, número major, compatibilidad de aplicaciones o proveedores externos; catálogos históricos no son registro efectivo.",
+    "L054-F: Probar registros simultáneos, límites, referencias, reinicio y cierre frente a callbacks; no certificar disponibilidad de controlador por registro de aplicación.",
+    "L054-G: Ensayos de buffers, longitud, cola, señales, controladores bloqueados, desconexión y entrega; no convertir readiness en garantía de envío ni errno en estado material.",
+    "L054-H: Probar buffer real y numeración ioctl por ABI, estado concurrente y error consumido aun si falla copia; no resolver mediante supuesto errno universal tras retirada.",
+    "L054-I: Calcular códigos y tamaños 32/64 en compilación y probar admisión real del comando compat; no asumir que la comparación con número nativo reconoce todas las codificaciones, ni declarar defecto confirmado. Autoridad/trace efectivo pendiente.",
+    "L054-J: Ensayos de flags, asignación parcial, vida del minor, ACK, flow control, credenciales y revocación; no asegurar correspondencia NCCI/minor o entrega fiable sin ejecución.",
+    "L054-K: Cotejo de negociación CMTP completa, proveedores externos, carreras de attach/ready/detach, estado y contadores procfs; no recuento adicional del socket CMTP ya acreditado ni prueba de ejecución.",
+    "L054-L: No probar socket y autoload bajo configuraciones, módulos externos, permisos efectivos o nombres de dispositivos; EAFNOSUPPORT condicionado a ausencia de provider y camino genérico, no errno universal.",
+    "L054-M: Ensayos de bind, control de canal y límites de datos, opciones, concurrencia, estado de dispositivo y autoridad remota; no certificar compat de estructuras internas ni de constantes por cabecera.",
+    "L054-N: Pruebas de tiempos límite, timeout negativo/anchura, wrap de IDs, concurrencia, cierre, efecto frente a EFAULT y compat; sin afirmar defecto, garantía temporal ni retirada de temporizadores POSIX/timerfd.",
+    "L054-T: cotejo textual frase a frase, avisos/licencias, revisión humana y firma de tarballs; no se han revalidado originales ni ejecutado pruebas de hardware/ABI/autoridad.",
+    "L055-A: Verificar configuración y carga, interfaces de daemon preexistente, presencia efectiva de nodo y clientes externos. No extender la retirada a otros netfs.",
+    "L055-B: Matriz de capacidades, credenciales, espacio de nombres, LSM y sistema de respaldo; reproducir fallos parciales y limpieza. No afirmar equivalencia de asignadores ni de toda seguridad solo por inspección.",
+    "L055-C: Pruebas de órdenes antiguas/nuevas, argumentos y estados anómalos, orden de errores y efectos del bind fallido. No atribuir un único errno a todos los usos de una orden retirada.",
+    "L055-D: Validar empaquetado y tamaños x86-64/i386, límites, agotamiento, fallo de copia, identidad generacional y carreras. No declarar que el máximo documentado constituye comprobación universal.",
+    "L055-E: Matriz de fd duplicado/transferido, autorización LSM, tamaño negativo, argumento escalar x86 compat, solicitud obsoleta y consistencia bytes/confirmación; sin atribuir vulnerabilidad.",
+    "L055-F: Ensayos de concurrencia, interrupción, muerte del daemon, duplicados, referencias y reintentos; verificar limpieza y posibles efectos materiales, no deducir garantía temporal.",
+    "L055-G: Pruebas de buffers, lecturas concurrentes, poll y pérdida/recuperación de observabilidad; no deducir delito ni defecto de seguridad.",
+    "L055-H: Cotejar consumidores reales de preparación de lectura y trazas, política de coherencia/seguridad y rendimiento con carga; no afirmar paridad de cliente ni ausencia global de alternativas.",
+    "L055-I: Verificar configuración y módulos externos, presencia real de registro y montaje; comprobar exposición de la antigua cabecera en headers_install, libros, usuarios y migración sin destruir soportes.",
+    "L055-J: Reproducir fsopen y mount con distinto privilegio/namespace y configuración; examinar autoload, acceso a bloque, LSM, vida del contexto y delta genérico de registro RCU en lote separado.",
+    "L055-K: Ejecutar sobre imágenes no destructivas y casos truncados/corruptos, verificar alineación/endianness, fallos y tratamiento exacto de checksum/particiones; no deducir vulnerabilidad ni comparar con otros parsers.",
+    "L055-L: Verificación humana de mapeo indirecto, tamaño y lectura; probar imagen dañada y límites, metadatos, special nodes y autoridad de apertura por separado. Sin equivalencia garantizada con lector externo.",
+    "L055-M: Pruebas de directorio truncado, buffers, avance de cursor, errores VFS y generación, exportación NFS y name_to_handle/open_by_handle bajo autoridad. No certificar integridad o ausencia por resultado vacío.",
+    "L055-N: Contrastar statfs/fstatfs, compat, desbordamientos de geometría y fsid sobre imágenes válidas/anómalas; luego examinar los cuatro proveedores nuevos de magic.h sin descontar su cobertura por mera referencia de ruta.",
+    "L055-T: cotejo textual frase a frase, avisos/licencias, revisión humana y firma de tarballs; originales no revalidados, pruebas de montaje, ABI/compat, autoridad, concurrencia, hardware y otros proveedores no ejecutadas; conservar delta global de fs/filesystems.c, fs/fs_context.c, netfs y cuatro proveedores de magic.h.",
+    "L056-A: Ensayar configuración built-in/módulo, montaje, statfs/fstatfs y permisos; separación entre identificador declarativo y disponibilidad efectiva.",
+    "L056-B: Cotejar todo delta dcache y persistencia de dentries, desregistro con referencias, fallos de mount y desmontaje; no extrapolar a VFS completo.",
+    "L056-C: Probar callbacks de subsistemas concretos, dependencias, rollback, concurrencia, autoridad y persistencia post-rmdir; no suponer que todo callback es atómico.",
+    "L056-D: Probar transferencia parcial, buffer, callbacks erróneos, desaparición del fragmento, modo, LSM y autoridad del subsistema; diferenciar VFS de callback.",
+    "L056-E: Cotejar código genérico close y callback de consumidores; confirmar con ensayo de callback fallido, duplicación de fd, cierre final y retirada concurrente. Mantener discrepancia documentación/código.",
+    "L056-F: Medir fstatfs del fd en ambos cortes con KVM habilitado y comprobar permisos, errores de inicialización y representación del descriptor; no confundir identidad con autorización.",
+    "L056-G: Verificar gates de arquitectura/capacidades, campo reservado, compatibilidad ioctl y errores de recursos bajo compilación real.",
+    "L056-H: Resolver contradicción textual upstream mediante pruebas mmap con combinaciones permitidas/prohibidas, faltas fuera de rango y configuración/arquitectura; no prometer acceso a memoria privada.",
+    "L056-I: Cotejar callers mm/mempolicy y pruebas mbind/get_mempolicy, CONFIG_NUMA deshabilitado, topología y fallos; no inferir colocación física garantizada.",
+    "L056-J: Probar slots disjuntos, solapados, fd de otra VM y errores de rango, con arquitectura/configuración; revisar interacción con memslots y protección de referencias.",
+    "L056-K: Pruebas fallocate por modo, rango y señales, observación en invitado/host, invalidación de mapeos y concurrencia; revisar integración MMU por arquitectura.",
+    "L056-L: Verificar referencias duplicadas, cierre final, vida del inode, carreras y capacidades de múltiples vistas/migración; no atribuir un contrato público nuevo a un encabezado interno.",
+    "L056-M: Conservar pruebas L003: permisos, raíz, namespace, accesibilidad efectiva y statfs/fstatfs en objetos alcanzables.",
+    "L056-N: Conservar pruebas L003 de anclajes, credenciales, LSM, getcwd y errores reales; no cerrar pendientes previos por esta confirmación.",
+    "L056-T: cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware y otros proveedores no ejecutadas; conservar delta global fs/filesystems.c, fs/fs_context.c y netfs; no recontar L003.",
+    "L057-A: Ensayar configuración base con/sin stats y destino, presencia de nodo y clientes de telemetría; no inferir ausencia de otros productores externos al árbol fijado.",
+    "L057-B: Inyectar fallos de alta de kobject y allocación en base, comprobar ausencia de dependencia en destino, refs, carrera de cierre y efectos de observación.",
+    "L057-C: Probar fd duplicados, heredados, transferidos y cerrados, permisos entre UID/namespaces/LSM, descriptores inaccesibles y consistencia temporal.",
+    "L057-D: Comprobar DEBUG_FS activo/inactivo, montaje/autoridad efectiva, salida formatada en compat, cancelación de lectura y nuevos objetos concurrentes.",
+    "L057-E: Verificar gates de tracing, permisos, formato en tracefs, pérdidas, eventos preexistentes/no observados y correlación con retornos y referencias; investigar consumidores efectivos sin declarar un sustituto de sysfs.",
+    "L057-F: Probar fstatfs, fd erróneo, lseek, mapeo inválido, proveedores sin mmap y credenciales/compat; aclarar comentario SEEK_CUR ya contradictorio en base.",
+    "L057-G: Probar flags, señales/reintentos, poll/epoll con fences y escritura/lectura; controlar coherencia y carreras por proveedor/hardware.",
+    "L057-H: Ensayar falta de CONFIG_SYNC_FILE, flags, fd ajeno, copia de salida errónea y recursos, fences compuestas, compat, carreras con nuevos trabajos y operaciones sync_file restantes.",
+    "L057-I: Probar cambio de nombre con/sin attachments, longitudes, fallos y observación concurrente; resolver documentación upstream sin afirmar que todo caller externo carece de controles.",
+    "L057-J: Contrastar llamadas de cada importer/exporter, revocación acotada, fences, unmap, IOMMU y MMIO; no elevar contrato de callback a garantía de hardware. Mantener pruebas previas L020/L046/L050.",
+    "L057-K: Probar límites/overflow, fd rechazados, sellos y carreras, múltiples folios/hugepages, mapeo y limpieza, credenciales/LSM, compat y proveedor DMA.",
+    "L057-L: Probar longitudes de borde/overflow, variantes ioctl y compat, flags, fd agotados, fallo de salida y permisos del nodo, recursos del proveedor.",
+    "L057-M: Probar configuraciones built-in/módulo, área por defecto por parámetros y DT, nombres antiguos, duplicados y agotamiento de minor; comprobar compat usuarios existentes y discrepancia de guion.",
+    "L057-N: Probar nodos reutilizables/no-map, parámetros de arranque, duplicados, faltas de reserva, nombres completos y relación física de pools; no afirmar disponibilidad universal.",
+    "L057-O: Verificar módulo/boot param y configuración memcg, cargo/descargo, OOM y atribución con transferencia y lifetime; revisar CMA y exporters ajenos de forma separada.",
+    "L057-P: Probar VM con/sin memoria cifrada y HIGHMEM, asignación/descifrado/recifrado fallido, mapeos CPU/DMA, attrs de unmap y contabilidad; no inferir confidencialidad ni acceso de dispositivo sin hardware.",
+    "L057-Q: Probar offset intermedio, segmentos y tamaños, mapeo parcial, fallos, page size/arquitectura, protecciones y llamadas de sincronización; conservar L057-P para ruta cifrada.",
+    "L057-T: cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware y otros proveedores no ejecutadas; mantener pendientes previos y consumidor específico L020/L046/L050.",
+    "L058-A: Buscar consumidores externos y comprobar una compilación diferencial de clientes históricos; no agregar una syscall retirada.",
+    "L058-B: Validar tamaños, alineación, endianidad y límites con blobs legítimos por versión y consumidor; inventariar clientes de compilación externos.",
+    "L058-C: Contrastar fixtures por familia y generador; identificar semánticamente cada campo antes de una eventual migración.",
+    "L058-D: Prueba negativa de magic, ABI fuera de rango, longitud truncada y token incompatible; comprobar errores observables y no confundirlos con errno de una syscall directa.",
+    "L058-E: Probar solicitud, ausencia y fallo de parseo de firmware con AVS; confirmar liberación en todos los caminos y compatibilidad real de fixtures.",
+    "L058-F: Matriz PCI/ACPI/DMI/DMIC, configuración módulos y selección forzada; confirmar resultado real y firmware instalado.",
+    "L058-G: Verificar selección SOF efectiva, modo DSP/dspless, IPC y firmware con plataforma real; contrastar significado del nuevo campo en sus consumidores.",
+    "L058-H: Identificar plataformas Atom correspondientes, validar conservación de controles y el efecto de callbacks PCM con dispositivos y firmware adecuados.",
+    "L058-I: Inyección de fallos por fase, retorno del probe y verificación de cleanup, incluida responsabilidad de inicializador al fallar la captura.",
+    "L058-J: Prueba de probe diferido, descarga de codec, fallo de asignación, identidad de PCM y ciclos de registro/desregistro; no asumir equivalencia de ABI de aplicación.",
+    "L058-K: Diferenciar token 211 WORD/BOOL y 212 BOOL con blobs controlados; localizar un eventual consumidor de 210/212, comprobar generador y firmware; si procede abrir informe técnico posterior.",
+    "L058-L: Validar valores ausentes, cero, agregación, límites y aceptación IPC/firmware, con trazas por dominio y prueba de rechazo.",
+    "L058-M: Contrastar generador AMD, consumidores IPC3 y aceptación de formato bajo firmware y hardware adecuados; conservar como incertidumbre sin prometer cobertura global.",
+    "L058-T: cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware, firmware y otras rutas no ejecutadas; fcntl y mmap requieren revisión de contenido; las diferencias normalizadas no certifican equivalencia; conservar L058-K 211/212.",
+    "L059-A: Contrastar generador de blobs, configuración de plataforma y firmware; identificar valores admitidos por cada dispositivo y conservar identidad del namespace.",
+    "L059-B: Fixtures por token y tipo, duplicados, ausentes, valores fuera de ancho, valores reservados, combinaciones y arrays truncados; validar retorno y vida de recursos.",
+    "L059-C: Contrastar empaquetado, endianness, identificación de instancia, respuesta y estado efectivo DSP por clocks/slots/lanes; considerar normalización sin inferir latencia.",
+    "L059-D: Probar slots/anchos válidos y no válidos, máscaras tx/rx y cero, precedencia, límites y traducción de ID de DAI; observar DSP y señal física.",
+    "L059-E: Probar ausencia de array, tamaño cero, num_elems cero y recuento no consistente mediante fixtures controlados; comprobar garantías de la capa común y error efectivo, no clasificar vulnerabilidad sin prueba.",
+    "L059-F: Matriz prepare/trigger/start/stop/pause/resume, fallos de clk_set_rate y clk_prepare_enable, presencia de clocks, concurrencia y shutdown; observar materialización.",
+    "L059-G: Prueba por tipo de módulo y dirección; repetir prepare con tamaños iguales y cambios de periodos; comprobar errores, ownership, cierre y recuperación.",
+    "L059-H: Inyectar fallo de primer mapeo y éxito del segundo y viceversa, confirmar precondiciones/callers, handle, limpieza, atribución IOMMU/SID, tamaños/alineación y retorno; no corregir upstream sin prueba.",
+    "L059-I: Simular lecturas concurrentes, reinicio de contador, tamaño e índice, pérdida de watermark, operación VI y canal; medir flujo/hardware y validar firmware; dividir protección en revisión posterior si exige ingeniería especializada.",
+    "L059-J: Prueba nativa/compat de layout y número ioctl, consulta de longitud, NUL, insuficiente y reintento, tipo/reserved, punteros inválidos, cambio entre dos lecturas, permisos y desconexión.",
+    "L059-K: Probar 127/128/512 límites, duplicados, strings con prefijo/sufijo, exactitud de truncamiento y NUL, asignación fallida, alta concurrente, liberación y lectura previa/tras desconexión.",
+    "L059-L: Compilar consumidores C y sparse con ambas cabeceras; verificar valores, tamaño y layout en arquitecturas, secuencia PCM, locks y estado observado concurrentemente.",
+    "L059-M: Identificar clientes externos, prueba compilación y layout, eventos de error con/sin filtro, no re-bounce, sanitización de variable y pérdida de evento; no afirmar cobertura global del secuenciador.",
+    "L059-N: Verificación humana de documentación y FIXME, comparar preprocesado/tamaño ABI y proveedores/hardware FireWire antes de afirmar equivalencia operacional.",
+    "L059-T: cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware, firmware y otras rutas no ejecutadas; fcntl y mmap requieren revisión de contenido; las diferencias normalizadas no certifican equivalencia; conservar L059-H y L058-K."
+  ],
+  "limites": [
+    "Cotejo estático focalizado; no ejecución, compilación, ABI de las arquitecturas, configuración, hardware ni verificación criptográfica de releases.",
+    "No traducción nueva ni revisión frase a frase; no equivalencia semántica por cribado.",
+    "Referencias literales de inventario no equivalen a cobertura; delta general de VFS/fs_context/netfs, otros proveedores y pendientes de lotes previos intactos.",
+    "No inferir materialización DSP desde solicitud o etiqueta; no afirmar defecto reproducido del retorno de mapeo, ni equivalencia universal de PCM/secuenciador o FireWire.",
+    "No adjudicar competencias ni alterar prioridades."
+  ],
+  "siguiente": "060: iniciar familia media/V4L2 ISP: contrastar include/uapi/linux/media/v4l2-isp.h y Documentation/userspace-api/media/v4l/v4l2-isp.rst incorporados, distinguir contrato común, proveedor y formatos de metadatos; seleccionar Mali-C55 y RPPX1 como siguientes candidatos según alcance, sin repetir lotes 046/047. Conservar L059-H retorno de mapeo, L059-J/K control de tarjeta, L058-K 211/212, otros proveedores de audio, VFS/fs_context/netfs, QCE/crypto físicos, GPIB, IIO/GPIO/Comedi, DMA-BUF, revisión humana/textual y pruebas. No cerrar T-002 por estimación.",
+  "prevision_finalizacion": {
+    "corte": 59,
+    "inventario": "../inventario.json",
+    "total_rutas": 514,
+    "primeras_referencias_acumuladas": 129,
+    "residual_literal": 385,
+    "nuevas_rutas": [
+      "include/uapi/sound/asequencer.h",
+      "include/uapi/sound/asound.h",
+      "include/uapi/sound/firewire.h",
+      "include/uapi/sound/snd_ar_tokens.h"
+    ],
+    "ventanas": [
+      {
+        "ventana": 5,
+        "rutas": 12,
+        "contratos": 72,
+        "media_rutas": 2.4,
+        "media_contratos": 14.4,
+        "lotes_adicionales": 161,
+        "horizonte": 220
+      },
+      {
+        "ventana": 10,
+        "rutas": 31,
+        "contratos": 140,
+        "media_rutas": 3.1,
+        "media_contratos": 14,
+        "lotes_adicionales": 125,
+        "horizonte": 184
+      },
+      {
+        "ventana": 15,
+        "rutas": 38,
+        "contratos": 209,
+        "media_rutas": 2.533333333333333,
+        "media_contratos": 13.933333333333334,
+        "lotes_adicionales": 152,
+        "horizonte": 211
+      }
+    ],
+    "principal": "media móvil de 10 publicaciones, serie corregida",
+    "proyeccion_principal": {
+      "ventana": 10,
+      "rutas": 31,
+      "contratos": 140,
+      "media_rutas": 3.1,
+      "media_contratos": 14,
+      "lotes_adicionales": 125,
+      "horizonte": 184
+    },
+    "comparacion_corte_anterior": {
+      "residual_literal": 394,
+      "media_rutas": 3,
+      "media_contratos": 14.1,
+      "lotes_adicionales": 132,
+      "horizonte": 190
+    },
+    "rectificacion_historica": {
+      "motivo": "Los lotes 001–003 usan evidencia[].ruta y 004–006 fuentes_consultadas[].path; serie previa omitía las primeras. Se agregan cinco rutas únicamente referenciadas en 001–003 sin atribuir mérito 059, y se reasigna la primera referencia de otras siete, incluida include/uapi/linux/magic.h (055 → 003).",
+      "rutas_adicionales": [
+        {
+          "path": "Documentation/userspace-api/landlock.rst",
+          "lotes": [
+            1
+          ]
+        },
+        {
+          "path": "include/uapi/asm-generic/fcntl.h",
+          "lotes": [
+            3
+          ]
+        },
+        {
+          "path": "include/uapi/linux/mount.h",
+          "lotes": [
+            3
+          ]
+        },
+        {
+          "path": "include/uapi/linux/prctl.h",
+          "lotes": [
+            2
+          ]
+        },
+        {
+          "path": "include/uapi/linux/sched.h",
+          "lotes": [
+            2
+          ]
+        }
+      ],
+      "recuento_lotes_001_058": 125,
+      "recuento_previo": 120,
+      "serie_anterior_en_corte_059": {
+        "referenciadas": 124,
+        "residual": 390,
+        "media_rutas": 3.2,
+        "lotes_adicionales": 122,
+        "horizonte": 181
+      },
+      "cambios_primera_referencia": [
+        {
+          "lote": 1,
+          "antes": 0,
+          "despues": 3
+        },
+        {
+          "lote": 2,
+          "antes": 0,
+          "despues": 3
+        },
+        {
+          "lote": 3,
+          "antes": 0,
+          "despues": 6
+        },
+        {
+          "lote": 9,
+          "antes": 2,
+          "despues": 0
+        },
+        {
+          "lote": 10,
+          "antes": 6,
+          "despues": 4
+        },
+        {
+          "lote": 13,
+          "antes": 1,
+          "despues": 0
+        },
+        {
+          "lote": 18,
+          "antes": 3,
+          "despues": 2
+        },
+        {
+          "lote": 55,
+          "antes": 3,
+          "despues": 2
+        }
+      ],
+      "corte_058_recalculado": {
+        "referenciadas": 125,
+        "residual": 389,
+        "media_rutas": 2.9,
+        "lotes_adicionales": 135,
+        "horizonte": 193
+      }
+    },
+    "sensibilidad": "5/15 lotes: 161 y 152 adicionales, horizontes 220 y 211; no intervalo estadístico ni fecha. Ventana principal 125 adicionales, horizonte 184.",
+    "circunstancias": "Cuatro primeras referencias en 059 (snd_ar_tokens.h, asound.h, asequencer.h, firewire.h); cinco referencias antiguas recuperadas por corrección del esquema, no avances nuevos.",
+    "limites": "No denominador fiable de contratos pendientes; sin previsión contractual ni fecha; las referencias no certifican cobertura; T-002 sigue abierto."
+  },
+  "control_publicacion": {
+    "base_maGNUx": "b429cc6a9cfd1a6670500003d64742ee13857fa5",
+    "arbol_inventario": "TREE previo blob dd75e2f56a7dd0d06a1dd3b39a2685d11079b454 reconstruido byte a byte; 2113 archivos, 116 directorios, 1328 Markdown; huella SHA-256 rutas ordenadas separadas por NUL sin NUL final 8caa41ffd05d2f657b9f757457dc719a1918f073b0f874961bd0d70c25ccdd0a; blob candidato d6520027f119128475f11d4be90edc8bcdda05b6.",
+    "previos": "229/229 incertidumbres previas conservadas intactas; quince adiciones; previsiones históricas preservadas, rectificación literal explícita sin mérito nuevo.",
+    "auditoria_global": "No ejecutados document-graph completo, audit-navigation, audit-gcc-corpus ni HTTP en checkout completo; pendientes.",
+    "retirada": "058 ausente al iniciar 059; listado remoto completo verificado; tres ramas permanentes divergentes (commits propios 1/1/10) conservadas. Retirar recuperación 059 solo tras cotejo candidato/master y ausencia de evidencia necesaria exclusiva.",
+    "criterio": "Auditar candidato con blobs y enlaces, comprobar publicación en master; sin cierre T-002.",
+    "auditoria_artefactos": {
+      "alcance": "Candidato local: enlaces nuevos/modificados y todos los enlaces TREE, no auditoría global.",
+      "enlaces_locales": 1359,
+      "enlaces_fuentes_fijadas_rango_validado": 96,
+      "errores": 0,
+      "entradas_con_ficha_fuentes_incertidumbre": 14,
+      "incertidumbres_previas_intactas": 229,
+      "coincidencias_inventario_hash": 4,
+      "manifiestos_historicos_sha_verificados": 58,
+      "prioridades": "T-015, PD-001, T-001/GCC-R01, T-014 y semilla conservados."
+    }
+  }
+}

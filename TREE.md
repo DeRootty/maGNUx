@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2224 entradas: 2108 archivos, 116 directorios y 0 submódulos. 1324 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `719cb0e933fdf6a77f407c2dc2e8c1b31e9f3c73f285c0b356786ed209721b85`.
+**Inventario generado de las rutas versionadas.** 2229 entradas: 2113 archivos, 116 directorios y 0 submódulos. 1328 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `8caa41ffd05d2f657b9f757457dc719a1918f073b0f874961bd0d70c25ccdd0a`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1529,8 +1529,11 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   ├── revision-semantica/
 │   │       │   │   ├── acceso-entre-procesos.md
 │   │       │   │   ├── almacenamiento-bloques.md
+│   │       │   │   ├── alsa-control-seq-firewire.md
 │   │       │   │   ├── apertura.md
 │   │       │   │   ├── atributos-y-fs.md
+│   │       │   │   ├── audioreach-flujo-dsp.md
+│   │       │   │   ├── audioreach-topologia-qaif.md
 │   │       │   │   ├── audit.md
 │   │       │   │   ├── baycom-retirada.md
 │   │       │   │   ├── binfmt-misc-bpf.md
@@ -1665,6 +1668,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-056.json
 │   │       │   │   ├── lote-057.json
 │   │       │   │   ├── lote-058.json
+│   │       │   │   ├── lote-059.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── man-pages-lote-002.md
@@ -1723,6 +1727,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-056.md
 │   │       │   │   ├── man-pages-lote-057.md
 │   │       │   │   ├── man-pages-lote-058.md
+│   │       │   │   ├── man-pages-lote-059.md
 │   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── memfd-liveupdate-preservacion.md
 │   │       │   │   ├── memoria.md
@@ -3120,8 +3125,11 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 
 - [acceso-entre-procesos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/acceso-entre-procesos.md)
 - [almacenamiento-bloques.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/almacenamiento-bloques.md)
+- [alsa-control-seq-firewire.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/alsa-control-seq-firewire.md)
 - [apertura.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/apertura.md)
 - [atributos-y-fs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/atributos-y-fs.md)
+- [audioreach-flujo-dsp.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/audioreach-flujo-dsp.md)
+- [audioreach-topologia-qaif.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/audioreach-topologia-qaif.md)
 - [audit.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/audit.md)
 - [baycom-retirada.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/baycom-retirada.md)
 - [binfmt-misc-bpf.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/binfmt-misc-bpf.md)
@@ -3256,6 +3264,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-056.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-056.md)
 - [man-pages-lote-057.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-057.md)
 - [man-pages-lote-058.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-058.md)
+- [man-pages-lote-059.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-059.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [memfd-liveupdate-preservacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memfd-liveupdate-preservacion.md)
 - [memoria.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memoria.md)

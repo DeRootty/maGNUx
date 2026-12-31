@@ -116,6 +116,12 @@ Residual literal 397/514; 117 rutas referenciadas; dos nuevas (ABI estadísticas
 
 Residual literal 394/514; 120 rutas referenciadas; tres nuevas (dos cabeceras SST retiradas y tokens SOF modificados). Últimos diez lotes: 30 primeras referencias y 141 entradas documentales, medias 3,0 y 14,1. Previsión principal 132 adicionales (horizonte 190), frente a 142 (horizonte 199) al corte 057. Ventanas 5/15: 152 y 156 adicionales (horizontes 210 y 214); rango 132–156. Sin denominador contractual acreditado ni fecha. No cerrar T-002 por la proyección.
 
+### Informe de previsión y recuperación — corte 059
+
+[Manifiesto 059](lote-059.json). Al abrir, master coincidía con 058 y recuperación 058 ausente en listado completo remoto. Ramas permanentes divergentes conservadas: archive/absorbed-docs-2026-05-26 (1 commit propio), export-gcc-16.1.0-pendientes (1), investigacion/ingenieria-emergente (10). No borrar ellas ni master. Checkpoints de adquisición AudioReach/ALSA, QAIF, flujo DSP, ALSA y cruce man-pages. Checkpoint de fichas `ee026d56f7b5ad9ad3f45f0d5f79150338ddbcb5`; cadena en manifiesto. Recuperación 059 queda sujeta al cotejo candidato/master antes de poder retirarse.
+
+Rectificación de serie: se reconstruyeron los 58 manifiestos por SHA de contenido; las fuentes de 001–003 estaban bajo evidencia[].ruta y no contaban en el acumulado anterior; cinco rutas únicas antiguas (landlock.rst, asm-generic/fcntl.h, mount.h, prctl.h y sched.h) resultaron recuperadas, y siete primeras referencias reasignadas (incluye magic.h, 055 → 003). No se contabilizan como avance 059. Corte 058 corregido: 125/514, residual 389, ritmo 2,9, horizonte 193 (135 adicionales); conservar previsión publicada 058. Corte 059: 129/514, residual 385, cuatro primeras referencias nuevas, últimas diez publicaciones 31 y 140 entradas focalizadas, medias 3,1 y 14,0. Previsión principal 125 adicionales (horizonte 184), frente a 135 recalculados y 132 publicados al corte 058. Ventanas 5/15: 161 y 152 adicionales (horizontes 220 y 211). Serie previa sin rectificar: 124/514, 390 residuales, 122 adicionales (horizonte 181). Sin denominador contractual acreditado ni fecha. No cerrar T-002 por la proyección.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../../../README.md)
