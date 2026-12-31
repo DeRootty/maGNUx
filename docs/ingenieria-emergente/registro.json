@@ -595,12 +595,13 @@
       "estudio": "T-002",
       "ambito": "DER",
       "ruta": "seguimiento/T-002.md",
-      "corte_lote": 44,
+      "corte_lote": 45,
       "lotes_parciales": [
         41,
         42,
         43,
-        44
+        44,
+        45
       ],
       "lotes_pendientes_extraccion": [
         1,
@@ -645,7 +646,7 @@
         40
       ],
       "lotes_extraccion_exhaustiva": [],
-      "siguiente_lote_publicacion": 45,
+      "siguiente_lote_publicacion": 46,
       "estado": "extraccion-parcial-colateral",
       "relaciones_colaterales": [
         {
@@ -729,6 +730,42 @@
           "factores": [
             "FIE-DER-0011"
           ]
+        },
+        {
+          "lote": 45,
+          "commit_maGNUx": "df65c8d3bae14cd1bd2b298c63574f8beedad518",
+          "contratos": [
+            "L045-A",
+            "L045-B",
+            "L045-L"
+          ],
+          "factores": [
+            "FIE-DER-0009",
+            "FIE-DER-0011"
+          ]
+        },
+        {
+          "lote": 45,
+          "commit_maGNUx": "df65c8d3bae14cd1bd2b298c63574f8beedad518",
+          "contratos": [
+            "L045-I",
+            "L045-J",
+            "L045-K"
+          ],
+          "factores": [
+            "FIE-DER-0003",
+            "FIE-DER-0005",
+            "FIE-DER-0006",
+            "FIE-DER-0008"
+          ]
+        },
+        {
+          "lote": 45,
+          "commit_maGNUx": "df65c8d3bae14cd1bd2b298c63574f8beedad518",
+          "contrato": "L045-H",
+          "factores": [
+            "FIE-DER-0009"
+          ]
         }
       ]
     },
@@ -758,6 +795,7 @@
     "Primera selección parcial de 041/042; no se repite mérito de T-002.",
     "No ejecución de laboratorio, no decisión de incorporación, no nuevo postulado ni cambio de master.",
     "Captura parcial 043 posterior a la apertura; revisión exhaustiva T-015 bloqueada hasta cierre T-002.",
-    "Captura parcial 044; revisión exhaustiva T-015 bloqueada hasta cierre T-002."
+    "Captura parcial 044; revisión exhaustiva T-015 bloqueada hasta cierre T-002.",
+    "Captura parcial 045: relaciones a IDs existentes, no nuevo FIE/PLE, no ensayo; T-015 bloqueada hasta cierre explícito T-002."
   ]
 }
