@@ -595,14 +595,15 @@
       "estudio": "T-002",
       "ambito": "DER",
       "ruta": "seguimiento/T-002.md",
-      "corte_lote": 46,
+      "corte_lote": 47,
       "lotes_parciales": [
         41,
         42,
         43,
         44,
         45,
-        46
+        46,
+        47
       ],
       "lotes_pendientes_extraccion": [
         1,
@@ -647,7 +648,7 @@
         40
       ],
       "lotes_extraccion_exhaustiva": [],
-      "siguiente_lote_publicacion": 47,
+      "siguiente_lote_publicacion": 48,
       "estado": "extraccion-parcial-colateral",
       "relaciones_colaterales": [
         {
@@ -823,6 +824,47 @@
             "FIE-DER-0005",
             "FIE-DER-0006"
           ]
+        },
+        {
+          "lote": 47,
+          "commit_maGNUx": "efd89e28e075d42342bdb207f224263630e9e18c",
+          "contratos": [
+            "L047-A",
+            "L047-C",
+            "L047-D"
+          ],
+          "factores": [
+            "FIE-DER-0003",
+            "FIE-DER-0005",
+            "FIE-DER-0006",
+            "FIE-DER-0009"
+          ]
+        },
+        {
+          "lote": 47,
+          "commit_maGNUx": "efd89e28e075d42342bdb207f224263630e9e18c",
+          "contratos": [
+            "L047-B",
+            "L047-F",
+            "L047-J"
+          ],
+          "factores": [
+            "FIE-DER-0005",
+            "FIE-DER-0006",
+            "FIE-DER-0008"
+          ]
+        },
+        {
+          "lote": 47,
+          "commit_maGNUx": "efd89e28e075d42342bdb207f224263630e9e18c",
+          "contratos": [
+            "L047-G",
+            "L047-I"
+          ],
+          "factores": [
+            "FIE-DER-0009",
+            "FIE-DER-0011"
+          ]
         }
       ]
     },
@@ -854,6 +896,7 @@
     "Captura parcial 043 posterior a la apertura; revisión exhaustiva T-015 bloqueada hasta cierre T-002.",
     "Captura parcial 044; revisión exhaustiva T-015 bloqueada hasta cierre T-002.",
     "Captura parcial 045: relaciones a IDs existentes, no nuevo FIE/PLE, no ensayo; T-015 bloqueada hasta cierre explícito T-002.",
-    "Captura parcial 046: relaciones a IDs existentes, no nuevo FIE/PLE ni ensayo; T-015 bloqueada hasta cierre explícito T-002."
+    "Captura parcial 046: relaciones a IDs existentes, no nuevo FIE/PLE ni ensayo; T-015 bloqueada hasta cierre explícito T-002.",
+    "Captura parcial 047: relaciones candidatas con factores existentes, no nuevo ID, no ejecución; T-015 bloqueada hasta cierre explícito T-002."
   ]
 }
