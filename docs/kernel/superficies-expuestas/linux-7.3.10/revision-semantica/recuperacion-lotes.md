@@ -40,6 +40,48 @@ Por instrucción del autor, en cada transición entre lotes (incluidas las reanu
 
 No existe rama de recuperación 045 en este corte; la próxima iteración debe comenzar por ese lote, sin repetir 044. Este inventario refleja la fecha indicada; no sustituye la comprobación remota de cada transición. [Ramas del repositorio](https://github.com/DeRootty/maGNUx/branches).
 
+## Previsión móvil de finalización tras cada lote — 31-12-2026
+
+**Mandato del autor:** incluir una previsión actualizada en cada informe de cierre de lote T-002, desde el corte 051 en adelante. Esta previsión es planificación, no criterio de certificación o cierre. No altera el orden natural de lotes, el alcance técnico, los pendientes existentes, la prioridad de la semilla ni la condición previa de T-015.
+
+### Método reproducible
+
+1. Leer el último lote **publicado y verificado** en master y los manifiestos anteriores; excluir checkpoints y contabilizar solo una vez cada ruta literal. Cruzar el inventario diferencial fijo (514 rutas de las cinco familias en este corte) con `fuentes` y `fuentes_consultadas` acreditadas. No convertir una mención o ausencia literal en cobertura semántica ni en prueba de ausencia de una operación.
+2. Para cada lote, registrar número de contratos focalizados documentados (separando contexto y cambios cuando conste), rutas del inventario referenciadas por primera vez, residual por familia y bloques de incertidumbre conservados. Contabilizar por separado el volumen de fuentes auxiliares: no suma al avance literal del inventario. Cotejar el método y alcance si cambia el denominador, conservar los cortes previos y advertir cualquier falta.
+3. Usar como previsión principal de agotamiento **literal** la media aritmética móvil de las diez últimas publicaciones: si R es el residual y v es el promedio de nuevas rutas del inventario por lote, N = ceil(R/v) es la proyección de lotes adicionales y último lote actual + N es el horizonte ordinal. Si v es cero o faltan datos, informar indeterminación, sin sustituir el valor por una conjetura. Mostrar sensibilidad de las ventanas de cinco y quince lotes cuando existan; son escenarios de ritmo, no intervalo estadístico de confianza.
+4. Informar junto a esa estimación el promedio de contratos por lote y, solo si hay un inventario de contratos pendientes suficientemente delimitado, una previsión separada de agotamiento contractual. Si todavía no hay denominador contractual fiable, declararlo. No extrapolar un número de contratos a partir del número de rutas, ni presentar horizonte literal como fecha, porcentaje de cierre semántico, máximo o mínimo garantizado. Una ruta puede ser editorial, contextual o compartir contrato con otras; un contrato puede requerir muchas rutas y fuentes fuera de inventario. No descartar familias ni saltar pruebas y pendientes para alcanzar la previsión.
+5. Conservar en el manifiesto de cada lote futuro un bloque `prevision_finalizacion` con corte, referencia al inventario, ventanas, numeradores, denominadores, media, residual, horizonte, comparación con la previsión anterior, circunstancias relevantes y límites; repetir la síntesis en el informe al autor. Si un cribado acreditado agrupa rutas o demuestra equivalencia, registrar su evidencia y motivo antes de descontar el residual. Revisar la previsión al variar ritmo o composición, sin cerrar T-002 hasta que se cumplan sus criterios documentales explícitos. Las revisiones humana/textual, pruebas e incertidumbres que correspondan se muestran separadas.
+
+### Primer informe de previsión — corte 051
+
+Base: [manifiesto 051](lote-051.json) y [inventario diferencial](../inventario.json), cotejo de manifiestos 001–051. Primeras referencias literales: 103/514 rutas. Residual literal: 411 rutas (97 Documentation/ABI, 162 Documentation/userspace-api —de ellas 152 bajo media—, 147 include/uapi, cinco arch/x86/include/uapi y cero tablas arch/x86/entry/syscalls). Se refiere exclusivamente a las rutas seleccionadas del inventario, no al porcentaje de superficie dernelizable ni al total de trabajo contractual. El 20,04 % literal no acredita cierre semántico del 20,04 %.
+
+| Lote | Nuevas rutas de inventario por referencia literal | Contratos focalizados documentados |
+|---|---:|---:|
+| 042 | 0 | 14 |
+| 043 | 1 | 18 |
+| 044 | 3 | 19 |
+| 045 | 0 | 15 |
+| 046 | 3 | 14 |
+| 047 | 1 | 11 |
+| 048 | 1 | 14 |
+| 049 | 2 | 15 |
+| 050 | 8 | 19 |
+| 051 | 3 | 17 |
+| **Total (42–51)** | **22** | **156** |
+| **Media por lote** | **2,2** | **15,6** |
+
+| Ventana | Nuevas rutas | Media por lote | Lotes adicionales para residual 411 | Horizonte ordinal literal |
+|---|---:|---:|---:|---:|
+| 5 (047–051) | 15 | 3,00 | 137 | 188 |
+| 10 (042–051, principal) | 22 | 2,20 | 187 | 238 |
+| 15 (037–051) | 26 | 1,73 | 238 | 289 |
+| 51 (001–051, histórico) | 103 | 2,02 | 204 | 255 |
+
+**Previsión de planificación si se conserva el ritmo:** 187 lotes adicionales hasta agotar el residual literal, horizonte 238; sensibilidad 137–238 lotes adicionales (horizontes 188–289). No es un plazo de cierre T-002 acreditado. El histórico de la tarea no permite fijar todavía un total de contratos pendientes ni una fecha fiable. 259 rutas residuales son documentales (152 de media bajo userspace-api), y 152 son cabeceras públicas UAPI generales/x86; conviene reconocer equivalencias, cambios editoriales, traslados y contratos compartidos por familias mediante contraste y sin omitir fuentes. 61 añadidas, 11 retiradas, 339 modificadas; esas categorías no determinan por sí solas su repercusión contractual. La anterior estimación informal de 31–41 lotes ha quedado superada por el trabajo efectivamente publicado; no reutilizarla sin una nueva base acreditada.
+
+El lote 052 mantiene el alcance previsto (Synclink y demás pendientes) y es el primer cierre que deberá incorporar el campo de previsión móvil. Este corte de previsión posterior a 051 no constituye lote 052 ni modifica el manifiesto histórico del lote 051.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../../../README.md)
