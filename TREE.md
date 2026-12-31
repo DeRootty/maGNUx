@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2166 entradas: 2050 archivos, 116 directorios y 0 submódulos. 1277 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `3e9d708d08e9c074c4c10224884a07d205c6fa44770cb95706f75da59ece834a`.
+**Inventario generado de las rutas versionadas.** 2172 entradas: 2056 archivos, 116 directorios y 0 submódulos. 1282 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `c14e6efb030187bd580ffbff035b75dc06376ab5ddb914b0d74540a4675408a9`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1551,6 +1551,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── bpf-tracing.md
 │   │       │   │   ├── btrfs-remap.md
 │   │       │   │   ├── capability.md
+│   │       │   │   ├── char-retiradas-legacy.md
 │   │       │   │   ├── credenciales-dumpability.md
 │   │       │   │   ├── delegaciones.md
 │   │       │   │   ├── elf-coredump.md
@@ -1630,6 +1631,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-045.json
 │   │       │   │   ├── lote-046.json
 │   │       │   │   ├── lote-047.json
+│   │       │   │   ├── lote-048.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── man-pages-lote-002.md
@@ -1677,6 +1679,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-045.md
 │   │       │   │   ├── man-pages-lote-046.md
 │   │       │   │   ├── man-pages-lote-047.md
+│   │       │   │   ├── man-pages-lote-048.md
 │   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── memoria.md
 │   │       │   │   ├── montajes.md
@@ -1760,6 +1763,9 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── red-wireguard-datos.md
 │   │       │   │   ├── red-wireguard-netlink.md
 │   │       │   │   ├── red-xfrm.md
+│   │       │   │   ├── rng-fisicos-admision.md
+│   │       │   │   ├── rng-traslados.md
+│   │       │   │   ├── rng-xilinx-semantica.md
 │   │       │   │   ├── seccomp.md
 │   │       │   │   ├── sockets-af-alg-operaciones.md
 │   │       │   │   ├── sockets-af-alg-politica.md
@@ -3084,6 +3090,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [bpf-tracing.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/bpf-tracing.md)
 - [btrfs-remap.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/btrfs-remap.md)
 - [capability.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/capability.md)
+- [char-retiradas-legacy.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/char-retiradas-legacy.md)
 - [credenciales-dumpability.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/credenciales-dumpability.md)
 - [delegaciones.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/delegaciones.md)
 - [elf-coredump.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/elf-coredump.md)
@@ -3163,6 +3170,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-045.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-045.md)
 - [man-pages-lote-046.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-046.md)
 - [man-pages-lote-047.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-047.md)
+- [man-pages-lote-048.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-048.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [memoria.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memoria.md)
 - [montajes.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/montajes.md)
@@ -3246,6 +3254,9 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [red-wireguard-datos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-wireguard-datos.md)
 - [red-wireguard-netlink.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-wireguard-netlink.md)
 - [red-xfrm.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/red-xfrm.md)
+- [rng-fisicos-admision.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/rng-fisicos-admision.md)
+- [rng-traslados.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/rng-traslados.md)
+- [rng-xilinx-semantica.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/rng-xilinx-semantica.md)
 - [seccomp.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/seccomp.md)
 - [sockets-af-alg-operaciones.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-af-alg-operaciones.md)
 - [sockets-af-alg-politica.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-af-alg-politica.md)

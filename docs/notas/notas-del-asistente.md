@@ -1489,3 +1489,11 @@ Se obtuvo el árbol recursivo no truncado; se recuperó el contenido por revisi�
 **Inferencia (I):** aceptar una salida y devolver longitud no demuestra su entrega; la consola puede descartarla expresamente bajo freeze. La identidad topológica de paquete no equivale a nodo NUMA; finalización del backend no equivale a garantía de contexto y vida. Pausar un alimentador de entropía no demuestra ausencia de lectura directa ni calidad del dato. Referir NA-0124 y factores existentes; no constituir axioma.
 
 **Estado:** estático focalizado, sin ensayo ni revisión humana/textual. Siguiente 048; T-015 condicionado al cierre T-002, PD-001 tras revisión humana, GCC y prioridad semilla intactos.
+
+### NA-0126 — T-002: lote 048 retiradas char y proveedores físicos de entropía
+
+**Fecha y procedencia:** 31-12-2026; continuación solicitada por el autor. [Manifiesto 048](../kernel/superficies-expuestas/linux-7.3.10/revision-semantica/lote-048.json): 19 pares por ruta, 14 consultas unilaterales, 52 instancias verificadas; 14 contratos, entre ellos dos de contexto conservado. 114 bloques de incertidumbre preservados. La rama 047 sigue disponible pero no queda evidencia exclusiva necesaria. No se repite mérito de 026/047 ni se transforma cribado literal en porcentaje de cobertura.
+
+**Inferencia (I):** una reserva nominal puede sobrevivir a la retirada del proveedor (AC_MINOR), el traslado de una implementación no acredita aparición de capacidad nueva y un bind correcto puede no materializar servicio alguno (Qualcomm sin TRNG). La calidad declarada de un generador no es medición de la calidad del dato; la longitud devuelta debe corresponder al material efectivamente acreditado (Xilinx). Relacionar NA-0124 y NA-0125, y distinguir selección, disponibilidad, acción, reacción, efecto y testigo. No postulado ni certificación criptográfica.
+
+**Estado:** estático focalizado; ensayos y revisión humana/textual pendientes. Siguiente 049, GPIB y otras superficies según inventario; T-015 después del cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.

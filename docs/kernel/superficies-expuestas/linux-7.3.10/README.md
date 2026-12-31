@@ -113,6 +113,8 @@
 
 Lote 047: [consola](revision-semantica/virt-consola-vida.md), [crypto](revision-semantica/virt-crypto-finalizacion.md), [entropía](revision-semantica/virt-entropia-pm.md), [sonido](revision-semantica/virt-sonido-alcance.md) y [cruce man-pages](revision-semantica/man-pages-lote-047.md). 11 contratos, manifiesto [047](revision-semantica/lote-047.json); media indeterminada.
 
+Lote 048: [retiros de proveedores char](revision-semantica/char-retiradas-legacy.md), [admisión y servicio HWRNG](revision-semantica/rng-fisicos-admision.md), [traslados y retirada Exynos](revision-semantica/rng-traslados.md), [semilla y lectura Xilinx](revision-semantica/rng-xilinx-semantica.md) y [cruce man-pages](revision-semantica/man-pages-lote-048.md). 14 contratos (12 de cambio/traslado y dos de contexto), [manifiesto 048](revision-semantica/lote-048.json). No cierre de T-002.
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.
