@@ -1,0 +1,4087 @@
+{
+  "lote": "056",
+  "fecha": "2026-12-31",
+  "base": {
+    "version": "6.18.66",
+    "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776"
+  },
+  "destino": {
+    "version": "7.3.10",
+    "commit": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+  },
+  "estado": "documentado-estatico-focalizado",
+  "base_maGNUx": "ae87fb443b31e697d3f96b5016d334c0dd6cbecb",
+  "recuperacion": {
+    "rama": "recuperacion/T-002-lote-056",
+    "checkpoint": "424504051cc97cb98ba9d758eea6eacc6cb455bc",
+    "checkpoints": [
+      "640e4baf4bffcd2469240405eb854bc9875fa807",
+      "40542c9df78451a67fab7a101275a228da2ee04e",
+      "cd8fc9eeb85a94ef9cf6e039cb4e91d63cf7f98f",
+      "8fb1b0bebd22f899fb0ac48c13d1eda41cef0b8c",
+      "899e513c4f3b9a839a687ae3ac4beb205c85a5e8",
+      "424504051cc97cb98ba9d758eea6eacc6cb455bc"
+    ],
+    "criterio": "Al reanudar, solo apertura persistida. Fuentes reobtenidas y cada grupo sincronizado. Conservar hasta cotejar candidato/master y ausencia de evidencia necesaria exclusiva."
+  },
+  "fuentes": [
+    {
+      "path": "include/uapi/linux/magic.h",
+      "estado": "modificada",
+      "base_blob": "bb575f3ab45e59aff283602f8e7c8af13e8bcc6a",
+      "base_sha256": "e9db5b4791371c03a4f9be955417bb7814987bfae032ad86bd27003d2df8796e",
+      "target_blob": "66a91c8b1cb918a5b938ae1f7c6c4f5651433f85",
+      "target_sha256": "7d027aa6b313483db0c9f3fb3fef40b45be753842c5a575bdbeb96ee4c3ac31d",
+      "acreditacion_previa": [
+        "055"
+      ]
+    },
+    {
+      "path": "include/linux/configfs.h",
+      "estado": "modificada",
+      "base_blob": "698520b1bfdbc3437fd467b82accd8eac1672bc0",
+      "base_sha256": "40514b5e1a7bc3197b3ce2559920ba6a8afa775bdcbe7f498760e3c15010f8da",
+      "target_blob": "ef65c75beeaad87d33a18e86ac47bf2994705f2e",
+      "target_sha256": "d1b9c790f32cafa6db5959834841a680a5f839415fffda38cec409e69e0fee35",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "Documentation/filesystems/configfs.rst",
+      "estado": "idéntica",
+      "base_blob": "ac22138de6a4f594ed5fb64e720d37a678f406e8",
+      "base_sha256": "9069199af6a06ef48ca6efb038bf61a662d7c645db1af03be85340acef33cf77",
+      "target_blob": "ac22138de6a4f594ed5fb64e720d37a678f406e8",
+      "target_sha256": "9069199af6a06ef48ca6efb038bf61a662d7c645db1af03be85340acef33cf77",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "fs/configfs/Kconfig",
+      "estado": "idéntica",
+      "base_blob": "1fcd761fe7be74c36a26106bf8953c61ab53e43b",
+      "base_sha256": "78c1f1937f9562e6fb54a6a53fdc2f0f8a94e3a27f3d303a9b0b4036af4a4558",
+      "target_blob": "1fcd761fe7be74c36a26106bf8953c61ab53e43b",
+      "target_sha256": "78c1f1937f9562e6fb54a6a53fdc2f0f8a94e3a27f3d303a9b0b4036af4a4558",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "fs/configfs/Makefile",
+      "estado": "idéntica",
+      "base_blob": "0200498ede271f1fadca7c277e6d48b832d9e4b1",
+      "base_sha256": "c1bfe724b5cbea333ac646f3c37f8221acab8b65578a493880f5b91b2b042415",
+      "target_blob": "0200498ede271f1fadca7c277e6d48b832d9e4b1",
+      "target_sha256": "c1bfe724b5cbea333ac646f3c37f8221acab8b65578a493880f5b91b2b042415",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "fs/configfs/configfs_internal.h",
+      "estado": "modificada",
+      "base_blob": "0b969d0eb8ff987b86c8e9f0af3e05dea2d19989",
+      "base_sha256": "cd757bd2ede2d6fd247316a1bc011eca01c83c6791502083e2f4473f6fb06cb2",
+      "target_blob": "acdeea8e2d69ac9d621e1a42b039719811c31757",
+      "target_sha256": "d7f48428bdcd992eec696dad8a9e5942ebb8ab56f91e03fc8bcdf4dab2fff7eb",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "fs/configfs/dir.c",
+      "estado": "modificada",
+      "base_blob": "293a3fcc0535248a263b86ec2bd31fa8febea772",
+      "base_sha256": "2207e9bd04158937f001ec463bdd9fe247c8429244d7aa0b7e3261ec0b3b411c",
+      "target_blob": "eda80c2a2d3888e78e3841a72c9d2a88c020873e",
+      "target_sha256": "60160a3dceda793f1287add6ad8af4365f5204d07640a9a782cf6d281bbd8ee0",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "fs/configfs/file.c",
+      "estado": "modificada",
+      "base_blob": "0ad32150611ea6b26e7e7d1b36cec87d3a79758d",
+      "base_sha256": "c5337c5744ae48c7dd46fa9cfece31261bbbced824ffe247ed3167b0a71592ca",
+      "target_blob": "a48cece775a39fdbb8ebf1f186d335203b5429e4",
+      "target_sha256": "a92069c237f085d2e2137423a95ed482e36e0f78e0736bde6f312c789825bcb6",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "fs/configfs/inode.c",
+      "estado": "modificada",
+      "base_blob": "1d2e3a5738d10d352f762878d80744d521bc8798",
+      "base_sha256": "bea5f2d941ef5484619ecb21cabd03611853b981769111af553d226de0fb4c53",
+      "target_blob": "68290fe0e374fcf1a18926a2a42a15783789a1a4",
+      "target_sha256": "5ef6e58e4d1c2ced2790e298895a5a67cbc1be0ad86cbf7f013a9dccb937ff7e",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "fs/configfs/item.c",
+      "estado": "idéntica",
+      "base_blob": "c378b5cbf87d28387a509c3cabb93eccfb520c9c",
+      "base_sha256": "24ce84dcca24187ce66ac39671c0e63d9b9e9b9b434869854f3d33ad226b786f",
+      "target_blob": "c378b5cbf87d28387a509c3cabb93eccfb520c9c",
+      "target_sha256": "24ce84dcca24187ce66ac39671c0e63d9b9e9b9b434869854f3d33ad226b786f",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "fs/configfs/mount.c",
+      "estado": "modificada",
+      "base_blob": "456c4a2efb53297f3799dbc359d900a9c5afff9d",
+      "base_sha256": "444c689f87a47603e736b427c2dd272ff22d0c684bb9128f896bddd5c6d982cc",
+      "target_blob": "d8cac1cbf3bd573a0549f2f044714c9d669205a4",
+      "target_sha256": "c7ec226405d458e9febc291d3d5c41db4723696f044524df1a1fe0f63fdc8bfc",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "fs/configfs/symlink.c",
+      "estado": "modificada",
+      "base_blob": "b42f07e2ea7f516f7f2788200a3dfed83cfdff89",
+      "base_sha256": "694a783215a43f2508d499fecd9435d4da36646dc51293121627d8cbadc75f45",
+      "target_blob": "3b31c714400f990e23997e037fa6792647c2b821",
+      "target_sha256": "978d0c892b1e7f17905e3204c37304d759cca7a7281006ec5ab2295113f32fd7",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "fs/Kconfig",
+      "estado": "modificada",
+      "base_blob": "0bfdaecaa87751e0283b29b8056f316e002e5b3e",
+      "base_sha256": "31764376890aaedf917cebe5db312fe9be2c7aa1db19c0e5798bfbc08c67fdc9",
+      "target_blob": "e05917adcd608ea3474289a867c5dff378f42479",
+      "target_sha256": "616220e18de1198a39264b7c602dcbdf43c9c9545739a2061b8ab8095c35c48c",
+      "acreditacion_previa": [
+        "055"
+      ]
+    },
+    {
+      "path": "fs/Makefile",
+      "estado": "modificada",
+      "base_blob": "e3523ab2e587131b1591414fc8a6c43c990e4430",
+      "base_sha256": "2f119848d8b5a1659e24697adf5f05ee3372f6a49137ed7ac66130613f3ceec2",
+      "target_blob": "055dfc23d82b6f074a888d2c931f04d12da420ce",
+      "target_sha256": "5e8462335c1749e142a7ee484cf4fbca9cc88ff4a6e3a3face705b885dbde074",
+      "acreditacion_previa": [
+        "055"
+      ]
+    },
+    {
+      "path": "fs/nullfs.c",
+      "estado": "solo-destino-consultada",
+      "base_blob": null,
+      "base_sha256": null,
+      "target_blob": "e7221bc8aedb622c59d0292245c0cb4f5d0273c6",
+      "target_sha256": "078732b942e1f3f1b32d9a7d81d1045ccd292e0bc1c4077c7821d3ac89bc40b7",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "fs/failfs.c",
+      "estado": "solo-destino-consultada",
+      "base_blob": null,
+      "base_sha256": null,
+      "target_blob": "66a36da3d236d6d2964781a100cdb4a3b4f22b98",
+      "target_sha256": "9495c0740531f35a0e756db841bc063e93f2c7f10b15b2955743ccc1b4c0b373",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "Documentation/filesystems/failfs.rst",
+      "estado": "solo-destino-consultada",
+      "base_blob": null,
+      "base_sha256": null,
+      "target_blob": "21ff2db7941df2993b5a2520eec2e6d6e6bec1f7",
+      "target_sha256": "b8bcb259a88e460a85d30e42980980bf765fe3e443c403e765119fad8705dddb",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "fs/namespace.c",
+      "estado": "modificada",
+      "base_blob": "34e0d14c454baf272a9de27a66c90a88d92441d7",
+      "base_sha256": "0c5c72f9e8d8bea4cec5e4b51c65daac5c0dc433681605a288523924fbac5411",
+      "target_blob": "61f410f866a712489bde8da3f8695dd8a68b07c8",
+      "target_sha256": "bf229b2f59ff0662fde406c52ed198a5bd86a4c68c8995e37d63e638b5456327",
+      "acreditacion_previa": [
+        "009",
+        "055"
+      ]
+    },
+    {
+      "path": "fs/super.c",
+      "estado": "modificada",
+      "base_blob": "0877e043a09c65c87d4a662ba6c20d1f7a708396",
+      "base_sha256": "d91519d4ba353f921cd25b2287b3b7085e3985c53d21d9cd949a67475cc634d7",
+      "target_blob": "c5a0658f7aaf303908c4e37d55e0beff4955d637",
+      "target_sha256": "e83491f59c4e42693689ee478174448e9e43fdd19db6669ffa2d812f10305721",
+      "acreditacion_previa": [
+        "009",
+        "016"
+      ]
+    },
+    {
+      "path": "fs/internal.h",
+      "estado": "modificada",
+      "base_blob": "51107fd515145b7c679ce289589353f8aab52b3c",
+      "base_sha256": "ed1e5011d1ae0135f72d86e4e1b7083f9f99ece1b826b12d5ba88d9e26ed0afc",
+      "target_blob": "67aa0444351b1acb22365920312d1e9983606a90",
+      "target_sha256": "90181dbf7d0ee5e2e0151c0d08c51cb28f615a0e9c3eb833b50bffa2b4008ab2",
+      "acreditacion_previa": [
+        "013"
+      ]
+    },
+    {
+      "path": "fs/fsopen.c",
+      "estado": "modificada",
+      "base_blob": "ce1d55e150c615f1a13c9acb7ad2059b8cb4fccd",
+      "base_sha256": "b4352a6f03cbf5c5bb42c6c950b87e0bfeb79ff7dff0b478dfed2ab0ba4323ec",
+      "target_blob": "ae19e51365986f9e1e226fafcb3d416be879c6ae",
+      "target_sha256": "3bc568bcf013a6d0009fb59894b96d7cbd4b5c202e1e57a33a95a33628958f0f",
+      "acreditacion_previa": [
+        "055"
+      ]
+    },
+    {
+      "path": "fs/statfs.c",
+      "estado": "modificada",
+      "base_blob": "a45ac85e6048681c726b61a8b06ed516617cd916",
+      "base_sha256": "b211b13c420f2f07a0a06bc03b919ddd2cc6a44478d2490717ff4d3a3c7a5cbc",
+      "target_blob": "377bcef7a561100479ea1cd7ed707d13f5538329",
+      "target_sha256": "34e684be1575eb3ce9938a01a8fd2d62e92b0be8fac1a46092884f7600905398",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "fs/libfs.c",
+      "estado": "modificada",
+      "base_blob": "373677e2540bc127ce6cea9a7d9f526db0814681",
+      "base_sha256": "fc7ac583f7c6a6243ab3e1f72b52ec7a757d3ace451dcc0689bb651dfd59052c",
+      "target_blob": "53b3d125664067f49d6feacb93881617edb0b729",
+      "target_sha256": "7cc5a9b281fd2bf13e4846212ddb0bb1cb289b14092a09ee34ae76899c662f0f",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "fs/proc_namespace.c",
+      "estado": "modificada",
+      "base_blob": "5c555db68aa2129576aa7c545b7b0294b87e1e5e",
+      "base_sha256": "fd82c0db52055ae807ee0b46c7c9bc5d47a9239805eb8ca5c47d2ba81d695776",
+      "target_blob": "036356c0a55bb9cc3521e19e03db6abc0d71281f",
+      "target_sha256": "d1f16eae288f0dd204b4dc4692a62b5460c31dc86686413071da131c1daaa156",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "include/linux/fs.h",
+      "estado": "modificada",
+      "base_blob": "e5e36d0bc9c48318e6949be04cc4b3862d2aa4ed",
+      "base_sha256": "4659efc2fd751adf85778f2bcbe762a2d22466b8764aae889bf5eb8b6dbc8b07",
+      "target_blob": "0296f1f98986ea0be41e58aad7f15e72130e2446",
+      "target_sha256": "6def74ebab45e42fe0ef053bae24a8747604c3bc8e87386bc0ceaaa5ddea7eae",
+      "acreditacion_previa": [
+        "009",
+        "013",
+        "016",
+        "033"
+      ]
+    },
+    {
+      "path": "include/linux/mount.h",
+      "estado": "idéntica",
+      "base_blob": "b16ba5d456057aa842078a098578625222574b4e",
+      "base_sha256": "c655ddb28187e957830acd39816b8b11580331cc41f5f29c43c0871ab4435171",
+      "target_blob": "b16ba5d456057aa842078a098578625222574b4e",
+      "target_sha256": "c655ddb28187e957830acd39816b8b11580331cc41f5f29c43c0871ab4435171",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "init/do_mounts.c",
+      "estado": "modificada",
+      "base_blob": "6af29da8889ebf675b98cef92ad80923adec79f9",
+      "base_sha256": "2826547dadbd1ca27c694a419a82b149c38f18c693b2e049319790316fc85e15",
+      "target_blob": "b088021b1546d8bdd9111f521174af308a8dbe67",
+      "target_sha256": "103469b8f9aa5fee28183c88017c7df9aeab803a04572803187c6561576d1f8a",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "init/main.c",
+      "estado": "modificada",
+      "base_blob": "6985bf93b055d0e57af97bfe910c319c91c0582e",
+      "base_sha256": "e4d165eeba641ec89e5e61372eeaa681e395b5ca36470fb9e01d2363140f717f",
+      "target_blob": "cd994b674fbbc8624945a4af0bb1092e5ec0e432",
+      "target_sha256": "d5115713f114e82a13bdceaa68a06793c1b886362ea2c5d3ee9245bc9484333c",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "virt/kvm/guest_memfd.c",
+      "estado": "modificada",
+      "base_blob": "74f7b7ee287933496c145ef1790d8dde2a8d7139",
+      "base_sha256": "8b92df9f028c44ad5ce4b685f9ebb2efa99093d0390bb287c5fe5c9f91031b4d",
+      "target_blob": "dcb0cd16c4aa475b287b691f5385714374168902",
+      "target_sha256": "a1ee3342f3b2423a01bf01187a46c606c47bcd5e1f80529788f353e7aa5700b3",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "virt/kvm/guest_memfd.h",
+      "estado": "solo-destino-consultada",
+      "base_blob": null,
+      "base_sha256": null,
+      "target_blob": "01bd359d27e307e63cd3d4728ada46fce313d236",
+      "target_sha256": "b3ecaefb5b125d0743a87ddd83420729942dd0520a5ccebe163307f77957bbd2",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "virt/kvm/kvm_main.c",
+      "estado": "modificada",
+      "base_blob": "723463fe6038001716c6bdaefc9d06cbc902712d",
+      "base_sha256": "46e21b2d6aab04cded60f3d123c38c299af3264df7c0482688dc7884b962c3be",
+      "target_blob": "ac4f26bbe4ea67453c538776662bf47781f8b5fa",
+      "target_sha256": "086f1a0c820e823b49fd27a141a061d59db238d5fe4d7c7f01c85d2854b6224d",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "virt/kvm/Kconfig",
+      "estado": "modificada",
+      "base_blob": "5f0015c5dd9570bba6ce8d970ae81e5c2e8e09f0",
+      "base_sha256": "92d060b2e075058ec00556b0a82ab218b1551862498169101b255df3f5f18f0b",
+      "target_blob": "c3c0ee253fc77c5e506a6d161464c02e9df921a9",
+      "target_sha256": "fdd0567c63172a8373ef12a5ca0725830d9671bab445681eb12a8642be396b7a",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "virt/kvm/Makefile.kvm",
+      "estado": "idéntica",
+      "base_blob": "d047d4cf58c9fd2a6e556c4a0e0f9fdbcd40d920",
+      "base_sha256": "79a6db236771f08ad9ee10157c971565d6f982071ea6db1f9b0ec79c306bea9b",
+      "target_blob": "d047d4cf58c9fd2a6e556c4a0e0f9fdbcd40d920",
+      "target_sha256": "79a6db236771f08ad9ee10157c971565d6f982071ea6db1f9b0ec79c306bea9b",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "include/uapi/linux/kvm.h",
+      "estado": "modificada",
+      "base_blob": "954e0511ce91c4c34e6aace4cdfc0f4393b2a44c",
+      "base_sha256": "081f39b49f266e2baa902247cdcf7096831e90e564bc36eaa18c7725f01f0c7d",
+      "target_blob": "ac2d77d14963560d39a2f8b80e5c5df4c8c9b7f7",
+      "target_sha256": "f669a6ddc2f34394287469b4f3662b9cc744c41796e739c53bc9b117ec94afd9",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "include/linux/kvm_host.h",
+      "estado": "modificada",
+      "base_blob": "56033126bcde573167581c1d5bca45b4d9e4f7b1",
+      "base_sha256": "12b36723a26bfaf271ffaa3c97a04e05487686f503c3efae4b24b3f1f203f47c",
+      "target_blob": "375c2a3b12c5e67c54fdf7c478263cb962d22b74",
+      "target_sha256": "f2bcec0bebeebc1f66154a8db201f0a4edeaa5acbcf1a2e003b40f01b9d2dd8d",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "Documentation/virt/kvm/api.rst",
+      "estado": "modificada",
+      "base_blob": "10d8a366b2072f0ab7420b8cfd094e38d0beb152",
+      "base_sha256": "167bb954a941a3759d1327f1bd3f284f1e7cf0a293221ae9fad863201b14a87b",
+      "target_blob": "e0430cc750c9e5887e241717c189d683d4b57dd2",
+      "target_sha256": "1109ddf653013512273d184dee4ce517c4d149d23ab80c1b46c3d712f1e29685",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "fs/open.c",
+      "estado": "modificada",
+      "base_blob": "3d5ff8f58d5c915fe9d10f60a10ae4744b67eab0",
+      "base_sha256": "c7bef12f96d924a3be6b2ee7ecbabddc5e11de22dcc94d920d421b938b1f3dd8",
+      "target_blob": "d7d9fcc666ab5ff7a48972b6bdd5684581c03762",
+      "target_sha256": "d77a31fcf5328bc79f5ca4884e81e38df49cb90ba422dbdd5c41ee0ca71fad5f",
+      "acreditacion_previa": [
+        "013"
+      ]
+    },
+    {
+      "path": "include/uapi/linux/fcntl.h",
+      "estado": "modificada",
+      "base_blob": "3741ea1b73d8500061567b6590ccf5fb4c6770f0",
+      "base_sha256": "d58b0d209a572c4351757404252bf0bb398cabf1879b52bdd27497a2eeea87ba",
+      "target_blob": "e43e3de3e9ee44a209448ebe1f907394a7c07ad6",
+      "target_sha256": "8ff5c050017b51118a2a947b3e702a48f7e60b2da5ed3b081eb58d51c5c86f50",
+      "acreditacion_previa": [
+        "010"
+      ]
+    },
+    {
+      "path": "fs/namei.c",
+      "estado": "modificada",
+      "base_blob": "39169df7bcaeabef2b4ed4d36a533c2b16a5f9d1",
+      "base_sha256": "d8fe89b24c757861906d4b7fbcbe04b3d66736f8df813a21544d0f8f5f93dc63",
+      "target_blob": "2f877ed843dbd93f36fc46f15307f4a6a06d43e5",
+      "target_sha256": "c7969bfa5870f491c27ed4587a8baa13c9c8ffcabfe9f2d23119ef8bd88f5e61",
+      "acreditacion_previa": [
+        "010",
+        "013",
+        "018"
+      ]
+    },
+    {
+      "path": "fs/mount.h",
+      "estado": "modificada",
+      "base_blob": "dcf908049f567fc18035a2ce49e87178442db57b",
+      "base_sha256": "1af7060067dd87304db6af28c6460a26b25b7ba10e2461446d0a9ce4aff71e72",
+      "target_blob": "4d23cade9f6c1f8d9cdc21ecc460e830aaea6b63",
+      "target_sha256": "5d70cb47cef41475077cb4bff13107c56b96883a2427da111f8a37313faae3c2",
+      "acreditacion_previa": []
+    },
+    {
+      "path": "kernel/fork.c",
+      "estado": "modificada",
+      "base_blob": "0c46d69fab6f17e132ff9c1c7ed54bd3151528c8",
+      "base_sha256": "3abf68301db6d2762197bd4d5757dab8857bac3833e744fe4c5b381b33ba80ba",
+      "target_blob": "74131c171d656e7f0c9d6e3f8cd42c2cab242d6d",
+      "target_sha256": "0cea084a1b1a63e6352cceb0a8c14dee4c04d092bd83f3712e5f9f736305cd9f",
+      "acreditacion_previa": [
+        "004",
+        "008",
+        "009",
+        "010"
+      ]
+    },
+    {
+      "path": "kernel/nsproxy.c",
+      "estado": "modificada",
+      "base_blob": "3d4ee4d6e6b541c17abf4790b90bb3f8ac196eae",
+      "base_sha256": "0e52f445d56ffb47675bca81b7b77ed289732041ed856c04bc02f52215b95875",
+      "target_blob": "028019f3e387c44a95b1d60c1e229b820cf2ab00",
+      "target_sha256": "69200421608e7c3d5e7e79916f387ba8af9c251b9ee84bf3f677c0fd761db9ee",
+      "acreditacion_previa": [
+        "009"
+      ]
+    },
+    {
+      "path": "arch/x86/entry/syscalls/syscall_64.tbl",
+      "estado": "modificada",
+      "base_blob": "ced2a1deecd7ce082b786a8e7a7b094f6b74904c",
+      "base_sha256": "ae37c49896f869681c077b14a4722b7ea3909c1906de31a2e273eacdd496102b",
+      "target_blob": "d5b6045b0090cce8f4fe91d113b53d6b814fde45",
+      "target_sha256": "37794e7f9eb8dde12f95257c9414b0255fb008a8767be010b77717379aaa37c2",
+      "acreditacion_previa": [
+        "016"
+      ]
+    },
+    {
+      "path": "arch/x86/entry/syscalls/syscall_32.tbl",
+      "estado": "modificada",
+      "base_blob": "4877e16da69a50f2225088e556661051dbe3c7a3",
+      "base_sha256": "a3dc4002329bb8624cdaeedfad27b4d337ecd0a810e5710da1ff8cdcc52cd141",
+      "target_blob": "2c172ef48dfd336ef823b97e4caed21314b06891",
+      "target_sha256": "dac86f54b6894f0eb4482c595a463a267b5a15b552da3cf7f9ac6611aa6ab3e8",
+      "acreditacion_previa": [
+        "016"
+      ]
+    }
+  ],
+  "control_fuentes": {
+    "rutas_con_contenido": 44,
+    "pares": 40,
+    "instancias": 84,
+    "modificadas": 34,
+    "identicas": 6,
+    "unilaterales": 4,
+    "previas": 15,
+    "verificacion": "84/84 instancias verificadas; SHA-1 Git y SHA-256 recalculados. Ausencias base confirmadas por listados completos de fs, virt/kvm y Documentation/filesystems.",
+    "consultas_no_resueltas": [
+      "No se ejecutaron pruebas ni cotejo exhaustivo de dependencias auxiliares; cuatro rutas solo destino corroboradas en listados."
+    ],
+    "delimitacion": "Cinco entradas Configfs, siete guest_memfd y dos contextuales nullfs/failfs; los contratos raíz/FD ya acreditados por L003 no se contabilizan como nuevos. Comparación de referencias literal según método previo, no cobertura semántica.",
+    "acreditacion_previa_no_literal": {
+      "lote": "003",
+      "ficha": "raiz-vfs.md",
+      "manifiesto": "lote-003.json",
+      "rutas": [
+        "fs/nullfs.c",
+        "fs/failfs.c",
+        "fs/namespace.c",
+        "fs/open.c",
+        "include/uapi/linux/magic.h",
+        "include/uapi/linux/fcntl.h"
+      ],
+      "criterio": "No alterar retrospectivamente el cómputo literal; referencias y hallazgos L003 reconocidos."
+    },
+    "inventarios_directorio": [
+      {
+        "extremo": "base",
+        "path": "fs",
+        "estado": "listado completo recibido (<1000)",
+        "entradas": [
+          {
+            "name": "9p",
+            "type": "dir",
+            "sha": "ceab9424fc4e50d3f68f9d1ea73d189184030413"
+          },
+          {
+            "name": "Kconfig",
+            "type": "file",
+            "sha": "0bfdaecaa87751e0283b29b8056f316e002e5b3e"
+          },
+          {
+            "name": "Kconfig.binfmt",
+            "type": "file",
+            "sha": "1949e25c7741b198c3c429260c90b519f8d85244"
+          },
+          {
+            "name": "Makefile",
+            "type": "file",
+            "sha": "e3523ab2e587131b1591414fc8a6c43c990e4430"
+          },
+          {
+            "name": "adfs",
+            "type": "dir",
+            "sha": "209821fad69fb0e9c99dc3e367ec030d542b5735"
+          },
+          {
+            "name": "affs",
+            "type": "dir",
+            "sha": "961b8e084b8b7756dd1ce66fba383ca0afcd0560"
+          },
+          {
+            "name": "afs",
+            "type": "dir",
+            "sha": "fc4770e0aa8204bb15beb5ab3d2390619616157b"
+          },
+          {
+            "name": "aio.c",
+            "type": "file",
+            "sha": "d196ef37bcbf116fa4eeab935ad22bf7f9eb8aec"
+          },
+          {
+            "name": "anon_inodes.c",
+            "type": "file",
+            "sha": "180a458fc4f74249d674ec3c6e01277df1d9e743"
+          },
+          {
+            "name": "attr.c",
+            "type": "file",
+            "sha": "3f2cce4e4ad175559e7ac292714e77e26aa0dec6"
+          },
+          {
+            "name": "autofs",
+            "type": "dir",
+            "sha": "b7c4977c50808b406dc525da47075c26a5ae5e05"
+          },
+          {
+            "name": "backing-file.c",
+            "type": "file",
+            "sha": "82696dbde5f857b6548e3ae4437e9dcffda65044"
+          },
+          {
+            "name": "bad_inode.c",
+            "type": "file",
+            "sha": "0ef9bcb744dd620bf47caa024d97a1316ff7bc89"
+          },
+          {
+            "name": "befs",
+            "type": "dir",
+            "sha": "7b97065a6c476d7b09151d52385518d327f216c2"
+          },
+          {
+            "name": "bfs",
+            "type": "dir",
+            "sha": "1089e15ee01119a640d3299d24611af01aa4f5f9"
+          },
+          {
+            "name": "binfmt_elf.c",
+            "type": "file",
+            "sha": "e4653bb99946b1d9be67ff625d4344ca41d6e7ca"
+          },
+          {
+            "name": "binfmt_elf_fdpic.c",
+            "type": "file",
+            "sha": "7834ca77877db794d48bb3aca4e5564a9a78b10a"
+          },
+          {
+            "name": "binfmt_flat.c",
+            "type": "file",
+            "sha": "b5b5ca1a44f70bdd08567d2d1587c8af0de26ac0"
+          },
+          {
+            "name": "binfmt_misc.c",
+            "type": "file",
+            "sha": "9dadd2c14ab5e592a6c4682ca56bd9e2e5c647f2"
+          },
+          {
+            "name": "binfmt_script.c",
+            "type": "file",
+            "sha": "637daf6e4d4520f21d0cbfee242337f97e06d882"
+          },
+          {
+            "name": "bpf_fs_kfuncs.c",
+            "type": "file",
+            "sha": "b60e0698ce13c0e5dbf5b339ac2f044ac784000e"
+          },
+          {
+            "name": "btrfs",
+            "type": "dir",
+            "sha": "8bcd8d87053fce9fc6711b7fcdb7dc4de0bbab65"
+          },
+          {
+            "name": "buffer.c",
+            "type": "file",
+            "sha": "b5a1ff2d559fb49e288eb7b326b492174ff28813"
+          },
+          {
+            "name": "cachefiles",
+            "type": "dir",
+            "sha": "51bbb7b2a96d9499c178a320712acd2a4fc3053c"
+          },
+          {
+            "name": "ceph",
+            "type": "dir",
+            "sha": "6a559a5eb7fd5296f0adb36341417fd6a611c8ee"
+          },
+          {
+            "name": "char_dev.c",
+            "type": "file",
+            "sha": "c2ddb998f3c94361c8af419684e593f4b295b8b1"
+          },
+          {
+            "name": "coda",
+            "type": "dir",
+            "sha": "5bd6a0df0433a5944b406750e762b91b146199d9"
+          },
+          {
+            "name": "compat_binfmt_elf.c",
+            "type": "file",
+            "sha": "d5ef5469e4e620f6ee97f40ce9cbbfa48e37e33c"
+          },
+          {
+            "name": "configfs",
+            "type": "dir",
+            "sha": "1377d89e201d64a2d49c1520d9cc5e1176d2a84a"
+          },
+          {
+            "name": "coredump.c",
+            "type": "file",
+            "sha": "b3cc7c0531ee1cce56fe0cbb298a5646cef67388"
+          },
+          {
+            "name": "cramfs",
+            "type": "dir",
+            "sha": "5bf678b18fd58d565f184cb929d93a7adec36407"
+          },
+          {
+            "name": "crypto",
+            "type": "dir",
+            "sha": "e64c81ec292c378dd9ef6c4cae79ba4a3a3fe006"
+          },
+          {
+            "name": "d_path.c",
+            "type": "file",
+            "sha": "bb365511066b21eb447e18858f2dd3bcb351423c"
+          },
+          {
+            "name": "dax.c",
+            "type": "file",
+            "sha": "30d0c7e4b30cbdde21f66b6d024680eef17f835b"
+          },
+          {
+            "name": "dcache.c",
+            "type": "file",
+            "sha": "affb972f483e92f03bec28d8b9b43d8dd59786d7"
+          },
+          {
+            "name": "debugfs",
+            "type": "dir",
+            "sha": "fe45dc3b8cdc74d05aba992d869786d7d87057cc"
+          },
+          {
+            "name": "devpts",
+            "type": "dir",
+            "sha": "dabfeb62b9cb48a501e7ce35f989d53435341138"
+          },
+          {
+            "name": "direct-io.c",
+            "type": "file",
+            "sha": "2267f5ae7f77a886731b52834c6ea5347a5f24d6"
+          },
+          {
+            "name": "dlm",
+            "type": "dir",
+            "sha": "f356a32384c7b3b812ac3b37c7177ef3a283d855"
+          },
+          {
+            "name": "drop_caches.c",
+            "type": "file",
+            "sha": "019a8b4eaaf99645c1fb178e244ef32c93dea28d"
+          },
+          {
+            "name": "ecryptfs",
+            "type": "dir",
+            "sha": "32fe2596aeec1a888e580b6303857b53f8229078"
+          },
+          {
+            "name": "efivarfs",
+            "type": "dir",
+            "sha": "ff4e65903913ee6dc2035cfab79392b728c00706"
+          },
+          {
+            "name": "efs",
+            "type": "dir",
+            "sha": "41ddf5702fcf96b6c504522c16651ae94fefe6e4"
+          },
+          {
+            "name": "erofs",
+            "type": "dir",
+            "sha": "f4d83963599bd70ab09c8aecaf9057c534532393"
+          },
+          {
+            "name": "eventfd.c",
+            "type": "file",
+            "sha": "af42b2c7d2358c42841b6ea83a8e04866ab5750b"
+          },
+          {
+            "name": "eventpoll.c",
+            "type": "file",
+            "sha": "25eaddff35700c7a66c6d3fea9bb4a181cd4fa03"
+          },
+          {
+            "name": "exec.c",
+            "type": "file",
+            "sha": "3f301138e65a0949b14eefe9453d19add28777b9"
+          },
+          {
+            "name": "exfat",
+            "type": "dir",
+            "sha": "24828294ea21edba476a758d30623082a724df04"
+          },
+          {
+            "name": "exportfs",
+            "type": "dir",
+            "sha": "41cf5db150004b2fa8c3338bfee5f5d77d777e0e"
+          },
+          {
+            "name": "ext2",
+            "type": "dir",
+            "sha": "403e1fc8379f19966889bf3805c195210e6ae812"
+          },
+          {
+            "name": "ext4",
+            "type": "dir",
+            "sha": "cbb11c68c862a50d9288d45d32c3a89f25aca345"
+          },
+          {
+            "name": "f2fs",
+            "type": "dir",
+            "sha": "e7514e3ef9d368a6e67e70c6b76a9df82432e7d0"
+          },
+          {
+            "name": "fat",
+            "type": "dir",
+            "sha": "f39beef236c86176a8dc22f72c24a04d7c095fef"
+          },
+          {
+            "name": "fcntl.c",
+            "type": "file",
+            "sha": "80236993b404dcd0c197d1cbe137ad248f7ad5f3"
+          },
+          {
+            "name": "fhandle.c",
+            "type": "file",
+            "sha": "831dc3b69225b5deb24bad715e66c53552f13b49"
+          },
+          {
+            "name": "file.c",
+            "type": "file",
+            "sha": "a02de41c6a18c92abbb2c9eb85318e04b8cf0c45"
+          },
+          {
+            "name": "file_attr.c",
+            "type": "file",
+            "sha": "9d3e177ad7d1d01dcb2876f67f50ff401944a23b"
+          },
+          {
+            "name": "file_table.c",
+            "type": "file",
+            "sha": "987e01da993894af9655d670cefc25dc57eef832"
+          },
+          {
+            "name": "filesystems.c",
+            "type": "file",
+            "sha": "95e5256821a53494d88f496193305a2e50e04444"
+          },
+          {
+            "name": "freevxfs",
+            "type": "dir",
+            "sha": "07629cbdf46abe99825d9bb65e2dcdd1e78b97c3"
+          },
+          {
+            "name": "fs-writeback.c",
+            "type": "file",
+            "sha": "47bce548278c121725a581da40e718933713dffe"
+          },
+          {
+            "name": "fs_context.c",
+            "type": "file",
+            "sha": "93b7ebf8d92795cf9cc1c825be094dec94c8aac6"
+          },
+          {
+            "name": "fs_parser.c",
+            "type": "file",
+            "sha": "c092a9f79e324bacbd950165a0eb66632cae9e03"
+          },
+          {
+            "name": "fs_pin.c",
+            "type": "file",
+            "sha": "a4e5a5a7aca8d708df6053b078a2978bd9648c8f"
+          },
+          {
+            "name": "fs_struct.c",
+            "type": "file",
+            "sha": "a0b40ad5e7423e745980aae104da23fc43ba289c"
+          },
+          {
+            "name": "fs_types.c",
+            "type": "file",
+            "sha": "78365e5dc08caa3aac60b2c0e11b6fc4597cdd42"
+          },
+          {
+            "name": "fsopen.c",
+            "type": "file",
+            "sha": "ce1d55e150c615f1a13c9acb7ad2059b8cb4fccd"
+          },
+          {
+            "name": "fuse",
+            "type": "dir",
+            "sha": "3edc682d1b944ef5e97e6b1e2043cd332c07462e"
+          },
+          {
+            "name": "gfs2",
+            "type": "dir",
+            "sha": "dadae73225ece4bfd9d4169e064f107504232122"
+          },
+          {
+            "name": "hfs",
+            "type": "dir",
+            "sha": "43300c2c429575fccf4167be510c6388178d31c6"
+          },
+          {
+            "name": "hfsplus",
+            "type": "dir",
+            "sha": "61ccb0a34b0cf4b8ed6bc37835d12c351f3641c5"
+          },
+          {
+            "name": "hostfs",
+            "type": "dir",
+            "sha": "b6bfeb7702bcc25f92e5b760ca3b630075dcfe35"
+          },
+          {
+            "name": "hpfs",
+            "type": "dir",
+            "sha": "fd10e54bda1546efb85cc8ace74f7bbfa4d41829"
+          },
+          {
+            "name": "hugetlbfs",
+            "type": "dir",
+            "sha": "0739f4861da86affa714d4e1655ba89ad3ea1375"
+          },
+          {
+            "name": "init.c",
+            "type": "file",
+            "sha": "07f592ccdba868509d0f3aaf9936d8d890fdbec5"
+          },
+          {
+            "name": "inode.c",
+            "type": "file",
+            "sha": "a5333c9ff761d2174ca240f81b4b59e897edc901"
+          },
+          {
+            "name": "internal.h",
+            "type": "file",
+            "sha": "51107fd515145b7c679ce289589353f8aab52b3c"
+          },
+          {
+            "name": "ioctl.c",
+            "type": "file",
+            "sha": "1c152c2b1b67deb7c156ce513dea072aaa0ebdea"
+          },
+          {
+            "name": "iomap",
+            "type": "dir",
+            "sha": "051f4716c44e864d416b669a7ca4793b553a0ff4"
+          },
+          {
+            "name": "isofs",
+            "type": "dir",
+            "sha": "0b654d7c09a2ff141e2397fb96923ff7c510f033"
+          },
+          {
+            "name": "jbd2",
+            "type": "dir",
+            "sha": "3d80772f4807d6b1b629530d6f8cd470fb925593"
+          },
+          {
+            "name": "jffs2",
+            "type": "dir",
+            "sha": "afa9d0392966350ea0c030a2cb67f9cf5fb1b5bb"
+          },
+          {
+            "name": "jfs",
+            "type": "dir",
+            "sha": "c6ae690876c2ed7b044b9e36e6acee0c78925dd8"
+          },
+          {
+            "name": "kernel_read_file.c",
+            "type": "file",
+            "sha": "de32c95d823dbde7e092b7f4cc3b3c377ed9ca5e"
+          },
+          {
+            "name": "kernfs",
+            "type": "dir",
+            "sha": "f9d1b18a081eecdd44656013cab946fbbc561f32"
+          },
+          {
+            "name": "libfs.c",
+            "type": "file",
+            "sha": "373677e2540bc127ce6cea9a7d9f526db0814681"
+          },
+          {
+            "name": "lockd",
+            "type": "dir",
+            "sha": "8743b14db3b07b91287a4f566890e78c70ee8bc2"
+          },
+          {
+            "name": "locks.c",
+            "type": "file",
+            "sha": "bf5e0d05a026911ca1472dc13acfabcc56b9795b"
+          },
+          {
+            "name": "mbcache.c",
+            "type": "file",
+            "sha": "90b0564c62d0b052a729bad62cd6ded34ae39d43"
+          },
+          {
+            "name": "minix",
+            "type": "dir",
+            "sha": "bdc36cd725365e66aa182f1d64110b189c9a4246"
+          },
+          {
+            "name": "mnt_idmapping.c",
+            "type": "file",
+            "sha": "3640230a4d43b7bd144b59099765d4c469e34927"
+          },
+          {
+            "name": "mount.h",
+            "type": "file",
+            "sha": "dcf908049f567fc18035a2ce49e87178442db57b"
+          },
+          {
+            "name": "mpage.c",
+            "type": "file",
+            "sha": "7dae5afc2b9ee240dad298805f5370a3876ddf3e"
+          },
+          {
+            "name": "namei.c",
+            "type": "file",
+            "sha": "39169df7bcaeabef2b4ed4d36a533c2b16a5f9d1"
+          },
+          {
+            "name": "namespace.c",
+            "type": "file",
+            "sha": "34e0d14c454baf272a9de27a66c90a88d92441d7"
+          },
+          {
+            "name": "netfs",
+            "type": "dir",
+            "sha": "47a3519c5ca2d516c556a3a8e5f87f74c5e214b2"
+          },
+          {
+            "name": "nfs",
+            "type": "dir",
+            "sha": "6f6c1f483d2534f8bdc3f160b46a65022b177082"
+          },
+          {
+            "name": "nfs_common",
+            "type": "dir",
+            "sha": "c6100a95f6c5e23c21b950df3e4b5b2b1781f4a8"
+          },
+          {
+            "name": "nfsd",
+            "type": "dir",
+            "sha": "ca86dca44cb4d37985c284211bc27c7f079c970b"
+          },
+          {
+            "name": "nilfs2",
+            "type": "dir",
+            "sha": "44e78927452a3261f99a089b45defea00caef0f8"
+          },
+          {
+            "name": "nls",
+            "type": "dir",
+            "sha": "f7b34c9805f7cd0e2a7c794ef01c2bc64236214d"
+          },
+          {
+            "name": "notify",
+            "type": "dir",
+            "sha": "5a0e76de382b27e0eb3fa6583b21048a95cea507"
+          },
+          {
+            "name": "nsfs.c",
+            "type": "file",
+            "sha": "8586a578a2b82fea3bd12ac27cc8462cb378cb1a"
+          },
+          {
+            "name": "ntfs3",
+            "type": "dir",
+            "sha": "772b5e6d07694a361f649a912d2913d06549fcfc"
+          },
+          {
+            "name": "ocfs2",
+            "type": "dir",
+            "sha": "7384fc563dedbcd045ef4916c88f18496a08e0d6"
+          },
+          {
+            "name": "omfs",
+            "type": "dir",
+            "sha": "314f8d9ee5c8a551597830523b3bb774b4625c26"
+          },
+          {
+            "name": "open.c",
+            "type": "file",
+            "sha": "3d5ff8f58d5c915fe9d10f60a10ae4744b67eab0"
+          },
+          {
+            "name": "openpromfs",
+            "type": "dir",
+            "sha": "81d2b3f76880bdf15060cf96bb9dd05d323514eb"
+          },
+          {
+            "name": "orangefs",
+            "type": "dir",
+            "sha": "f9c87c26d05fa78763fd206ac7ad280bd678062f"
+          },
+          {
+            "name": "overlayfs",
+            "type": "dir",
+            "sha": "702d78e874a8a2d1857bca9135daf0c41fb897ab"
+          },
+          {
+            "name": "pidfs.c",
+            "type": "file",
+            "sha": "19ffb1f0bd27a11ba9b7f04e89997125cd971df4"
+          },
+          {
+            "name": "pipe.c",
+            "type": "file",
+            "sha": "ec1742bad3e794fada814fa409659fa77dc97f9e"
+          },
+          {
+            "name": "pnode.c",
+            "type": "file",
+            "sha": "2cd667958efe1b25cfc3bd282539e0fa49f6e3a3"
+          },
+          {
+            "name": "pnode.h",
+            "type": "file",
+            "sha": "b029db225f33c0f7754bc9179d88991ccf02ee91"
+          },
+          {
+            "name": "posix_acl.c",
+            "type": "file",
+            "sha": "0d92d6a631e1d418aca7a7f7d6d99223e2bc2d2f"
+          },
+          {
+            "name": "proc",
+            "type": "dir",
+            "sha": "7baf2b8bf5f59f45bd40aa28bf3f40136cf72e74"
+          },
+          {
+            "name": "proc_namespace.c",
+            "type": "file",
+            "sha": "5c555db68aa2129576aa7c545b7b0294b87e1e5e"
+          },
+          {
+            "name": "pstore",
+            "type": "dir",
+            "sha": "0baf7a4c656940ef769b4c96e4808abde33b77c3"
+          },
+          {
+            "name": "qnx4",
+            "type": "dir",
+            "sha": "8365adb9aaac9de8781a75ad520b991a61334f0d"
+          },
+          {
+            "name": "qnx6",
+            "type": "dir",
+            "sha": "40a6a8a4286cec9a4fcae6a54e66678d45b42f31"
+          },
+          {
+            "name": "quota",
+            "type": "dir",
+            "sha": "3d6a95625260be19f95895ded41d6f95412422a3"
+          },
+          {
+            "name": "ramfs",
+            "type": "dir",
+            "sha": "2d3d4223dc9d254bd42fc007f1d62dcfbe42e15f"
+          },
+          {
+            "name": "read_write.c",
+            "type": "file",
+            "sha": "96528614d4f333e83f86c9ef91d5d0b9b7c3d33f"
+          },
+          {
+            "name": "readdir.c",
+            "type": "file",
+            "sha": "73707b6816e9aaf725a605ad042e0f553c4f2893"
+          },
+          {
+            "name": "remap_range.c",
+            "type": "file",
+            "sha": "26afbbbfb10c2ece89ff65f7c78a2fa319574fa2"
+          },
+          {
+            "name": "resctrl",
+            "type": "dir",
+            "sha": "5b795dad100053c8f9559650de820c4b3f442bd8"
+          },
+          {
+            "name": "romfs",
+            "type": "dir",
+            "sha": "12dec4e64a4e93340cb5251e05d4ec6944a1e04e"
+          },
+          {
+            "name": "select.c",
+            "type": "file",
+            "sha": "082cf60c7e2357dfd419c2128e38da95e3ef2ef3"
+          },
+          {
+            "name": "seq_file.c",
+            "type": "file",
+            "sha": "8bbb1ad46335c3b8f50dd35d552f86767e62ead1"
+          },
+          {
+            "name": "signalfd.c",
+            "type": "file",
+            "sha": "0aa1657bbedf63707fc3bf0eec03f95415048f8e"
+          },
+          {
+            "name": "smb",
+            "type": "dir",
+            "sha": "433abc79f3e923f1010146d5f78d78584ea5d1ec"
+          },
+          {
+            "name": "splice.c",
+            "type": "file",
+            "sha": "aa2086da95940a68be24eac5e90e89ee7d015273"
+          },
+          {
+            "name": "squashfs",
+            "type": "dir",
+            "sha": "2fec94202a8c63a323ee1393148859cc4734fc00"
+          },
+          {
+            "name": "stack.c",
+            "type": "file",
+            "sha": "d8c782e064e3e264ab468f50aca6ba29a53e83c7"
+          },
+          {
+            "name": "stat.c",
+            "type": "file",
+            "sha": "484b61ccc115291405759a41d5dacd28207d36ef"
+          },
+          {
+            "name": "statfs.c",
+            "type": "file",
+            "sha": "a45ac85e6048681c726b61a8b06ed516617cd916"
+          },
+          {
+            "name": "super.c",
+            "type": "file",
+            "sha": "0877e043a09c65c87d4a662ba6c20d1f7a708396"
+          },
+          {
+            "name": "sync.c",
+            "type": "file",
+            "sha": "2955cd4c77a3edf3a58ed67dd6c62786b713c1b2"
+          },
+          {
+            "name": "sysctls.c",
+            "type": "file",
+            "sha": "ad429dffeb4b711198d375ac9da26d98cbbaaaa7"
+          },
+          {
+            "name": "sysfs",
+            "type": "dir",
+            "sha": "d7f6902cad82530d8f8c28f1922d6c5787508143"
+          },
+          {
+            "name": "tests",
+            "type": "dir",
+            "sha": "7e9c55a903ed2ca6e805029f0ff5bd9439c57269"
+          },
+          {
+            "name": "timerfd.c",
+            "type": "file",
+            "sha": "c68f28d9c426f4ec21957b951ec621161e472ca7"
+          },
+          {
+            "name": "tracefs",
+            "type": "dir",
+            "sha": "3aa95b8d954ec01dc171ea93ed4c860745876819"
+          },
+          {
+            "name": "ubifs",
+            "type": "dir",
+            "sha": "be79b091f91010b77b3b448532c0178014e8d339"
+          },
+          {
+            "name": "udf",
+            "type": "dir",
+            "sha": "1ba42afbbc485ca44f95e8985549317a5434a739"
+          },
+          {
+            "name": "ufs",
+            "type": "dir",
+            "sha": "aeef2896a761a0a2490209a30feb4d4b0e69a0fb"
+          },
+          {
+            "name": "unicode",
+            "type": "dir",
+            "sha": "f6dd79fc41a039b48f2050d3c9b948a56cd38916"
+          },
+          {
+            "name": "userfaultfd.c",
+            "type": "file",
+            "sha": "1b33c92bae9e2d8f80ff0c609cc026f8f93bbfb7"
+          },
+          {
+            "name": "utimes.c",
+            "type": "file",
+            "sha": "c7c7958e57b22f91646ca9f76d18781b64d371a3"
+          },
+          {
+            "name": "vboxsf",
+            "type": "dir",
+            "sha": "02802a67e22770210ae4cccbfe87efc54b96e874"
+          },
+          {
+            "name": "verity",
+            "type": "dir",
+            "sha": "7f2ca8ba2286eb50f55d48f0fe542de3c7ca6d83"
+          },
+          {
+            "name": "xattr.c",
+            "type": "file",
+            "sha": "733ee0a99b1675adf4307556134b8915ad6778db"
+          },
+          {
+            "name": "xfs",
+            "type": "dir",
+            "sha": "31094afcad91b04524446c2d9a9abecabb2c5bd9"
+          },
+          {
+            "name": "zonefs",
+            "type": "dir",
+            "sha": "ea91d386ed3013de6d998948d6150891871b1234"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "fs",
+        "estado": "listado completo recibido (<1000)",
+        "entradas": [
+          {
+            "name": "9p",
+            "type": "dir",
+            "sha": "676b468868a9e5fc1e237461fff8eba2d8841a69"
+          },
+          {
+            "name": "Kconfig",
+            "type": "file",
+            "sha": "e05917adcd608ea3474289a867c5dff378f42479"
+          },
+          {
+            "name": "Kconfig.binfmt",
+            "type": "file",
+            "sha": "daeac4889d03efb3b5adb91f99e6481b116e6a40"
+          },
+          {
+            "name": "Makefile",
+            "type": "file",
+            "sha": "055dfc23d82b6f074a888d2c931f04d12da420ce"
+          },
+          {
+            "name": "adfs",
+            "type": "dir",
+            "sha": "4eb12f2511ad0ab13a9e7fd970a5d46fa2de7050"
+          },
+          {
+            "name": "affs",
+            "type": "dir",
+            "sha": "ea4e38e626fd87072c4af49d453277b3ce44314b"
+          },
+          {
+            "name": "afs",
+            "type": "dir",
+            "sha": "2749a871a484216ad974279d472da751ab7f9494"
+          },
+          {
+            "name": "aio.c",
+            "type": "file",
+            "sha": "f15cfa7d8af08464f64b101835d82b566eccf970"
+          },
+          {
+            "name": "anon_inodes.c",
+            "type": "file",
+            "sha": "a7b9b948e33d1126563c84497ffa3df34b33ac56"
+          },
+          {
+            "name": "attr.c",
+            "type": "file",
+            "sha": "71888ac903c27ddacc51dfd64e3be58f868d7e20"
+          },
+          {
+            "name": "autofs",
+            "type": "dir",
+            "sha": "bc48f5f48a0e52abf3f63f6e8473cbd40a0b2537"
+          },
+          {
+            "name": "backing-file.c",
+            "type": "file",
+            "sha": "ee1d7e820ee0062a71dcf63a726cf4e171fcceba"
+          },
+          {
+            "name": "bad_inode.c",
+            "type": "file",
+            "sha": "486c40f73e51e001414078759217e33b413875a6"
+          },
+          {
+            "name": "befs",
+            "type": "dir",
+            "sha": "c83b15a72a48ef7cbf8acc5f54477380ac9ebf46"
+          },
+          {
+            "name": "bfs",
+            "type": "dir",
+            "sha": "60e95be76d409a8ecd7fc903626b60db3a65b54d"
+          },
+          {
+            "name": "binfmt_elf.c",
+            "type": "file",
+            "sha": "06d0df1053823eef18c714584d6215570c510cfd"
+          },
+          {
+            "name": "binfmt_elf_fdpic.c",
+            "type": "file",
+            "sha": "068c46875c74423a1ee6f56cdd1a855820b092e9"
+          },
+          {
+            "name": "binfmt_flat.c",
+            "type": "file",
+            "sha": "b5b5ca1a44f70bdd08567d2d1587c8af0de26ac0"
+          },
+          {
+            "name": "binfmt_misc.c",
+            "type": "file",
+            "sha": "620da85948b4d5ab0be01a363ec56d47e4e88be9"
+          },
+          {
+            "name": "binfmt_misc_bpf.c",
+            "type": "file",
+            "sha": "a3e26e8a402702383ee075b27a0c7b55a1a6883d"
+          },
+          {
+            "name": "binfmt_script.c",
+            "type": "file",
+            "sha": "637daf6e4d4520f21d0cbfee242337f97e06d882"
+          },
+          {
+            "name": "bpf_fs_kfuncs.c",
+            "type": "file",
+            "sha": "357a379ef92a5c2711d070c62f75e16facfa9533"
+          },
+          {
+            "name": "btrfs",
+            "type": "dir",
+            "sha": "18c7cddba2305204ee75d2eae1bc8d86909c156b"
+          },
+          {
+            "name": "buffer.c",
+            "type": "file",
+            "sha": "3f430fb824500bedc381a8493dadf16028c5a5a0"
+          },
+          {
+            "name": "cachefiles",
+            "type": "dir",
+            "sha": "b5bbaa7add51dac316030126771be898cf7dc935"
+          },
+          {
+            "name": "ceph",
+            "type": "dir",
+            "sha": "d278c739b8c609341be794eb5ba80050192a8bfb"
+          },
+          {
+            "name": "char_dev.c",
+            "type": "file",
+            "sha": "00229e25c10f613749676cf0d384b5c318a7cf2e"
+          },
+          {
+            "name": "coda",
+            "type": "dir",
+            "sha": "6a90fb3c19971e01891cb6182c8557c88abd9f77"
+          },
+          {
+            "name": "compat_binfmt_elf.c",
+            "type": "file",
+            "sha": "d5ef5469e4e620f6ee97f40ce9cbbfa48e37e33c"
+          },
+          {
+            "name": "configfs",
+            "type": "dir",
+            "sha": "48a1120df3755d1142f8847f62513390bd0012dd"
+          },
+          {
+            "name": "coredump.c",
+            "type": "file",
+            "sha": "98f72f23331a03e0d5cc93ddc8814e48fc5e0eec"
+          },
+          {
+            "name": "cramfs",
+            "type": "dir",
+            "sha": "03d3cdbabe572773b7f708e7f445bf86f3cb2a83"
+          },
+          {
+            "name": "crypto",
+            "type": "dir",
+            "sha": "e0d1114203f6d8cea1146b9ccab36332f1cddac9"
+          },
+          {
+            "name": "d_path.c",
+            "type": "file",
+            "sha": "c25309006d5d6d240f95aed204e6b0b3041ada7e"
+          },
+          {
+            "name": "dax.c",
+            "type": "file",
+            "sha": "61dce4601aaa5842963157118d4c48b2a1a22c4e"
+          },
+          {
+            "name": "dcache.c",
+            "type": "file",
+            "sha": "238f10a3a13f2a5b566e6b308e517ddfdee78225"
+          },
+          {
+            "name": "debugfs",
+            "type": "dir",
+            "sha": "50455403578e4817e68a2f6da7eee476f897d50b"
+          },
+          {
+            "name": "devpts",
+            "type": "dir",
+            "sha": "6116df9634a6c85bf2666f98233524d8ea3517bc"
+          },
+          {
+            "name": "direct-io.c",
+            "type": "file",
+            "sha": "9e49767169855a4b6877a3844cab717f0a5bdd88"
+          },
+          {
+            "name": "dlm",
+            "type": "dir",
+            "sha": "37a76e41db466338ce73894fc7e1d147d9b82aa5"
+          },
+          {
+            "name": "drop_caches.c",
+            "type": "file",
+            "sha": "49f56a598ecbc82354262606341c0eb8f851bf93"
+          },
+          {
+            "name": "ecryptfs",
+            "type": "dir",
+            "sha": "daed5631a56934b1c6f460e8dc1c14839f4484fd"
+          },
+          {
+            "name": "efivarfs",
+            "type": "dir",
+            "sha": "abbd79612e63d5fc38f6640233b91dd1c3eeea34"
+          },
+          {
+            "name": "erofs",
+            "type": "dir",
+            "sha": "132d19b64288c4f6bda6c14b0cd51acbf5c14090"
+          },
+          {
+            "name": "eventfd.c",
+            "type": "file",
+            "sha": "9d33a02757d52bbee81e0907f6d6cf1eac43904f"
+          },
+          {
+            "name": "eventpoll.c",
+            "type": "file",
+            "sha": "c6e1d683e247fc1721bebe412dba1cd6338d1388"
+          },
+          {
+            "name": "exec.c",
+            "type": "file",
+            "sha": "e738144cee6bac432090813c54e54d0afbfa072a"
+          },
+          {
+            "name": "exfat",
+            "type": "dir",
+            "sha": "6dd42922759a20a1d38254edbd50304e92d98fc0"
+          },
+          {
+            "name": "exportfs",
+            "type": "dir",
+            "sha": "6d08c9ab83f967f0a51eaa4e1a01dd6f70b1125e"
+          },
+          {
+            "name": "ext2",
+            "type": "dir",
+            "sha": "3466f8da88564bfbd88ddc986a7e1b67376118f9"
+          },
+          {
+            "name": "ext4",
+            "type": "dir",
+            "sha": "1c4c7479762a01d79559624fa85bf61158ed9913"
+          },
+          {
+            "name": "f2fs",
+            "type": "dir",
+            "sha": "63492a4ec88c65a00c67bccd16a066d2423bde3f"
+          },
+          {
+            "name": "failfs.c",
+            "type": "file",
+            "sha": "66a36da3d236d6d2964781a100cdb4a3b4f22b98"
+          },
+          {
+            "name": "fat",
+            "type": "dir",
+            "sha": "5d2fb8b202148514c4cdb443fba876a7bfe89f27"
+          },
+          {
+            "name": "fcntl.c",
+            "type": "file",
+            "sha": "9b71bc9d71d1591c16ed106384d6f07a18883d05"
+          },
+          {
+            "name": "fhandle.c",
+            "type": "file",
+            "sha": "c547074651ceea1fb4637f79963eedea246c8499"
+          },
+          {
+            "name": "file.c",
+            "type": "file",
+            "sha": "4364cfe38efc6a0a6bbe2b3177e085441b294406"
+          },
+          {
+            "name": "file_attr.c",
+            "type": "file",
+            "sha": "6e771b6eaa2c07f22611c94a06e212c5ac1109ac"
+          },
+          {
+            "name": "file_table.c",
+            "type": "file",
+            "sha": "e2665eaa6f8c2ac063ebe6da062d278cc1a3b25a"
+          },
+          {
+            "name": "filesystems.c",
+            "type": "file",
+            "sha": "3083d904df9bc6740ea7aa362180026b1736dcec"
+          },
+          {
+            "name": "fs-writeback.c",
+            "type": "file",
+            "sha": "c75c6d8b6714afe329f4be13a61ac829e0ae2322"
+          },
+          {
+            "name": "fs_context.c",
+            "type": "file",
+            "sha": "a50584df97bea7f7fdbb2ed499895d648dca1a70"
+          },
+          {
+            "name": "fs_dirent.c",
+            "type": "file",
+            "sha": "e5e08f21381653114e66f1841138c6452522fa87"
+          },
+          {
+            "name": "fs_parser.c",
+            "type": "file",
+            "sha": "b4cc4cce518a21a3bf0ed1f9752fbc11c443aa4a"
+          },
+          {
+            "name": "fs_pin.c",
+            "type": "file",
+            "sha": "a4e5a5a7aca8d708df6053b078a2978bd9648c8f"
+          },
+          {
+            "name": "fs_struct.c",
+            "type": "file",
+            "sha": "56dc79b065bd478af5e84c0725937741601c4c64"
+          },
+          {
+            "name": "fserror.c",
+            "type": "file",
+            "sha": "1e4d11fd9562fd158a23b64ca60e9b7e01719cb8"
+          },
+          {
+            "name": "fsopen.c",
+            "type": "file",
+            "sha": "ae19e51365986f9e1e226fafcb3d416be879c6ae"
+          },
+          {
+            "name": "fuse",
+            "type": "dir",
+            "sha": "9dbca2a9e170ce1c8e4a79800178c4cac8f2ddb1"
+          },
+          {
+            "name": "gfs2",
+            "type": "dir",
+            "sha": "357ba8fba7e09efb2b14850ce3808571c263f864"
+          },
+          {
+            "name": "hfs",
+            "type": "dir",
+            "sha": "a297d2a07283a06a7a6e202a7cee9f4839dbaa60"
+          },
+          {
+            "name": "hfsplus",
+            "type": "dir",
+            "sha": "460e6342334a7cf723b8b3fc10f88573dd70089b"
+          },
+          {
+            "name": "hostfs",
+            "type": "dir",
+            "sha": "6c8c2f3723f4c9a10a20cce646b7378322cba032"
+          },
+          {
+            "name": "hpfs",
+            "type": "dir",
+            "sha": "88165e99551f820a242bb8d780a8add19c4f8749"
+          },
+          {
+            "name": "hugetlbfs",
+            "type": "dir",
+            "sha": "a60a63341e7c69e02f3370b91b4825e727869b97"
+          },
+          {
+            "name": "init.c",
+            "type": "file",
+            "sha": "33e312d74f588f71087546290ad53cb0a1adbdf4"
+          },
+          {
+            "name": "inode.c",
+            "type": "file",
+            "sha": "bf7b38c858e2a27fb632dbf190662e7356a475b7"
+          },
+          {
+            "name": "internal.h",
+            "type": "file",
+            "sha": "67aa0444351b1acb22365920312d1e9983606a90"
+          },
+          {
+            "name": "ioctl.c",
+            "type": "file",
+            "sha": "1c152c2b1b67deb7c156ce513dea072aaa0ebdea"
+          },
+          {
+            "name": "iomap",
+            "type": "dir",
+            "sha": "2399abcdba1bffb0ee9b3a3809ce419c06e2d8cd"
+          },
+          {
+            "name": "isofs",
+            "type": "dir",
+            "sha": "0a5e7b8cd430100856b8a10b8e643273b50430e0"
+          },
+          {
+            "name": "jbd2",
+            "type": "dir",
+            "sha": "0adeedddb615e93bd7116c1195a18c203914eb16"
+          },
+          {
+            "name": "jffs2",
+            "type": "dir",
+            "sha": "ed0e752accfaff86a90f2389dedb763de428f01b"
+          },
+          {
+            "name": "jfs",
+            "type": "dir",
+            "sha": "5280d8df086ee87349e6e2b2c547d8fe12076b26"
+          },
+          {
+            "name": "kernel_read_file.c",
+            "type": "file",
+            "sha": "9c2ba924008331f6348a5ae1b1787a9668fbd594"
+          },
+          {
+            "name": "kernfs",
+            "type": "dir",
+            "sha": "57db2a5a099bbd0de8098013fa7787a6c2be65f8"
+          },
+          {
+            "name": "libfs.c",
+            "type": "file",
+            "sha": "53b3d125664067f49d6feacb93881617edb0b729"
+          },
+          {
+            "name": "lockd",
+            "type": "dir",
+            "sha": "861bd0f42578d251380d6017dbd71116b3ff5fed"
+          },
+          {
+            "name": "locks.c",
+            "type": "file",
+            "sha": "6e4ff7fcec053e8823129d2dea77ec13f4488bc3"
+          },
+          {
+            "name": "mbcache.c",
+            "type": "file",
+            "sha": "2a6319b4072cca2e210f6d4d0f05bdbbbc0397ec"
+          },
+          {
+            "name": "minix",
+            "type": "dir",
+            "sha": "9a7b57319a6b8da0e69466e7b12eeebc4680d260"
+          },
+          {
+            "name": "mnt_idmapping.c",
+            "type": "file",
+            "sha": "cb61fbdb52e906ed0afa22a8aa3fcffa03545f1a"
+          },
+          {
+            "name": "mount.h",
+            "type": "file",
+            "sha": "4d23cade9f6c1f8d9cdc21ecc460e830aaea6b63"
+          },
+          {
+            "name": "mpage.c",
+            "type": "file",
+            "sha": "f02d8ebd72af73d6557077c6dae7d5b428d3b533"
+          },
+          {
+            "name": "namei.c",
+            "type": "file",
+            "sha": "2f877ed843dbd93f36fc46f15307f4a6a06d43e5"
+          },
+          {
+            "name": "namespace.c",
+            "type": "file",
+            "sha": "61f410f866a712489bde8da3f8695dd8a68b07c8"
+          },
+          {
+            "name": "netfs",
+            "type": "dir",
+            "sha": "2a31383932ee1dc8bb047981bb79ae3debb5e4f5"
+          },
+          {
+            "name": "nfs",
+            "type": "dir",
+            "sha": "4265a43941ee6cec2ac6b9c9e846ef0a1fb90c8f"
+          },
+          {
+            "name": "nfs_common",
+            "type": "dir",
+            "sha": "c6100a95f6c5e23c21b950df3e4b5b2b1781f4a8"
+          },
+          {
+            "name": "nfsd",
+            "type": "dir",
+            "sha": "9112d63bb768937afe17f4b22913902ef3794301"
+          },
+          {
+            "name": "nilfs2",
+            "type": "dir",
+            "sha": "4de9f4954c49dee9eb7ac5ec66808ebe924860fd"
+          },
+          {
+            "name": "nls",
+            "type": "dir",
+            "sha": "f7b34c9805f7cd0e2a7c794ef01c2bc64236214d"
+          },
+          {
+            "name": "notify",
+            "type": "dir",
+            "sha": "c51d210824e3edb39a5abfeac2755bfcff15dda6"
+          },
+          {
+            "name": "nsfs.c",
+            "type": "file",
+            "sha": "0ef4e1455b7a0cdc8daedd2f2c5df46e9f271b67"
+          },
+          {
+            "name": "ntfs",
+            "type": "dir",
+            "sha": "d6f9171d3b4bc936b9cbcb7cf21c37d532cdaa87"
+          },
+          {
+            "name": "ntfs3",
+            "type": "dir",
+            "sha": "25c4cfbc07382eecf5b26a9f563c3236589cacb2"
+          },
+          {
+            "name": "nullfs.c",
+            "type": "file",
+            "sha": "e7221bc8aedb622c59d0292245c0cb4f5d0273c6"
+          },
+          {
+            "name": "ocfs2",
+            "type": "dir",
+            "sha": "3e3f84e0f1b58328fa6884674a13c87db15cf7c2"
+          },
+          {
+            "name": "omfs",
+            "type": "dir",
+            "sha": "582a2af3ce7a3e14993788924ad6f9e649fba75e"
+          },
+          {
+            "name": "open.c",
+            "type": "file",
+            "sha": "d7d9fcc666ab5ff7a48972b6bdd5684581c03762"
+          },
+          {
+            "name": "openpromfs",
+            "type": "dir",
+            "sha": "d0ae1d279ba7a3df9cee93a6d2ca02a44d162213"
+          },
+          {
+            "name": "orangefs",
+            "type": "dir",
+            "sha": "e42557f68779ad2516b9156f25e2532a3ba14144"
+          },
+          {
+            "name": "overlayfs",
+            "type": "dir",
+            "sha": "98a3d174b85acaef953522155f1f75c025580440"
+          },
+          {
+            "name": "pidfs.c",
+            "type": "file",
+            "sha": "c3e12616cb6b048bf65101525da9512917876ee4"
+          },
+          {
+            "name": "pipe.c",
+            "type": "file",
+            "sha": "61806a013fdecacc656853c4805c58c7a303c10a"
+          },
+          {
+            "name": "pnode.c",
+            "type": "file",
+            "sha": "4514e75311972d862f9bb0ff642db73c70b4afe9"
+          },
+          {
+            "name": "pnode.h",
+            "type": "file",
+            "sha": "0fb217c48f17a98febc9aa403b472f2a9d989cac"
+          },
+          {
+            "name": "posix_acl.c",
+            "type": "file",
+            "sha": "18b302f941743bf5d22ee001d4f111f83936767c"
+          },
+          {
+            "name": "proc",
+            "type": "dir",
+            "sha": "55c92b3fec6eb8977aa8c4ea459d114f2ce26ea3"
+          },
+          {
+            "name": "proc_namespace.c",
+            "type": "file",
+            "sha": "036356c0a55bb9cc3521e19e03db6abc0d71281f"
+          },
+          {
+            "name": "pstore",
+            "type": "dir",
+            "sha": "6837df30a054df586b0ea0dbb332d83e60786b9c"
+          },
+          {
+            "name": "qnx4",
+            "type": "dir",
+            "sha": "436e5ee1d3e771dac0cdae5ae3702263d8a2a363"
+          },
+          {
+            "name": "qnx6",
+            "type": "dir",
+            "sha": "043b83342475b567471179e543270e6a79c14492"
+          },
+          {
+            "name": "quota",
+            "type": "dir",
+            "sha": "a4819179b86573d3452f2462019974aa8c90e7f2"
+          },
+          {
+            "name": "ramfs",
+            "type": "dir",
+            "sha": "d9e02861fe3b792fc7f29551a1b291d8e65e5005"
+          },
+          {
+            "name": "read_write.c",
+            "type": "file",
+            "sha": "97a11b67f625254c0b5fb88f2bdd5075afe5104c"
+          },
+          {
+            "name": "readdir.c",
+            "type": "file",
+            "sha": "f2288841337ad10eea121f64db86109aff1ca104"
+          },
+          {
+            "name": "remap_range.c",
+            "type": "file",
+            "sha": "26afbbbfb10c2ece89ff65f7c78a2fa319574fa2"
+          },
+          {
+            "name": "resctrl",
+            "type": "dir",
+            "sha": "0fd1ec5474fa36a2d3fd0656a4f473c17b8bc04d"
+          },
+          {
+            "name": "romfs",
+            "type": "dir",
+            "sha": "bb193aefbe05c054fdf11d675bb276cafb3d637e"
+          },
+          {
+            "name": "select.c",
+            "type": "file",
+            "sha": "95d76531015aa71de5c6dcd626d59703c4b83409"
+          },
+          {
+            "name": "seq_file.c",
+            "type": "file",
+            "sha": "456c78719fd063bdfd0838979b226ce68f360eaa"
+          },
+          {
+            "name": "signalfd.c",
+            "type": "file",
+            "sha": "22bc0870a824d8114f55f5c3c860d81d6c067cd3"
+          },
+          {
+            "name": "smb",
+            "type": "dir",
+            "sha": "8f9f3f6e9c8030dafd11d3bfa5759b75091b31eb"
+          },
+          {
+            "name": "splice.c",
+            "type": "file",
+            "sha": "facf72ca9c5eb01cc680e081edfac67426c9f517"
+          },
+          {
+            "name": "squashfs",
+            "type": "dir",
+            "sha": "ad56f961eaf173d489d1b54ffd875fdbdb40b7c3"
+          },
+          {
+            "name": "stack.c",
+            "type": "file",
+            "sha": "d8c782e064e3e264ab468f50aca6ba29a53e83c7"
+          },
+          {
+            "name": "stat.c",
+            "type": "file",
+            "sha": "3138fb2160b9765ff307f75bc3f3cf3d3a3b4313"
+          },
+          {
+            "name": "statfs.c",
+            "type": "file",
+            "sha": "377bcef7a561100479ea1cd7ed707d13f5538329"
+          },
+          {
+            "name": "super.c",
+            "type": "file",
+            "sha": "c5a0658f7aaf303908c4e37d55e0beff4955d637"
+          },
+          {
+            "name": "sync.c",
+            "type": "file",
+            "sha": "4a84dd837b8637df1e935e71e0c6faaaf4fffab8"
+          },
+          {
+            "name": "sysctls.c",
+            "type": "file",
+            "sha": "ad429dffeb4b711198d375ac9da26d98cbbaaaa7"
+          },
+          {
+            "name": "sysfs",
+            "type": "dir",
+            "sha": "cd09138dd54b5e714dbc5e1e58aafe97a3732329"
+          },
+          {
+            "name": "tests",
+            "type": "dir",
+            "sha": "7e9c55a903ed2ca6e805029f0ff5bd9439c57269"
+          },
+          {
+            "name": "timerfd.c",
+            "type": "file",
+            "sha": "fe845af0b74e68cc402656fb099e743bfb248aa0"
+          },
+          {
+            "name": "tracefs",
+            "type": "dir",
+            "sha": "8d194b543fedbd7e8c8e5780728c160aa64ca7cf"
+          },
+          {
+            "name": "ubifs",
+            "type": "dir",
+            "sha": "46313e89f596eaa897f75c8f5756fc1369826830"
+          },
+          {
+            "name": "udf",
+            "type": "dir",
+            "sha": "bf19bc0f31554b3f65a13aba647126c0eb7f74b1"
+          },
+          {
+            "name": "ufs",
+            "type": "dir",
+            "sha": "e6664b0a82f958487f04003feb59f4cb530d7264"
+          },
+          {
+            "name": "unicode",
+            "type": "dir",
+            "sha": "da73ca68b0db355c79117ef62a378c9929923841"
+          },
+          {
+            "name": "utimes.c",
+            "type": "file",
+            "sha": "e22664e4115f6c59b758886826cc3fcba4277ab9"
+          },
+          {
+            "name": "vboxsf",
+            "type": "dir",
+            "sha": "20415bb1147082e87b3d72c4e7c0e5c1a9cd0009"
+          },
+          {
+            "name": "verity",
+            "type": "dir",
+            "sha": "1a39289d49df9b00b1a6af2a61500a369592596f"
+          },
+          {
+            "name": "xattr.c",
+            "type": "file",
+            "sha": "3170d8b9213f71877f952746801e06a8730c31a4"
+          },
+          {
+            "name": "xfs",
+            "type": "dir",
+            "sha": "133c192e70190203bb348096cb5ac5bf1fcc0144"
+          },
+          {
+            "name": "zonefs",
+            "type": "dir",
+            "sha": "9307f19573b165fbd5d2d5e80a4ce23e7bf18f72"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "fs/configfs",
+        "estado": "listado completo recibido (<1000)",
+        "entradas": [
+          {
+            "name": "Kconfig",
+            "type": "file",
+            "sha": "1fcd761fe7be74c36a26106bf8953c61ab53e43b"
+          },
+          {
+            "name": "Makefile",
+            "type": "file",
+            "sha": "0200498ede271f1fadca7c277e6d48b832d9e4b1"
+          },
+          {
+            "name": "configfs_internal.h",
+            "type": "file",
+            "sha": "0b969d0eb8ff987b86c8e9f0af3e05dea2d19989"
+          },
+          {
+            "name": "dir.c",
+            "type": "file",
+            "sha": "293a3fcc0535248a263b86ec2bd31fa8febea772"
+          },
+          {
+            "name": "file.c",
+            "type": "file",
+            "sha": "0ad32150611ea6b26e7e7d1b36cec87d3a79758d"
+          },
+          {
+            "name": "inode.c",
+            "type": "file",
+            "sha": "1d2e3a5738d10d352f762878d80744d521bc8798"
+          },
+          {
+            "name": "item.c",
+            "type": "file",
+            "sha": "c378b5cbf87d28387a509c3cabb93eccfb520c9c"
+          },
+          {
+            "name": "mount.c",
+            "type": "file",
+            "sha": "456c4a2efb53297f3799dbc359d900a9c5afff9d"
+          },
+          {
+            "name": "symlink.c",
+            "type": "file",
+            "sha": "b42f07e2ea7f516f7f2788200a3dfed83cfdff89"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "fs/configfs",
+        "estado": "listado completo recibido (<1000)",
+        "entradas": [
+          {
+            "name": "Kconfig",
+            "type": "file",
+            "sha": "1fcd761fe7be74c36a26106bf8953c61ab53e43b"
+          },
+          {
+            "name": "Makefile",
+            "type": "file",
+            "sha": "0200498ede271f1fadca7c277e6d48b832d9e4b1"
+          },
+          {
+            "name": "configfs_internal.h",
+            "type": "file",
+            "sha": "acdeea8e2d69ac9d621e1a42b039719811c31757"
+          },
+          {
+            "name": "dir.c",
+            "type": "file",
+            "sha": "eda80c2a2d3888e78e3841a72c9d2a88c020873e"
+          },
+          {
+            "name": "file.c",
+            "type": "file",
+            "sha": "a48cece775a39fdbb8ebf1f186d335203b5429e4"
+          },
+          {
+            "name": "inode.c",
+            "type": "file",
+            "sha": "68290fe0e374fcf1a18926a2a42a15783789a1a4"
+          },
+          {
+            "name": "item.c",
+            "type": "file",
+            "sha": "c378b5cbf87d28387a509c3cabb93eccfb520c9c"
+          },
+          {
+            "name": "mount.c",
+            "type": "file",
+            "sha": "d8cac1cbf3bd573a0549f2f044714c9d669205a4"
+          },
+          {
+            "name": "symlink.c",
+            "type": "file",
+            "sha": "3b31c714400f990e23997e037fa6792647c2b821"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "virt/kvm",
+        "estado": "listado completo recibido (<1000)",
+        "entradas": [
+          {
+            "name": "Kconfig",
+            "type": "file",
+            "sha": "5f0015c5dd9570bba6ce8d970ae81e5c2e8e09f0"
+          },
+          {
+            "name": "Makefile.kvm",
+            "type": "file",
+            "sha": "d047d4cf58c9fd2a6e556c4a0e0f9fdbcd40d920"
+          },
+          {
+            "name": "async_pf.c",
+            "type": "file",
+            "sha": "b8aaa96b799bf08a98ab0ec662328a6b93e39d25"
+          },
+          {
+            "name": "async_pf.h",
+            "type": "file",
+            "sha": "90d1a7d8c6de3644b496d77aa2eb3a215683599e"
+          },
+          {
+            "name": "binary_stats.c",
+            "type": "file",
+            "sha": "76ce697c773bf59e5fc9071aca5c8eee2b1b41b4"
+          },
+          {
+            "name": "coalesced_mmio.c",
+            "type": "file",
+            "sha": "375d6285475e919b7cd21caac5337557d4baced5"
+          },
+          {
+            "name": "coalesced_mmio.h",
+            "type": "file",
+            "sha": "36f84264ed257efa422fc6618dc93cdbf0d1ddb6"
+          },
+          {
+            "name": "dirty_ring.c",
+            "type": "file",
+            "sha": "572b854edf740d134d0274396220b146f94b64a9"
+          },
+          {
+            "name": "eventfd.c",
+            "type": "file",
+            "sha": "5bf90affcbb732007431cbe39582b11d4b9ab770"
+          },
+          {
+            "name": "guest_memfd.c",
+            "type": "file",
+            "sha": "74f7b7ee287933496c145ef1790d8dde2a8d7139"
+          },
+          {
+            "name": "irqchip.c",
+            "type": "file",
+            "sha": "6ccabfd32287e75d2c882c747569c63a377c293a"
+          },
+          {
+            "name": "kvm_main.c",
+            "type": "file",
+            "sha": "723463fe6038001716c6bdaefc9d06cbc902712d"
+          },
+          {
+            "name": "kvm_mm.h",
+            "type": "file",
+            "sha": "9db0a64d9d541fd9b21a64904ebfc11aabf1e488"
+          },
+          {
+            "name": "pfncache.c",
+            "type": "file",
+            "sha": "728d2c1b488a8135be08610c4b02cc7448e64515"
+          },
+          {
+            "name": "vfio.c",
+            "type": "file",
+            "sha": "be50514bbd1145eac98c15054fd70f3dd9bbcdda"
+          },
+          {
+            "name": "vfio.h",
+            "type": "file",
+            "sha": "e130a4a03530da514e88224030c67191ba7f2227"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "virt/kvm",
+        "estado": "listado completo recibido (<1000)",
+        "entradas": [
+          {
+            "name": "Kconfig",
+            "type": "file",
+            "sha": "c3c0ee253fc77c5e506a6d161464c02e9df921a9"
+          },
+          {
+            "name": "Makefile.kvm",
+            "type": "file",
+            "sha": "d047d4cf58c9fd2a6e556c4a0e0f9fdbcd40d920"
+          },
+          {
+            "name": "async_pf.c",
+            "type": "file",
+            "sha": "b8aaa96b799bf08a98ab0ec662328a6b93e39d25"
+          },
+          {
+            "name": "async_pf.h",
+            "type": "file",
+            "sha": "90d1a7d8c6de3644b496d77aa2eb3a215683599e"
+          },
+          {
+            "name": "binary_stats.c",
+            "type": "file",
+            "sha": "76ce697c773bf59e5fc9071aca5c8eee2b1b41b4"
+          },
+          {
+            "name": "coalesced_mmio.c",
+            "type": "file",
+            "sha": "6b1d90161099899b339546110f1d58feeeb2de32"
+          },
+          {
+            "name": "coalesced_mmio.h",
+            "type": "file",
+            "sha": "36f84264ed257efa422fc6618dc93cdbf0d1ddb6"
+          },
+          {
+            "name": "dirty_ring.c",
+            "type": "file",
+            "sha": "572b854edf740d134d0274396220b146f94b64a9"
+          },
+          {
+            "name": "eventfd.c",
+            "type": "file",
+            "sha": "93ad2ebc963f9fc28a73264adf5d7cca5b1a9744"
+          },
+          {
+            "name": "guest_memfd.c",
+            "type": "file",
+            "sha": "dcb0cd16c4aa475b287b691f5385714374168902"
+          },
+          {
+            "name": "guest_memfd.h",
+            "type": "file",
+            "sha": "01bd359d27e307e63cd3d4728ada46fce313d236"
+          },
+          {
+            "name": "irqchip.c",
+            "type": "file",
+            "sha": "462c70621247d578247f54238bac5aead8421e93"
+          },
+          {
+            "name": "kvm_main.c",
+            "type": "file",
+            "sha": "ac4f26bbe4ea67453c538776662bf47781f8b5fa"
+          },
+          {
+            "name": "kvm_mm.h",
+            "type": "file",
+            "sha": "164bb12d5252baaa6326c12e16ccb16da341804a"
+          },
+          {
+            "name": "pfncache.c",
+            "type": "file",
+            "sha": "75e146571a932e43f42e50271d72fde835d0e162"
+          },
+          {
+            "name": "vfio.c",
+            "type": "file",
+            "sha": "6cdc4e9a333a3fc0f59a14ef06be4f312ec607a9"
+          },
+          {
+            "name": "vfio.h",
+            "type": "file",
+            "sha": "e130a4a03530da514e88224030c67191ba7f2227"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "Documentation/filesystems",
+        "estado": "listado completo recibido (<1000)",
+        "entradas": [
+          {
+            "name": "9p.rst",
+            "type": "file",
+            "sha": "e80dae4dd62befea1a7a72d74ad4a0f3734cc8a5"
+          },
+          {
+            "name": "adfs.rst",
+            "type": "file",
+            "sha": "5b22cae38e5e83717dea18520f19448b8a41c90a"
+          },
+          {
+            "name": "affs.rst",
+            "type": "file",
+            "sha": "5776cbd5fa53295d97d637df8a8381df43aaa78c"
+          },
+          {
+            "name": "afs.rst",
+            "type": "file",
+            "sha": "f15ba388bbde79b3e4a17d07be3494503392e9c7"
+          },
+          {
+            "name": "api-summary.rst",
+            "type": "file",
+            "sha": "cc5cc7f3fbd8e9de8d88f97042eddb9829c213f2"
+          },
+          {
+            "name": "autofs-mount-control.rst",
+            "type": "file",
+            "sha": "b5a379d25c40b3e3ebe17a514e40189216c21d38"
+          },
+          {
+            "name": "autofs.rst",
+            "type": "file",
+            "sha": "5eb02394fcc3a1e58d2c48297060734fad60863f"
+          },
+          {
+            "name": "automount-support.rst",
+            "type": "file",
+            "sha": "430f0b40796bef7cb5b4f569621ea3bb760c62d4"
+          },
+          {
+            "name": "befs.rst",
+            "type": "file",
+            "sha": "a22f603b2938eaad951565ec9de2b3c7b335e178"
+          },
+          {
+            "name": "bfs.rst",
+            "type": "file",
+            "sha": "ce14b901880729ba68afd38ea316376a6183d63a"
+          },
+          {
+            "name": "btrfs.rst",
+            "type": "file",
+            "sha": "a81db8f54d689300a49ff78cb06ba783dcdad21d"
+          },
+          {
+            "name": "buffer.rst",
+            "type": "file",
+            "sha": "ae24faf68efabad737da42fe85c3759ca382ad79"
+          },
+          {
+            "name": "caching",
+            "type": "dir",
+            "sha": "045bf9c4aca4a0aa38942c26554e01ce24888f14"
+          },
+          {
+            "name": "ceph.rst",
+            "type": "file",
+            "sha": "6d2276a87a5ac1c566f0423e000497acd9dae165"
+          },
+          {
+            "name": "coda.rst",
+            "type": "file",
+            "sha": "0db3c83a50e55e42ce56bef6becb9841aa9fcd7c"
+          },
+          {
+            "name": "configfs.rst",
+            "type": "file",
+            "sha": "ac22138de6a4f594ed5fb64e720d37a678f406e8"
+          },
+          {
+            "name": "cramfs.rst",
+            "type": "file",
+            "sha": "afbdbde98bd25fc8a34fb6846c107469d2117d9e"
+          },
+          {
+            "name": "dax.rst",
+            "type": "file",
+            "sha": "5b283f3d1eb11316dd317af8b5bd04e83b87dee5"
+          },
+          {
+            "name": "debugfs.rst",
+            "type": "file",
+            "sha": "55f8072939247629ad631e76073b44f98e6633b4"
+          },
+          {
+            "name": "devpts.rst",
+            "type": "file",
+            "sha": "b6324ab1960d013533c5a467be24fcbfff29269e"
+          },
+          {
+            "name": "directory-locking.rst",
+            "type": "file",
+            "sha": "6fdf0b02df430f8dcadc96a69a7926992534f47c"
+          },
+          {
+            "name": "dlmfs.rst",
+            "type": "file",
+            "sha": "70d4e48242c3ac700171709f73f189e34654d5d1"
+          },
+          {
+            "name": "dnotify.rst",
+            "type": "file",
+            "sha": "a28a1f9ef79c05812b9d6e81f96e55cf74d1910d"
+          },
+          {
+            "name": "ecryptfs.rst",
+            "type": "file",
+            "sha": "1f2edef4c57ad16351226ce505f95c5247a7d172"
+          },
+          {
+            "name": "efivarfs.rst",
+            "type": "file",
+            "sha": "f646c3f0980fbe4d0438424a10ba3b890ac421ae"
+          },
+          {
+            "name": "erofs.rst",
+            "type": "file",
+            "sha": "08194f194b9424af9ca6d61a88be0eaea1ded78c"
+          },
+          {
+            "name": "ext2.rst",
+            "type": "file",
+            "sha": "92aae683e16a772ffa377e7fec5b25d007795a02"
+          },
+          {
+            "name": "ext3.rst",
+            "type": "file",
+            "sha": "c06cec3a8fdc25bcebd4943fb1958c6fb586b774"
+          },
+          {
+            "name": "ext4",
+            "type": "dir",
+            "sha": "c17f0d4b75396ab4f76dd721d96be0e041517a0a"
+          },
+          {
+            "name": "f2fs.rst",
+            "type": "file",
+            "sha": "a8d02fe5be8399e454c5ffa9ee0c4c2ddc140212"
+          },
+          {
+            "name": "fiemap.rst",
+            "type": "file",
+            "sha": "23b3ed229e496c7b35351dc5c45370892ce315a6"
+          },
+          {
+            "name": "files.rst",
+            "type": "file",
+            "sha": "eb770f891b275f3e8b905f1bb794494a61dde54d"
+          },
+          {
+            "name": "fscrypt.rst",
+            "type": "file",
+            "sha": "480252ec8c7810537370afd5ac26960b1ecb7dec"
+          },
+          {
+            "name": "fsverity.rst",
+            "type": "file",
+            "sha": "fd17bbf5795c9987a81cac38bf3dae7f91fbf2d2"
+          },
+          {
+            "name": "fuse",
+            "type": "dir",
+            "sha": "3368450e9bcfd8b702130a7d0fdbfb27113ac791"
+          },
+          {
+            "name": "gfs2-glocks.rst",
+            "type": "file",
+            "sha": "ce5ff08cbd593d1af1943c8a4b17b3a925e05414"
+          },
+          {
+            "name": "gfs2-uevents.rst",
+            "type": "file",
+            "sha": "f162a2c76c696c817dafa6db00e50aad52d9e37a"
+          },
+          {
+            "name": "gfs2.rst",
+            "type": "file",
+            "sha": "1bc48a13430c1c3ec4295bca43fa69bb2181ce31"
+          },
+          {
+            "name": "hfs.rst",
+            "type": "file",
+            "sha": "776015c80e3f681cb0b2f409ff4bae1eab26bccf"
+          },
+          {
+            "name": "hfsplus.rst",
+            "type": "file",
+            "sha": "f02f4f5fc020fd5e758991f8da827608e1f53ae0"
+          },
+          {
+            "name": "hpfs.rst",
+            "type": "file",
+            "sha": "0f9516b5eb0793115740cf1a6f9f9f506b900027"
+          },
+          {
+            "name": "idmappings.rst",
+            "type": "file",
+            "sha": "2a206129f8284a6c0dbdb832bf8306b396608ab1"
+          },
+          {
+            "name": "index.rst",
+            "type": "file",
+            "sha": "af516e528ded051268ceadba4f11556a6390bb05"
+          },
+          {
+            "name": "inotify.rst",
+            "type": "file",
+            "sha": "7f7ef8af0e1ec02ac62ec550a7add4bbb1e89fb7"
+          },
+          {
+            "name": "iomap",
+            "type": "dir",
+            "sha": "736180d126e00c0fda6fcc7733668524b594719c"
+          },
+          {
+            "name": "isofs.rst",
+            "type": "file",
+            "sha": "08fd469091d4bfc53cd987d69d1355e478b9545d"
+          },
+          {
+            "name": "journalling.rst",
+            "type": "file",
+            "sha": "863e93e623f7ef6afa30e752235c7d44775bfffc"
+          },
+          {
+            "name": "locking.rst",
+            "type": "file",
+            "sha": "77704fde98457423beae7ff00525a7383e37132b"
+          },
+          {
+            "name": "locks.rst",
+            "type": "file",
+            "sha": "26429317dbbc3e268c7a17cdd0550380135822e8"
+          },
+          {
+            "name": "mount_api.rst",
+            "type": "file",
+            "sha": "c99ab1f7fea45346a92ee010cf5ef86be062036a"
+          },
+          {
+            "name": "multigrain-ts.rst",
+            "type": "file",
+            "sha": "c779e47284e80f54ad9fc8a6a0b03228dbbf3d59"
+          },
+          {
+            "name": "netfs_library.rst",
+            "type": "file",
+            "sha": "2f0bc300297631afedaf986c68a7d55f4923da6f"
+          },
+          {
+            "name": "nfs",
+            "type": "dir",
+            "sha": "a9fb09214ab2bbdc7765ad55e01c5eba9f9ee70f"
+          },
+          {
+            "name": "nilfs2.rst",
+            "type": "file",
+            "sha": "e3a5c8977f2cc2a3a265305a8ec44a00dc212105"
+          },
+          {
+            "name": "ntfs3.rst",
+            "type": "file",
+            "sha": "2b86a9b3a6de30477cfb79a2fa9101d5faf38523"
+          },
+          {
+            "name": "ocfs2-online-filecheck.rst",
+            "type": "file",
+            "sha": "9e8449416e0bee52043c0a3762ac57bed9536fd1"
+          },
+          {
+            "name": "ocfs2.rst",
+            "type": "file",
+            "sha": "5827062995cb06a7372bbb4c300164634bac83ed"
+          },
+          {
+            "name": "omfs.rst",
+            "type": "file",
+            "sha": "a104c25b7a2fa455c42f795433c7ada9d57da191"
+          },
+          {
+            "name": "orangefs.rst",
+            "type": "file",
+            "sha": "931159e61796c7ac6465c48d641d458f7957e23a"
+          },
+          {
+            "name": "overlayfs.rst",
+            "type": "file",
+            "sha": "2d6202807fd1dbc346051ed4e56257f509b25d70"
+          },
+          {
+            "name": "path-lookup.rst",
+            "type": "file",
+            "sha": "9ced1135608ea409e924e4b54c9f50ecc95f3848"
+          },
+          {
+            "name": "path-lookup.txt",
+            "type": "file",
+            "sha": "d2cf2852e1f8cf28676519e64d7acc12d409b2bb"
+          },
+          {
+            "name": "porting.rst",
+            "type": "file",
+            "sha": "7233b04668fcce75f1ed170329a2cd18110a7d89"
+          },
+          {
+            "name": "proc.rst",
+            "type": "file",
+            "sha": "cf7eee2d9b61d7509d08a826c43d3143a0b96aa5"
+          },
+          {
+            "name": "propagate_umount.txt",
+            "type": "file",
+            "sha": "9a7eb96df300e9ff021029d8d483e0c647baf60f"
+          },
+          {
+            "name": "qnx6.rst",
+            "type": "file",
+            "sha": "560f3d4704227bf1326cd118c49810c1e3486585"
+          },
+          {
+            "name": "quota.rst",
+            "type": "file",
+            "sha": "abd4303c546e42c6594f5c847646087df0996707"
+          },
+          {
+            "name": "ramfs-rootfs-initramfs.rst",
+            "type": "file",
+            "sha": "fa4f81099cb448234b5300b75a4ceeae4cab3b7a"
+          },
+          {
+            "name": "relay.rst",
+            "type": "file",
+            "sha": "301ff4c6e6c6655c75240e3da7cefcdaa2509b94"
+          },
+          {
+            "name": "resctrl.rst",
+            "type": "file",
+            "sha": "e48298f3babb8a34895a9813e7196dd02f521e6f"
+          },
+          {
+            "name": "romfs.rst",
+            "type": "file",
+            "sha": "465b11efa9bef70aae9fef1dc5b3bb821e297fbc"
+          },
+          {
+            "name": "seq_file.rst",
+            "type": "file",
+            "sha": "1e1713d00010126b7dc9c47874e645038e6b20f4"
+          },
+          {
+            "name": "sharedsubtree.rst",
+            "type": "file",
+            "sha": "8bae6d9a7e047910c05abda5d5bd4fc0e07083fa"
+          },
+          {
+            "name": "smb",
+            "type": "dir",
+            "sha": "38a53d9e7dcfc539dbf06c3a96d3be8334242bcd"
+          },
+          {
+            "name": "splice.rst",
+            "type": "file",
+            "sha": "edd8748084726c9fb9d1dc22ee2b56c0353bb09d"
+          },
+          {
+            "name": "spufs",
+            "type": "dir",
+            "sha": "778f5016884d30ea508da5af445f05be09496f1d"
+          },
+          {
+            "name": "squashfs.rst",
+            "type": "file",
+            "sha": "45653b3228f972bb86d210f570bb20fe9c10bc1f"
+          },
+          {
+            "name": "sysfs.rst",
+            "type": "file",
+            "sha": "2703c04af7d070f83d49ec27bdbb80137e59cd28"
+          },
+          {
+            "name": "tmpfs.rst",
+            "type": "file",
+            "sha": "d677e0428c3f68148a3761bb232bbed5b9a41f76"
+          },
+          {
+            "name": "ubifs-authentication.rst",
+            "type": "file",
+            "sha": "106bb9c056f611e6c31f3d2ccffa6200072d6927"
+          },
+          {
+            "name": "ubifs.rst",
+            "type": "file",
+            "sha": "ced2f7679ddb5432d6c5bf99868194ee8ce59c8d"
+          },
+          {
+            "name": "udf.rst",
+            "type": "file",
+            "sha": "f9489ddbb76759d4dee11541434132e70a9b59fb"
+          },
+          {
+            "name": "vfat.rst",
+            "type": "file",
+            "sha": "b289c4449cd0c2026b1742a2e2039efca780de9d"
+          },
+          {
+            "name": "vfs.rst",
+            "type": "file",
+            "sha": "4f13b01e42eb5e2ad9d60cbbce7e47d09ad831e6"
+          },
+          {
+            "name": "virtiofs.rst",
+            "type": "file",
+            "sha": "fd4d2484e9497c1d8c293a66ead36cdd64179b1e"
+          },
+          {
+            "name": "xfs",
+            "type": "dir",
+            "sha": "9cdf6c5e5f561092fc9f9bb802ec193b419d2579"
+          },
+          {
+            "name": "zonefs.rst",
+            "type": "file",
+            "sha": "c22124c2213d5dc48140c65e8e1211d3d175cf12"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "Documentation/filesystems",
+        "estado": "listado completo recibido (<1000)",
+        "entradas": [
+          {
+            "name": "9p.rst",
+            "type": "file",
+            "sha": "dc1f5f9632d8d0dea1dc90647d9906be469d37da"
+          },
+          {
+            "name": "adding-new-filesystems.rst",
+            "type": "file",
+            "sha": "a3d0bf16f73a047e1793137f3168db5ea6ad06fd"
+          },
+          {
+            "name": "adfs.rst",
+            "type": "file",
+            "sha": "5b22cae38e5e83717dea18520f19448b8a41c90a"
+          },
+          {
+            "name": "affs.rst",
+            "type": "file",
+            "sha": "5776cbd5fa53295d97d637df8a8381df43aaa78c"
+          },
+          {
+            "name": "afs.rst",
+            "type": "file",
+            "sha": "f15ba388bbde79b3e4a17d07be3494503392e9c7"
+          },
+          {
+            "name": "api-summary.rst",
+            "type": "file",
+            "sha": "bd7e3d5db5815896b614baea6813291373de9a5c"
+          },
+          {
+            "name": "autofs-mount-control.rst",
+            "type": "file",
+            "sha": "b5a379d25c40b3e3ebe17a514e40189216c21d38"
+          },
+          {
+            "name": "autofs.rst",
+            "type": "file",
+            "sha": "5eb02394fcc3a1e58d2c48297060734fad60863f"
+          },
+          {
+            "name": "automount-support.rst",
+            "type": "file",
+            "sha": "430f0b40796bef7cb5b4f569621ea3bb760c62d4"
+          },
+          {
+            "name": "befs.rst",
+            "type": "file",
+            "sha": "a22f603b2938eaad951565ec9de2b3c7b335e178"
+          },
+          {
+            "name": "bfs.rst",
+            "type": "file",
+            "sha": "ce14b901880729ba68afd38ea316376a6183d63a"
+          },
+          {
+            "name": "btrfs.rst",
+            "type": "file",
+            "sha": "a81db8f54d689300a49ff78cb06ba783dcdad21d"
+          },
+          {
+            "name": "buffer.rst",
+            "type": "file",
+            "sha": "ae24faf68efabad737da42fe85c3759ca382ad79"
+          },
+          {
+            "name": "caching",
+            "type": "dir",
+            "sha": "4807b3147996278b12081ccaf00c338f672e9675"
+          },
+          {
+            "name": "ceph.rst",
+            "type": "file",
+            "sha": "ee2ca0c0c6540427604be7b73e9926f431df2f11"
+          },
+          {
+            "name": "coda.rst",
+            "type": "file",
+            "sha": "0db3c83a50e55e42ce56bef6becb9841aa9fcd7c"
+          },
+          {
+            "name": "configfs.rst",
+            "type": "file",
+            "sha": "ac22138de6a4f594ed5fb64e720d37a678f406e8"
+          },
+          {
+            "name": "cramfs.rst",
+            "type": "file",
+            "sha": "221c0bf91b9c815e1fa116dc3d1c385ee9d815ab"
+          },
+          {
+            "name": "dax.rst",
+            "type": "file",
+            "sha": "5b283f3d1eb11316dd317af8b5bd04e83b87dee5"
+          },
+          {
+            "name": "debugfs.rst",
+            "type": "file",
+            "sha": "55f8072939247629ad631e76073b44f98e6633b4"
+          },
+          {
+            "name": "devpts.rst",
+            "type": "file",
+            "sha": "b6324ab1960d013533c5a467be24fcbfff29269e"
+          },
+          {
+            "name": "directory-locking.rst",
+            "type": "file",
+            "sha": "6fdf0b02df430f8dcadc96a69a7926992534f47c"
+          },
+          {
+            "name": "dlmfs.rst",
+            "type": "file",
+            "sha": "70d4e48242c3ac700171709f73f189e34654d5d1"
+          },
+          {
+            "name": "dnotify.rst",
+            "type": "file",
+            "sha": "a28a1f9ef79c05812b9d6e81f96e55cf74d1910d"
+          },
+          {
+            "name": "ecryptfs.rst",
+            "type": "file",
+            "sha": "1f2edef4c57ad16351226ce505f95c5247a7d172"
+          },
+          {
+            "name": "efivarfs.rst",
+            "type": "file",
+            "sha": "f646c3f0980fbe4d0438424a10ba3b890ac421ae"
+          },
+          {
+            "name": "erofs.rst",
+            "type": "file",
+            "sha": "02caf3b061fed7f4054965946ace576c72d201ec"
+          },
+          {
+            "name": "ext2.rst",
+            "type": "file",
+            "sha": "95f48c1fc6fb48e2d3d06c670ed1bff42e0c5b85"
+          },
+          {
+            "name": "ext3.rst",
+            "type": "file",
+            "sha": "c06cec3a8fdc25bcebd4943fb1958c6fb586b774"
+          },
+          {
+            "name": "ext4",
+            "type": "dir",
+            "sha": "e8bf47d2a4f74f1fcdb218a8e64bc6285cfd55bd"
+          },
+          {
+            "name": "f2fs.rst",
+            "type": "file",
+            "sha": "55798421f2c450837063c03d42763ae79cbe5e00"
+          },
+          {
+            "name": "failfs.rst",
+            "type": "file",
+            "sha": "21ff2db7941df2993b5a2520eec2e6d6e6bec1f7"
+          },
+          {
+            "name": "fiemap.rst",
+            "type": "file",
+            "sha": "23b3ed229e496c7b35351dc5c45370892ce315a6"
+          },
+          {
+            "name": "files.rst",
+            "type": "file",
+            "sha": "eb770f891b275f3e8b905f1bb794494a61dde54d"
+          },
+          {
+            "name": "fscrypt.rst",
+            "type": "file",
+            "sha": "6e2e511a70bb5422d040e00060d185448f62316f"
+          },
+          {
+            "name": "fsverity.rst",
+            "type": "file",
+            "sha": "e5d38439bf58582e2a1188e9e0cbfe10d984ca9f"
+          },
+          {
+            "name": "fuse",
+            "type": "dir",
+            "sha": "a6484c7a78dde976b154f42fa3f7c100764a2331"
+          },
+          {
+            "name": "gfs2",
+            "type": "dir",
+            "sha": "a6a22a7b3fc03d727cfaff6720605521d3b50700"
+          },
+          {
+            "name": "hfs.rst",
+            "type": "file",
+            "sha": "776015c80e3f681cb0b2f409ff4bae1eab26bccf"
+          },
+          {
+            "name": "hfsplus.rst",
+            "type": "file",
+            "sha": "f02f4f5fc020fd5e758991f8da827608e1f53ae0"
+          },
+          {
+            "name": "hpfs.rst",
+            "type": "file",
+            "sha": "0f9516b5eb0793115740cf1a6f9f9f506b900027"
+          },
+          {
+            "name": "idmappings.rst",
+            "type": "file",
+            "sha": "2a206129f8284a6c0dbdb832bf8306b396608ab1"
+          },
+          {
+            "name": "index.rst",
+            "type": "file",
+            "sha": "734a45e516675c101d00d2b10ded494a4d0adff9"
+          },
+          {
+            "name": "inotify.rst",
+            "type": "file",
+            "sha": "7f7ef8af0e1ec02ac62ec550a7add4bbb1e89fb7"
+          },
+          {
+            "name": "iomap",
+            "type": "dir",
+            "sha": "53913516e24e8bf99e916a2e3d99377c54a7c283"
+          },
+          {
+            "name": "isofs.rst",
+            "type": "file",
+            "sha": "2a30999b024f31362620b6bd0c08d97d558683dd"
+          },
+          {
+            "name": "journalling.rst",
+            "type": "file",
+            "sha": "863e93e623f7ef6afa30e752235c7d44775bfffc"
+          },
+          {
+            "name": "locking.rst",
+            "type": "file",
+            "sha": "844d65eb47a5fbcd22a42fc4fad11f4ddfe008c0"
+          },
+          {
+            "name": "locks.rst",
+            "type": "file",
+            "sha": "26429317dbbc3e268c7a17cdd0550380135822e8"
+          },
+          {
+            "name": "mmap_prepare.rst",
+            "type": "file",
+            "sha": "82c99c95ad854e20bf3b836239c99336e3a35c3f"
+          },
+          {
+            "name": "mount_api.rst",
+            "type": "file",
+            "sha": "e8b94357b4dffca69ee9ee8c2839bb0fb1ce8958"
+          },
+          {
+            "name": "multigrain-ts.rst",
+            "type": "file",
+            "sha": "c779e47284e80f54ad9fc8a6a0b03228dbbf3d59"
+          },
+          {
+            "name": "netfs_library.rst",
+            "type": "file",
+            "sha": "a9de281db8ee34f738c9e598191e52e82da3f0bf"
+          },
+          {
+            "name": "nfs",
+            "type": "dir",
+            "sha": "ba7155b43d086eac2161e06b0e6112e6b5036c4d"
+          },
+          {
+            "name": "nilfs2.rst",
+            "type": "file",
+            "sha": "a0124d22a237148c932afad6ac731f0b893ef47a"
+          },
+          {
+            "name": "ntfs.rst",
+            "type": "file",
+            "sha": "4bfa392daec6a608b7f35a92182db2dbd05378a1"
+          },
+          {
+            "name": "ntfs3.rst",
+            "type": "file",
+            "sha": "2b86a9b3a6de30477cfb79a2fa9101d5faf38523"
+          },
+          {
+            "name": "ocfs2-online-filecheck.rst",
+            "type": "file",
+            "sha": "9e8449416e0bee52043c0a3762ac57bed9536fd1"
+          },
+          {
+            "name": "ocfs2.rst",
+            "type": "file",
+            "sha": "5827062995cb06a7372bbb4c300164634bac83ed"
+          },
+          {
+            "name": "omfs.rst",
+            "type": "file",
+            "sha": "a104c25b7a2fa455c42f795433c7ada9d57da191"
+          },
+          {
+            "name": "orangefs.rst",
+            "type": "file",
+            "sha": "931159e61796c7ac6465c48d641d458f7957e23a"
+          },
+          {
+            "name": "overlayfs.rst",
+            "type": "file",
+            "sha": "e01f7810c0271e9a6341d9e3848f986165ae506d"
+          },
+          {
+            "name": "path-lookup.rst",
+            "type": "file",
+            "sha": "6957c70f18db4f4e314d53286b0e850d532fbdb8"
+          },
+          {
+            "name": "path-lookup.txt",
+            "type": "file",
+            "sha": "d2cf2852e1f8cf28676519e64d7acc12d409b2bb"
+          },
+          {
+            "name": "porting.rst",
+            "type": "file",
+            "sha": "60880eb0c49d1a3aadde2c236e1e14f2c0a46de6"
+          },
+          {
+            "name": "proc.rst",
+            "type": "file",
+            "sha": "c102b62023cdc1892c49d41884fb83b2cc1c19e6"
+          },
+          {
+            "name": "propagate_umount.txt",
+            "type": "file",
+            "sha": "de58ce817582fb0291cdec9ec40d99833713a007"
+          },
+          {
+            "name": "qnx6.rst",
+            "type": "file",
+            "sha": "560f3d4704227bf1326cd118c49810c1e3486585"
+          },
+          {
+            "name": "quota.rst",
+            "type": "file",
+            "sha": "abd4303c546e42c6594f5c847646087df0996707"
+          },
+          {
+            "name": "ramfs-rootfs-initramfs.rst",
+            "type": "file",
+            "sha": "165117a721ceeea6461188f15b2e65de85ee04c6"
+          },
+          {
+            "name": "relay.rst",
+            "type": "file",
+            "sha": "dd6b52612b1d0d071995d1ba6df6357fbde48b2a"
+          },
+          {
+            "name": "resctrl.rst",
+            "type": "file",
+            "sha": "fd643cea47269e118df80094f7bd24bbb1e78540"
+          },
+          {
+            "name": "romfs.rst",
+            "type": "file",
+            "sha": "465b11efa9bef70aae9fef1dc5b3bb821e297fbc"
+          },
+          {
+            "name": "seq_file.rst",
+            "type": "file",
+            "sha": "d753d8177bcbbbfaf2054ebeadd8404dccebf002"
+          },
+          {
+            "name": "sharedsubtree.rst",
+            "type": "file",
+            "sha": "8bae6d9a7e047910c05abda5d5bd4fc0e07083fa"
+          },
+          {
+            "name": "smb",
+            "type": "dir",
+            "sha": "82ed3357638f92dff31d10d65a2fcb1e006a428b"
+          },
+          {
+            "name": "splice.rst",
+            "type": "file",
+            "sha": "edd8748084726c9fb9d1dc22ee2b56c0353bb09d"
+          },
+          {
+            "name": "spufs",
+            "type": "dir",
+            "sha": "50431dad06308369fa4d615500f33e8d84f9f005"
+          },
+          {
+            "name": "squashfs.rst",
+            "type": "file",
+            "sha": "45653b3228f972bb86d210f570bb20fe9c10bc1f"
+          },
+          {
+            "name": "sysfs.rst",
+            "type": "file",
+            "sha": "ffcef4d6bc8d793fa702e22aaf8c05cdb2755753"
+          },
+          {
+            "name": "tmpfs.rst",
+            "type": "file",
+            "sha": "d677e0428c3f68148a3761bb232bbed5b9a41f76"
+          },
+          {
+            "name": "ubifs-authentication.rst",
+            "type": "file",
+            "sha": "106bb9c056f611e6c31f3d2ccffa6200072d6927"
+          },
+          {
+            "name": "ubifs.rst",
+            "type": "file",
+            "sha": "ced2f7679ddb5432d6c5bf99868194ee8ce59c8d"
+          },
+          {
+            "name": "udf.rst",
+            "type": "file",
+            "sha": "f9489ddbb76759d4dee11541434132e70a9b59fb"
+          },
+          {
+            "name": "vfat.rst",
+            "type": "file",
+            "sha": "b289c4449cd0c2026b1742a2e2039efca780de9d"
+          },
+          {
+            "name": "vfs.rst",
+            "type": "file",
+            "sha": "d3a93eec3945f83e057fbd6bc3ce519da03ea66f"
+          },
+          {
+            "name": "virtiofs.rst",
+            "type": "file",
+            "sha": "fd4d2484e9497c1d8c293a66ead36cdd64179b1e"
+          },
+          {
+            "name": "xfs",
+            "type": "dir",
+            "sha": "875093e77125ba4dc2d6bb27d07eed978551fd2e"
+          },
+          {
+            "name": "zonefs.rst",
+            "type": "file",
+            "sha": "c22124c2213d5dc48140c65e8e1211d3d175cf12"
+          }
+        ]
+      }
+    ]
+  },
+  "contratos": [
+    {
+      "id": "L056-A",
+      "descripcion": "CONFIGFS_MAGIC: de constante privada a declaración UAPI",
+      "estado": "delta declarativo; proveedor anterior persistente",
+      "fuentes": [
+        "fs/configfs/mount.c",
+        "include/uapi/linux/magic.h",
+        "fs/libfs.c",
+        "fs/configfs/Kconfig"
+      ],
+      "ficha": "configfs-identidad-atributos.md",
+      "pendiente": "Ensayar configuración built-in/módulo, montaje, statfs/fstatfs y permisos; separación entre identificador declarativo y disponibilidad efectiva."
+    },
+    {
+      "id": "L056-B",
+      "descripcion": "Publicación de objeto y liberación de superblock/dentry",
+      "estado": "delta interno con incidencia de ciclo de vida",
+      "fuentes": [
+        "fs/configfs/mount.c",
+        "fs/super.c",
+        "fs/configfs/dir.c"
+      ],
+      "ficha": "configfs-identidad-atributos.md",
+      "pendiente": "Cotejar todo delta dcache y persistencia de dentries, desregistro con referencias, fallos de mount y desmontaje; no extrapolar a VFS completo."
+    },
+    {
+      "id": "L056-C",
+      "descripcion": "Creación, dependencias y retirada de configuración",
+      "estado": "contexto focalizado y cambios de nombres/referencias",
+      "fuentes": [
+        "fs/configfs/dir.c",
+        "fs/configfs/symlink.c",
+        "Documentation/filesystems/configfs.rst"
+      ],
+      "ficha": "configfs-identidad-atributos.md",
+      "pendiente": "Probar callbacks de subsistemas concretos, dependencias, rollback, concurrencia, autoridad y persistencia post-rmdir; no suponer que todo callback es atómico."
+    },
+    {
+      "id": "L056-D",
+      "descripcion": "Admisión de atributos y semántica de texto",
+      "estado": "contexto focalizado; proveedor persistente",
+      "fuentes": [
+        "fs/configfs/file.c"
+      ],
+      "ficha": "configfs-identidad-atributos.md",
+      "pendiente": "Probar transferencia parcial, buffer, callbacks erróneos, desaparición del fragmento, modo, LSM y autoridad del subsistema; diferenciar VFS de callback."
+    },
+    {
+      "id": "L056-E",
+      "descripcion": "Atributos binarios: consumo y confirmación de cierre",
+      "estado": "contexto persistente; discrepancia documental",
+      "fuentes": [
+        "fs/configfs/file.c",
+        "Documentation/filesystems/configfs.rst"
+      ],
+      "ficha": "configfs-identidad-atributos.md",
+      "pendiente": "Cotejar código genérico close y callback de consumidores; confirmar con ensayo de callback fallido, duplicación de fd, cierre final y retirada concurrente. Mantener discrepancia documentación/código."
+    },
+    {
+      "id": "L056-F",
+      "descripcion": "Identidad del descriptor guest_memfd y proveedor statfs",
+      "estado": "modificación de implementación con observabilidad estática",
+      "fuentes": [
+        "virt/kvm/guest_memfd.c",
+        "fs/libfs.c",
+        "include/uapi/linux/magic.h"
+      ],
+      "ficha": "guest-memfd-identidad-vistas.md",
+      "pendiente": "Medir fstatfs del fd en ambos cortes con KVM habilitado y comprobar permisos, errores de inicialización y representación del descriptor; no confundir identidad con autorización."
+    },
+    {
+      "id": "L056-G",
+      "descripcion": "Creación por ioctl y capacidades de memoria del invitado",
+      "estado": "continuidad focal de contrato UAPI",
+      "fuentes": [
+        "virt/kvm/kvm_main.c",
+        "virt/kvm/guest_memfd.c",
+        "include/uapi/linux/kvm.h",
+        "Documentation/virt/kvm/api.rst"
+      ],
+      "ficha": "guest-memfd-identidad-vistas.md",
+      "pendiente": "Verificar gates de arquitectura/capacidades, campo reservado, compatibilidad ioctl y errores de recursos bajo compilación real."
+    },
+    {
+      "id": "L056-H",
+      "descripcion": "Mapeo del host y acceso compartido/privado",
+      "estado": "continuidad focal con discrepancia documental heredada",
+      "fuentes": [
+        "virt/kvm/guest_memfd.c",
+        "Documentation/virt/kvm/api.rst"
+      ],
+      "ficha": "guest-memfd-identidad-vistas.md",
+      "pendiente": "Resolver contradicción textual upstream mediante pruebas mmap con combinaciones permitidas/prohibidas, faltas fuera de rango y configuración/arquitectura; no prometer acceso a memoria privada."
+    },
+    {
+      "id": "L056-I",
+      "descripcion": "Política NUMA de la memoria compartida del invitado",
+      "estado": "ampliación funcional condicionada",
+      "fuentes": [
+        "virt/kvm/guest_memfd.c"
+      ],
+      "ficha": "guest-memfd-identidad-vistas.md",
+      "pendiente": "Cotejar callers mm/mempolicy y pruebas mbind/get_mempolicy, CONFIG_NUMA deshabilitado, topología y fallos; no inferir colocación física garantizada."
+    },
+    {
+      "id": "L056-J",
+      "descripcion": "Vinculación de descriptor a slots de una VM",
+      "estado": "continuidad focal con refactor de soporte",
+      "fuentes": [
+        "virt/kvm/guest_memfd.c",
+        "Documentation/virt/kvm/api.rst",
+        "include/uapi/linux/kvm.h"
+      ],
+      "ficha": "guest-memfd-identidad-vistas.md",
+      "pendiente": "Probar slots disjuntos, solapados, fd de otra VM y errores de rango, con arquitectura/configuración; revisar interacción con memslots y protección de referencias."
+    },
+    {
+      "id": "L056-K",
+      "descripcion": "Reserva y descarte de páginas sin redimensionar",
+      "estado": "continuidad focal con refactor de invalidación",
+      "fuentes": [
+        "virt/kvm/guest_memfd.c",
+        "Documentation/virt/kvm/api.rst"
+      ],
+      "ficha": "guest-memfd-identidad-vistas.md",
+      "pendiente": "Pruebas fallocate por modo, rango y señales, observación en invitado/host, invalidación de mapeos y concurrencia; revisar integración MMU por arquitectura."
+    },
+    {
+      "id": "L056-L",
+      "descripcion": "Vida del inode frente a la vista de la VM",
+      "estado": "refactor estructural con continuidad contractual focal",
+      "fuentes": [
+        "virt/kvm/guest_memfd.c",
+        "Documentation/virt/kvm/api.rst",
+        "virt/kvm/guest_memfd.h"
+      ],
+      "ficha": "guest-memfd-identidad-vistas.md",
+      "pendiente": "Verificar referencias duplicadas, cierre final, vida del inode, carreras y capacidades de múltiples vistas/migración; no atribuir un contrato público nuevo a un encabezado interno."
+    },
+    {
+      "id": "L056-M",
+      "descripcion": "nullfs: identidad declarada y proveedor efectivo",
+      "estado": "ampliación contextual del lote 003; no nuevo contrato de VFS",
+      "fuentes": [
+        "fs/nullfs.c",
+        "fs/libfs.c",
+        "fs/statfs.c",
+        "include/uapi/linux/magic.h"
+      ],
+      "ficha": "nullfs-failfs-identidades.md",
+      "pendiente": "Conservar pruebas L003: permisos, raíz, namespace, accesibilidad efectiva y statfs/fstatfs en objetos alcanzables."
+    },
+    {
+      "id": "L056-N",
+      "descripcion": "failfs: diferencia entre número de tipo y operación statfs",
+      "estado": "confirmación contextual del lote 003; no nuevo contrato de fchroot",
+      "fuentes": [
+        "fs/failfs.c",
+        "fs/statfs.c",
+        "Documentation/filesystems/failfs.rst",
+        "fs/open.c",
+        "include/uapi/linux/magic.h"
+      ],
+      "ficha": "nullfs-failfs-identidades.md",
+      "pendiente": "Conservar pruebas L003 de anclajes, credenciales, LSM, getcwd y errores reales; no cerrar pendientes previos por esta confirmación."
+    }
+  ],
+  "control_inventario": {
+    "manifiesto": "../inventario.json",
+    "metodo": "Cruce exacto de rutas referenciadas en lotes 001–055 con fuentes del 056; coincidencia no es cobertura/delta semántico.",
+    "rutas_distintas_referenciadas_001_055": 2354,
+    "grupos": [
+      {
+        "familia": "Documentation/ABI",
+        "rutas_inventario": 103,
+        "sin_referencia_literal_001_055": 97,
+        "sin_referencia_literal_001_056": 97
+      },
+      {
+        "familia": "Documentation/userspace-api",
+        "rutas_inventario": 167,
+        "sin_referencia_literal_001_055": 162,
+        "sin_referencia_literal_001_056": 162
+      },
+      {
+        "familia": "include/uapi",
+        "rutas_inventario": 235,
+        "sin_referencia_literal_001_055": 136,
+        "sin_referencia_literal_001_056": 135
+      },
+      {
+        "familia": "arch/x86/include/uapi",
+        "rutas_inventario": 7,
+        "sin_referencia_literal_001_055": 5,
+        "sin_referencia_literal_001_056": 5
+      },
+      {
+        "familia": "arch/x86/entry/syscalls",
+        "rutas_inventario": 2,
+        "sin_referencia_literal_001_055": 0,
+        "sin_referencia_literal_001_056": 0
+      }
+    ],
+    "coincidencias": [
+      {
+        "path": "include/uapi/linux/fcntl.h",
+        "estado_inventario": "modified",
+        "base_inventario": "3741ea1b73d8500061567b6590ccf5fb4c6770f0",
+        "base_cotejo": "3741ea1b73d8500061567b6590ccf5fb4c6770f0",
+        "destino_inventario": "e43e3de3e9ee44a209448ebe1f907394a7c07ad6",
+        "destino_cotejo": "e43e3de3e9ee44a209448ebe1f907394a7c07ad6"
+      },
+      {
+        "path": "include/uapi/linux/kvm.h",
+        "estado_inventario": "modified",
+        "base_inventario": "954e0511ce91c4c34e6aace4cdfc0f4393b2a44c",
+        "base_cotejo": "954e0511ce91c4c34e6aace4cdfc0f4393b2a44c",
+        "destino_inventario": "ac2d77d14963560d39a2f8b80e5c5df4c8c9b7f7",
+        "destino_cotejo": "ac2d77d14963560d39a2f8b80e5c5df4c8c9b7f7"
+      },
+      {
+        "path": "include/uapi/linux/magic.h",
+        "estado_inventario": "modified",
+        "base_inventario": "bb575f3ab45e59aff283602f8e7c8af13e8bcc6a",
+        "base_cotejo": "bb575f3ab45e59aff283602f8e7c8af13e8bcc6a",
+        "destino_inventario": "66a91c8b1cb918a5b938ae1f7c6c4f5651433f85",
+        "destino_cotejo": "66a91c8b1cb918a5b938ae1f7c6c4f5651433f85"
+      },
+      {
+        "path": "arch/x86/entry/syscalls/syscall_32.tbl",
+        "estado_inventario": "modified",
+        "base_inventario": "4877e16da69a50f2225088e556661051dbe3c7a3",
+        "base_cotejo": "4877e16da69a50f2225088e556661051dbe3c7a3",
+        "destino_inventario": "2c172ef48dfd336ef823b97e4caed21314b06891",
+        "destino_cotejo": "2c172ef48dfd336ef823b97e4caed21314b06891"
+      },
+      {
+        "path": "arch/x86/entry/syscalls/syscall_64.tbl",
+        "estado_inventario": "modified",
+        "base_inventario": "ced2a1deecd7ce082b786a8e7a7b094f6b74904c",
+        "base_cotejo": "ced2a1deecd7ce082b786a8e7a7b094f6b74904c",
+        "destino_inventario": "d5b6045b0090cce8f4fe91d113b53d6b814fde45",
+        "destino_cotejo": "d5b6045b0090cce8f4fe91d113b53d6b814fde45"
+      }
+    ],
+    "eleccion_siguiente": "057: contrastar retirada de Documentation/ABI/testing/sysfs-kernel-dmabuf-buffers y proveedor DMA-BUF, distinguiendo retirada textual y superficie efectiva; consultar otras fuentes pertinentes sin repetir las acreditadas. Conservar delta genérico VFS/fs_context/netfs, sonido (skl-tplg-interface.h, snd_sst_tokens.h), QCE/crypto físicos, GPIB, IIO/GPIO/Comedi y media; no cerrar T-002 por estimación."
+  },
+  "man_pages": {
+    "manifiesto_previo_blob": "7a21118db6d583089f09f4fdce69ee82f6018f3b",
+    "archivos_sha256_registrados_previamente": [
+      {
+        "file": "man-pages-6.20.tar.xz",
+        "sha256": "180f0d16a2142dd9671760ac0afeadcc25e861f695eb420293e1206a87ca083f"
+      },
+      {
+        "file": "man-pages-6.21.tar.xz",
+        "sha256": "074b40760c7cf9ad5c8c26e92616435d433870a5d78cbaf6269aeea11b833aa6"
+      }
+    ],
+    "tarballs_revalidados_en_lote": false,
+    "firma_verificada": false,
+    "paginas": [
+      {
+        "path": "man/man2/chdir.2",
+        "translation": "chdir.md",
+        "old_sha256": "9a62cc2efe99d0c26b1ea3a1cbd4817f63b83a2d604c20fc7e18473c4f0b296a",
+        "new_sha256": "9a62cc2efe99d0c26b1ea3a1cbd4817f63b83a2d604c20fc7e18473c4f0b296a",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/chroot.2",
+        "translation": "chroot.md",
+        "old_sha256": "7b38d62faef0f58dd75b2dda14164c646f794c57106bf34b0d3d4b082d1bb4c2",
+        "new_sha256": "7b38d62faef0f58dd75b2dda14164c646f794c57106bf34b0d3d4b082d1bb4c2",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/close.2",
+        "translation": "close.md",
+        "old_sha256": "e0c8f89f4339b77600a4da4466332de612fb4b54b98ff6051c469d1b7d62667e",
+        "new_sha256": "e0c8f89f4339b77600a4da4466332de612fb4b54b98ff6051c469d1b7d62667e",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/fallocate.2",
+        "translation": "fallocate.md",
+        "old_sha256": "340a69f0dbaccb634ff9981c8af57ea1306f35774de414edc3558d361f55e29e",
+        "new_sha256": "340a69f0dbaccb634ff9981c8af57ea1306f35774de414edc3558d361f55e29e",
+        "status": "identical",
+        "new_license": "GPL-2.0-only"
+      },
+      {
+        "path": "man/man2/fcntl.2",
+        "translation": "fcntl.md",
+        "old_sha256": "b3e3b0d231a19c02c83a274287826e6c4f591df33ecf96ee0c2c64403e9c0be7",
+        "new_sha256": "71cdcea55575846c987ad5af326a06842d622a63af4cb7722049c5e0a5839045",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/get_mempolicy.2",
+        "translation": "get_mempolicy.md",
+        "old_sha256": "dff370e0272acccb606101a13eb696a52d3f57a1f61f4cba13834316750157b8",
+        "new_sha256": "a658039ec31b4d627b6bcd2a34f65e05186181d42aff08af5b40326557b5b722",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft-var",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft-var"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft-var"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/ioctl.2",
+        "translation": "ioctl.md",
+        "old_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "new_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC"
+      },
+      {
+        "path": "man/man2/mbind.2",
+        "translation": "mbind.md",
+        "old_sha256": "9f4fd73e455c655d9f342a451961b5bca6f863fe1469e7b4262dbbfb3d64ed50",
+        "new_sha256": "b5da02d949ddfd5056c01ca81a4cb70df31f846b7b20c3f25086163dc12432cc",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft-var",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft-var"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft-var"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/mkdir.2",
+        "translation": "mkdir.md",
+        "old_sha256": "5e9cbb14f4d43da7612f21920a295e6fb270cec4047cdcf2dd8b94c8360844e9",
+        "new_sha256": "5e9cbb14f4d43da7612f21920a295e6fb270cec4047cdcf2dd8b94c8360844e9",
+        "status": "identical",
+        "new_license": "GPL-1.0-or-later"
+      },
+      {
+        "path": "man/man2/mmap.2",
+        "translation": "mmap.md",
+        "old_sha256": "8446f9f8951047c799c484662a38bcac83b57a2b25524ae308046502856969c5",
+        "new_sha256": "7bce2d74f79812712a5aa3b727215eb7339ff9681f92661ef294a1ed98855ce6",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/mount.2",
+        "translation": "mount.md",
+        "old_sha256": "82dc601c7dbad7a6a7c242c9347ea955a72d49095eb6e89794ed0956aa61535f",
+        "new_sha256": "2a4be22e424e63704097a68574ac076e94314c3f179199f8e1b9680613cbc63a",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/open.2",
+        "translation": "open.md",
+        "old_sha256": "145a6f784af3c7dbeb92dd3905e8f2bd202a456d3d0207b8705e5d4a6c7d591e",
+        "new_sha256": "79370d9a92723f1ef29f4163e94ed35a49fb1db722a02e6e912347b830d66956",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/read.2",
+        "translation": "read.md",
+        "old_sha256": "338ffacab563d4ba3b5a13918a108bc564f8d285d7a06eca15e487447202d697",
+        "new_sha256": "8b97a7009d27f23b331d7d46c15fffbcacd660ccb11f802b8ab1d89552e6d4dc",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/rmdir.2",
+        "translation": "rmdir.md",
+        "old_sha256": "dd39b24ddbca098b09b58c2f56dad0823989e2f3c8b2bd7221c95e210353a190",
+        "new_sha256": "dd39b24ddbca098b09b58c2f56dad0823989e2f3c8b2bd7221c95e210353a190",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/setns.2",
+        "translation": "setns.md",
+        "old_sha256": "34777281034954bfe461ed3a8a7197ac8252426a3bd497100765049bf4083ab5",
+        "new_sha256": "f28895862e313d43f4089300143decd74c1d58599d246c81d8d3dc9f52cb0a0f",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "GPL-2.0-only",
+        "notice_review": {
+          "old_license": [
+            "GPL-2.0-only"
+          ],
+          "new_license": [
+            "GPL-2.0-only"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/splice.2",
+        "translation": "splice.md",
+        "old_sha256": "f3c832e9ce611078d7f44c386dd7798bd2ec47f96e79be01bededa4a49e72ad8",
+        "new_sha256": "f3c832e9ce611078d7f44c386dd7798bd2ec47f96e79be01bededa4a49e72ad8",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/statfs.2",
+        "translation": "statfs.md",
+        "old_sha256": "174521dd80181470d752bde78d77dcc98f1bd5a478ef3f90ef1003e92ebbcaec",
+        "new_sha256": "174521dd80181470d752bde78d77dcc98f1bd5a478ef3f90ef1003e92ebbcaec",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/symlink.2",
+        "translation": "symlink.md",
+        "old_sha256": "2be7b5c8e2cef82f1238286de81c5b60069a69bb1dffeb95c5be896ad2024d94",
+        "new_sha256": "2be7b5c8e2cef82f1238286de81c5b60069a69bb1dffeb95c5be896ad2024d94",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/write.2",
+        "translation": "write.md",
+        "old_sha256": "4bec21b46f12e201aa448bd637bdd2301f3a9a687462c21c6647e5a3c138e4d0",
+        "new_sha256": "ee1deb458d54a57ea5f0ad0b3e6ff734d05fc5030c340b374e89bb5aec2f496a",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man3/getcwd.3",
+        "translation": "getcwd.md",
+        "old_sha256": "e6c44ca98bc37cd5218c9605faef4be5afea8d379c028dd07dd1f130601e4620",
+        "new_sha256": "a927a22e34736b8486164aa87213f558fe171e0d976a9ac2091aaf908b3c3be6",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      }
+    ],
+    "pendiente": "L056-T"
+  },
+  "incertidumbres_abiertas": [
+    "L051-A–D: disponibilidad 0400 y perfil, filtros allocinfo, cursor/lectura/errores, generación de ID, límites de representación, exactitud y concurrencia de contadores, credenciales/LSM, compat x86 y pruebas; no atribuir identidad fuerte al nombre ni contabilidad instantánea.",
+    "L051-E/F: admisión LUO y exclusividad del dispositivo, autoridad efectiva, ABI y tamaños, compat, código de retorno y discrepancia de registro 0xBA 00–0F frente a 40–43; revisión textual UAPI, pruebas y configuración.",
+    "L051-G–J: nombres de sesión, token aportado por usuario, selección de proveedores, referencias y publicación de fd, efecto parcial después de -EFAULT, cierre/repetición y discrepancia sobre retrieve implícito; riesgo de restitución parcial, autoridad/compat/concurrencia y pruebas.",
+    "L051-K–M: retirada control debugfs, KHO y kexec, autoridad/carga, serialización, locks, FLB, versión compatible y errores temprano vs primer open, rollback, hardware/DMA, recursos y ensayos; no afirmar continuidad global, ni imponer systemd o adjudicar dominio maGNUx.",
+    "L051-N–Q: admisión memfd, seals, huecos, pin/swap/CMA, mapping freeze frente a escrituras, restitución y memcg, limpieza, CLOEXEC de nuevo FD y posible alta de sellos posterior a preserve no registrada; hipótesis de discrepancia por contrastar, no fallo demostrado. Otros proveedores y compat/autoridad/hardware pendientes.",
+    "L051-T: cotejo textual integral, licencias/atribución, firma/tarballs man-pages, equivalencia frase a frase y revisión humana; cuatro consultas sin contenido no prueban ausencia, 22 instancias con acreditación histórica conservada; Synclink reservado 052, GPIB IIO/GPIO/Comedi, QCE/crypto físicos, media y otras superficies pendientes; ejecutar auditorías globales y conservar todos los registros previos.",
+    "L050-A–C: tipos IIO coverage/volumeflow/quaternionaxis, otros atributos nuevos/documentados y proveedores, representación float, decimal fijo signed64, truncamiento/desbordamiento, compat, licencias y parseadores; no inferir hardware por nombres.",
+    "L050-D/E: repeat/padding, posición timestamp, tamaño y retorno, DMA-BUF detach/fences, transición directa/buffer, disparador, errores de reserva, concurrencia, restitución y datos; validar binario y perfiles.",
+    "L050-F–I: SLF3S, identificación, CRC, escala, estado de medio y recuperación/PM, Cros EC calibración/firmware, traslado documental frecuencia, AD7192 y temporización; comprobar error, medición, firmware y hardware.",
+    "L050-J–N: GPIO v1/v2, nodo y chip, read/poll/epoll ante retirada, IRQ/HTE/desconexión, labels/flags/trace, FD_PREPARE, rollback y efecto de petición múltiple, autoridad/ACL/LSM, compat y ejecución.",
+    "L050-O–Q: hog/firmware, lookup, GPIO compartido y proxy, hipótesis de alta auxiliar incompleta, arbitraje usecnt/cfgcnt/votecnt y posible divergencia tras fallo de release/config, permisos y restitución. No diagnóstico de fallo sin contraste.",
+    "L050-R/S/T: mux y otros proveedores GPIO, Comedi solo cribado, documentación restante IIO/GPIO; cotejo textual/humano, licencias y firmas, ensayos, complementarias. Preservar GPIB restante, alloc_tag/liveupdate/Synclink, media, QCE/crypto y restantes superficies, auditorías globales.",
+    "L049-A/B: promoción de GPIB y cabeceras públicas, verificar exportación, layouts y comandos por ABI x86-64/i386/x32, endianness, perfiles, integración y licencias; no acreditar nueva capacidad por traslado.",
+    "L049-C–F: autoload, circuito clase/nodos, permisos, capacidades, locking_pid, selección e interfaz online, descriptor/file y fallo de copia; probar hotplug, compat, concurrencia, restitución y autoridad efectiva.",
+    "L049-G/H: longitud solicitada, parcial y entregada, error, IBCMD y status, espera y descarte de eventos; probar datos, límites/copia, tiempo, sincronización y efecto en bus independiente.",
+    "L049-I–K: referencias en USB NI/Agilent, serial ausente, exclusión de coincidencia estática LPVO y raw; verificar selección, enlace, autoridad de nodo, desconexión, errores y transporte real.",
+    "L049-L–O: proveedor Ines XL y lectura de señales, hipótesis de restitución asimétrica en fallo de registro, otros proveedores/reservas/macros PCI y carga/descarga; contrastar cabeceras restantes, hardware y fallos; no declarar defecto confirmado.",
+    "L049-T: cotejo textual/humano y legal, firmas, pruebas, complementarias; conservar GPIB auxiliar no consultado, IIO/GPIO/Comedi según inventario, alloc_tag/liveupdate/Synclink, media, QCE/crypto y restantes superficies, análisis de autoridad y auditorías globales.",
+    "L048-A–C: DTLK/Applicom/Mwave, retirar integración sin atribuir desaparición general de números, syscalls ni sustitutos. Confirmar módulos externos, nodos, autoridad, compat, hardware, cambios de perfiles y números reservados; AC_MINOR residual.",
+    "L048-D–G/N: OMAP/RZ-N1, secuencia de restitución PM/clock, HiSilicon V2, calidad, acceso y lectura HWRNG; validar binding, no bloqueo, tiempo de respuesta, autoridad, selección/medición, hardware y crédito; no duplicar L047-J.",
+    "L048-H/I: Qualcomm traslado (símbolo, autoload, perfiles), bind sin servicio, clock, lectura/errores y autoridad; no elevar contrato conservado a nuevo delta.",
+    "L048-J–L: Xilinx traslado, dependencia SHA512, reseed, borrado, estado de salud, contador acumulado, perfiles y fallos; no certificar calidad ni no bloqueo.",
+    "L048-M: Exynos PRNG y exclusión HASH, selección de Crypto API/AF_ALG y TRNG separado; limpieza y diagnóstico S5P, otros drivers crypto/QCE y cambios Kconfig pendientes; no duplicar política 026.",
+    "L048-T: cotejo textual y humano, licencias y firma, ensayos, complementarias; consultas sin contenido, inventario literal sin cobertura por contrato, otros registros ioctl (alloc_tag, liveupdate y retirada Synclink), documentación de nombre SCSI CD-ROM, GPIB, media y superficies restantes no concluidas.",
+    "L047-A–E: consola HVC/virtio-ports, freeze/restore, hot-unplug, propiedad y confirmación de entrega; probar errores, autoridad, concurrencia, virtqueue y host.",
+    "L047-F–H: crypto BH, selección NUMA, cierre de sesión, PM, autoridad, perfil y backend; comprobar AF_ALG indirecto sin duplicar 026.",
+    "L047-I/J: alineación DMA, hwrng PM y sysfs, calidad y crédito de entropía, acceso directo, otros RNG físicos; validar arquitectura, host y fallos.",
+    "L047-K: ALSA PCM/eventos/jack, asignación, compat y proveedores; no concluir equivalencia de sonido completo.",
+    "L047-T: cruce textual y humano, licencias, firma, ensayos, complementarias; media sigue no acreditada.",
+    "L046-A–E: tag/canal y vida, ENOSPC/-ENOMEM, evidencia de respuesta no escrita, FORGET, DAX, concurrencia, perfiles y autoridad; no repetir 006.",
+    "L046-F–H: alineación válida y offsets, negociación, ioctl 48→56 y compat, validación de hints, mapeo diferido y retorno/estado ante fallos.",
+    "L046-I–L: PM/VIRGL, reset, drain y restitución parcial, vida lógica/material, recursos importados/exportados, host y compat.",
+    "L046-M–N: vblank lógico vs efecto físico, timing, modoset, blend, errores y hardware.",
+    "L046-T: revisión textual/humana, tarballs/firma, residuos mmap/mount, media sin implementación localizada (ID 044-S), proveedores virtio restantes; conservar todos los anteriores.",
+    "L045-A–E: tamaños de ring, orden, delay, contabilidad/migración, OOM, ciclo de vida, estadísticas y fallos; revisar nuevo proveedor balloon y perfiles.",
+    "L045-F–H: kdump sin/con VMCORE, compat, DMA no coherente, reloj/clocksource, perfil hardware y pruebas de observación.",
+    "L045-I–K: admission broken, carreras ACK/done, errores, durabilidad física, refs, freeze/restore y retirada.",
+    "L045-L–O: autoridad parameter sysfs, límites/recurso, selección de completion fabric, máscaras de features y pruebas test/SCSI; no contabilidad repetida de 025/043.",
+    "L045-T: cruce textual man-pages, firma/tarballs, revisión humana/bilingüe y documentación específica; restantes media, fs, GPU y otros dispositivos virtio y proveedores no revisados.",
+    "L044-A–C: negociación v0/v1, GET con efecto de selección, features opcionales, autoridad FD, grupos y ASID, secuencias inválidas, estados, compat y pruebas.",
+    "L044-D–F: IOTLB_GET_FD2, precedencia errno, transferencia de FD, mmap, UMEM, contabilidad, compat i386, discrepancias documentación/código y compilación headers/ejemplo.",
+    "L044-G–H: ready, ACK/rechazo/timeout, suspensión, trabajos/locks, reset, continuidad, pérdida de proveedor y efecto efectivo.",
+    "L044-I–J: mlx5 estado/MAC, reglas/restauración parcial, MTT alineación y recursos, perfil hardware y fallos.",
+    "L044-K–N: eventos OCTEP ACK/no-op, vida/IRQ y límites de reserva/liberación, retorno de solicitud IRQ ignorado, Alibaba/PDS admisión, alocación y diagnóstico, firmware y ensayos.",
+    "L044-O–Q: IN_ORDER split/packed, completado por lotes, longitud, wrap, sincronización, READ_ONCE, DMA_ATTR y garantía del llamante, cabeceras/compat, pruebas.",
+    "L044-R–S: vida DT, VF, espera reset MMIO v3, afinidad vDPA, PCI, VIRTIO_ID_MEDIA, BALLOON y cadencia herramientas, compilación/perfiles/hardware; demás dispositivos/backends fuera de alcance.",
+    "L044-T: revisión textual integral, avisos/licencias/traducción, residuos bind.2 y mmap.2, netlink.7/socket.7, alcance mmap/munmap, documentación específica VDUSE (group/asid, campos planos FD2 frente al ejemplo y comentario), virtio/vDPA; verificar tarballs/firma según disponibilidad, revisión humana y ensayos; preservar todos los anteriores.",
+    "L043-A–C: autoridad devlink/debugfs, ciclo vida PF/VF, límite VF, recursos de puerto, default runtime y driverinit, notifiers, locking, operaciones abiertas, recarga y pruebas.",
+    "L043-D–G: loopback/carrier, significado RX/GRO, filtros VLAN/offload simulado, BPF/Flower/ETS/TAPRIO, PSP SPI/rotación/RCU y fallo de recreación, estadísticas, rastrear reemplazos de pruebas ethtool-ring/MACsec, perfiles y ejecución.",
+    "L043-H–I: page pool, referencias DMA/SKB/XDP, modo big/mergeable/XSK, no coherencia, validación de tamaños, unwind, recursos, transporte, fallos y hardware.",
+    "L043-J–L: progreso/refill NAPI, necesidad wakeup AF_XDP, contadores TX, negociación GRO HW, failover, notificador, migración y autoridad, concurrencia, perfiles y ensayos.",
+    "L043-M–N: VHOST_VDPA_SET_GROUP_ASID admisión y precedencia de errno, ASID, autoridad/IOMMU, reset kick, registro management, vdpa providers físicos, VDUSE, virtio-pci, fallos y ensayos.",
+    "L043-O–P: backend TUN/TAP, locks, disponibilidad, IOTLB mensajes y poll/read/UPDATE/INVALIDATE, reset, rangos, owner, recursos, compat y ejecución.",
+    "L043-Q–R: used ring, count/nheads, efectos parciales, get_user/put_user, compat de cabeceras, negociación features, pruebas y proveedores fuera de este alcance.",
+    "L043-T: cotejo textual integral, avisos/licencias/traducción, residuo bind.2, netlink.7/socket.7 y existencia de documentación específica netdevsim, virtio/vhost/vDPA, failover; verificar tarballs/firma según disponibilidad, revisión humana y ensayos; preservar todos los anteriores.",
+    "L042-A–C: planificador netdev_work y cancelación, MTU, link-state, features, loose/bridge binding, QoS RCU, dumps/proc, ENOBUFS, promisc/allmulti, autoridades, filtros, topologías y ensayos.",
+    "L042-D–E: proveedores skb y consumidores, metadata, XDP, VLAN apilada, offset y profundidad, EtherType cero, fallback, compat y offload; no doble acreditación 040.",
+    "L042-F–H: vida SA/SC, RCU/workqueue y unload, crypto, replay XPN, cambio parcial, visibilidad y autoridad, rollback offload, contadores, hardware/PHY/MAC, compat y pruebas.",
+    "L042-I–K: admisión interlink PRP e índice inexistente, namespaces y autoridad, SAN/DANP, TLV/EOT, clasificación, filtros, dumps y secuencias/ifindex, restauración MAC, notificación, iproute2, perfiles y concurrencia.",
+    "L042-L–M: deduplicación, reordenamiento, memoria, caducidad/evicción, wrap, reinicio, fusión, asignaciones fallidas, locks/RCU, estado por puerto, carga y ensayos; no afirmar conformidad IEC.",
+    "L042-N: ejecutar KUnit y selftests por configuración y dependencias, netdevsim y hardware; distinguir FAIL/SKIP, no atribuir éxito ni repetir prueba bond_vlan_real_dev acreditada.",
+    "L042-T: cotejo textual integral, avisos/licencias/traducción, residuo bind.2, netlink.7/socket.7 y existencia de documentación específica VLAN, MACsec, HSR/PRP; tarballs/firma según disponibilidad, revisión humana y ensayos; preservar todos los anteriores.",
+    "L041-A–C: autoridad inicial, namespace del lowerdev y autoridad efectiva; MACVTAP, multicast MAC compartida, duplicados, backlog, extack, serialización, RCU, perfiles, concurrencia, recursos y ensayos.",
+    "L041-D–G: IPv4/IPv6/ARP/NS, entrega, cola, modo/flags compartidos, refcount_t, pnodes_lock, IPVTAP y módulos, vida de FDs TAP, migración, lockdep, compat y pruebas.",
+    "L041-H–L: admisión tipos de puerto, extack, visibilidad netlink/sysfs/proc, LACP/velocidades, XDP, memoria, netpoll, monitor y notificaciones, autoridad, hardware, concurrencia y perfiles.",
+    "L041-M–O: compatibilidad nominal team y clientes previos, RX/TX separados, eventos, longitudes, éxito parcial, permisos, modos, recursos, carga modular, concurrencia, hardware y ensayos.",
+    "L041-P: vida de dst IPv4/IPv6, proveedor dst_dev_put, configuración, fallos init, concurrencia/retirada de VRF, autoridad y pruebas.",
+    "L041-Q: ejecutar selftests registrados por perfil y dependencias; estudiar proveedores de header_ops/VLAN, distinguir FAIL/SKIP, no atribuir fixes sin cotejo ni repetir mérito.",
+    "L041-T: cotejo textual integral, avisos/licencias/traducción, residuo bind.2, netlink.7/socket.7 y existencia de documentación específica de MACVLAN/IPVLAN/TAP, bonding, team, VRF; tarballs/firma según disponibilidad, revisión humana y ensayos; preservar todos los anteriores.",
+    "L040-A–C: UAPI/esquemas, compatibilidad de símbolos y clientes, autoridad efectiva, recursos de datapath y tabla/caché, memoria, semilla hash, concurrencia, perfiles y ensayos.",
+    "L040-D–G: offset transporte IPv6, errores y representación de claves, reescritura IP, checksums y punteros ante skb no lineal/compartido, fragmentación, perfiles IPv6, offload/hardware, rollback no acreditado y ensayos.",
+    "L040-H–J: CT skb/zonas/refs, RCU y lockdep, reservas y contabilidad, meter flexible con counted_by, compilador, límites, coerción y estadísticas, permisos y ejecución.",
+    "L040-K: psample, grupos, multicast/autoridad efectiva, metadatos de muestras, truncamiento, receptores, pérdidas, perfiles y pruebas.",
+    "L040-L–N: distinguir SET sin acciones de reemplazo, UFID, representación y validación de cliente VLAN/TTL/ENCAP, claves ICMPv6/SCTP, diagnóstico, dependencias, FAIL/SKIP, ejecución y reproducibilidad; precisa L039-S sin duplicar mérito.",
+    "L040-T: conservar revisión textual integral, avisos/licencias/traducción, bind.2, netlink.7/socket.7 y originales específicos OVS/psample, tarballs/firma según disponibilidad, revisión humana y ensayos.",
+    "L039-A–D: VXLAN, vida de sockets/RCU, IPv6 y resolución de vecinos, doble encapsulación, GSO, checksum, autoridad, perfiles, concurrencia, hardware y ensayos.",
+    "L039-E–F: MDB VNI, asignación, estadísticas, notificaciones, consistencia y errores; validar clientes/herramientas y ejecución.",
+    "L039-G–J: BareUDP, mutex por red, vida de sockets, cabeceras, metadatos de protocolo efectivo, IPv4/IPv6, MPLS, concurrencia/autoridad y ejecución.",
+    "L039-K–M: GTP, vida de sockets, contexto PDP, Echo y skb->dev, permisos, compatibilidad IPv4/IPv6, concurrencia y ensayos; no concluir equivalencia por control idéntico.",
+    "L039-N–S: migración vports legacy OVS a netdev, números UAPI y discrepancia de ovs_vport.yaml, opciones NEW/SET/GET, proveedor packet/upcall, skb no legible, clientes, herramientas, tests VXLAN/OVS, perfiles y autoridad; restantes flows/acciones/upcalls/psample por cotejar.",
+    "L039-T: preservar revisión textual integral, avisos/licencias/traducción, bind.2, netlink.7/socket.7 y presencia de originales específicos VXLAN/BareUDP/GTP/OVS, tarballs/firma según disponibilidad, revisión humana y ensayos.",
+    "L038-A–E: regeneración YNL, compatibilidad de símbolos UAPI y clientes, GET/SET y validación de cabecera/anidados, extack, permisos de red receptora/creación, coherencia, claves, efectos parciales y ensayos.",
+    "L038-F–I: WireGuard AllowedIPs/RCU, vida de peer/sockets, proveedor BLAKE2s/Noise, perfiles, memoria, estados, compat y ejecución de selftests.",
+    "L038-J–M: IPIP/GRE, MTU, contadores ICMP/recepción, cabeceras, migración OVS GRE legacy, herramientas, autoridad, compat, módulos externos y ejecución; no reabrir L021.",
+    "L038-N–P: SIT/PRL/6rd, TLV, PMTU, cabeceras GRE IPv6 y ERSPAN, nombres, headroom, contadores, concurrencia, perfiles y ensayos.",
+    "L038-Q–S: FOU/GUE+UDP, skb, multicast, longitudes grandes, GRO/GSO, checksum, NIC, herramientas, autoridad, capacidades y pruebas no ejecutadas; proveedores restantes.",
+    "L038-T: preservar revisión textual integral, avisos/licencias/traducción, bind.2, netlink.7/socket.7 y presencia de originales específicos, tarballs/firma según disponibilidad, revisión humana y ensayos.",
+    "L037-A–D: ATM USB, configuración, selección de dispositivo/firmware, AAL5, VCC, URB, memoria, errores/copyout, vida de referencia, hot-unplug, autoridad, compat, hardware y ensayos.",
+    "L037-E–J: CXACRU cancelación y sysfs, SpeedTouch firmware, UEagle índice sync_wait y nombre CMV, XUSBATM parámetros y selección de interfaz; efectos parciales, permisos, concurrencia, hardware/firmware y ensayos.",
+    "L037-K/L: documentos retirados FORE200E/Interphase; sch_atm ausencia bilateral, identificadores TC/CAKE, consumidores externos y documentos específicos; no retirada diferencial de sch_atm ni nuevo cotejo CAKE.",
+    "L037-M–P: TTY PPP sync/async, TIOCSETD, ldisc y autoridad, ioctls de canal, MRU, framing/error, compat, scheduling y hardware/ensayos; preservar controles PPP previos.",
+    "L037-Q–S: PPP BSD/Deflate/MPPE, CCP, FIPS y dependencias, errores de admisión, estado y buffers, compat, autoridad y pruebas; no cierre criptográfico, ni de todos los proveedores PPP.",
+    "L037-T: preservar revisión textual integral, avisos/licencias/traducción, bind.2, socket.7 y originales específicos, tarballs y firma según disponibilidad, revisión humana y ensayos.",
+    "L036-A–E: AF_ATMPVC, perfil, autoridad/LSM, dirección, VPI/VCI, disponibilidad, QoS/AAL3/4, copy-out SO_SETCLP int/long y compat, errores parciales, poll, referencias, memoria, concurrencia, hardware y ensayos.",
+    "L036-F–I: retirada AF_ATMSVC, as_connect/listen/accept, señalización, dirección, multipunto, autoridad histórica y compat, posibles módulos externos, migración y pruebas.",
+    "L036-J–M: retirada CLIP/LANE/MPOA, dummy/ATMTCP y drivers seleccionados; verificar consumidores, módulos y perfiles, hardware/firmware, ejecución y otros proveedores ATM (USB, sch_atm); no cotejados cuerpos de otros drivers retirados.",
+    "L036-N–P: PPPoATM y BR2684, canal, filtros, autoridad, MTU, encapsulación, buffers, compat, concurrencia, perfiles y hardware; resto PPP no cerrado.",
+    "L036-Q–S: ioctl nativo/compat y precedencia de error sioc_len, SONET, proveedores, callbacks, proc/sysfs, UAPI/identificadores supervivientes; herramientas, permisos y ejecución.",
+    "L036-T: conservar revisión textual bilingüe, avisos/licencias y traducción, bind.2, complementarias, alias y originales específicos, tarballs y firma según disponibilidad, revisión humana y ensayos.",
+    "L035-A–D: AF_IUCV, z/VM, HiperSockets, Kconfig/registro, autoridad CP, netns, opciones y longitud/copia/errores, compat, DMA/referencias/IRQ, hardware y ensayos.",
+    "L035-E–H: AF_PHONET/PEP, admisión, GPRS, tramas, tamaños, copia parcial, inode, netlink/proc, autoridad, compat, dispositivos y ensayos.",
+    "L035-I–M: L2TP, Kconfig, UDP, multicast y escucha inter-netns, política IPv6, flowlabel, debugfs parsers, nombres y dispositivos, autoridad y ejecución.",
+    "L035-N–S: PPPoL2TP (headroom y opciones), PPPoX Kconfig, reenvío PPPoE retirado, GRO/GSO, cola PPTP, PPP /dev/ppp y proveedores externos, carreras/RCU/locks/refcount, compat, HW y ensayos; pendiente PPPoATM, TTY, compresión y multilink no exhaustivos.",
+    "L035-T: recuperar tarballs y firmas, revisión textual de bind.2, complementarias y originales específicos si existen, traducción/licencias; revisión humana y ensayos.",
+    "L034-A–G: AppleTalk, autoridad histórica y compat frente a comprobación nativa, efectos, configuración, namespace, identificadores, soporte SNAP y hardware; contrastar errores según proveedor, módulos externos y ejecución.",
+    "L034-H–M: CAIF, autoridad, conexión/flujo, protocolo/opciones, RTNL, namespace, cabeceras exportadas, efectos y compat; ensayos.",
+    "L034-N–O: transportes CAIF TTY/virtio/USB, registros, configuración, módulos externos, consumidores y hardware; compat y pruebas.",
+    "L034-P–S: HIPPI, tipo de dispositivo, RoadRunner, firmware y controles privados, auxiliares, identificadores UAPI remanentes, libc/toolchain, módulos externos, hardware, compat y ejecución; no inventar familia AF.",
+    "L034-T: recuperar tarballs y firmas, revisión textual de bind.2, complementarias y originales específicos si existen, traducción/licencias; revisión humana y ensayos.",
+    "L033-A–F: KCM BPF, perfil, autoridad, admisión raw/stream, concurrencia de callbacks, exclusión TLS y otros ULP, fd/copyout, longitud/compat y pruebas.",
+    "L033-G–M: X25 bind, ruta/vecino en EINPROGRESS, LSM y accept, copia de opciones, asignaciones, representación inode y proc, drivers/LAPB, controles y compat.",
+    "L033-N–Q: retirada AX25/ROSE/NETROM, configuración base/destino, cabezas de registro, autoridad/compat, interfaces, toolchain y módulos externos; no certificar ejecución de proveedor.",
+    "L033-R–S: drivers hamradio, disciplinas TTY, UAPI remanente o retirada, libc, error de apertura condicionado, consumidores/hardware; demás proveedores de retirada detectados no cotejados.",
+    "L033-T: recuperar tarballs/firmas, revisión textual y páginas específicas si existen, traducción/licencias, revisión humana y ensayos.",
+    "L032-A–G: Kconfig, BPF/verificador, permisos/namespace, herencia/RCU, SYN/SYN-ACK y fallback, precedencias, errores de conexión asíncrona, compat y ejecución.",
+    "L032-H–L: valores efectivos WR/QP, ENOMEM, unidades y tallas de buffers, perfil de memoria, RDMA/PNET/ISM, concurrencia, hardware y documentación.",
+    "L032-M–O: longitudes, autoridad, copyout y errores, compat, tags/ioctl, filtros, extensiones y entrega MCTP.",
+    "L032-P–S: cambios de EID, rutas/gateway, refcount/RCU, destino nulo, umbrales MTU, errores parciales y KUnit no ejecutado.",
+    "L032-T: recuperación de tarballs/firma, cotejo textual, avisos/licencias/traducción y páginas específicas si existen; contraste humano y pruebas.",
+    "L031-A–C: disponibilidad, permisos, compat, copia parcial y estado posterior de sesión BNEP.",
+    "L031-D–G: compat HIDP, descarga concurrente, dev_init, semáforo y refs, recepción de orden por par, compilación CONTEXT_ANALYSIS y asignaciones.",
+    "L031-H–K: propiedad skb, errores, créditos y contadores, orden de locks, RCU, cierre listener, debugfs y autoridad/hardware.",
+    "L031-L–N: identidad de dispositivo y autoconfiguración, warning de longitud UDP y extremos, fragmentos duplicados/desordenados, cuotas, vencimiento y pruebas.",
+    "L031-O–R: asignación y registro de proveedores NFC, TTY/ldisc, drivers, SE/LLCP, perfil/compat, firmware y hardware.",
+    "L031-T: revisión textual, firmas, licencias y referencias específicas; pruebas y contraste humano.",
+    "L030-A–C: autoridad y compat, discrepancia de descubrimiento READ_COMMANDS, SCI, éxito parcial de carga y resultado asíncrono.",
+    "L030-D–E: destinatarios, nivel/tipo, orden de eventos, errores y desconexión, seguridad efectiva y controladores.",
+    "L030-F–J: rangos y autoridad de configuración, creación de parámetros, identidad, Mesh handles y carreras, anuncios y hardware.",
+    "L030-K–N: HCI comandos, correlación de handle, PHY/PAST, features, debugfs y autoridad, hardware y ensayos.",
+    "L030-O–S: proveedor AES/CMAC, ECDH, claves, OOB, RCU, registro BR/EDR, autoensayos sin ejecutar, perfiles de seguridad y validación por controlador/par.",
+    "L030-T: cruce textual y firma, complementarias, revisión humana integral; rectificación L029-B pendiente ejecución y compat de anchura/optlen.",
+    "Conservar L029-A–R/T, HCI/Management restantes, SMP y otros proveedores, BNEP/HIDP/6LoWPAN/NFC; L028-A–R/T, FIPS/Kconfig, KUnit y otros; L027-A–T, SCTP restante, L026-C/D, H/I, R/T, L025-D/E/T e I/O, L024-E/H y compat Q/R, BPF/verificador/JIT, TC/offloads, L020-H, TCP_INFO compat, dispositivos/FS, URING_CMD, MM/VFS, epoll y otros.",
+    "L052-A: Disponibilidad de configuraciones y tarjetas concretas, inventarios /dev y estrategia de migración externa; no se examinó proveedor fuera del árbol.",
+    "L052-B: No calculados layouts y números ioctl por arquitectura mediante compilación; no equiparar macros debatidas con comandos realmente despachados ni fijar errno universal tras la retirada.",
+    "L052-C: Sin hardware ni ensayo de carreras, señales, GPIO y resultados de syscall visibles; ERESTARTSYS es código interno y no errno público directo.",
+    "L052-D: No se prueba sustitución con otro adaptador, equivalencia del resto de proveedores, ni se afirma el alcance global de SIOCWANDEV.",
+    "L052-E: No se ha probado hardware, sustitución, redes aisladas ni equivalentes fuera del árbol. El mérito anterior L033-R sobre hamradio no se vuelve a contabilizar.",
+    "L052-F: No se ha trazado cada ruta externa desde el núcleo de red, autoridad efectiva en namespaces, layout compat de cada estructura ni errno tras retirada; no inferirlo del despachador interno.",
+    "L052-G: Rastrear proveedores, operaciones de lectura/escritura y exposición efectiva de ambos identificadores; no inferir nuevas capacidades, número de syscall ni disponibilidad universal. serial.h ya referida en 017.",
+    "L052-T: cotejo textual, avisos/licencias, revisión humana y firma de los tarballs; no se han revalidado los originales ni ejecutado las pruebas de hardware/ABI/autoridad.",
+    "L053-A: Hardware y configuración reales, correspondencia exacta de modelos/recursos y nombres de dispositivo; no afirmar disponibilidad universal a partir de PORT_MUEX50.",
+    "L053-B: Ensayar errores en cada registro y correspondencia ordinal físico ↔ port_id asignado ↔ línea, incluido reuso, retirada y reinserción; no se ha demostrado defecto ni equivalencia de identidades.",
+    "L053-C: Permisos efectivos, estado de hardware, concurrente y compat; pruebas de cada modelo/modo y copia al usuario después de aplicar una acción; no asumir soporte de todas las combinaciones.",
+    "L053-D: Probar valores frontera y semántica física de umbral, vida de dispositivo y sincronización; derechos reales del atributo y capacidades del hardware.",
+    "L053-E: No se garantiza vaciado, entrega de datos, temporización, integridad de errores ni respuesta de hardware sin ensayo bajo tráfico, hangup y desconexión.",
+    "L053-F: No inventario exhaustivo de proveedores, ni garantías de compatibilidad para aplicaciones que interpreten io_type; probar TIOCGSERIAL y observación procfs con hardware SPI/I2C y ajustes de TIOCSSERIAL.",
+    "L053-G: No certifica equivalencia funcional integral de i2c-dev, ABI de 32 bits ni todos los errores; ensayar límites RDWR, copia, flags de dirección, asignación y transferencias reales.",
+    "L053-H: Pruebas de competencia por ID, fallos de Host Notify, registro y reapertura durante retirada, orden de referencias y nodos de dispositivo; sin garantía de atomicidad global ni identidad persistente.",
+    "L053-I: Comparar alcance de device_match_fwnode y dev_fwnode, proveedores firmware, referencias y adaptación de clientes; no inferir que el cambio añade una nueva ruta UAPI ni que coincide universalmente con el comportamiento previo.",
+    "L053-J: GPIO single-ended, hardware, concurrencia, fallos y reintentos, arbitraje y retorno a estado operativo; el cambio de condición de instalación de callback no prueba recuperación exitosa.",
+    "L053-K: Sin reproducir lectura malformada, transferencia parcial, PEC, bloques dinámicos o efecto de un adaptador concreto; no declarar vulnerabilidad, fallo de datos ni corrección confirmados.",
+    "L053-T: cotejo textual frase a frase, avisos/licencias, revisión humana y firma de tarballs; no se han revalidado originales ni ejecutado pruebas de hardware/ABI/autoridad.",
+    "L054-A: Hardware, disponibilidad con configuraciones concretas, registro parcial, apertura y cierre de puertos y estrategia de sustitución externa; no inferir ausencia universal de AX.25 ni repetir mérito del directorio hamradio L033-R.",
+    "L054-B: No probar layouts exactos, compat y traducción de errno del núcleo de red, namespaces, efectos físicos o capacidades efectivas. -ENOIOCTLCMD es interno; no fijar errno único tras retirada.",
+    "L054-C: Ensayos de copias usuario, tamaños/representación 32/64, estado del módem y permisos efectivos en la ruta superior. No inferir que el estado de depuración certifique acción, ni que todas las variantes soporten el comando.",
+    "L054-D: No asegurar compat, calibración, límites y desbordamiento en todas las rutas; verificar configuración !64BIT, dispositivos, paralelismo y reacción material; no afirmar fallo confirmado.",
+    "L054-E: No probar disponibilidad/nodos de dispositivo por configuración, número major, compatibilidad de aplicaciones o proveedores externos; catálogos históricos no son registro efectivo.",
+    "L054-F: Probar registros simultáneos, límites, referencias, reinicio y cierre frente a callbacks; no certificar disponibilidad de controlador por registro de aplicación.",
+    "L054-G: Ensayos de buffers, longitud, cola, señales, controladores bloqueados, desconexión y entrega; no convertir readiness en garantía de envío ni errno en estado material.",
+    "L054-H: Probar buffer real y numeración ioctl por ABI, estado concurrente y error consumido aun si falla copia; no resolver mediante supuesto errno universal tras retirada.",
+    "L054-I: Calcular códigos y tamaños 32/64 en compilación y probar admisión real del comando compat; no asumir que la comparación con número nativo reconoce todas las codificaciones, ni declarar defecto confirmado. Autoridad/trace efectivo pendiente.",
+    "L054-J: Ensayos de flags, asignación parcial, vida del minor, ACK, flow control, credenciales y revocación; no asegurar correspondencia NCCI/minor o entrega fiable sin ejecución.",
+    "L054-K: Cotejo de negociación CMTP completa, proveedores externos, carreras de attach/ready/detach, estado y contadores procfs; no recuento adicional del socket CMTP ya acreditado ni prueba de ejecución.",
+    "L054-L: No probar socket y autoload bajo configuraciones, módulos externos, permisos efectivos o nombres de dispositivos; EAFNOSUPPORT condicionado a ausencia de provider y camino genérico, no errno universal.",
+    "L054-M: Ensayos de bind, control de canal y límites de datos, opciones, concurrencia, estado de dispositivo y autoridad remota; no certificar compat de estructuras internas ni de constantes por cabecera.",
+    "L054-N: Pruebas de tiempos límite, timeout negativo/anchura, wrap de IDs, concurrencia, cierre, efecto frente a EFAULT y compat; sin afirmar defecto, garantía temporal ni retirada de temporizadores POSIX/timerfd.",
+    "L054-T: cotejo textual frase a frase, avisos/licencias, revisión humana y firma de tarballs; no se han revalidado originales ni ejecutado pruebas de hardware/ABI/autoridad.",
+    "L055-A: Verificar configuración y carga, interfaces de daemon preexistente, presencia efectiva de nodo y clientes externos. No extender la retirada a otros netfs.",
+    "L055-B: Matriz de capacidades, credenciales, espacio de nombres, LSM y sistema de respaldo; reproducir fallos parciales y limpieza. No afirmar equivalencia de asignadores ni de toda seguridad solo por inspección.",
+    "L055-C: Pruebas de órdenes antiguas/nuevas, argumentos y estados anómalos, orden de errores y efectos del bind fallido. No atribuir un único errno a todos los usos de una orden retirada.",
+    "L055-D: Validar empaquetado y tamaños x86-64/i386, límites, agotamiento, fallo de copia, identidad generacional y carreras. No declarar que el máximo documentado constituye comprobación universal.",
+    "L055-E: Matriz de fd duplicado/transferido, autorización LSM, tamaño negativo, argumento escalar x86 compat, solicitud obsoleta y consistencia bytes/confirmación; sin atribuir vulnerabilidad.",
+    "L055-F: Ensayos de concurrencia, interrupción, muerte del daemon, duplicados, referencias y reintentos; verificar limpieza y posibles efectos materiales, no deducir garantía temporal.",
+    "L055-G: Pruebas de buffers, lecturas concurrentes, poll y pérdida/recuperación de observabilidad; no deducir delito ni defecto de seguridad.",
+    "L055-H: Cotejar consumidores reales de preparación de lectura y trazas, política de coherencia/seguridad y rendimiento con carga; no afirmar paridad de cliente ni ausencia global de alternativas.",
+    "L055-I: Verificar configuración y módulos externos, presencia real de registro y montaje; comprobar exposición de la antigua cabecera en headers_install, libros, usuarios y migración sin destruir soportes.",
+    "L055-J: Reproducir fsopen y mount con distinto privilegio/namespace y configuración; examinar autoload, acceso a bloque, LSM, vida del contexto y delta genérico de registro RCU en lote separado.",
+    "L055-K: Ejecutar sobre imágenes no destructivas y casos truncados/corruptos, verificar alineación/endianness, fallos y tratamiento exacto de checksum/particiones; no deducir vulnerabilidad ni comparar con otros parsers.",
+    "L055-L: Verificación humana de mapeo indirecto, tamaño y lectura; probar imagen dañada y límites, metadatos, special nodes y autoridad de apertura por separado. Sin equivalencia garantizada con lector externo.",
+    "L055-M: Pruebas de directorio truncado, buffers, avance de cursor, errores VFS y generación, exportación NFS y name_to_handle/open_by_handle bajo autoridad. No certificar integridad o ausencia por resultado vacío.",
+    "L055-N: Contrastar statfs/fstatfs, compat, desbordamientos de geometría y fsid sobre imágenes válidas/anómalas; luego examinar los cuatro proveedores nuevos de magic.h sin descontar su cobertura por mera referencia de ruta.",
+    "L055-T: cotejo textual frase a frase, avisos/licencias, revisión humana y firma de tarballs; originales no revalidados, pruebas de montaje, ABI/compat, autoridad, concurrencia, hardware y otros proveedores no ejecutadas; conservar delta global de fs/filesystems.c, fs/fs_context.c, netfs y cuatro proveedores de magic.h.",
+    "L056-A: Ensayar configuración built-in/módulo, montaje, statfs/fstatfs y permisos; separación entre identificador declarativo y disponibilidad efectiva.",
+    "L056-B: Cotejar todo delta dcache y persistencia de dentries, desregistro con referencias, fallos de mount y desmontaje; no extrapolar a VFS completo.",
+    "L056-C: Probar callbacks de subsistemas concretos, dependencias, rollback, concurrencia, autoridad y persistencia post-rmdir; no suponer que todo callback es atómico.",
+    "L056-D: Probar transferencia parcial, buffer, callbacks erróneos, desaparición del fragmento, modo, LSM y autoridad del subsistema; diferenciar VFS de callback.",
+    "L056-E: Cotejar código genérico close y callback de consumidores; confirmar con ensayo de callback fallido, duplicación de fd, cierre final y retirada concurrente. Mantener discrepancia documentación/código.",
+    "L056-F: Medir fstatfs del fd en ambos cortes con KVM habilitado y comprobar permisos, errores de inicialización y representación del descriptor; no confundir identidad con autorización.",
+    "L056-G: Verificar gates de arquitectura/capacidades, campo reservado, compatibilidad ioctl y errores de recursos bajo compilación real.",
+    "L056-H: Resolver contradicción textual upstream mediante pruebas mmap con combinaciones permitidas/prohibidas, faltas fuera de rango y configuración/arquitectura; no prometer acceso a memoria privada.",
+    "L056-I: Cotejar callers mm/mempolicy y pruebas mbind/get_mempolicy, CONFIG_NUMA deshabilitado, topología y fallos; no inferir colocación física garantizada.",
+    "L056-J: Probar slots disjuntos, solapados, fd de otra VM y errores de rango, con arquitectura/configuración; revisar interacción con memslots y protección de referencias.",
+    "L056-K: Pruebas fallocate por modo, rango y señales, observación en invitado/host, invalidación de mapeos y concurrencia; revisar integración MMU por arquitectura.",
+    "L056-L: Verificar referencias duplicadas, cierre final, vida del inode, carreras y capacidades de múltiples vistas/migración; no atribuir un contrato público nuevo a un encabezado interno.",
+    "L056-M: Conservar pruebas L003: permisos, raíz, namespace, accesibilidad efectiva y statfs/fstatfs en objetos alcanzables.",
+    "L056-N: Conservar pruebas L003 de anclajes, credenciales, LSM, getcwd y errores reales; no cerrar pendientes previos por esta confirmación.",
+    "L056-T: cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware y otros proveedores no ejecutadas; conservar delta global fs/filesystems.c, fs/fs_context.c y netfs; no recontar L003."
+  ],
+  "limites": [
+    "Cotejo estático focalizado; no ejecución, compilación, ABI de las arquitecturas, configuración, hardware ni verificación criptográfica de releases.",
+    "No traducción nueva ni revisión frase a frase; no equivalencia semántica por cribado.",
+    "Referencias literales de inventario no equivalen a cobertura; delta general de fs/filesystems.c, fs/fs_context.c, fs/namespace.c, netfs, trazas, cabeceras internas y otros proveedores no cerrado.",
+    "No afirmar retirada de CacheFiles completo ni de VFS ni de todo modo de lectura bajo demanda; ausencia del proveedor nativo EFS no prueba ausencia de lector o módulo externo.",
+    "No adjudicar competencias ni alterar prioridades."
+  ],
+  "siguiente": "057: contrastar retirada de Documentation/ABI/testing/sysfs-kernel-dmabuf-buffers y proveedor DMA-BUF, distinguiendo retirada textual y superficie efectiva; consultar otras fuentes pertinentes sin repetir las acreditadas. Conservar delta genérico VFS/fs_context/netfs, sonido (skl-tplg-interface.h, snd_sst_tokens.h), QCE/crypto físicos, GPIB, IIO/GPIO/Comedi y media; no cerrar T-002 por estimación.",
+  "prevision_finalizacion": {
+    "corte": 56,
+    "inventario": "../inventario.json",
+    "total_rutas": 514,
+    "primeras_referencias_acumuladas": 115,
+    "residual_literal": 399,
+    "nuevas_rutas": [
+      "include/uapi/linux/kvm.h"
+    ],
+    "ventanas": [
+      {
+        "ventana": 5,
+        "rutas": 12,
+        "contratos": 60,
+        "media_rutas": 2.4,
+        "media_contratos": 12,
+        "lotes_adicionales": 167,
+        "horizonte": 223
+      },
+      {
+        "ventana": 10,
+        "rutas": 27,
+        "contratos": 136,
+        "media_rutas": 2.7,
+        "media_contratos": 13.6,
+        "lotes_adicionales": 148,
+        "horizonte": 204
+      },
+      {
+        "ventana": 15,
+        "rutas": 34,
+        "contratos": 216,
+        "media_rutas": 2.2666666666666666,
+        "media_contratos": 14.4,
+        "lotes_adicionales": 177,
+        "horizonte": 233
+      }
+    ],
+    "principal": "media móvil de 10 publicaciones",
+    "proyeccion_principal": {
+      "ventana": 10,
+      "rutas": 27,
+      "contratos": 136,
+      "media_rutas": 2.7,
+      "media_contratos": 13.6,
+      "lotes_adicionales": 148,
+      "horizonte": 204
+    },
+    "comparacion_corte_anterior": {
+      "residual_literal": 400,
+      "media_rutas": 2.9,
+      "media_contratos": 13.6,
+      "lotes_adicionales": 138,
+      "horizonte": 193
+    },
+    "sensibilidad": "5/15 lotes: 167 y 177 adicionales, horizontes 223 y 233; no intervalo estadístico ni fecha. Ventana principal 148 adicionales, horizonte 204; rango 148–177.",
+    "circunstancias": "Única primera referencia literal a include/uapi/linux/kvm.h; cuatro proveedores de magic.h (ya referenciada) con 12 entradas focales y dos contextuales, contadas como entradas documentales, no contratos nuevos.",
+    "limites": "No existe denominador fiable de contratos pendientes; sin previsión contractual ni fecha; las referencias no certifican cobertura. T-002 sigue abierto."
+  },
+  "control_publicacion": {
+    "base_maGNUx": "ae87fb443b31e697d3f96b5016d334c0dd6cbecb",
+    "arbol_inventario": "TREE previo blob 158a4f8e98d608454f957cbe74786efc82ea6066 reconstruido byte a byte; 2098 archivos, 116 directorios, 1316 Markdown; huella SHA-256 rutas ordenadas separadas por NUL sin NUL final 0b6626b5ec802a4d6b58dd86f1d1d698a97044d36e9d88a100fe1476181a202b; blob candidato 5d9850118d605bd075af097775434987f186510d.",
+    "previos": "182/182 incertidumbres previas conservadas intactas; quince adiciones de seguimiento, dos contextuales sin doble mérito; previsión histórica preservada.",
+    "auditoria_global": "No ejecutados document-graph completo, audit-navigation, audit-gcc-corpus ni HTTP en checkout completo; pendientes.",
+    "retirada": "055 ausente al reanudar; conservar ramas permanentes; retirar recuperación 056 solo tras cotejo candidato/master y ausencia de evidencia exclusiva.",
+    "criterio": "Auditar candidato con blobs y enlaces, comprobar publicación en master; sin cierre T-002.",
+    "auditoria_artefactos": {
+      "alcance": "Candidato local: enlaces nuevos/modificados y todos los enlaces TREE, no auditoría global.",
+      "enlaces_locales": 1349,
+      "enlaces_fuentes_fijadas_rango_validado": 91,
+      "errores": 0,
+      "entradas_con_ficha_fuentes_incertidumbre": 14,
+      "entradas_contextuales_no_nuevos_contratos": 2,
+      "incertidumbres_previas_intactas": 182,
+      "coincidencias_inventario_hash": 5,
+      "prioridades": "T-015, PD-001, T-001/GCC-R01, T-014 y semilla conservados."
+    }
+  }
+}

@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2209 entradas: 2093 archivos, 116 directorios y 0 submódulos. 1312 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `95aed08c068c1eee1f278464493e914c8c2f41bc145636d7a9bcc4675a1586de`.
+**Inventario generado de las rutas versionadas.** 2214 entradas: 2098 archivos, 116 directorios y 0 submódulos. 1316 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `0b6626b5ec802a4d6b58dd86f1d1d698a97044d36e9d88a100fe1476181a202b`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1555,6 +1555,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── capability.md
 │   │       │   │   ├── capi-retirada.md
 │   │       │   │   ├── char-retiradas-legacy.md
+│   │       │   │   ├── configfs-identidad-atributos.md
 │   │       │   │   ├── credenciales-dumpability.md
 │   │       │   │   ├── delegaciones.md
 │   │       │   │   ├── efs-retirada.md
@@ -1574,6 +1575,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── gpib-transferencias-estado.md
 │   │       │   │   ├── gpio-admision-proxy.md
 │   │       │   │   ├── gpio-cdev-vida.md
+│   │       │   │   ├── guest-memfd-identidad-vistas.md
 │   │       │   │   ├── i2c-identidad-recuperacion.md
 │   │       │   │   ├── iio-buffer-vida.md
 │   │       │   │   ├── iio-proveedores.md
@@ -1656,6 +1658,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-053.json
 │   │       │   │   ├── lote-054.json
 │   │       │   │   ├── lote-055.json
+│   │       │   │   ├── lote-056.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── man-pages-lote-002.md
@@ -1711,6 +1714,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-053.md
 │   │       │   │   ├── man-pages-lote-054.md
 │   │       │   │   ├── man-pages-lote-055.md
+│   │       │   │   ├── man-pages-lote-056.md
 │   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── memfd-liveupdate-preservacion.md
 │   │       │   │   ├── memoria.md
@@ -1731,6 +1735,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── nfc-proveedores-hci-nci.md
 │   │       │   │   ├── notificacion-descriptores.md
 │   │       │   │   ├── notificacion-poll.md
+│   │       │   │   ├── nullfs-failfs-identidades.md
 │   │       │   │   ├── perf-event.md
 │   │       │   │   ├── pidfd.md
 │   │       │   │   ├── prctl.md
@@ -3131,6 +3136,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [capability.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/capability.md)
 - [capi-retirada.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/capi-retirada.md)
 - [char-retiradas-legacy.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/char-retiradas-legacy.md)
+- [configfs-identidad-atributos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/configfs-identidad-atributos.md)
 - [credenciales-dumpability.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/credenciales-dumpability.md)
 - [delegaciones.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/delegaciones.md)
 - [efs-retirada.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/efs-retirada.md)
@@ -3150,6 +3156,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [gpib-transferencias-estado.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/gpib-transferencias-estado.md)
 - [gpio-admision-proxy.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/gpio-admision-proxy.md)
 - [gpio-cdev-vida.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/gpio-cdev-vida.md)
+- [guest-memfd-identidad-vistas.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/guest-memfd-identidad-vistas.md)
 - [i2c-identidad-recuperacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/i2c-identidad-recuperacion.md)
 - [iio-buffer-vida.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/iio-buffer-vida.md)
 - [iio-proveedores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/iio-proveedores.md)
@@ -3232,6 +3239,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-053.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-053.md)
 - [man-pages-lote-054.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-054.md)
 - [man-pages-lote-055.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-055.md)
+- [man-pages-lote-056.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-056.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [memfd-liveupdate-preservacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memfd-liveupdate-preservacion.md)
 - [memoria.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memoria.md)
@@ -3252,6 +3260,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [nfc-proveedores-hci-nci.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/nfc-proveedores-hci-nci.md)
 - [notificacion-descriptores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/notificacion-descriptores.md)
 - [notificacion-poll.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/notificacion-poll.md)
+- [nullfs-failfs-identidades.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/nullfs-failfs-identidades.md)
 - [perf-event.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/perf-event.md)
 - [pidfd.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/pidfd.md)
 - [prctl.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/prctl.md)

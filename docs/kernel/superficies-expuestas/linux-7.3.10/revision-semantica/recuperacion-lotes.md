@@ -98,6 +98,12 @@ El lote 052 mantiene el alcance previsto (Synclink y demás pendientes) y es el 
 
 [Manifiesto 055](lote-055.json). Residual literal 400/514; 114 rutas referenciadas; tres nuevas (cachefiles.h y efs_fs_sb.h retiradas; magic.h con cuatro adiciones declarativas y proveedores pendientes). Últimos diez lotes: 29 primeras referencias, 136 entradas focalizadas, media 2,9 y 13,6 por lote. Previsión principal 138 lotes adicionales (horizonte 193), frente a 155 (horizonte 209) al corte 054. Ventanas 5/15: 143 y 177 adicionales (horizontes 198 y 232). Sin denominador contractual acreditado ni fecha. No cerrar T-002 por la proyección. Recuperación 054 ausente al iniciar 055; se preservan ramas permanentes. Recuperación 055 queda sujeta al cotejo candidato/master antes de poder retirarse.
 
+### Informe de previsión y recuperación — corte 056
+
+[Manifiesto 056](lote-056.json). Reanudación: master seguía en 055 y recuperación 056 solo conservaba la apertura `640e4baf4bffcd2469240405eb854bc9875fa807`, sin fuentes/fichas. Se reobtuvieron las fuentes y se guardaron sucesivamente 53/84 instancias, Configfs, guest_memfd y contexto L003. Checkpoint de fichas `424504051cc97cb98ba9d758eea6eacc6cb455bc`; ver cadena en manifiesto. No repetir el trabajo acreditado L003. Recuperación 055 ausente; se preservan ramas permanentes. Recuperación 056 queda sujeta al cotejo candidato/master antes de poder retirarse.
+
+Residual literal 399/514; 115 rutas referenciadas; una nueva (kvm.h). Últimos diez lotes: 27 primeras referencias y 136 entradas documentales (incluidas las dos contextuales de L056), medias 2,7 y 13,6. Previsión principal 148 adicionales (horizonte 204), frente a 138 (horizonte 193) al corte 055. Ventanas 5/15: 167 y 177 adicionales (horizontes 223 y 233). Sin denominador contractual acreditado ni fecha. No cerrar T-002 por la proyección.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../../../README.md)

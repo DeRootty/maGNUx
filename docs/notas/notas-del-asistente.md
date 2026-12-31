@@ -1569,3 +1569,13 @@ Se obtuvo el árbol recursivo no truncado; se recuperó el contenido por revisi�
 **Previsión de planificación:** 114/514 rutas con referencia literal, residual 400; últimas diez publicaciones 29 primeras referencias y 136 entradas focalizadas, medias 2,9 y 13,6 por lote. Proyección literal 138 adicionales, horizonte 193; ventanas 5/15: 143 y 177 adicionales (horizontes 198 y 232). Frente a 054, diecisiete lotes adicionales menos; sin denominador de contratos residuales, fecha ni cierre semántico. La referencia de magic.h no acredita revisión de sus cuatro nuevos proveedores.
 
 **Estado:** estático focalizado; siguiente 056. T-015 sigue bloqueada hasta cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.
+
+### NA-0135 — T-002: lote 056, identidad, vista y capacidad operativa
+
+**Fecha:** 31-12-2026. **Origen:** contraste del [lote 056](../kernel/superficies-expuestas/linux-7.3.10/revision-semantica/lote-056.json), recuperación de apertura sin fuentes persistidas y reanudación con checkpoints por grupo. Doce entradas focalizadas y dos contextuales L003; 84 instancias, 182 incertidumbres previas conservadas y quince nuevas de seguimiento. Una primera referencia literal a kvm.h.
+
+**Inferencia I (no mandato del autor):** un f_type y su constante no acreditan por sí mismos existencia de un proveedor alcanzable, autorización ni resultado de operación. Configfs declara identidad antes privada y conserva operaciones sujetas a subsistema; el callback binario de cierre no transmite necesariamente el resultado que anticipa la guía. guest_memfd separa memoria (inode) de vista (archivo/VM), y mmap es condicionado, no permiso general. Nullfs y failfs confirman la diferencia entre vacío y denegación: el segundo tiene magic pero su statfs devuelve error. Conservar L003 sin duplicar métricas; conectar como criterio de cribado T-015 con NA-0134, no adjudicar competencias ni convertir observación estática en garantía. Verificar las discrepancias documentales, NUMA, permisos, compat, referencias y concurrencia antes de derivar conclusiones normativas.
+
+**Previsión de planificación:** 115/514 rutas de referencia literal, residual 399; últimas diez publicaciones 27 primeras referencias y 136 entradas documentales, medias 2,7 y 13,6 por lote. Proyección literal 148 adicionales, horizonte 204; ventanas 5/15: 167 y 177 adicionales (horizontes 223 y 233). Frente a 055, diez lotes adicionales más. No existe denominador de contratos residuales, fecha ni cierre semántico.
+
+**Estado:** estático focalizado; siguiente 057. T-015 sigue bloqueada hasta cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.
