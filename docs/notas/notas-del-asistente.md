@@ -1505,3 +1505,11 @@ Se obtuvo el árbol recursivo no truncado; se recuperó el contenido por revisi�
 **Inferencia (I):** la publicación formal de una cabecera no acredita creación de una capacidad; abrir un nodo no demuestra proveedor disponible ni que esté online. Longitud y estado lógicos no acreditan el efecto físico. En Ines, el aparente desequilibrio de restitución exige contrastar los registros realmente adquiridos y liberados ante error. Relacionar NA-0124–0126 y factores existentes; separar identidad, admisión, acción, reacción, continuidad y testigo. No postulado, ni diagnóstico de defecto confirmado.
 
 **Estado:** estático focalizado; ensayos y revisión humana/textual pendientes. Siguiente 050, IIO/GPIO y otros contratos según fuentes. T-015 después del cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, GCC y semilla intactos.
+
+### NA-0128 — T-002: lote 050, IIO y GPIO, presentación frente a efecto
+
+**Fecha y procedencia:** 31-12-2026; continuación solicitada por el autor. [Manifiesto 050](../kernel/superficies-expuestas/linux-7.3.10/revision-semantica/lote-050.json): 38 pares, nueve consultas unilaterales, 85 instancias verificadas; 19 contratos focalizados (Comedi solo cribado contextual), 126 bloques de incertidumbre preservados. La rama 049 conserva 12/12 blobs de master, solo checkpoint exclusivo y retirada manual pendiente.
+
+**Inferencia (I):** el tamaño/posición de un testigo temporal deben corresponder al esquema material de la muestra; un medio de calibración cacheado no prueba materia física ni recuperación del servicio. Una espera que despierta por retirada no representa un evento del sensor; un proxy virtual, voto, contador de usuarios o lectura lógica no equivale a soberanía independiente sobre la línea real. Separar configuración solicitada, admisión, reacción, arbitraje, efecto y recuperación; las hipótesis de restitución de alta auxiliar y del último voto requieren pruebas. Relacionar NA-0124–0127 y factores ya registrados; no postulado ni diagnóstico confirmado.
+
+**Estado:** estático focalizado; ensayos y revisión humana/textual pendientes. Siguiente 051, alloc_tag/liveupdate según inventario, conservar demás pendientes. T-015 después del cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, GCC y semilla intactos.

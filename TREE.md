@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2179 entradas: 2063 archivos, 116 directorios y 0 submódulos. 1288 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `ee58314d352eee4ae76ede7723d34b292340fd97bccb83d5317d7dbba4f299e1`.
+**Inventario generado de las rutas versionadas.** 2186 entradas: 2070 archivos, 116 directorios y 0 submódulos. 1294 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `33d6168f1c85fc1ccd0d98e1482e8877cd1bbaf7b7d572e48aa41d03e73b4627`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1568,6 +1568,11 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── gpib-proveedores-bus.md
 │   │       │   │   ├── gpib-proveedores-usb.md
 │   │       │   │   ├── gpib-transferencias-estado.md
+│   │       │   │   ├── gpio-admision-proxy.md
+│   │       │   │   ├── gpio-cdev-vida.md
+│   │       │   │   ├── iio-buffer-vida.md
+│   │       │   │   ├── iio-proveedores.md
+│   │       │   │   ├── iio-tipos-formatos.md
 │   │       │   │   ├── io-uring-archivos-fijos.md
 │   │       │   │   ├── io-uring-bucle-bpf.md
 │   │       │   │   ├── io-uring-cancelacion.md
@@ -1638,6 +1643,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-047.json
 │   │       │   │   ├── lote-048.json
 │   │       │   │   ├── lote-049.json
+│   │       │   │   ├── lote-050.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── man-pages-lote-002.md
@@ -1687,6 +1693,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-047.md
 │   │       │   │   ├── man-pages-lote-048.md
 │   │       │   │   ├── man-pages-lote-049.md
+│   │       │   │   ├── man-pages-lote-050.md
 │   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── memoria.md
 │   │       │   │   ├── montajes.md
@@ -3114,6 +3121,11 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [gpib-proveedores-bus.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/gpib-proveedores-bus.md)
 - [gpib-proveedores-usb.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/gpib-proveedores-usb.md)
 - [gpib-transferencias-estado.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/gpib-transferencias-estado.md)
+- [gpio-admision-proxy.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/gpio-admision-proxy.md)
+- [gpio-cdev-vida.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/gpio-cdev-vida.md)
+- [iio-buffer-vida.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/iio-buffer-vida.md)
+- [iio-proveedores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/iio-proveedores.md)
+- [iio-tipos-formatos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/iio-tipos-formatos.md)
 - [io-uring-archivos-fijos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/io-uring-archivos-fijos.md)
 - [io-uring-bucle-bpf.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/io-uring-bucle-bpf.md)
 - [io-uring-cancelacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/io-uring-cancelacion.md)
@@ -3184,6 +3196,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-047.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-047.md)
 - [man-pages-lote-048.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-048.md)
 - [man-pages-lote-049.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-049.md)
+- [man-pages-lote-050.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-050.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [memoria.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memoria.md)
 - [montajes.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/montajes.md)
