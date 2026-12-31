@@ -1195,5 +1195,15 @@
     "Proveedores IIO coverage, cuaternión, otros eventos/DAC y GPIO/Kconfig no agotados; hipótesis de restitución en P y G/Q no constituyen defecto confirmado. No usar conteo de rutas como porcentaje de cierre.",
     "No ejecutar auditorías globales en checkout completo; conservar como pendiente."
   ],
-  "siguiente": "051: continuar contratos de ioctl del inventario, empezando por alloc_tag y liveupdate (cabeceras añadidas y userspace-api), acotar por implementación y perfil; conservar retirada Synclink si requiere lote separado, GPIB/IIO/GPIO/Comedi restantes, QCE/crypto físicos, media y otras superficies pendientes."
+  "siguiente": "051: continuar contratos de ioctl del inventario, empezando por alloc_tag y liveupdate (cabeceras añadidas y userspace-api), acotar por implementación y perfil; conservar retirada Synclink si requiere lote separado, GPIB/IIO/GPIO/Comedi restantes, QCE/crypto físicos, media y otras superficies pendientes.",
+  "control_publicacion": {
+    "commit_candidato": "8095c7b55d0804af1a1ce139fbf016bf5adda434",
+    "arbol": "01b66e377b185769afd6d91eecc27c38b0142f4a",
+    "archivos_candidato_verificados": 12,
+    "comparacion": "12 rutas previstas, 12/12 contenidos remotos iguales al candidato; master confirmado en candidato; recuperación conserva los mismos 12 contenidos y solo una ruta adicional de checkpoint.",
+    "inventario": "Reconstruido inventario TREE previo, render previo idéntico y hash previo coincidente; 2070 archivos, 116 directorios, 1294 Markdown. 24 enlaces locales de fichas/cruce verificados contra inventario. 120 bloques previos íntegros, seis nuevos. Ocho coincidencias de inventario exactas.",
+    "auditoria_global": "No ejecutados document-graph completo, audit-navigation, audit-gcc-corpus ni HTTP en checkout completo; conservar como comprobación pendiente.",
+    "rama_investigacion": "c8dff0abe8071c6d366077938e54d9bb8e0a5fdd",
+    "retirada": "049 presente y 12/12 blobs idénticos al master de apertura; no queda evidencia exclusiva necesaria. Recuperación 050 contiene todo el candidato publicado y solo checkpoint adicional, sin evidencia necesaria exclusiva; retirada manual pendiente para ambas. Conservar master, archivo histórico, exportación GCC y rama de investigación."
+  }
 }
