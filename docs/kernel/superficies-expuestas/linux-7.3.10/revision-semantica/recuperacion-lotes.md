@@ -94,6 +94,10 @@ El lote 052 mantiene el alcance previsto (Synclink y demás pendientes) y es el 
 
 [Manifiesto 054](lote-054.json). Residual literal 403/514; 111 rutas referenciadas; cuatro nuevas retiradas UAPI (baycom.h, capi.h, isdn/capicmd.h y kernelcapi.h). Últimos diez lotes: 26 primeras referencias, 137 entradas focalizadas, media 2,6 y 13,7 por lote. Previsión principal 155 lotes adicionales (horizonte 209), frente a 163 (horizonte 216) al corte 053. Ventanas 5/15: 107 y 195 lotes adicionales (161–249). Sin denominador contractual acreditado ni fecha. No cerrar T-002 por la proyección. Recuperación 053 ausente al iniciar 054; se preservan ramas permanentes. Recuperación 054 queda sujeta al cotejo candidato/master antes de poder retirarse.
 
+### Informe de previsión — corte 055
+
+[Manifiesto 055](lote-055.json). Residual literal 400/514; 114 rutas referenciadas; tres nuevas (cachefiles.h y efs_fs_sb.h retiradas; magic.h con cuatro adiciones declarativas y proveedores pendientes). Últimos diez lotes: 29 primeras referencias, 136 entradas focalizadas, media 2,9 y 13,6 por lote. Previsión principal 138 lotes adicionales (horizonte 193), frente a 155 (horizonte 209) al corte 054. Ventanas 5/15: 143 y 177 adicionales (horizontes 198 y 232). Sin denominador contractual acreditado ni fecha. No cerrar T-002 por la proyección. Recuperación 054 ausente al iniciar 055; se preservan ramas permanentes. Recuperación 055 queda sujeta al cotejo candidato/master antes de poder retirarse.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../../../README.md)

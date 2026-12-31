@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2205 entradas: 2089 archivos, 116 directorios y 0 submódulos. 1309 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `4d7fe497c5b11b0cdfc42a0382f2970c6e35e7998664a148702d6dac2e9532be`.
+**Inventario generado de las rutas versionadas.** 2209 entradas: 2093 archivos, 116 directorios y 0 submódulos. 1312 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `95aed08c068c1eee1f278464493e914c8c2f41bc145636d7a9bcc4675a1586de`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1551,11 +1551,13 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── bpf-syscall.md
 │   │       │   │   ├── bpf-tracing.md
 │   │       │   │   ├── btrfs-remap.md
+│   │       │   │   ├── cachefiles-ondemand-retirada.md
 │   │       │   │   ├── capability.md
 │   │       │   │   ├── capi-retirada.md
 │   │       │   │   ├── char-retiradas-legacy.md
 │   │       │   │   ├── credenciales-dumpability.md
 │   │       │   │   ├── delegaciones.md
+│   │       │   │   ├── efs-retirada.md
 │   │       │   │   ├── elf-coredump.md
 │   │       │   │   ├── epoll-control.md
 │   │       │   │   ├── epoll-espera.md
@@ -1653,6 +1655,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-052.json
 │   │       │   │   ├── lote-053.json
 │   │       │   │   ├── lote-054.json
+│   │       │   │   ├── lote-055.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── man-pages-lote-002.md
@@ -1707,6 +1710,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-052.md
 │   │       │   │   ├── man-pages-lote-053.md
 │   │       │   │   ├── man-pages-lote-054.md
+│   │       │   │   ├── man-pages-lote-055.md
 │   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── memfd-liveupdate-preservacion.md
 │   │       │   │   ├── memoria.md
@@ -3123,11 +3127,13 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [bpf-syscall.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/bpf-syscall.md)
 - [bpf-tracing.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/bpf-tracing.md)
 - [btrfs-remap.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/btrfs-remap.md)
+- [cachefiles-ondemand-retirada.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/cachefiles-ondemand-retirada.md)
 - [capability.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/capability.md)
 - [capi-retirada.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/capi-retirada.md)
 - [char-retiradas-legacy.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/char-retiradas-legacy.md)
 - [credenciales-dumpability.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/credenciales-dumpability.md)
 - [delegaciones.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/delegaciones.md)
+- [efs-retirada.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/efs-retirada.md)
 - [elf-coredump.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/elf-coredump.md)
 - [epoll-control.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/epoll-control.md)
 - [epoll-espera.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/epoll-espera.md)
@@ -3225,6 +3231,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-052.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-052.md)
 - [man-pages-lote-053.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-053.md)
 - [man-pages-lote-054.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-054.md)
+- [man-pages-lote-055.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-055.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [memfd-liveupdate-preservacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memfd-liveupdate-preservacion.md)
 - [memoria.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memoria.md)
