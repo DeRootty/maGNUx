@@ -1589,3 +1589,13 @@ Se obtuvo el árbol recursivo no truncado; se recuperó el contenido por revisi�
 **Previsión de planificación:** 117/514 rutas con referencia literal, residual 397; últimas diez publicaciones 28 primeras referencias y 142 entradas documentales, medias 2,8 y 14,2 por lote. Proyección literal 142 adicionales, horizonte 199; ventanas 5/15: 181 y 166 adicionales (horizontes 238 y 223). Frente a 056, seis lotes adicionales menos. No existe denominador de contratos residuales, fecha ni cierre semántico.
 
 **Estado:** estático focalizado; siguiente 058. T-015 sigue bloqueada hasta cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.
+
+### NA-0137 — T-002: lote 058, declaración pública, identidad y proveedor efectivo de topología audio
+
+**Fecha:** 31-12-2026. **Origen:** contraste del [lote 058](../kernel/superficies-expuestas/linux-7.3.10/revision-semantica/lote-058.json), checkpoints por adquisición y grupo. Trece entradas focalizadas, 78 instancias de extremos y cuatro antecedentes históricos separados, 215 incertidumbres previas conservadas y catorce adiciones. Tres primeras referencias literales.
+
+**Inferencia I (no mandato del autor):** distinguir el tiempo de retirada de un proveedor y el de su declaración pública; desaparición de una cabecera no basta para anunciar pérdida de función ni continuidad garantizada para compilaciones externas. Igual número de token no identifica contrato semántico si cambia el espacio de nombres. Incluso si el formato envolvente es compartido, el parser, selección del proveedor, firmware, permisos y el resultado material de la operación deben ser atestiguados por separado. La discrepancia 211/212 SOF es testigo documental de que declaración y despacho pueden divergir: conservarla como pregunta de prueba L058-K, no afirmar defecto ni corregir código upstream. No se asignan competencias ni se presupone disponibilidad o equivalencia.
+
+**Previsión de planificación:** 120/514 rutas con referencia literal, residual 394; últimas diez publicaciones 30 primeras referencias y 141 entradas documentales, medias 3,0 y 14,1 por lote. Proyección literal 132 adicionales, horizonte 190; ventanas 5/15: 152 y 156 adicionales (horizontes 210 y 214). Frente a 057, diez lotes adicionales menos. Sin denominador contractual residual, fecha ni cierre semántico.
+
+**Estado:** estático focalizado; siguiente 059. T-015 sigue bloqueada hasta cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.

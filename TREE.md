@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2219 entradas: 2103 archivos, 116 directorios y 0 submódulos. 1320 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `8838af4761f000c12a590ff50bde372b25534506ccc137740240ef435ab0e07a`.
+**Inventario generado de las rutas versionadas.** 2224 entradas: 2108 archivos, 116 directorios y 0 submódulos. 1324 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `719cb0e933fdf6a77f407c2dc2e8c1b31e9f3c73f285c0b356786ed209721b85`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1583,6 +1583,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── iio-buffer-vida.md
 │   │       │   │   ├── iio-proveedores.md
 │   │       │   │   ├── iio-tipos-formatos.md
+│   │       │   │   ├── intel-audio-proveedores.md
 │   │       │   │   ├── io-uring-archivos-fijos.md
 │   │       │   │   ├── io-uring-bucle-bpf.md
 │   │       │   │   ├── io-uring-cancelacion.md
@@ -1663,6 +1664,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-055.json
 │   │       │   │   ├── lote-056.json
 │   │       │   │   ├── lote-057.json
+│   │       │   │   ├── lote-058.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── man-pages-lote-002.md
@@ -1720,6 +1722,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-055.md
 │   │       │   │   ├── man-pages-lote-056.md
 │   │       │   │   ├── man-pages-lote-057.md
+│   │       │   │   ├── man-pages-lote-058.md
 │   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── memfd-liveupdate-preservacion.md
 │   │       │   │   ├── memoria.md
@@ -1813,6 +1816,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── scc-serie-identificadores.md
 │   │       │   │   ├── seccomp.md
 │   │       │   │   ├── serie-proveedores-moxa-bus.md
+│   │       │   │   ├── skylake-uapi-retirada.md
 │   │       │   │   ├── sockets-af-alg-operaciones.md
 │   │       │   │   ├── sockets-af-alg-politica.md
 │   │       │   │   ├── sockets-appletalk-retirada.md
@@ -1857,6 +1861,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── sockets-vsock-namespace.md
 │   │       │   │   ├── sockets-vsock-transporte.md
 │   │       │   │   ├── sockets-x25.md
+│   │       │   │   ├── sof-tokens-topologia.md
 │   │       │   │   ├── synclink-retirada.md
 │   │       │   │   ├── tc-acciones-clasificadores.md
 │   │       │   │   ├── tc-cake-multicola.md
@@ -3169,6 +3174,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [iio-buffer-vida.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/iio-buffer-vida.md)
 - [iio-proveedores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/iio-proveedores.md)
 - [iio-tipos-formatos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/iio-tipos-formatos.md)
+- [intel-audio-proveedores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/intel-audio-proveedores.md)
 - [io-uring-archivos-fijos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/io-uring-archivos-fijos.md)
 - [io-uring-bucle-bpf.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/io-uring-bucle-bpf.md)
 - [io-uring-cancelacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/io-uring-cancelacion.md)
@@ -3249,6 +3255,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-055.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-055.md)
 - [man-pages-lote-056.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-056.md)
 - [man-pages-lote-057.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-057.md)
+- [man-pages-lote-058.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-058.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [memfd-liveupdate-preservacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memfd-liveupdate-preservacion.md)
 - [memoria.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memoria.md)
@@ -3342,6 +3349,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [scc-serie-identificadores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/scc-serie-identificadores.md)
 - [seccomp.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/seccomp.md)
 - [serie-proveedores-moxa-bus.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/serie-proveedores-moxa-bus.md)
+- [skylake-uapi-retirada.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/skylake-uapi-retirada.md)
 - [sockets-af-alg-operaciones.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-af-alg-operaciones.md)
 - [sockets-af-alg-politica.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-af-alg-politica.md)
 - [sockets-appletalk-retirada.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-appletalk-retirada.md)
@@ -3386,6 +3394,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [sockets-vsock-namespace.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-vsock-namespace.md)
 - [sockets-vsock-transporte.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-vsock-transporte.md)
 - [sockets-x25.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-x25.md)
+- [sof-tokens-topologia.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sof-tokens-topologia.md)
 - [synclink-retirada.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/synclink-retirada.md)
 - [tc-acciones-clasificadores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/tc-acciones-clasificadores.md)
 - [tc-cake-multicola.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/tc-cake-multicola.md)
