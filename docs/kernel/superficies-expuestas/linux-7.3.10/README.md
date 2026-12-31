@@ -124,6 +124,8 @@ Lote 052: [SyncLink GT/AC: retirada específica TTY/HDLC](revision-semantica/syn
 
 Lote 053: [Proveedores de la interfaz serie: Moxa MUEx50 y UART sobre bus](revision-semantica/serie-proveedores-moxa-bus.md), [I2C: cambio editorial de UAPI, identidad del adaptador y recuperación](revision-semantica/i2c-identidad-recuperacion.md), [cruce man-pages](revision-semantica/man-pages-lote-053.md) y [manifiesto 053](revision-semantica/lote-053.json). Once entradas focalizadas: proveedores concretos, admisión, ciclo de vida, autoridad y recuperación; delta editorial en i2c.h. No cierre ni afirmación de ejecución.
 
+Lote 054: [Baycom: retirada de proveedores de radio y de la interfaz privada de depuración](revision-semantica/baycom-retirada.md), [CAPI 2.0: retirada de dispositivo, mensajes, controladores y middleware](revision-semantica/capi-retirada.md), [mISDN: retirada de proveedor de socket y temporizador específico](revision-semantica/misdn-retirada.md), [cruce man-pages](revision-semantica/man-pages-lote-054.md) y [manifiesto 054](revision-semantica/lote-054.json). Catorce entradas focalizadas: retirada de proveedores específicos, distinción de registros persistentes, admisión, identidad, autoridad, efectos y evidencia. Cuatro retiradas UAPI de primera referencia; no cierre ni afirmación de ejecución.
+
 ## Método y criterio de cierre
 
 1. Comparar primero rutas, tipos, modos y blobs de UAPI, documentación ABI, documentación userspace-api y tablas numéricas x86. Las rutas desaparecidas o nuevas son indicios, no pruebas de ruptura o incorporación operativa. Se excluyen APIs internas como superficie pública.

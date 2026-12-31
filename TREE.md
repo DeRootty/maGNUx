@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2200 entradas: 2084 archivos, 116 directorios y 0 submódulos. 1305 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `86aff1e9b1f3c5b2ef1aab2cb2b0be59dc42cf83ff7c23d28e2974620a97dec0`.
+**Inventario generado de las rutas versionadas.** 2205 entradas: 2089 archivos, 116 directorios y 0 submódulos. 1309 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `4d7fe497c5b11b0cdfc42a0382f2970c6e35e7998664a148702d6dac2e9532be`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1532,6 +1532,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── apertura.md
 │   │       │   │   ├── atributos-y-fs.md
 │   │       │   │   ├── audit.md
+│   │       │   │   ├── baycom-retirada.md
 │   │       │   │   ├── binfmt-misc-bpf.md
 │   │       │   │   ├── binfmt-misc.md
 │   │       │   │   ├── bluetooth-6lowpan.md
@@ -1551,6 +1552,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── bpf-tracing.md
 │   │       │   │   ├── btrfs-remap.md
 │   │       │   │   ├── capability.md
+│   │       │   │   ├── capi-retirada.md
 │   │       │   │   ├── char-retiradas-legacy.md
 │   │       │   │   ├── credenciales-dumpability.md
 │   │       │   │   ├── delegaciones.md
@@ -1650,6 +1652,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-051.json
 │   │       │   │   ├── lote-052.json
 │   │       │   │   ├── lote-053.json
+│   │       │   │   ├── lote-054.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── man-pages-lote-002.md
@@ -1703,9 +1706,11 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-051.md
 │   │       │   │   ├── man-pages-lote-052.md
 │   │       │   │   ├── man-pages-lote-053.md
+│   │       │   │   ├── man-pages-lote-054.md
 │   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── memfd-liveupdate-preservacion.md
 │   │       │   │   ├── memoria.md
+│   │       │   │   ├── misdn-retirada.md
 │   │       │   │   ├── mm-allocinfo-ioctl.md
 │   │       │   │   ├── montajes.md
 │   │       │   │   ├── namespaces-visibilidad.md
@@ -3099,6 +3104,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [apertura.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/apertura.md)
 - [atributos-y-fs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/atributos-y-fs.md)
 - [audit.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/audit.md)
+- [baycom-retirada.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/baycom-retirada.md)
 - [binfmt-misc-bpf.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/binfmt-misc-bpf.md)
 - [binfmt-misc.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/binfmt-misc.md)
 - [bluetooth-6lowpan.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/bluetooth-6lowpan.md)
@@ -3118,6 +3124,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [bpf-tracing.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/bpf-tracing.md)
 - [btrfs-remap.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/btrfs-remap.md)
 - [capability.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/capability.md)
+- [capi-retirada.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/capi-retirada.md)
 - [char-retiradas-legacy.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/char-retiradas-legacy.md)
 - [credenciales-dumpability.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/credenciales-dumpability.md)
 - [delegaciones.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/delegaciones.md)
@@ -3217,9 +3224,11 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-051.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-051.md)
 - [man-pages-lote-052.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-052.md)
 - [man-pages-lote-053.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-053.md)
+- [man-pages-lote-054.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-054.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [memfd-liveupdate-preservacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memfd-liveupdate-preservacion.md)
 - [memoria.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memoria.md)
+- [misdn-retirada.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/misdn-retirada.md)
 - [mm-allocinfo-ioctl.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mm-allocinfo-ioctl.md)
 - [montajes.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/montajes.md)
 - [namespaces-visibilidad.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/namespaces-visibilidad.md)
