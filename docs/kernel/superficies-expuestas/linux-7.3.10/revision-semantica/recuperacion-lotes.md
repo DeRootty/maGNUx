@@ -82,6 +82,10 @@ Base: [manifiesto 051](lote-051.json) y [inventario diferencial](../inventario.j
 
 El lote 052 mantiene el alcance previsto (Synclink y demás pendientes) y es el primer cierre que deberá incorporar el campo de previsión móvil. Este corte de previsión posterior a 051 no constituye lote 052 ni modifica el manifiesto histórico del lote 051.
 
+### Informe de previsión — corte 052
+
+[Manifiesto 052](lote-052.json). Residual literal 408/514; 106 rutas referenciadas; tres nuevas (Synclink, SCC, serial_core). Últimos diez lotes: 25 primeras referencias, 149 contratos/cambios declarativos, media 2,5 y 14,9 por lote. Previsión principal 164 lotes adicionales (horizonte 216), frente a 187 (horizonte 238) al corte 051. Ventanas 5/15: 120 y 212 lotes adicionales (172–264). Sin denominador contractual acreditado ni fecha. No cerrar T-002 por la proyección. Recuperación 051 ausente al iniciar 052; se preservan ramas permanentes. Recuperación 052 queda sujeta al cotejo candidato/master antes de poder retirarse.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../../../README.md)
