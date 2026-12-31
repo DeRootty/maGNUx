@@ -24,6 +24,22 @@
 
 Lote 025 (checkpoint independiente verificado durante el trabajo): se recuperaron 205 blobs de fuentes, 103 rutas y cuatro fichas que contenían 19 contratos; sus hashes se comprobaban localmente y la rama provisional se confirmó remotamente antes de continuar. No se contabiliza el checkpoint. La reanudación conserva L025-T, pues no estaban accesibles los tarballs de man-pages. El [manifiesto del lote](lote-025.json) registra el alcance efectivamente integrado y los pendientes. Su publicación definitiva se verificó en el corte a089971b36c0a769abd4c60733245d9e05a31062; el árbol del candidato auditado coincide con el integrado. La rama de recuperación ya no es necesaria.
 
+## Control de ramas entre iteraciones — 31-12-2026
+
+Por instrucción del autor, en cada transición entre lotes (incluidas las reanudaciones tras interrupción) inventariar las ramas remotas, comparar las temporales con `master` y comunicar explícitamente al autor, junto al informe de avance, las ramas **prescindibles/borrables**, las **todavía necesarias** y las **ya retiradas y verificadas**. Identificar rama exacta, razón, estado de publicación y cualquier evidencia exclusiva o dependencia. Aun si no hay candidatas a retirada, indicarlo. No clasificar como borrable por antigüedad, por divergencia Git o por número de commits: cotejar el contenido, los manifiestos y los pendientes. No contabilizar checkpoints como lotes. La retirada sigue sujeta al paso 5 y a las capacidades disponibles; si requiere intervención del autor, informar con el nombre exacto de la rama y no afirmar que se borró. No retirar ramas funcionales o históricas sin decisión específica del autor.
+
+### Inventario de referencia — 31-12-2026
+
+| Rama | Clasificación | Razón |
+|---|---|---|
+| `master` | Principal, conservar | Corpus y registro de referencia. |
+| `investigacion/ingenieria-emergente` | Funcional, conservar | [Registro de factores y aulas](https://github.com/DeRootty/maGNUx/blob/investigacion/ingenieria-emergente/docs/ingenieria-emergente/README.md), trabajo propio y T-015 programada. |
+| `export-gcc-16.1.0-pendientes` | Fuente documental, conservar | Exportación numerada utilizada por el [registro de bloques GCC](../../../../laboratorios/gentoo/aula-gcc/manual/registro-bloques.md); necesaria para el cotejo y la trazabilidad todavía abiertos. No fusionar con master. |
+| `archive/absorbed-docs-2026-05-26` | Archivo histórico, conservar | [Paquete de documentos históricos absorbidos](https://github.com/DeRootty/maGNUx/blob/archive/absorbed-docs-2026-05-26/README_ARCHIVE.md), no un checkpoint operativo; preservar memoria documental. |
+| `recuperacion/T-002-lote-044` | Prescindible, retirada manual pendiente | Publicación definitiva [4e3d047](https://github.com/DeRootty/maGNUx/commit/4e3d047acf6463dbb4052ea6dd06e8e5df3f1abb); 14 de 15 archivos finales con blob idéntico en el master actual; el restante, PENDIENTES.md, conserva íntegra la versión del lote y añade PD-001. Las 78 rutas y sus hashes coinciden con el [manifiesto definitivo](lote-044.json); 19 contratos y 93 bloques de incertidumbre conservados. Solo el checkpoint provisional es exclusivo; las limitaciones y resultados necesarios están publicados. El checkpoint confirma que la retirada quedó pendiente. No se ha borrado en esta revisión. |
+
+No existe rama de recuperación 045 en este corte; la próxima iteración debe comenzar por ese lote, sin repetir 044. Este inventario refleja la fecha indicada; no sustituye la comprobación remota de cada transición. [Ramas del repositorio](https://github.com/DeRootty/maGNUx/branches).
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../../../README.md)
