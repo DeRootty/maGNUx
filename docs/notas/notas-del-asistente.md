@@ -1637,3 +1637,13 @@ Se obtuvo el árbol recursivo no truncado; se recuperó el contenido por revisi�
 **Previsión de planificación:** 144/514 rutas literales, residual 370; diez publicaciones, 35 primeras referencias, 131 entradas (3,5/13,1 por lote). 106 adicionales, horizonte literal 167; ventanas 5/15 78 y 111 adicionales (139 y 172), no intervalo estadístico ni fecha.
 
 **Estado:** estático focalizado; siguiente 062. T-015 sigue bloqueada hasta cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.
+
+### NA-0142 — T-002: lote 062, capacidad declarada, reacción y propagación del estado
+
+**Fecha:** 01-01-2027. **Origen:** contraste del [lote 062](../kernel/superficies-expuestas/linux-7.3.10/revision-semantica/lote-062.json), reanudación del checkpoint remoto de adquisición, revalidación y persistencia incremental. Doce entradas focalizadas; 22 fuentes, 38 instancias de extremos, seis ausencias y 21 inventarios de directorios comprobados; 273 incertidumbres anteriores conservadas, trece nuevas. CI del corte anterior exitosas.
+
+**Inferencia I (no mandato del autor):** un valor booleano registrado puede materializarse en otro corte de ejecución (Wave5) y un entero en microsegundos no implica granularidad física de un microsegundo (OV9282). Separar valor de control, cuantización, estado activo y reacción observada. La máscara Mali-C55 declara bloques físicos, no autoridad ni funcionamiento; distinguir discrepancia entre macros documentales y UAPI, valores reservados e inicialización concurrente aún no ensayada. El estado de error persistente del handler no equivale por sí solo a cobertura de todos sus consumidores. Véanse L062-A–L/T. No anticipar competencias.
+
+**Previsión de planificación:** 146/514 rutas literales, residual 368; diez publicaciones, 34 primeras referencias, 136 entradas (3,4/13,6 por lote). 109 adicionales, horizonte literal 171; ventanas 5/15 77 y 109 adicionales (139 y 171), no intervalo estadístico ni fecha.
+
+**Estado:** estático focalizado; siguiente 063. T-015 sigue bloqueada hasta cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.
