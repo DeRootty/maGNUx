@@ -158,6 +158,12 @@ Reanudación: master 5e85a51a70503c9ce1037cf9d2396b0a08fb9c48. CI grafo y navega
 
 Reanudación: master f7c999e7ce8bbe3393c7b5d83c8589cd571804dc. CI grafo y navegación del 063 exitosas; recuperaciones 061 y 062 ausentes en remoto; 063 prescindible, 12/12 archivos definitivos idénticos y único exclusivo checkpoint. Adquisición y análisis 064 guardados; 48 instancias revalidadas (8 reutilizadas, 40 adquiridas), persistencia de candidato 064; mantener rama hasta verificar integración y ausencia de evidencia necesaria exclusiva. Conservar permanentemente master, export GCC, archive e investigación. Siguiente 065: formato, selección y colorimetría V4L2 según inventario, sin repetir 060–064; mantener incertidumbres, sin abrir T-015 ni cláusulas de competencia.
 
+### Informe de previsión y recuperación — corte 065 (01-01-2027)
+
+[Manifiesto 065](lote-065.json) · [control referencial 001–065](control-referencial-065.json). 188/514 rutas con referencia literal, residual 326. Veintinueve primeras referencias (27 documentos exclusivamente editoriales, un documento sustantivo, una cabecera UAPI); 14 entradas focalizadas, 41 rutas, 82 instancias de fuentes y ocho inventarios de directorios fijados; 318 incertidumbres anteriores conservadas y 15 nuevas. Ventanas 5/10/15: 50/69/82 primeras referencias, 69/141/204 entradas focalizadas, medias de rutas 10/6,9/5,47 por lote. Previsión principal 48 lotes adicionales hasta agotamiento literal (horizonte 113), anterior 85 (149); sensibilidad 33/60 adicionales (98/125). La agrupación editorial acelera excepcionalmente la proyección; sin denominador contractual fiable, ni fecha ni cierre T-002.
+
+Reanudación: master 7723006779553c8b37031d0b57c3f4ff8e12351c. CI grafo y navegación del 064 exitosas; recuperaciones 063 y 064 ausentes en remoto. Adquisición y análisis 065 guardados; 82 instancias revalidadas (14 reutilizadas, 68 adquiridas), persistencia de candidato 065; mantener rama hasta verificar integración y ausencia de evidencia necesaria exclusiva. Conservar permanentemente master, export GCC, archive e investigación. Siguiente 066: formatos de píxel específicos y proveedores pertinentes, priorizar cambios sustantivos y agrupar por igualdad editorial comprobada; mantener incertidumbres, sin abrir T-015 ni cláusulas de competencia.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../../../README.md)

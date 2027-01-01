@@ -1667,3 +1667,13 @@ Se obtuvo el árbol recursivo no truncado; se recuperó el contenido por revisi�
 **Previsión de planificación:** 159/514 rutas literales, residual 355; diez publicaciones, 42 primeras referencias, 141 entradas (4,2/14,1 por lote). 85 adicionales, horizonte literal 149; ventanas 5/15 60 y 88 adicionales (124 y 152), no intervalo estadístico ni fecha.
 
 **Estado:** estático focalizado; siguiente 065. T-015 sigue bloqueada hasta cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.
+
+### NA-0145 — T-002: lote 065, identidad de catálogo y alcance de formatos
+
+**Fecha:** 01-01-2027. **Origen:** contraste del [lote 065](../kernel/superficies-expuestas/linux-7.3.10/revision-semantica/lote-065.json), con adquisición y persistencia incremental. Catorce entradas focalizadas; 41 rutas, 82 instancias, ocho inventarios de directorios comprobados; 318 incertidumbres anteriores conservadas, quince nuevas. CI del corte anterior exitosas.
+
+**Inferencia I (no mandato del autor):** el identificador textual, cifra documental, valor de cabecera y capacidad efectiva del proveedor son testigos diferentes. La tabla de RGB202020 declara 0x1026 donde la cabecera fija 0x1028; el primer valor pertenece a RGB101010_1X7X5_SPWG. No hay colisión acreditada de esas constantes en el header. Se conservan las dos discrepancias documentales heredadas, sin confundirlas con nuevas regresiones. Un fourcc ya existente puede añadir soporte en un catálogo interno sin modificar el identificador UAPI. Con alineación unitaria, el redondeo del ancho de YUV420 cambia el stride calculado; un helper no acredita aceptación efectiva de una dimensión por cada proveedor. L065-A–N/T conservan pruebas y límites; no adjudicar competencias.
+
+**Previsión de planificación:** 188/514 rutas literales, residual 326; diez publicaciones, 69 primeras referencias, 141 entradas (6,9/14,1 por lote). 48 adicionales, horizonte literal 113; ventanas 5/15 33 y 60 adicionales (98 y 125), no intervalo estadístico ni fecha. 27 primeras referencias sólo editoriales explican gran parte del cambio de ritmo.
+
+**Estado:** estático focalizado; siguiente 066. T-015 sigue bloqueada hasta cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.
