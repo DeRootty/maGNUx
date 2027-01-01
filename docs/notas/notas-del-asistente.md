@@ -1707,3 +1707,13 @@ Se obtuvo el árbol recursivo no truncado; se recuperó el contenido por revisi�
 **Previsión de planificación:** 290/514 rutas literales, residual 224; diez publicaciones, 165 primeras referencias, 145 entradas (16,5/14,5 por lote). 14 adicionales, horizonte literal 82; ventanas 5/15 9 y 19 adicionales (77 y 87), no intervalo estadístico ni fecha.
 
 **Estado:** estático focalizado y microensayos CEC; siguiente 069. T-015 sigue bloqueada hasta cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.
+
+### NA-0149 — T-002: lote 069, descubrimiento, autoridad y respuesta del firmware
+
+**Fecha:** 01-01-2027. **Origen:** contraste del [lote 069](../kernel/superficies-expuestas/linux-7.3.10/revision-semantica/lote-069.json) y persistencia incremental. Trece entradas focalizadas; 29 rutas, 53 instancias, 23 inventarios; 384 incertidumbres anteriores conservadas, catorce nuevas. CI del corte anterior exitosas.
+
+**Inferencia I (no mandato del autor):** el descubrimiento de capacidades no equivale a autorización por scope, que tampoco equivale a permiso específico de operación. La mediación DMA obliga a distinguir buffers de usuario, kernel y dispositivo y a verificar copyout en fallo parcial o error de firmware; no hay incidencia reproducida ni conclusión de aislamiento. La respuesta semántica del firmware debe distinguirse del éxito de ioctl. La conservación de layout y core genérico no demuestra equivalencia de runtime. La nueva abstracción Rust explicita obligaciones de vida y FFI; no acredita seguridad ni cambia por sí misma la ABI externa; no iniciar debate C/Rust de arranque diferido. Mantener L069-A–M/T y HSI/llamantes pendientes, sin adjudicación de competencias.
+
+**Previsión de planificación:** 296/514 rutas literales, residual 218; diez publicaciones, 167 primeras referencias, 144 entradas (16,7/14,4 por lote). 14 adicionales, horizonte literal 83; ventanas 5/15 8 y 19 adicionales (77 y 88), no intervalo estadístico ni fecha.
+
+**Estado:** estático focalizado y microensayo de layout FWCTL; siguiente 070. T-015 sigue bloqueada hasta cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.
