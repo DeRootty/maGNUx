@@ -1,0 +1,1934 @@
+{
+  "lote": "073",
+  "fecha": "2027-01-01",
+  "base": {
+    "version": "6.18.66",
+    "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776"
+  },
+  "destino": {
+    "version": "7.3.10",
+    "commit": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+  },
+  "estado": "documentado-estatico-focalizado-y-microensayo-BLOCK-NVME-BSG-PR-CCISS-UFS-OPAL",
+  "base_maGNUx": "534951002cba68c10734cac95fb4c61e56e894ab",
+  "recuperacion": {
+    "rama": "recuperacion/T-002-lote-073",
+    "checkpoint": "59245f5ab89b566562a914d22e4b7c923740f23a",
+    "checkpoints": [
+      "4033c0fb9d4278bd86edf0a4f5ada769f64a30b6",
+      "59245f5ab89b566562a914d22e4b7c923740f23a"
+    ],
+    "criterio": "Adquisición y análisis guardados, 64 instancias revalidadas, borradores y microensayo persistidos. Sin dependencia de rama provisional."
+  },
+  "fuentes": [
+    {
+      "path": "Documentation/ABI/stable/configfs-nvmet",
+      "base_blob": null,
+      "base_sha256": null,
+      "target_blob": "36b587404ee7ef67a2e8a45b8ed344650ad2e2cb",
+      "target_sha256": "eb1bed0f9ea7bf338bf6730818ae9b16361e2f8bce6aef6cebaa25e591abca29",
+      "acreditacion_previa": [],
+      "estado": "incorporada"
+    },
+    {
+      "path": "Documentation/ABI/stable/sysfs-block",
+      "base_blob": "0ed10aeff86b86d6cc9389aaa896afb6e2868ca0",
+      "base_sha256": "7e704c0319c20bd4229434a3ad59a57a680ef38e0212f2cd6b10923b7fc8de7c",
+      "target_blob": "900b3fc4c72d0715f10a89c7d1c001d8f9a0917c",
+      "target_sha256": "bf1a82aeb1ecee73d6e80d0fa66f1da984dbc54efbb2e9a24c77edd0f807db61",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "Documentation/ABI/stable/sysfs-nvme",
+      "base_blob": null,
+      "base_sha256": null,
+      "target_blob": "a2f5d0710db40b8a9f09730f7291ec99cb7d73e5",
+      "target_sha256": "2d94b920eb8a09a84c5bb1d183e5925f95255a2fe7f69ba89f73450059c2bb33",
+      "acreditacion_previa": [],
+      "estado": "incorporada"
+    },
+    {
+      "path": "Documentation/ABI/testing/sysfs-block-bcache",
+      "base_blob": "9e4bbc5d51fd50fff1270d99361687a07696860e",
+      "base_sha256": "afea48ff55477c380d2da33f8f86f2e192f7b07727bb381775a0fcaed9b9bb35",
+      "target_blob": "9344a657ca70f2080cc6e9e21975770aebc324c8",
+      "target_sha256": "c3ec57babcea45a99b3679983100e8606e2940a726de00a0e79d3b126a06f6c6",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "Documentation/ABI/testing/sysfs-block-zram",
+      "base_blob": "36c57de0a10ae5bb85866b5f1601e69249d97fe1",
+      "base_sha256": "eaabdf2d1f32966c9a45e8c32578fd1c8f9581c39534a7275893d0fd7a35e211",
+      "target_blob": "1ea9018a627f2b6db0cf468304cc787aaba68ed5",
+      "target_sha256": "006b6a3d23aca88906752ade71b5736d9dc16201f098b0175a8cebc520f7e961",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "block/bfq-iosched.c",
+      "base_blob": "5f0517fc272293abf87fe02c2787bffde461e601",
+      "base_sha256": "47d5e72eb698dc1ff8a4e7803a8bac40eb7665b57b39bc86e2cb5a1062004662",
+      "target_blob": "b21ddba30df1633e7e1d8c4616c3dcddc137184f",
+      "target_sha256": "7933a7d439781d39ecc6120e919de2067d5e0f57d824b9032461d4cc98c2815a",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "block/blk-mq.c",
+      "base_blob": "50c5c53e940f3e925fca03c039fac27f60bc222f",
+      "base_sha256": "bcf3bd30117cca1dffa5fcce299330d6ab739cac7f922fab021c223a987a95ac",
+      "target_blob": "b75733e1785b44fdd9b1fffba587ff11bd7f8643",
+      "target_sha256": "7852860d00d34a12c567549a4f04258290da449a921d48d79dfa38739f483876",
+      "acreditacion_previa": [
+        "014"
+      ],
+      "estado": "modificada"
+    },
+    {
+      "path": "block/blk-settings.c",
+      "base_blob": "f2c1940fe6f1aedbe1e6cdb5511d8d541b332263",
+      "base_sha256": "34dcc8af8af158555f900c71b68a41f68234290e3ba38cc8d2ca9e3f071d98f1",
+      "target_blob": "e469baa1f08b75b9a87808bb4767ff3bc1fa2076",
+      "target_sha256": "de7cb1dd6b9025fc1cf5f97cb4e6df40e065c0196e1cba03d90c77d7e7877e2e",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "block/blk-sysfs.c",
+      "base_blob": "2b251460db45b23019757959996f4441d208ac19",
+      "base_sha256": "82592e86380481d93c84cc51018aaedf6f55aea555411da81228c5fae457b860",
+      "target_blob": "520972676ab46cd997996558f4507ec83731162d",
+      "target_sha256": "024fba85f220956da07e57f92861b44621b52d1b30babca6bba129f9e9bd7b0c",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "block/blk-zoned.c",
+      "base_blob": "772af62d3aa9971e07288c31d67ad2b203b91718",
+      "base_sha256": "4f56b09f1590a496b78e817c728b17b8db25b3626b122bc46c75263bd9d593f7",
+      "target_blob": "475aa16bc41a5d84e4156540674457b13252b42f",
+      "target_sha256": "9dbc48bbda139425e57cfd98b60594ddc313fff78b4bbc6e824b29f333c382ca",
+      "acreditacion_previa": [
+        "005"
+      ],
+      "estado": "modificada"
+    },
+    {
+      "path": "block/bsg.c",
+      "base_blob": "7231b1de663fed36c28de6d4481b7004c0625792",
+      "base_sha256": "a3fc58862ed8877f9265bdeb013fb7b6fcef8076712917d7f0c0f640faf090ea",
+      "target_blob": "b296fa3732924a0b4702d012aa59d4d91349defa",
+      "target_sha256": "c07fc11a0b27e978ff4e66da92f30eb6678400a84250750e9a8d24d1dc102c52",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "block/ioctl.c",
+      "base_blob": "c038a4b27b573b525b8ac192e4a0b04ffcc7959a",
+      "base_sha256": "26fbdea91fdd33702d035588184cd811981387910403efc72035599ac4d60207",
+      "target_blob": "96da0c87802be19046874786faea198977f585d1",
+      "target_sha256": "9bdb97c99d4acf62f17aebadb69f9953922a59c1b2979dbd660fed71c46e4bc4",
+      "acreditacion_previa": [
+        "005",
+        "014"
+      ],
+      "estado": "modificada"
+    },
+    {
+      "path": "block/kyber-iosched.c",
+      "base_blob": "927df06e6b9406b28dbcd09e8b641fe7d891768f",
+      "base_sha256": "b1d62cf1d4f85216fb82cd3edafa469265b6a847db7a019cc3891848d6275759",
+      "target_blob": "2ee552ab813511683022c2566b95dd462f628940",
+      "target_sha256": "11ccd44a3fdd97fe9bfda6aaedca54d827c58d74a1c04612e882327fecfdcd02",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "block/mq-deadline.c",
+      "base_blob": "555ab81bc12a8c2b482968a39baaefc91e421113",
+      "base_sha256": "2af5a530ee373b90f0b8750ad6b78ea9fa63dec68c84975206e336191160f1e9",
+      "target_blob": "e5db1ee097c35d1fbcf9566ecdb3db953e718f5e",
+      "target_sha256": "ff10ee827cf66d469e51775cb83cdae1aa7285b41ee084c9e75377e8c333d82b",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "block/sed-opal.c",
+      "base_blob": "5a28f23f7f22c8966684dcc43fb07a45c0d9d134",
+      "base_sha256": "7b430f215e8fc3f650323f23612e5c85ffc09a45233b52fa977ec92199eb609d",
+      "target_blob": "79b290d9458a9ec62525193d944212dda4dd2195",
+      "target_sha256": "2098fa24b6e36d7c709a5ab293d860400e68dece83e6d1dbfd5852ac5f8d3e30",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/block/zram/zram_drv.c",
+      "base_blob": "1ef4a1594768318d7836e9a0668dad66fa0f889a",
+      "base_sha256": "5821892f6f175ec65827722bf75753920536a8cb2e04c28f021ed8631b84d139",
+      "target_blob": "30f11e36d19c784e8ee0ac5266a1f7cfaddef237",
+      "target_sha256": "c216bf39d5157a36fb148a63c29a04e3f6289dbb272c7779674574ec88fa6330",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/block/zram/zram_drv.h",
+      "base_blob": "8f64317e3b6c5f6535d367d7a3d6491010ed5d93",
+      "base_sha256": "f8ee84c7196e32b986056f54c3c4ea37583c5c006554c51ed8d72ad4dcc94653",
+      "target_blob": "7a55d751417e2036b133e6b52e8f00ee06cd8700",
+      "target_sha256": "a034371b777804dbf788de953bf548f3f1f01168e4531af6257ed3ee4e3583c9",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/md/bcache/alloc.c",
+      "base_blob": "48ce750bf70af95c50888ab5b8622891160e59d0",
+      "base_sha256": "baf59df74186d2f854336509a48cc578eec14cc4f3129c0c60f5d39226a21280",
+      "target_blob": "3ec240ec685d2c5b2dac84ea6f5d24677f24cf96",
+      "target_sha256": "bc481d81ba0112a6ed30523959e55f2b3a7070605ccd07eba278feb314273571",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/md/bcache/sysfs.c",
+      "base_blob": "826b14cae4e58e72ebb24478be227662354854c3",
+      "base_sha256": "12aa3bb0297ff97fbd6ed9ebc08ad1711d0440decc5a91284f691750196e724a",
+      "target_blob": "cfac56caa80477b741055c31c9385b6d4097c41e",
+      "target_sha256": "cae5538c172b863cbbf8219e253ca507c7676ab478829e1607424d7231659169",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/nvme/host/pr.c",
+      "base_blob": "d8b6ac4d83bb968cad3ee9f7b9f0dabee7c95dc4",
+      "base_sha256": "fdf7fd304f828fe42c9e2dcd69416929cefdb3c373ee9ab11084d53f35c06a97",
+      "target_blob": "f0aebf890e07be1df3ba2c52ff2df5921a7d993c",
+      "target_sha256": "8231142fdbe80bfb66213c790f143bf58f45972ce5d4f4c1b74e054e39c9668b",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/nvme/host/sysfs.c",
+      "base_blob": "2b6085359a95025feb45fe6d4a5c2faf8bf2376e",
+      "base_sha256": "fccfc284fe3092fd2deea62cb5e84812212744a2dcb18bfb028549551510d789",
+      "target_blob": "86e46f788ff3d237aaca5b0e40679978158b6f2e",
+      "target_sha256": "b08283fd8f8e87807c22481d7bfcbaf173ecdf73f0bedf2369989fde82dc8292",
+      "acreditacion_previa": [
+        "014"
+      ],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/nvme/target/configfs.c",
+      "base_blob": "2aeae9081ac7c09485ad3b2b60e421c5421fe54e",
+      "base_sha256": "4a1dd0e79ac5275575664d850c1cde7849effc3b88ceab3c410875ff5e1f9636",
+      "target_blob": "bed1531a10d364c0da0c16e65f4af89790af7498",
+      "target_sha256": "a71e8d8bbfc76f00becd49261b5eb011f172ef70b66aa7148a195f84238d6f3e",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/nvme/target/core.c",
+      "base_blob": "90acbb5636f06f8d0a914bd9dc73a313586611f1",
+      "base_sha256": "30eb1b5f679d83bade3673bee1ce8e3c83f42dbb3f05c1ad311ee868147a06a7",
+      "target_blob": "60d1b24e3571d101b0485490c60d79f6f13d74e3",
+      "target_sha256": "73a5a1f76937c4ebd997ec7a9f4950544732b71c5ffa6df49e534fc30effc555",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/scsi/hpsa.c",
+      "base_blob": "23bbe6ce0225ab66bf7c7a873a780340555172ad",
+      "base_sha256": "834d26fa3c6f159ab507dc04a51611bd5205fdcbe0289c95d5bd1fbdec427586",
+      "target_blob": "8edad1830abe4d83770d0ebc83bc519b2e8f6c9d",
+      "target_sha256": "fd5707b0e4530470c6f0808102e8ac2ceb98830eb93e38a6a825c14f73ae5610",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/scsi/scsi_bsg.c",
+      "base_blob": "e2e4b8bb559f9bdf72752d5d2a8e73d8f2b7f01c",
+      "base_sha256": "1378c3bd40dd334f0870217d1dbb82fb3932ffa0814b35f2a9751bf6af6763d2",
+      "target_blob": "3cf1caad02f70b861a6c1e3258663c82701bb636",
+      "target_sha256": "1779deefd3e28abfdf0394d40aeb6f6045f7fad91438435f104221d522edb7fa",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/scsi/sd.c",
+      "base_blob": "cd98b5df1a3fa68732b73568f32ae90990362b6f",
+      "base_sha256": "21f1f35ae0c1ae3e4bd30fa559660acf79667b9aa8b37f309ce5839ac00e0d58",
+      "target_blob": "66664d08c15a0556f0db3552b21a9eccccfdab0e",
+      "target_sha256": "a56b7dc0a505386c84066bd3253dfdc72def9c5eac33c80941e3f05326fb05e6",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/scsi/smartpqi/smartpqi_init.c",
+      "base_blob": "3f5fabf723c3ea0cae44c9575de78e42c9474390",
+      "base_sha256": "ed897bf563f147227575ff8ed54eea51128ef4e9cd74f5e593eec0a07e3e687b",
+      "target_blob": "140e8a6addbe317d64d4ffa7a0c2a0aca2e0ea46",
+      "target_sha256": "4868a04e99670e473301c6ba939bdae983f31705d0961b2616e771ed6b03effa",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/ufs/core/ufs_bsg.c",
+      "base_blob": "59a473261ae16967528074359102ceeb20f14e28",
+      "base_sha256": "33adb3247ceda0076ca6ca234c13d34c0503cdf7b66da02117a7f19d69551190",
+      "target_blob": "8df1a2c6abf6a78e4cfaae226ffb5bc4a138c0fd",
+      "target_sha256": "ffa7f0be5c23636aaf5950b8e1aefd57b3a03dedecb3fbcd4efbb58253007eb4",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "include/uapi/linux/bsg.h",
+      "base_blob": "cd6302def5ed720acec704bd811194f3254848a9",
+      "base_sha256": "dad5f65aa931fa76541fd89d29c292a92c96807b65ebf733503229285213412a",
+      "target_blob": "6cff77f5b857150adb2654334b05cf71fb024db6",
+      "target_sha256": "fdbea73fbdf953d076271dd2d6fa05a113ae962c67ce8b47ed5f394ff6d9bad6",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "include/uapi/linux/cciss_ioctl.h",
+      "base_blob": "562230199461c47d1373c7c346215ffe33819cb3",
+      "base_sha256": "2989000fdc4ae1646a8783af70e6edd5565c307da68678fb17e9794ff69102da",
+      "target_blob": "8295f1bf3bf312865dab7728283851f0598d5540",
+      "target_sha256": "43072871a9878fa237ea98282ac41e1a01ad4874c47d1ccb1741a0521ad445fa",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "include/uapi/linux/pr.h",
+      "base_blob": "d8126415966f39978e7be95ba65bf0229c71f638",
+      "base_sha256": "dcbc56790b8fa8d81194cde34f72656fe0d5098657cb6d5d7dd23796e18f243f",
+      "target_blob": "f0ecb1677317d255b8c1da1fd2431c2a833d0507",
+      "target_sha256": "3675871f85da3d61c2de4faf779282fd4a08b07c02e1212afda8b32fa83cc292",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "include/uapi/linux/sed-opal.h",
+      "base_blob": "9025dd5a4f0ff97cb3b2127e79a63ca2a277e9c3",
+      "base_sha256": "ef49134764c13bbb01e1707c64a73fa8c1b085cf018f10a69526e96bdf44c137",
+      "target_blob": "ef4d3be6ca7fe48422753f56d9b8dde07582d42e",
+      "target_sha256": "02111d27e0121c93259c7753e926e833cdd89d913211eb25bb0304e9ccf54e42",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "include/uapi/scsi/scsi_bsg_ufs.h",
+      "base_blob": "8c29e498ef98519c1c2c1fe98e3cb60ddee82d17",
+      "base_sha256": "b4732ff72f8148b63b1cbf6a0f1a73e409cea9592dc90f4cde18dee6ffdb04e6",
+      "target_blob": "06f88d1b18762534c59e111fc6b0c3c367c18b9e",
+      "target_sha256": "2184c5672bc7014fa5674a9024f362a8af654ccb081c846067b523eda679fc2b",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    }
+  ],
+  "control_fuentes": {
+    "rutas_con_contenido": 33,
+    "pares": 31,
+    "instancias": 64,
+    "modificadas": 31,
+    "identicas": 0,
+    "unilaterales": 2,
+    "previas": 4,
+    "verificacion": "64/64 SHA-1 Git y SHA-256 recalculados y cotejados con 24 árboles de directorios completos fijados; entradas relevantes seleccionadas en registro. Anclas comprobadas contra blobs locales exactos.",
+    "delimitacion": "16 entradas focalizadas: diez primeras referencias; bloques, NVMe, BSG y controles administrativos de almacenamiento; cuatro rutas previamente acreditadas como contexto; no se repite acreditación ni se atribuye cobertura global.",
+    "inventarios_directorio": [
+      {
+        "extremo": "base",
+        "path": "block",
+        "tree_sha": "f1ed3461a0b75898c8f7f883a9f47e582b19e824",
+        "total": 76,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "bfq-iosched.c",
+            "sha": "5f0517fc272293abf87fe02c2787bffde461e601",
+            "type": "file"
+          },
+          {
+            "name": "blk-mq.c",
+            "sha": "50c5c53e940f3e925fca03c039fac27f60bc222f",
+            "type": "file"
+          },
+          {
+            "name": "blk-settings.c",
+            "sha": "f2c1940fe6f1aedbe1e6cdb5511d8d541b332263",
+            "type": "file"
+          },
+          {
+            "name": "blk-sysfs.c",
+            "sha": "2b251460db45b23019757959996f4441d208ac19",
+            "type": "file"
+          },
+          {
+            "name": "blk-zoned.c",
+            "sha": "772af62d3aa9971e07288c31d67ad2b203b91718",
+            "type": "file"
+          },
+          {
+            "name": "bsg.c",
+            "sha": "7231b1de663fed36c28de6d4481b7004c0625792",
+            "type": "file"
+          },
+          {
+            "name": "ioctl.c",
+            "sha": "c038a4b27b573b525b8ac192e4a0b04ffcc7959a",
+            "type": "file"
+          },
+          {
+            "name": "kyber-iosched.c",
+            "sha": "927df06e6b9406b28dbcd09e8b641fe7d891768f",
+            "type": "file"
+          },
+          {
+            "name": "mq-deadline.c",
+            "sha": "555ab81bc12a8c2b482968a39baaefc91e421113",
+            "type": "file"
+          },
+          {
+            "name": "sed-opal.c",
+            "sha": "5a28f23f7f22c8966684dcc43fb07a45c0d9d134",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "Documentation/ABI/stable",
+        "tree_sha": "ee94d9f5005cedc9ec8debc8e97ab2177595a3af",
+        "total": 49,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "sysfs-block",
+            "sha": "0ed10aeff86b86d6cc9389aaa896afb6e2868ca0",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "Documentation/ABI/testing",
+        "tree_sha": "ab8eaec384f02ee24e905295884050b6396efe0a",
+        "total": 569,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "sysfs-block-bcache",
+            "sha": "9e4bbc5d51fd50fff1270d99361687a07696860e",
+            "type": "file"
+          },
+          {
+            "name": "sysfs-block-zram",
+            "sha": "36c57de0a10ae5bb85866b5f1601e69249d97fe1",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "drivers/block/zram",
+        "tree_sha": "f51747204003202e397e957b1c90f7cfc607d70d",
+        "total": 20,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "zram_drv.c",
+            "sha": "1ef4a1594768318d7836e9a0668dad66fa0f889a",
+            "type": "file"
+          },
+          {
+            "name": "zram_drv.h",
+            "sha": "8f64317e3b6c5f6535d367d7a3d6491010ed5d93",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "drivers/md/bcache",
+        "tree_sha": "36316bbcea950d878c090158fc1e3fd9c09b605c",
+        "total": 31,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "alloc.c",
+            "sha": "48ce750bf70af95c50888ab5b8622891160e59d0",
+            "type": "file"
+          },
+          {
+            "name": "sysfs.c",
+            "sha": "826b14cae4e58e72ebb24478be227662354854c3",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "drivers/nvme/host",
+        "tree_sha": "e449276d0ac2b21520a5fece6ee40319cc3be871",
+        "total": 23,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "pr.c",
+            "sha": "d8b6ac4d83bb968cad3ee9f7b9f0dabee7c95dc4",
+            "type": "file"
+          },
+          {
+            "name": "sysfs.c",
+            "sha": "2b6085359a95025feb45fe6d4a5c2faf8bf2376e",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "drivers/nvme/target",
+        "tree_sha": "2ac7035c99e14af346189049097dec60e60854e4",
+        "total": 25,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "configfs.c",
+            "sha": "2aeae9081ac7c09485ad3b2b60e421c5421fe54e",
+            "type": "file"
+          },
+          {
+            "name": "core.c",
+            "sha": "90acbb5636f06f8d0a914bd9dc73a313586611f1",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "drivers/scsi",
+        "tree_sha": "e96e8f3d2950e71a6c2acf5a53f4135511b3c8cf",
+        "total": 212,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "hpsa.c",
+            "sha": "23bbe6ce0225ab66bf7c7a873a780340555172ad",
+            "type": "file"
+          },
+          {
+            "name": "scsi_bsg.c",
+            "sha": "e2e4b8bb559f9bdf72752d5d2a8e73d8f2b7f01c",
+            "type": "file"
+          },
+          {
+            "name": "sd.c",
+            "sha": "cd98b5df1a3fa68732b73568f32ae90990362b6f",
+            "type": "file"
+          },
+          {
+            "name": "smartpqi",
+            "sha": "4c73de52260c48ee2f18183afcb113ce9da4d98d",
+            "type": "dir"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "drivers/scsi/smartpqi",
+        "tree_sha": "4c73de52260c48ee2f18183afcb113ce9da4d98d",
+        "total": 7,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "smartpqi_init.c",
+            "sha": "3f5fabf723c3ea0cae44c9575de78e42c9474390",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "drivers/ufs/core",
+        "tree_sha": "ffdc15633b9ab4a1a3bbb98bd9bc8a7abd0ad456",
+        "total": 18,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "ufs_bsg.c",
+            "sha": "59a473261ae16967528074359102ceeb20f14e28",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "include/uapi/linux",
+        "tree_sha": "8d5170b0fb595086a1b0500562b39d528484b627",
+        "total": 605,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "bsg.h",
+            "sha": "cd6302def5ed720acec704bd811194f3254848a9",
+            "type": "file"
+          },
+          {
+            "name": "cciss_ioctl.h",
+            "sha": "562230199461c47d1373c7c346215ffe33819cb3",
+            "type": "file"
+          },
+          {
+            "name": "pr.h",
+            "sha": "d8126415966f39978e7be95ba65bf0229c71f638",
+            "type": "file"
+          },
+          {
+            "name": "sed-opal.h",
+            "sha": "9025dd5a4f0ff97cb3b2127e79a63ca2a277e9c3",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "include/uapi/scsi",
+        "tree_sha": "7a3e95148ac8cb192ddf06434b9c70320edea1fc",
+        "total": 6,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "scsi_bsg_ufs.h",
+            "sha": "8c29e498ef98519c1c2c1fe98e3cb60ddee82d17",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "block",
+        "tree_sha": "87e291190f4f90ef573ef0263eb6db41bcfc77a0",
+        "total": 79,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "bfq-iosched.c",
+            "sha": "b21ddba30df1633e7e1d8c4616c3dcddc137184f",
+            "type": "file"
+          },
+          {
+            "name": "blk-mq.c",
+            "sha": "b75733e1785b44fdd9b1fffba587ff11bd7f8643",
+            "type": "file"
+          },
+          {
+            "name": "blk-settings.c",
+            "sha": "e469baa1f08b75b9a87808bb4767ff3bc1fa2076",
+            "type": "file"
+          },
+          {
+            "name": "blk-sysfs.c",
+            "sha": "520972676ab46cd997996558f4507ec83731162d",
+            "type": "file"
+          },
+          {
+            "name": "blk-zoned.c",
+            "sha": "475aa16bc41a5d84e4156540674457b13252b42f",
+            "type": "file"
+          },
+          {
+            "name": "bsg.c",
+            "sha": "b296fa3732924a0b4702d012aa59d4d91349defa",
+            "type": "file"
+          },
+          {
+            "name": "ioctl.c",
+            "sha": "96da0c87802be19046874786faea198977f585d1",
+            "type": "file"
+          },
+          {
+            "name": "kyber-iosched.c",
+            "sha": "2ee552ab813511683022c2566b95dd462f628940",
+            "type": "file"
+          },
+          {
+            "name": "mq-deadline.c",
+            "sha": "e5db1ee097c35d1fbcf9566ecdb3db953e718f5e",
+            "type": "file"
+          },
+          {
+            "name": "sed-opal.c",
+            "sha": "79b290d9458a9ec62525193d944212dda4dd2195",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "Documentation/ABI/stable",
+        "tree_sha": "ce335c21c1dbbb58d8e86a582bacf72bd76064ea",
+        "total": 52,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "configfs-nvmet",
+            "sha": "36b587404ee7ef67a2e8a45b8ed344650ad2e2cb",
+            "type": "file"
+          },
+          {
+            "name": "sysfs-block",
+            "sha": "900b3fc4c72d0715f10a89c7d1c001d8f9a0917c",
+            "type": "file"
+          },
+          {
+            "name": "sysfs-nvme",
+            "sha": "a2f5d0710db40b8a9f09730f7291ec99cb7d73e5",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "Documentation/ABI/testing",
+        "tree_sha": "d45b3fba480f0a5045648fcefe71ea34b18dff86",
+        "total": 603,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "sysfs-block-bcache",
+            "sha": "9344a657ca70f2080cc6e9e21975770aebc324c8",
+            "type": "file"
+          },
+          {
+            "name": "sysfs-block-zram",
+            "sha": "1ea9018a627f2b6db0cf468304cc787aaba68ed5",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "drivers/block/zram",
+        "tree_sha": "af754af474743fd36ce0cdce5f463712a8daf020",
+        "total": 20,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "zram_drv.c",
+            "sha": "30f11e36d19c784e8ee0ac5266a1f7cfaddef237",
+            "type": "file"
+          },
+          {
+            "name": "zram_drv.h",
+            "sha": "7a55d751417e2036b133e6b52e8f00ee06cd8700",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "drivers/md/bcache",
+        "tree_sha": "abcddc59ffc73234f1859def84522a872d1f9d09",
+        "total": 31,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "alloc.c",
+            "sha": "3ec240ec685d2c5b2dac84ea6f5d24677f24cf96",
+            "type": "file"
+          },
+          {
+            "name": "sysfs.c",
+            "sha": "cfac56caa80477b741055c31c9385b6d4097c41e",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "drivers/nvme/host",
+        "tree_sha": "9a5434f9e08214904a9183d5a0378b85969a027b",
+        "total": 23,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "pr.c",
+            "sha": "f0aebf890e07be1df3ba2c52ff2df5921a7d993c",
+            "type": "file"
+          },
+          {
+            "name": "sysfs.c",
+            "sha": "86e46f788ff3d237aaca5b0e40679978158b6f2e",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "drivers/nvme/target",
+        "tree_sha": "501dce1b8bc83ec9638581260d827b61ad252d05",
+        "total": 25,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "configfs.c",
+            "sha": "bed1531a10d364c0da0c16e65f4af89790af7498",
+            "type": "file"
+          },
+          {
+            "name": "core.c",
+            "sha": "60d1b24e3571d101b0485490c60d79f6f13d74e3",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "drivers/scsi",
+        "tree_sha": "3b5696b627fa314c6ddef75da7cd989f7930bc76",
+        "total": 213,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "hpsa.c",
+            "sha": "8edad1830abe4d83770d0ebc83bc519b2e8f6c9d",
+            "type": "file"
+          },
+          {
+            "name": "scsi_bsg.c",
+            "sha": "3cf1caad02f70b861a6c1e3258663c82701bb636",
+            "type": "file"
+          },
+          {
+            "name": "sd.c",
+            "sha": "66664d08c15a0556f0db3552b21a9eccccfdab0e",
+            "type": "file"
+          },
+          {
+            "name": "smartpqi",
+            "sha": "003765212c4be060fbd576dc7a396a72c62973d4",
+            "type": "dir"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "drivers/scsi/smartpqi",
+        "tree_sha": "003765212c4be060fbd576dc7a396a72c62973d4",
+        "total": 7,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "smartpqi_init.c",
+            "sha": "140e8a6addbe317d64d4ffa7a0c2a0aca2e0ea46",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "drivers/ufs/core",
+        "tree_sha": "075f8f5053ca37e464a9fd4da22bafc932d7e8b7",
+        "total": 20,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "ufs_bsg.c",
+            "sha": "8df1a2c6abf6a78e4cfaae226ffb5bc4a138c0fd",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "include/uapi/linux",
+        "tree_sha": "0c1d9b8ec4dff21d73f7d9512d8050902e8da67f",
+        "total": 597,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "bsg.h",
+            "sha": "6cff77f5b857150adb2654334b05cf71fb024db6",
+            "type": "file"
+          },
+          {
+            "name": "cciss_ioctl.h",
+            "sha": "8295f1bf3bf312865dab7728283851f0598d5540",
+            "type": "file"
+          },
+          {
+            "name": "pr.h",
+            "sha": "f0ecb1677317d255b8c1da1fd2431c2a833d0507",
+            "type": "file"
+          },
+          {
+            "name": "sed-opal.h",
+            "sha": "ef4d3be6ca7fe48422753f56d9b8dde07582d42e",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "include/uapi/scsi",
+        "tree_sha": "d8f7ca2c1f6da8aaaacc9ad993aed9d0dd81b59c",
+        "total": 6,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "scsi_bsg_ufs.h",
+            "sha": "06f88d1b18762534c59e111fc6b0c3c367c18b9e",
+            "type": "file"
+          }
+        ]
+      }
+    ],
+    "acreditacion_previa_contextual": [
+      "block/blk-mq.c",
+      "block/blk-zoned.c",
+      "block/ioctl.c",
+      "drivers/nvme/host/sysfs.c"
+    ]
+  },
+  "control_layout": {
+    "entorno": "gcc (Debian 14.2.0-19) 14.2.0; x86_64",
+    "metodo": "Compilación GNU11 de cabeceras públicas exactas con auxiliares del host y anotación __user vacía; sin ioctl ni dispositivos, sólo sizeof, alignof, offsetof, macros y helpers de bits.",
+    "codigo": "#include <stdio.h>\n#include <stddef.h>\n#include <sys/ioctl.h>\n#include <assert.h>\n#include <linux/bsg.h>\n#include <linux/pr.h>\n#define __user /* anotación de kernel, vacía para este ensayo C */\n#include <linux/cciss_ioctl.h>\n#include <linux/sed-opal.h>\n#include <scsi/scsi_bsg_ufs.h>\n#define L(T) printf(#T \" %zu %zu\\n\",sizeof(T),_Alignof(T))\n#define O(T,F) printf(#T \".\" #F \" %zu\\n\",offsetof(T,F))\n#define I(N) printf(#N \" nr=%lu dir=%lu size=%lu\\n\",(unsigned long)_IOC_NR(N),(unsigned long)_IOC_DIR(N),(unsigned long)_IOC_SIZE(N))\nint main(void) {\n L(struct sg_io_v4); O(struct sg_io_v4,request); O(struct sg_io_v4,response); O(struct sg_io_v4,generated_tag);\n L(struct pr_reservation); I(IOC_PR_RESERVE); I(IOC_PR_CLEAR);\n L(BIG_IOCTL_Command_struct); I(CCISS_BIG_PASSTHRU);\n L(struct utp_upiu_query); O(struct utp_upiu_query,length); O(struct utp_upiu_query,value);\n L(struct opal_user_lr_setup); I(IOC_OPAL_LR_SETUP); I(IOC_OPAL_GET_STATUS);\n#ifdef DEST\n L(struct bsg_uring_cmd); O(struct bsg_uring_cmd,request); O(struct bsg_uring_cmd,response); O(struct bsg_uring_cmd,timeout_ms);\n L(struct pr_read_keys); L(struct pr_read_reservation); I(IOC_PR_READ_KEYS); I(IOC_PR_READ_RESERVATION);\n I(CCISS_BIG_PASSTHRU_SUPPORTED);\n L(struct opal_lr_react); L(struct opal_sum_ranges);\n I(IOC_OPAL_REACTIVATE_LSP); I(IOC_OPAL_LR_SET_START_LEN); I(IOC_OPAL_ENABLE_DISABLE_LR); I(IOC_OPAL_GET_SUM_STATUS); I(IOC_OPAL_STACK_RESET);\n for(unsigned i=0;i<256;i++){__u8 a=i,b=255-i,c=i^0x55,d=i^0xaa;__u32 e=0xffffffffu-i;__u64 x=bsg_scsi_res2_build(a,b,c,d,e);assert(bsg_scsi_res2_device_status(x)==a && bsg_scsi_res2_driver_status(x)==b && bsg_scsi_res2_host_status(x)==c && bsg_scsi_res2_sense_len(x)==d && bsg_scsi_res2_resid_len(x)==e);}\n puts(\"res2: 256 roundtrips correct\");\n#endif\n return 0;\n}\n",
+    "base": "struct sg_io_v4 160 8\nstruct sg_io_v4.request 16\nstruct sg_io_v4.response 48\nstruct sg_io_v4.generated_tag 144\nstruct pr_reservation 16 8\nIOC_PR_RESERVE nr=201 dir=1 size=16\nIOC_PR_CLEAR nr=205 dir=1 size=16\nBIG_IOCTL_Command_struct 96 8\nCCISS_BIG_PASSTHRU nr=18 dir=3 size=96\nstruct utp_upiu_query 20 4\nstruct utp_upiu_query.length 6\nstruct utp_upiu_query.value 8\nstruct opal_user_lr_setup 296 8\nIOC_OPAL_LR_SETUP nr=227 dir=1 size=296\nIOC_OPAL_GET_STATUS nr=236 dir=2 size=8\n",
+    "destino": "struct sg_io_v4 160 8\nstruct sg_io_v4.request 16\nstruct sg_io_v4.response 48\nstruct sg_io_v4.generated_tag 144\nstruct pr_reservation 16 8\nIOC_PR_RESERVE nr=201 dir=1 size=16\nIOC_PR_CLEAR nr=205 dir=1 size=16\nBIG_IOCTL_Command_struct 96 8\nCCISS_BIG_PASSTHRU nr=18 dir=3 size=96\nstruct utp_upiu_query 20 4\nstruct utp_upiu_query.length 6\nstruct utp_upiu_query.value 8\nstruct opal_user_lr_setup 296 8\nIOC_OPAL_LR_SETUP nr=227 dir=1 size=296\nIOC_OPAL_GET_STATUS nr=236 dir=2 size=8\nstruct bsg_uring_cmd 80 8\nstruct bsg_uring_cmd.request 0\nstruct bsg_uring_cmd.response 24\nstruct bsg_uring_cmd.timeout_ms 64\nstruct pr_read_keys 16 8\nstruct pr_read_reservation 16 8\nIOC_PR_READ_KEYS nr=206 dir=3 size=16\nIOC_PR_READ_RESERVATION nr=207 dir=2 size=16\nCCISS_BIG_PASSTHRU_SUPPORTED nr=19 dir=0 size=0\nstruct opal_lr_react 544 1\nstruct opal_sum_ranges 280 1\nIOC_OPAL_REACTIVATE_LSP nr=242 dir=1 size=544\nIOC_OPAL_LR_SET_START_LEN nr=243 dir=1 size=296\nIOC_OPAL_ENABLE_DISABLE_LR nr=244 dir=1 size=296\nIOC_OPAL_GET_SUM_STATUS nr=245 dir=1 size=280\nIOC_OPAL_STACK_RESET nr=246 dir=0 size=0\nres2: 256 roundtrips correct\n",
+    "resultado": "Muestra común igual, nuevas declaraciones medidas y 256 roundtrips res2 correctos; no prueba de compatibilidad universal."
+  },
+  "contratos": [
+    {
+      "id": "L073-A",
+      "descripcion": "Profundidad asíncrona de cola",
+      "estado": "nuevo atributo y política de planificación",
+      "fuentes": [
+        "Documentation/ABI/stable/sysfs-block",
+        "block/bfq-iosched.c",
+        "block/blk-mq.c",
+        "block/blk-sysfs.c",
+        "block/kyber-iosched.c",
+        "block/mq-deadline.c"
+      ],
+      "ficha": "block-queue-bcache-zram.md",
+      "pendiente": "Revisar límites por scheduler, cambios concurrentes, defaults efectivos, configuración, errores y latencia en entorno aislado."
+    },
+    {
+      "id": "L073-B",
+      "descripcion": "Serialización de escrituras zoned",
+      "estado": "nuevo atributo y selección de ruta",
+      "fuentes": [
+        "Documentation/ABI/stable/sysfs-block",
+        "block/blk-settings.c",
+        "block/blk-sysfs.c",
+        "block/blk-zoned.c"
+      ],
+      "ficha": "block-queue-bcache-zram.md",
+      "pendiente": "Verificar inicialización exacta, zoned/convencional, cambios de modo, concurrencia, errores, persistencia y hardware; contrastar declaración rotacional."
+    },
+    {
+      "id": "L073-C",
+      "descripcion": "Retirada de discard de bcache",
+      "estado": "retirada de interfaz focal y ruta de liberación",
+      "fuentes": [
+        "Documentation/ABI/testing/sysfs-block-bcache",
+        "drivers/md/bcache/alloc.c",
+        "drivers/md/bcache/sysfs.c"
+      ],
+      "ficha": "block-queue-bcache-zram.md",
+      "pendiente": "Verificar inventario completo de discard, migración de configuración, reclamación y herramientas; no ejecutar borrados físicos."
+    },
+    {
+      "id": "L073-D",
+      "descripcion": "Writeback comprimido y lotes zram",
+      "estado": "nuevos atributos condicionados y ruta de datos",
+      "fuentes": [
+        "Documentation/ABI/testing/sysfs-block-zram",
+        "drivers/block/zram/zram_drv.c",
+        "drivers/block/zram/zram_drv.h"
+      ],
+      "ficha": "block-queue-bcache-zram.md",
+      "pendiente": "Contrastar Kconfig, memoria, fallo al asignar lote grande, datos y lectura parcial, persistencia y efectos reales en entorno descartable."
+    },
+    {
+      "id": "L073-E",
+      "descripcion": "Inventarios nuevos, interfaces de épocas diferentes",
+      "estado": "incorporación documental, no creación masiva de ABI",
+      "fuentes": [
+        "Documentation/ABI/stable/configfs-nvmet",
+        "Documentation/ABI/stable/sysfs-nvme",
+        "drivers/nvme/target/configfs.c"
+      ],
+      "ficha": "nvme-configfs-sysfs.md",
+      "pendiente": "Cotejar cada What, grupo, versión, alias y proveedor, incluidas variantes transporte/auth/passthru; no declarar cobertura integral NVMe."
+    },
+    {
+      "id": "L073-F",
+      "descripcion": "Autoridad y estado de target NVMe",
+      "estado": "continuidad focal y ampliación param_mdts",
+      "fuentes": [
+        "drivers/nvme/target/configfs.c",
+        "drivers/nvme/target/core.c"
+      ],
+      "ficha": "nvme-configfs-sysfs.md",
+      "pendiente": "Verificar permisos de configfs, transporte, enable/disable, autenticación, fallo durante habilitación, ficheros vs bloques y límites efectivos."
+    },
+    {
+      "id": "L073-G",
+      "descripcion": "Temporización, TLS y quirks de host NVMe",
+      "estado": "interfaz preexistente y ampliaciones focales",
+      "fuentes": [
+        "drivers/nvme/host/sysfs.c"
+      ],
+      "ficha": "nvme-configfs-sysfs.md",
+      "pendiente": "Revisar cambios de parsing, límites temporales, Kconfig, conectividad, estado, proveedores y compatibilidad de aplicaciones."
+    },
+    {
+      "id": "L073-H",
+      "descripcion": "Diagnóstico NVMe y alcance de contadores",
+      "estado": "nuevas lecturas/escrituras condicionadas",
+      "fuentes": [
+        "drivers/nvme/host/sysfs.c"
+      ],
+      "ficha": "nvme-configfs-sysfs.md",
+      "pendiente": "Contrastar unidades, puntos de incremento, overflow, concurrencia, multipath, permisos y transporte; no usar como auditoría irreversible."
+    },
+    {
+      "id": "L073-I",
+      "descripcion": "BSG asíncrono y layout de finalización",
+      "estado": "ampliación UAPI y compatibilidad muestreada",
+      "fuentes": [
+        "block/bsg.c",
+        "include/uapi/linux/bsg.h"
+      ],
+      "ficha": "bsg-pr-ioctl.md",
+      "pendiente": "Contrastar UAPI instalada, compat, capacidades de ring, proveedores, cancelación, vida de buffers y errores bajo carga."
+    },
+    {
+      "id": "L073-J",
+      "descripcion": "Contrato proveedor SCSI BSG",
+      "estado": "restricciones semánticas y estados diferenciados",
+      "fuentes": [
+        "drivers/scsi/scsi_bsg.c"
+      ],
+      "ficha": "bsg-pr-ioctl.md",
+      "pendiente": "Comprobar disposición SQE/CQE, autorización, límites, cancelación, errores de copia, estados de dispositivo y proveedores que no implementan la vía; sin transportar comandos reales."
+    },
+    {
+      "id": "L073-K",
+      "descripcion": "Lectura de reservas persistentes",
+      "estado": "nuevas operaciones genéricas ioctl",
+      "fuentes": [
+        "block/ioctl.c",
+        "include/uapi/linux/pr.h"
+      ],
+      "ficha": "bsg-pr-ioctl.md",
+      "pendiente": "Contrastar proveedores, particiones, modos, capacidad/overflow, usercopy, compat y herramienta; no reservar ni modificar discos."
+    },
+    {
+      "id": "L073-L",
+      "descripcion": "Semántica PR de NVMe y SCSI",
+      "estado": "diferencia focal de proveedores",
+      "fuentes": [
+        "block/ioctl.c",
+        "drivers/nvme/host/pr.c",
+        "drivers/scsi/sd.c"
+      ],
+      "ficha": "bsg-pr-ioctl.md",
+      "pendiente": "Probar semántica de generación, truncamiento, reporte, cambios concurrentes, multipath y errores por transporte en hardware de ensayo."
+    },
+    {
+      "id": "L073-M",
+      "descripcion": "Descubrimiento CCISS BIG_PASSTHRU",
+      "estado": "nueva consulta de soporte, proveedor específico",
+      "fuentes": [
+        "drivers/scsi/hpsa.c",
+        "drivers/scsi/smartpqi/smartpqi_init.c",
+        "include/uapi/linux/cciss_ioctl.h"
+      ],
+      "ficha": "almacenamiento-cciss-ufs-opal.md",
+      "pendiente": "Revisar proveedores, compat32, modo y autorización, herramientas, límites y error; sin emitir passthrough."
+    },
+    {
+      "id": "L073-N",
+      "descripcion": "UFS UPIU: comentario y recorrido BSG",
+      "estado": "cambio documental y funcional separado",
+      "fuentes": [
+        "drivers/ufs/core/ufs_bsg.c",
+        "include/uapi/scsi/scsi_bsg_ufs.h"
+      ],
+      "ficha": "almacenamiento-cciss-ufs-opal.md",
+      "pendiente": "Reconciliar documentación de bytes con protocolo, endianness y variantes; contrastar tamaños, permisos, error y proveedores; no ejecutar comandos UFS."
+    },
+    {
+      "id": "L073-O",
+      "descripcion": "OPAL: ampliación de administración de rangos",
+      "estado": "nuevos números ioctl y separación de autoridad",
+      "fuentes": [
+        "block/sed-opal.c",
+        "include/uapi/linux/sed-opal.h"
+      ],
+      "ficha": "almacenamiento-cciss-ufs-opal.md",
+      "pendiente": "Verificar rutas de dispositivo, sesiones, validación de rangos, autorización, compat, firmware y errores; no modificar claves ni rangos reales."
+    },
+    {
+      "id": "L073-P",
+      "descripcion": "OPAL: consulta SUM y reinicio del stack",
+      "estado": "dirección declarada no agota transferencia; recuperación de protocolo",
+      "fuentes": [
+        "block/sed-opal.c",
+        "include/uapi/linux/sed-opal.h"
+      ],
+      "ficha": "almacenamiento-cciss-ufs-opal.md",
+      "pendiente": "Contrastar documentación de dirección y copy, firmware/transportes, alcance del reset, estados y recuperación en medios de laboratorio autorizados."
+    }
+  ],
+  "control_inventario": {
+    "manifiesto": "../inventario.json",
+    "metodo": "72 manifiestos exactos de master, esquema histórico corregido en auditoría 001–059, cruce literal de rutas y objetos 073; sin cobertura semántica.",
+    "rutas_distintas_referenciadas_001_072": 2922,
+    "grupos": [
+      {
+        "familia": "Documentation/ABI",
+        "rutas_inventario": 103,
+        "sin_referencia_literal_001_072": 94,
+        "sin_referencia_literal_001_073": 89
+      },
+      {
+        "familia": "Documentation/userspace-api",
+        "rutas_inventario": 167,
+        "sin_referencia_literal_001_072": 0,
+        "sin_referencia_literal_001_073": 0
+      },
+      {
+        "familia": "include/uapi",
+        "rutas_inventario": 235,
+        "sin_referencia_literal_001_072": 105,
+        "sin_referencia_literal_001_073": 100
+      },
+      {
+        "familia": "arch/x86/include/uapi",
+        "rutas_inventario": 7,
+        "sin_referencia_literal_001_072": 5,
+        "sin_referencia_literal_001_073": 5
+      },
+      {
+        "familia": "arch/x86/entry/syscalls",
+        "rutas_inventario": 2,
+        "sin_referencia_literal_001_072": 0,
+        "sin_referencia_literal_001_073": 0
+      }
+    ],
+    "coincidencias": [
+      {
+        "path": "Documentation/ABI/stable/configfs-nvmet",
+        "estado_inventario": "added",
+        "base_inventario": null,
+        "base_cotejo": null,
+        "destino_inventario": "36b587404ee7ef67a2e8a45b8ed344650ad2e2cb",
+        "destino_cotejo": "36b587404ee7ef67a2e8a45b8ed344650ad2e2cb"
+      },
+      {
+        "path": "Documentation/ABI/stable/sysfs-block",
+        "estado_inventario": "modified",
+        "base_inventario": "0ed10aeff86b86d6cc9389aaa896afb6e2868ca0",
+        "base_cotejo": "0ed10aeff86b86d6cc9389aaa896afb6e2868ca0",
+        "destino_inventario": "900b3fc4c72d0715f10a89c7d1c001d8f9a0917c",
+        "destino_cotejo": "900b3fc4c72d0715f10a89c7d1c001d8f9a0917c"
+      },
+      {
+        "path": "Documentation/ABI/stable/sysfs-nvme",
+        "estado_inventario": "added",
+        "base_inventario": null,
+        "base_cotejo": null,
+        "destino_inventario": "a2f5d0710db40b8a9f09730f7291ec99cb7d73e5",
+        "destino_cotejo": "a2f5d0710db40b8a9f09730f7291ec99cb7d73e5"
+      },
+      {
+        "path": "Documentation/ABI/testing/sysfs-block-bcache",
+        "estado_inventario": "modified",
+        "base_inventario": "9e4bbc5d51fd50fff1270d99361687a07696860e",
+        "base_cotejo": "9e4bbc5d51fd50fff1270d99361687a07696860e",
+        "destino_inventario": "9344a657ca70f2080cc6e9e21975770aebc324c8",
+        "destino_cotejo": "9344a657ca70f2080cc6e9e21975770aebc324c8"
+      },
+      {
+        "path": "Documentation/ABI/testing/sysfs-block-zram",
+        "estado_inventario": "modified",
+        "base_inventario": "36c57de0a10ae5bb85866b5f1601e69249d97fe1",
+        "base_cotejo": "36c57de0a10ae5bb85866b5f1601e69249d97fe1",
+        "destino_inventario": "1ea9018a627f2b6db0cf468304cc787aaba68ed5",
+        "destino_cotejo": "1ea9018a627f2b6db0cf468304cc787aaba68ed5"
+      },
+      {
+        "path": "include/uapi/linux/bsg.h",
+        "estado_inventario": "modified",
+        "base_inventario": "cd6302def5ed720acec704bd811194f3254848a9",
+        "base_cotejo": "cd6302def5ed720acec704bd811194f3254848a9",
+        "destino_inventario": "6cff77f5b857150adb2654334b05cf71fb024db6",
+        "destino_cotejo": "6cff77f5b857150adb2654334b05cf71fb024db6"
+      },
+      {
+        "path": "include/uapi/linux/cciss_ioctl.h",
+        "estado_inventario": "modified",
+        "base_inventario": "562230199461c47d1373c7c346215ffe33819cb3",
+        "base_cotejo": "562230199461c47d1373c7c346215ffe33819cb3",
+        "destino_inventario": "8295f1bf3bf312865dab7728283851f0598d5540",
+        "destino_cotejo": "8295f1bf3bf312865dab7728283851f0598d5540"
+      },
+      {
+        "path": "include/uapi/linux/pr.h",
+        "estado_inventario": "modified",
+        "base_inventario": "d8126415966f39978e7be95ba65bf0229c71f638",
+        "base_cotejo": "d8126415966f39978e7be95ba65bf0229c71f638",
+        "destino_inventario": "f0ecb1677317d255b8c1da1fd2431c2a833d0507",
+        "destino_cotejo": "f0ecb1677317d255b8c1da1fd2431c2a833d0507"
+      },
+      {
+        "path": "include/uapi/linux/sed-opal.h",
+        "estado_inventario": "modified",
+        "base_inventario": "9025dd5a4f0ff97cb3b2127e79a63ca2a277e9c3",
+        "base_cotejo": "9025dd5a4f0ff97cb3b2127e79a63ca2a277e9c3",
+        "destino_inventario": "ef4d3be6ca7fe48422753f56d9b8dde07582d42e",
+        "destino_cotejo": "ef4d3be6ca7fe48422753f56d9b8dde07582d42e"
+      },
+      {
+        "path": "include/uapi/scsi/scsi_bsg_ufs.h",
+        "estado_inventario": "modified",
+        "base_inventario": "8c29e498ef98519c1c2c1fe98e3cb60ddee82d17",
+        "base_cotejo": "8c29e498ef98519c1c2c1fe98e3cb60ddee82d17",
+        "destino_inventario": "06f88d1b18762534c59e111fc6b0c3c367c18b9e",
+        "destino_cotejo": "06f88d1b18762534c59e111fc6b0c3c367c18b9e"
+      }
+    ],
+    "eleccion_siguiente": "074: seleccionar grupo coherente de almacenamiento residual (DRBD, RAID y otros según inventario y proveedores), sin doble cómputo. Mantener proveedores pendientes, VFS/fs_context/netfs, QCE/crypto físicos, GPIB, IIO/GPIO/Comedi, DMA-BUF, audio, multimedia, L073-A–P/T, incertidumbres históricas, revisión humana/textual y pruebas. Inventario literal userspace-api agotado, no equivale a cierre semántico. No cerrar T-002 por proyección."
+  },
+  "man_pages": {
+    "manifiesto_previo_blob": "7a21118db6d583089f09f4fdce69ee82f6018f3b",
+    "archivos_sha256_registrados_previamente": [
+      {
+        "file": "man-pages-6.20.tar.xz",
+        "sha256": "180f0d16a2142dd9671760ac0afeadcc25e861f695eb420293e1206a87ca083f"
+      },
+      {
+        "file": "man-pages-6.21.tar.xz",
+        "sha256": "074b40760c7cf9ad5c8c26e92616435d433870a5d78cbaf6269aeea11b833aa6"
+      }
+    ],
+    "tarballs_revalidados_en_lote": false,
+    "firma_verificada": false,
+    "paginas": [
+      {
+        "path": "man/man2/close.2",
+        "translation": "close.md",
+        "old_sha256": "e0c8f89f4339b77600a4da4466332de612fb4b54b98ff6051c469d1b7d62667e",
+        "new_sha256": "e0c8f89f4339b77600a4da4466332de612fb4b54b98ff6051c469d1b7d62667e",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/fcntl.2",
+        "translation": "fcntl.md",
+        "old_sha256": "b3e3b0d231a19c02c83a274287826e6c4f591df33ecf96ee0c2c64403e9c0be7",
+        "new_sha256": "71cdcea55575846c987ad5af326a06842d622a63af4cb7722049c5e0a5839045",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/fsync.2",
+        "translation": "fsync.md",
+        "old_sha256": "1fca7b666dfb1bc4b840a5d1b36f010602abd2ad644b450c96cbaabf2461f5fb",
+        "new_sha256": "1fca7b666dfb1bc4b840a5d1b36f010602abd2ad644b450c96cbaabf2461f5fb",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/ioctl.2",
+        "translation": "ioctl.md",
+        "old_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "new_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC"
+      },
+      {
+        "path": "man/man2/open.2",
+        "translation": "open.md",
+        "old_sha256": "145a6f784af3c7dbeb92dd3905e8f2bd202a456d3d0207b8705e5d4a6c7d591e",
+        "new_sha256": "79370d9a92723f1ef29f4163e94ed35a49fb1db722a02e6e912347b830d66956",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/poll.2",
+        "translation": "poll.md",
+        "old_sha256": "5b25095965996ebe6d115af4d4086892bd1774a0dc3215fa223630359b081b57",
+        "new_sha256": "d6e65ced5ca8dbdb41b1ee0cb546b3821993913dcbc7213fc32bfe2c0040863f",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/pread.2",
+        "translation": "pread.md",
+        "old_sha256": "cb2cb82d7d9841b58385a9f0f1e15055b74fe6561d6871a3bee701177c7a5352",
+        "new_sha256": "f9a27c2c5460c2a378e83f0ba2d76db467dd05d384fcddd2224fe38e9a85e147",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/read.2",
+        "translation": "read.md",
+        "old_sha256": "338ffacab563d4ba3b5a13918a108bc564f8d285d7a06eca15e487447202d697",
+        "new_sha256": "8b97a7009d27f23b331d7d46c15fffbcacd660ccb11f802b8ab1d89552e6d4dc",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/readv.2",
+        "translation": "readv.md",
+        "old_sha256": "c993221abe0100b8bf5c8efb56f5653da60285999e2a1d9c0b89f28dfc9ca143",
+        "new_sha256": "c993221abe0100b8bf5c8efb56f5653da60285999e2a1d9c0b89f28dfc9ca143",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/write.2",
+        "translation": "write.md",
+        "old_sha256": "4bec21b46f12e201aa448bd637bdd2301f3a9a687462c21c6647e5a3c138e4d0",
+        "new_sha256": "ee1deb458d54a57ea5f0ad0b3e6ff734d05fc5030c340b374e89bb5aec2f496a",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      }
+    ],
+    "pendiente": "L073-T"
+  },
+  "incertidumbres_abiertas": [
+    "L051-A–D: disponibilidad 0400 y perfil, filtros allocinfo, cursor/lectura/errores, generación de ID, límites de representación, exactitud y concurrencia de contadores, credenciales/LSM, compat x86 y pruebas; no atribuir identidad fuerte al nombre ni contabilidad instantánea.",
+    "L051-E/F: admisión LUO y exclusividad del dispositivo, autoridad efectiva, ABI y tamaños, compat, código de retorno y discrepancia de registro 0xBA 00–0F frente a 40–43; revisión textual UAPI, pruebas y configuración.",
+    "L051-G–J: nombres de sesión, token aportado por usuario, selección de proveedores, referencias y publicación de fd, efecto parcial después de -EFAULT, cierre/repetición y discrepancia sobre retrieve implícito; riesgo de restitución parcial, autoridad/compat/concurrencia y pruebas.",
+    "L051-K–M: retirada control debugfs, KHO y kexec, autoridad/carga, serialización, locks, FLB, versión compatible y errores temprano vs primer open, rollback, hardware/DMA, recursos y ensayos; no afirmar continuidad global, ni imponer systemd o adjudicar dominio maGNUx.",
+    "L051-N–Q: admisión memfd, seals, huecos, pin/swap/CMA, mapping freeze frente a escrituras, restitución y memcg, limpieza, CLOEXEC de nuevo FD y posible alta de sellos posterior a preserve no registrada; hipótesis de discrepancia por contrastar, no fallo demostrado. Otros proveedores y compat/autoridad/hardware pendientes.",
+    "L051-T: cotejo textual integral, licencias/atribución, firma/tarballs man-pages, equivalencia frase a frase y revisión humana; cuatro consultas sin contenido no prueban ausencia, 22 instancias con acreditación histórica conservada; Synclink reservado 052, GPIB IIO/GPIO/Comedi, QCE/crypto físicos, media y otras superficies pendientes; ejecutar auditorías globales y conservar todos los registros previos.",
+    "L050-A–C: tipos IIO coverage/volumeflow/quaternionaxis, otros atributos nuevos/documentados y proveedores, representación float, decimal fijo signed64, truncamiento/desbordamiento, compat, licencias y parseadores; no inferir hardware por nombres.",
+    "L050-D/E: repeat/padding, posición timestamp, tamaño y retorno, DMA-BUF detach/fences, transición directa/buffer, disparador, errores de reserva, concurrencia, restitución y datos; validar binario y perfiles.",
+    "L050-F–I: SLF3S, identificación, CRC, escala, estado de medio y recuperación/PM, Cros EC calibración/firmware, traslado documental frecuencia, AD7192 y temporización; comprobar error, medición, firmware y hardware.",
+    "L050-J–N: GPIO v1/v2, nodo y chip, read/poll/epoll ante retirada, IRQ/HTE/desconexión, labels/flags/trace, FD_PREPARE, rollback y efecto de petición múltiple, autoridad/ACL/LSM, compat y ejecución.",
+    "L050-O–Q: hog/firmware, lookup, GPIO compartido y proxy, hipótesis de alta auxiliar incompleta, arbitraje usecnt/cfgcnt/votecnt y posible divergencia tras fallo de release/config, permisos y restitución. No diagnóstico de fallo sin contraste.",
+    "L050-R/S/T: mux y otros proveedores GPIO, Comedi solo cribado, documentación restante IIO/GPIO; cotejo textual/humano, licencias y firmas, ensayos, complementarias. Preservar GPIB restante, alloc_tag/liveupdate/Synclink, media, QCE/crypto y restantes superficies, auditorías globales.",
+    "L049-A/B: promoción de GPIB y cabeceras públicas, verificar exportación, layouts y comandos por ABI x86-64/i386/x32, endianness, perfiles, integración y licencias; no acreditar nueva capacidad por traslado.",
+    "L049-C–F: autoload, circuito clase/nodos, permisos, capacidades, locking_pid, selección e interfaz online, descriptor/file y fallo de copia; probar hotplug, compat, concurrencia, restitución y autoridad efectiva.",
+    "L049-G/H: longitud solicitada, parcial y entregada, error, IBCMD y status, espera y descarte de eventos; probar datos, límites/copia, tiempo, sincronización y efecto en bus independiente.",
+    "L049-I–K: referencias en USB NI/Agilent, serial ausente, exclusión de coincidencia estática LPVO y raw; verificar selección, enlace, autoridad de nodo, desconexión, errores y transporte real.",
+    "L049-L–O: proveedor Ines XL y lectura de señales, hipótesis de restitución asimétrica en fallo de registro, otros proveedores/reservas/macros PCI y carga/descarga; contrastar cabeceras restantes, hardware y fallos; no declarar defecto confirmado.",
+    "L049-T: cotejo textual/humano y legal, firmas, pruebas, complementarias; conservar GPIB auxiliar no consultado, IIO/GPIO/Comedi según inventario, alloc_tag/liveupdate/Synclink, media, QCE/crypto y restantes superficies, análisis de autoridad y auditorías globales.",
+    "L048-A–C: DTLK/Applicom/Mwave, retirar integración sin atribuir desaparición general de números, syscalls ni sustitutos. Confirmar módulos externos, nodos, autoridad, compat, hardware, cambios de perfiles y números reservados; AC_MINOR residual.",
+    "L048-D–G/N: OMAP/RZ-N1, secuencia de restitución PM/clock, HiSilicon V2, calidad, acceso y lectura HWRNG; validar binding, no bloqueo, tiempo de respuesta, autoridad, selección/medición, hardware y crédito; no duplicar L047-J.",
+    "L048-H/I: Qualcomm traslado (símbolo, autoload, perfiles), bind sin servicio, clock, lectura/errores y autoridad; no elevar contrato conservado a nuevo delta.",
+    "L048-J–L: Xilinx traslado, dependencia SHA512, reseed, borrado, estado de salud, contador acumulado, perfiles y fallos; no certificar calidad ni no bloqueo.",
+    "L048-M: Exynos PRNG y exclusión HASH, selección de Crypto API/AF_ALG y TRNG separado; limpieza y diagnóstico S5P, otros drivers crypto/QCE y cambios Kconfig pendientes; no duplicar política 026.",
+    "L048-T: cotejo textual y humano, licencias y firma, ensayos, complementarias; consultas sin contenido, inventario literal sin cobertura por contrato, otros registros ioctl (alloc_tag, liveupdate y retirada Synclink), documentación de nombre SCSI CD-ROM, GPIB, media y superficies restantes no concluidas.",
+    "L047-A–E: consola HVC/virtio-ports, freeze/restore, hot-unplug, propiedad y confirmación de entrega; probar errores, autoridad, concurrencia, virtqueue y host.",
+    "L047-F–H: crypto BH, selección NUMA, cierre de sesión, PM, autoridad, perfil y backend; comprobar AF_ALG indirecto sin duplicar 026.",
+    "L047-I/J: alineación DMA, hwrng PM y sysfs, calidad y crédito de entropía, acceso directo, otros RNG físicos; validar arquitectura, host y fallos.",
+    "L047-K: ALSA PCM/eventos/jack, asignación, compat y proveedores; no concluir equivalencia de sonido completo.",
+    "L047-T: cruce textual y humano, licencias, firma, ensayos, complementarias; media sigue no acreditada.",
+    "L046-A–E: tag/canal y vida, ENOSPC/-ENOMEM, evidencia de respuesta no escrita, FORGET, DAX, concurrencia, perfiles y autoridad; no repetir 006.",
+    "L046-F–H: alineación válida y offsets, negociación, ioctl 48→56 y compat, validación de hints, mapeo diferido y retorno/estado ante fallos.",
+    "L046-I–L: PM/VIRGL, reset, drain y restitución parcial, vida lógica/material, recursos importados/exportados, host y compat.",
+    "L046-M–N: vblank lógico vs efecto físico, timing, modoset, blend, errores y hardware.",
+    "L046-T: revisión textual/humana, tarballs/firma, residuos mmap/mount, media sin implementación localizada (ID 044-S), proveedores virtio restantes; conservar todos los anteriores.",
+    "L045-A–E: tamaños de ring, orden, delay, contabilidad/migración, OOM, ciclo de vida, estadísticas y fallos; revisar nuevo proveedor balloon y perfiles.",
+    "L045-F–H: kdump sin/con VMCORE, compat, DMA no coherente, reloj/clocksource, perfil hardware y pruebas de observación.",
+    "L045-I–K: admission broken, carreras ACK/done, errores, durabilidad física, refs, freeze/restore y retirada.",
+    "L045-L–O: autoridad parameter sysfs, límites/recurso, selección de completion fabric, máscaras de features y pruebas test/SCSI; no contabilidad repetida de 025/043.",
+    "L045-T: cruce textual man-pages, firma/tarballs, revisión humana/bilingüe y documentación específica; restantes media, fs, GPU y otros dispositivos virtio y proveedores no revisados.",
+    "L044-A–C: negociación v0/v1, GET con efecto de selección, features opcionales, autoridad FD, grupos y ASID, secuencias inválidas, estados, compat y pruebas.",
+    "L044-D–F: IOTLB_GET_FD2, precedencia errno, transferencia de FD, mmap, UMEM, contabilidad, compat i386, discrepancias documentación/código y compilación headers/ejemplo.",
+    "L044-G–H: ready, ACK/rechazo/timeout, suspensión, trabajos/locks, reset, continuidad, pérdida de proveedor y efecto efectivo.",
+    "L044-I–J: mlx5 estado/MAC, reglas/restauración parcial, MTT alineación y recursos, perfil hardware y fallos.",
+    "L044-K–N: eventos OCTEP ACK/no-op, vida/IRQ y límites de reserva/liberación, retorno de solicitud IRQ ignorado, Alibaba/PDS admisión, alocación y diagnóstico, firmware y ensayos.",
+    "L044-O–Q: IN_ORDER split/packed, completado por lotes, longitud, wrap, sincronización, READ_ONCE, DMA_ATTR y garantía del llamante, cabeceras/compat, pruebas.",
+    "L044-R–S: vida DT, VF, espera reset MMIO v3, afinidad vDPA, PCI, VIRTIO_ID_MEDIA, BALLOON y cadencia herramientas, compilación/perfiles/hardware; demás dispositivos/backends fuera de alcance.",
+    "L044-T: revisión textual integral, avisos/licencias/traducción, residuos bind.2 y mmap.2, netlink.7/socket.7, alcance mmap/munmap, documentación específica VDUSE (group/asid, campos planos FD2 frente al ejemplo y comentario), virtio/vDPA; verificar tarballs/firma según disponibilidad, revisión humana y ensayos; preservar todos los anteriores.",
+    "L043-A–C: autoridad devlink/debugfs, ciclo vida PF/VF, límite VF, recursos de puerto, default runtime y driverinit, notifiers, locking, operaciones abiertas, recarga y pruebas.",
+    "L043-D–G: loopback/carrier, significado RX/GRO, filtros VLAN/offload simulado, BPF/Flower/ETS/TAPRIO, PSP SPI/rotación/RCU y fallo de recreación, estadísticas, rastrear reemplazos de pruebas ethtool-ring/MACsec, perfiles y ejecución.",
+    "L043-H–I: page pool, referencias DMA/SKB/XDP, modo big/mergeable/XSK, no coherencia, validación de tamaños, unwind, recursos, transporte, fallos y hardware.",
+    "L043-J–L: progreso/refill NAPI, necesidad wakeup AF_XDP, contadores TX, negociación GRO HW, failover, notificador, migración y autoridad, concurrencia, perfiles y ensayos.",
+    "L043-M–N: VHOST_VDPA_SET_GROUP_ASID admisión y precedencia de errno, ASID, autoridad/IOMMU, reset kick, registro management, vdpa providers físicos, VDUSE, virtio-pci, fallos y ensayos.",
+    "L043-O–P: backend TUN/TAP, locks, disponibilidad, IOTLB mensajes y poll/read/UPDATE/INVALIDATE, reset, rangos, owner, recursos, compat y ejecución.",
+    "L043-Q–R: used ring, count/nheads, efectos parciales, get_user/put_user, compat de cabeceras, negociación features, pruebas y proveedores fuera de este alcance.",
+    "L043-T: cotejo textual integral, avisos/licencias/traducción, residuo bind.2, netlink.7/socket.7 y existencia de documentación específica netdevsim, virtio/vhost/vDPA, failover; verificar tarballs/firma según disponibilidad, revisión humana y ensayos; preservar todos los anteriores.",
+    "L042-A–C: planificador netdev_work y cancelación, MTU, link-state, features, loose/bridge binding, QoS RCU, dumps/proc, ENOBUFS, promisc/allmulti, autoridades, filtros, topologías y ensayos.",
+    "L042-D–E: proveedores skb y consumidores, metadata, XDP, VLAN apilada, offset y profundidad, EtherType cero, fallback, compat y offload; no doble acreditación 040.",
+    "L042-F–H: vida SA/SC, RCU/workqueue y unload, crypto, replay XPN, cambio parcial, visibilidad y autoridad, rollback offload, contadores, hardware/PHY/MAC, compat y pruebas.",
+    "L042-I–K: admisión interlink PRP e índice inexistente, namespaces y autoridad, SAN/DANP, TLV/EOT, clasificación, filtros, dumps y secuencias/ifindex, restauración MAC, notificación, iproute2, perfiles y concurrencia.",
+    "L042-L–M: deduplicación, reordenamiento, memoria, caducidad/evicción, wrap, reinicio, fusión, asignaciones fallidas, locks/RCU, estado por puerto, carga y ensayos; no afirmar conformidad IEC.",
+    "L042-N: ejecutar KUnit y selftests por configuración y dependencias, netdevsim y hardware; distinguir FAIL/SKIP, no atribuir éxito ni repetir prueba bond_vlan_real_dev acreditada.",
+    "L042-T: cotejo textual integral, avisos/licencias/traducción, residuo bind.2, netlink.7/socket.7 y existencia de documentación específica VLAN, MACsec, HSR/PRP; tarballs/firma según disponibilidad, revisión humana y ensayos; preservar todos los anteriores.",
+    "L041-A–C: autoridad inicial, namespace del lowerdev y autoridad efectiva; MACVTAP, multicast MAC compartida, duplicados, backlog, extack, serialización, RCU, perfiles, concurrencia, recursos y ensayos.",
+    "L041-D–G: IPv4/IPv6/ARP/NS, entrega, cola, modo/flags compartidos, refcount_t, pnodes_lock, IPVTAP y módulos, vida de FDs TAP, migración, lockdep, compat y pruebas.",
+    "L041-H–L: admisión tipos de puerto, extack, visibilidad netlink/sysfs/proc, LACP/velocidades, XDP, memoria, netpoll, monitor y notificaciones, autoridad, hardware, concurrencia y perfiles.",
+    "L041-M–O: compatibilidad nominal team y clientes previos, RX/TX separados, eventos, longitudes, éxito parcial, permisos, modos, recursos, carga modular, concurrencia, hardware y ensayos.",
+    "L041-P: vida de dst IPv4/IPv6, proveedor dst_dev_put, configuración, fallos init, concurrencia/retirada de VRF, autoridad y pruebas.",
+    "L041-Q: ejecutar selftests registrados por perfil y dependencias; estudiar proveedores de header_ops/VLAN, distinguir FAIL/SKIP, no atribuir fixes sin cotejo ni repetir mérito.",
+    "L041-T: cotejo textual integral, avisos/licencias/traducción, residuo bind.2, netlink.7/socket.7 y existencia de documentación específica de MACVLAN/IPVLAN/TAP, bonding, team, VRF; tarballs/firma según disponibilidad, revisión humana y ensayos; preservar todos los anteriores.",
+    "L040-A–C: UAPI/esquemas, compatibilidad de símbolos y clientes, autoridad efectiva, recursos de datapath y tabla/caché, memoria, semilla hash, concurrencia, perfiles y ensayos.",
+    "L040-D–G: offset transporte IPv6, errores y representación de claves, reescritura IP, checksums y punteros ante skb no lineal/compartido, fragmentación, perfiles IPv6, offload/hardware, rollback no acreditado y ensayos.",
+    "L040-H–J: CT skb/zonas/refs, RCU y lockdep, reservas y contabilidad, meter flexible con counted_by, compilador, límites, coerción y estadísticas, permisos y ejecución.",
+    "L040-K: psample, grupos, multicast/autoridad efectiva, metadatos de muestras, truncamiento, receptores, pérdidas, perfiles y pruebas.",
+    "L040-L–N: distinguir SET sin acciones de reemplazo, UFID, representación y validación de cliente VLAN/TTL/ENCAP, claves ICMPv6/SCTP, diagnóstico, dependencias, FAIL/SKIP, ejecución y reproducibilidad; precisa L039-S sin duplicar mérito.",
+    "L040-T: conservar revisión textual integral, avisos/licencias/traducción, bind.2, netlink.7/socket.7 y originales específicos OVS/psample, tarballs/firma según disponibilidad, revisión humana y ensayos.",
+    "L039-A–D: VXLAN, vida de sockets/RCU, IPv6 y resolución de vecinos, doble encapsulación, GSO, checksum, autoridad, perfiles, concurrencia, hardware y ensayos.",
+    "L039-E–F: MDB VNI, asignación, estadísticas, notificaciones, consistencia y errores; validar clientes/herramientas y ejecución.",
+    "L039-G–J: BareUDP, mutex por red, vida de sockets, cabeceras, metadatos de protocolo efectivo, IPv4/IPv6, MPLS, concurrencia/autoridad y ejecución.",
+    "L039-K–M: GTP, vida de sockets, contexto PDP, Echo y skb->dev, permisos, compatibilidad IPv4/IPv6, concurrencia y ensayos; no concluir equivalencia por control idéntico.",
+    "L039-N–S: migración vports legacy OVS a netdev, números UAPI y discrepancia de ovs_vport.yaml, opciones NEW/SET/GET, proveedor packet/upcall, skb no legible, clientes, herramientas, tests VXLAN/OVS, perfiles y autoridad; restantes flows/acciones/upcalls/psample por cotejar.",
+    "L039-T: preservar revisión textual integral, avisos/licencias/traducción, bind.2, netlink.7/socket.7 y presencia de originales específicos VXLAN/BareUDP/GTP/OVS, tarballs/firma según disponibilidad, revisión humana y ensayos.",
+    "L038-A–E: regeneración YNL, compatibilidad de símbolos UAPI y clientes, GET/SET y validación de cabecera/anidados, extack, permisos de red receptora/creación, coherencia, claves, efectos parciales y ensayos.",
+    "L038-F–I: WireGuard AllowedIPs/RCU, vida de peer/sockets, proveedor BLAKE2s/Noise, perfiles, memoria, estados, compat y ejecución de selftests.",
+    "L038-J–M: IPIP/GRE, MTU, contadores ICMP/recepción, cabeceras, migración OVS GRE legacy, herramientas, autoridad, compat, módulos externos y ejecución; no reabrir L021.",
+    "L038-N–P: SIT/PRL/6rd, TLV, PMTU, cabeceras GRE IPv6 y ERSPAN, nombres, headroom, contadores, concurrencia, perfiles y ensayos.",
+    "L038-Q–S: FOU/GUE+UDP, skb, multicast, longitudes grandes, GRO/GSO, checksum, NIC, herramientas, autoridad, capacidades y pruebas no ejecutadas; proveedores restantes.",
+    "L038-T: preservar revisión textual integral, avisos/licencias/traducción, bind.2, netlink.7/socket.7 y presencia de originales específicos, tarballs/firma según disponibilidad, revisión humana y ensayos.",
+    "L037-A–D: ATM USB, configuración, selección de dispositivo/firmware, AAL5, VCC, URB, memoria, errores/copyout, vida de referencia, hot-unplug, autoridad, compat, hardware y ensayos.",
+    "L037-E–J: CXACRU cancelación y sysfs, SpeedTouch firmware, UEagle índice sync_wait y nombre CMV, XUSBATM parámetros y selección de interfaz; efectos parciales, permisos, concurrencia, hardware/firmware y ensayos.",
+    "L037-K/L: documentos retirados FORE200E/Interphase; sch_atm ausencia bilateral, identificadores TC/CAKE, consumidores externos y documentos específicos; no retirada diferencial de sch_atm ni nuevo cotejo CAKE.",
+    "L037-M–P: TTY PPP sync/async, TIOCSETD, ldisc y autoridad, ioctls de canal, MRU, framing/error, compat, scheduling y hardware/ensayos; preservar controles PPP previos.",
+    "L037-Q–S: PPP BSD/Deflate/MPPE, CCP, FIPS y dependencias, errores de admisión, estado y buffers, compat, autoridad y pruebas; no cierre criptográfico, ni de todos los proveedores PPP.",
+    "L037-T: preservar revisión textual integral, avisos/licencias/traducción, bind.2, socket.7 y originales específicos, tarballs y firma según disponibilidad, revisión humana y ensayos.",
+    "L036-A–E: AF_ATMPVC, perfil, autoridad/LSM, dirección, VPI/VCI, disponibilidad, QoS/AAL3/4, copy-out SO_SETCLP int/long y compat, errores parciales, poll, referencias, memoria, concurrencia, hardware y ensayos.",
+    "L036-F–I: retirada AF_ATMSVC, as_connect/listen/accept, señalización, dirección, multipunto, autoridad histórica y compat, posibles módulos externos, migración y pruebas.",
+    "L036-J–M: retirada CLIP/LANE/MPOA, dummy/ATMTCP y drivers seleccionados; verificar consumidores, módulos y perfiles, hardware/firmware, ejecución y otros proveedores ATM (USB, sch_atm); no cotejados cuerpos de otros drivers retirados.",
+    "L036-N–P: PPPoATM y BR2684, canal, filtros, autoridad, MTU, encapsulación, buffers, compat, concurrencia, perfiles y hardware; resto PPP no cerrado.",
+    "L036-Q–S: ioctl nativo/compat y precedencia de error sioc_len, SONET, proveedores, callbacks, proc/sysfs, UAPI/identificadores supervivientes; herramientas, permisos y ejecución.",
+    "L036-T: conservar revisión textual bilingüe, avisos/licencias y traducción, bind.2, complementarias, alias y originales específicos, tarballs y firma según disponibilidad, revisión humana y ensayos.",
+    "L035-A–D: AF_IUCV, z/VM, HiperSockets, Kconfig/registro, autoridad CP, netns, opciones y longitud/copia/errores, compat, DMA/referencias/IRQ, hardware y ensayos.",
+    "L035-E–H: AF_PHONET/PEP, admisión, GPRS, tramas, tamaños, copia parcial, inode, netlink/proc, autoridad, compat, dispositivos y ensayos.",
+    "L035-I–M: L2TP, Kconfig, UDP, multicast y escucha inter-netns, política IPv6, flowlabel, debugfs parsers, nombres y dispositivos, autoridad y ejecución.",
+    "L035-N–S: PPPoL2TP (headroom y opciones), PPPoX Kconfig, reenvío PPPoE retirado, GRO/GSO, cola PPTP, PPP /dev/ppp y proveedores externos, carreras/RCU/locks/refcount, compat, HW y ensayos; pendiente PPPoATM, TTY, compresión y multilink no exhaustivos.",
+    "L035-T: recuperar tarballs y firmas, revisión textual de bind.2, complementarias y originales específicos si existen, traducción/licencias; revisión humana y ensayos.",
+    "L034-A–G: AppleTalk, autoridad histórica y compat frente a comprobación nativa, efectos, configuración, namespace, identificadores, soporte SNAP y hardware; contrastar errores según proveedor, módulos externos y ejecución.",
+    "L034-H–M: CAIF, autoridad, conexión/flujo, protocolo/opciones, RTNL, namespace, cabeceras exportadas, efectos y compat; ensayos.",
+    "L034-N–O: transportes CAIF TTY/virtio/USB, registros, configuración, módulos externos, consumidores y hardware; compat y pruebas.",
+    "L034-P–S: HIPPI, tipo de dispositivo, RoadRunner, firmware y controles privados, auxiliares, identificadores UAPI remanentes, libc/toolchain, módulos externos, hardware, compat y ejecución; no inventar familia AF.",
+    "L034-T: recuperar tarballs y firmas, revisión textual de bind.2, complementarias y originales específicos si existen, traducción/licencias; revisión humana y ensayos.",
+    "L033-A–F: KCM BPF, perfil, autoridad, admisión raw/stream, concurrencia de callbacks, exclusión TLS y otros ULP, fd/copyout, longitud/compat y pruebas.",
+    "L033-G–M: X25 bind, ruta/vecino en EINPROGRESS, LSM y accept, copia de opciones, asignaciones, representación inode y proc, drivers/LAPB, controles y compat.",
+    "L033-N–Q: retirada AX25/ROSE/NETROM, configuración base/destino, cabezas de registro, autoridad/compat, interfaces, toolchain y módulos externos; no certificar ejecución de proveedor.",
+    "L033-R–S: drivers hamradio, disciplinas TTY, UAPI remanente o retirada, libc, error de apertura condicionado, consumidores/hardware; demás proveedores de retirada detectados no cotejados.",
+    "L033-T: recuperar tarballs/firmas, revisión textual y páginas específicas si existen, traducción/licencias, revisión humana y ensayos.",
+    "L032-A–G: Kconfig, BPF/verificador, permisos/namespace, herencia/RCU, SYN/SYN-ACK y fallback, precedencias, errores de conexión asíncrona, compat y ejecución.",
+    "L032-H–L: valores efectivos WR/QP, ENOMEM, unidades y tallas de buffers, perfil de memoria, RDMA/PNET/ISM, concurrencia, hardware y documentación.",
+    "L032-M–O: longitudes, autoridad, copyout y errores, compat, tags/ioctl, filtros, extensiones y entrega MCTP.",
+    "L032-P–S: cambios de EID, rutas/gateway, refcount/RCU, destino nulo, umbrales MTU, errores parciales y KUnit no ejecutado.",
+    "L032-T: recuperación de tarballs/firma, cotejo textual, avisos/licencias/traducción y páginas específicas si existen; contraste humano y pruebas.",
+    "L031-A–C: disponibilidad, permisos, compat, copia parcial y estado posterior de sesión BNEP.",
+    "L031-D–G: compat HIDP, descarga concurrente, dev_init, semáforo y refs, recepción de orden por par, compilación CONTEXT_ANALYSIS y asignaciones.",
+    "L031-H–K: propiedad skb, errores, créditos y contadores, orden de locks, RCU, cierre listener, debugfs y autoridad/hardware.",
+    "L031-L–N: identidad de dispositivo y autoconfiguración, warning de longitud UDP y extremos, fragmentos duplicados/desordenados, cuotas, vencimiento y pruebas.",
+    "L031-O–R: asignación y registro de proveedores NFC, TTY/ldisc, drivers, SE/LLCP, perfil/compat, firmware y hardware.",
+    "L031-T: revisión textual, firmas, licencias y referencias específicas; pruebas y contraste humano.",
+    "L030-A–C: autoridad y compat, discrepancia de descubrimiento READ_COMMANDS, SCI, éxito parcial de carga y resultado asíncrono.",
+    "L030-D–E: destinatarios, nivel/tipo, orden de eventos, errores y desconexión, seguridad efectiva y controladores.",
+    "L030-F–J: rangos y autoridad de configuración, creación de parámetros, identidad, Mesh handles y carreras, anuncios y hardware.",
+    "L030-K–N: HCI comandos, correlación de handle, PHY/PAST, features, debugfs y autoridad, hardware y ensayos.",
+    "L030-O–S: proveedor AES/CMAC, ECDH, claves, OOB, RCU, registro BR/EDR, autoensayos sin ejecutar, perfiles de seguridad y validación por controlador/par.",
+    "L030-T: cruce textual y firma, complementarias, revisión humana integral; rectificación L029-B pendiente ejecución y compat de anchura/optlen.",
+    "Conservar L029-A–R/T, HCI/Management restantes, SMP y otros proveedores, BNEP/HIDP/6LoWPAN/NFC; L028-A–R/T, FIPS/Kconfig, KUnit y otros; L027-A–T, SCTP restante, L026-C/D, H/I, R/T, L025-D/E/T e I/O, L024-E/H y compat Q/R, BPF/verificador/JIT, TC/offloads, L020-H, TCP_INFO compat, dispositivos/FS, URING_CMD, MM/VFS, epoll y otros.",
+    "L052-A: Disponibilidad de configuraciones y tarjetas concretas, inventarios /dev y estrategia de migración externa; no se examinó proveedor fuera del árbol.",
+    "L052-B: No calculados layouts y números ioctl por arquitectura mediante compilación; no equiparar macros debatidas con comandos realmente despachados ni fijar errno universal tras la retirada.",
+    "L052-C: Sin hardware ni ensayo de carreras, señales, GPIO y resultados de syscall visibles; ERESTARTSYS es código interno y no errno público directo.",
+    "L052-D: No se prueba sustitución con otro adaptador, equivalencia del resto de proveedores, ni se afirma el alcance global de SIOCWANDEV.",
+    "L052-E: No se ha probado hardware, sustitución, redes aisladas ni equivalentes fuera del árbol. El mérito anterior L033-R sobre hamradio no se vuelve a contabilizar.",
+    "L052-F: No se ha trazado cada ruta externa desde el núcleo de red, autoridad efectiva en namespaces, layout compat de cada estructura ni errno tras retirada; no inferirlo del despachador interno.",
+    "L052-G: Rastrear proveedores, operaciones de lectura/escritura y exposición efectiva de ambos identificadores; no inferir nuevas capacidades, número de syscall ni disponibilidad universal. serial.h ya referida en 017.",
+    "L052-T: cotejo textual, avisos/licencias, revisión humana y firma de los tarballs; no se han revalidado los originales ni ejecutado las pruebas de hardware/ABI/autoridad.",
+    "L053-A: Hardware y configuración reales, correspondencia exacta de modelos/recursos y nombres de dispositivo; no afirmar disponibilidad universal a partir de PORT_MUEX50.",
+    "L053-B: Ensayar errores en cada registro y correspondencia ordinal físico ↔ port_id asignado ↔ línea, incluido reuso, retirada y reinserción; no se ha demostrado defecto ni equivalencia de identidades.",
+    "L053-C: Permisos efectivos, estado de hardware, concurrente y compat; pruebas de cada modelo/modo y copia al usuario después de aplicar una acción; no asumir soporte de todas las combinaciones.",
+    "L053-D: Probar valores frontera y semántica física de umbral, vida de dispositivo y sincronización; derechos reales del atributo y capacidades del hardware.",
+    "L053-E: No se garantiza vaciado, entrega de datos, temporización, integridad de errores ni respuesta de hardware sin ensayo bajo tráfico, hangup y desconexión.",
+    "L053-F: No inventario exhaustivo de proveedores, ni garantías de compatibilidad para aplicaciones que interpreten io_type; probar TIOCGSERIAL y observación procfs con hardware SPI/I2C y ajustes de TIOCSSERIAL.",
+    "L053-G: No certifica equivalencia funcional integral de i2c-dev, ABI de 32 bits ni todos los errores; ensayar límites RDWR, copia, flags de dirección, asignación y transferencias reales.",
+    "L053-H: Pruebas de competencia por ID, fallos de Host Notify, registro y reapertura durante retirada, orden de referencias y nodos de dispositivo; sin garantía de atomicidad global ni identidad persistente.",
+    "L053-I: Comparar alcance de device_match_fwnode y dev_fwnode, proveedores firmware, referencias y adaptación de clientes; no inferir que el cambio añade una nueva ruta UAPI ni que coincide universalmente con el comportamiento previo.",
+    "L053-J: GPIO single-ended, hardware, concurrencia, fallos y reintentos, arbitraje y retorno a estado operativo; el cambio de condición de instalación de callback no prueba recuperación exitosa.",
+    "L053-K: Sin reproducir lectura malformada, transferencia parcial, PEC, bloques dinámicos o efecto de un adaptador concreto; no declarar vulnerabilidad, fallo de datos ni corrección confirmados.",
+    "L053-T: cotejo textual frase a frase, avisos/licencias, revisión humana y firma de tarballs; no se han revalidado originales ni ejecutado pruebas de hardware/ABI/autoridad.",
+    "L054-A: Hardware, disponibilidad con configuraciones concretas, registro parcial, apertura y cierre de puertos y estrategia de sustitución externa; no inferir ausencia universal de AX.25 ni repetir mérito del directorio hamradio L033-R.",
+    "L054-B: No probar layouts exactos, compat y traducción de errno del núcleo de red, namespaces, efectos físicos o capacidades efectivas. -ENOIOCTLCMD es interno; no fijar errno único tras retirada.",
+    "L054-C: Ensayos de copias usuario, tamaños/representación 32/64, estado del módem y permisos efectivos en la ruta superior. No inferir que el estado de depuración certifique acción, ni que todas las variantes soporten el comando.",
+    "L054-D: No asegurar compat, calibración, límites y desbordamiento en todas las rutas; verificar configuración !64BIT, dispositivos, paralelismo y reacción material; no afirmar fallo confirmado.",
+    "L054-E: No probar disponibilidad/nodos de dispositivo por configuración, número major, compatibilidad de aplicaciones o proveedores externos; catálogos históricos no son registro efectivo.",
+    "L054-F: Probar registros simultáneos, límites, referencias, reinicio y cierre frente a callbacks; no certificar disponibilidad de controlador por registro de aplicación.",
+    "L054-G: Ensayos de buffers, longitud, cola, señales, controladores bloqueados, desconexión y entrega; no convertir readiness en garantía de envío ni errno en estado material.",
+    "L054-H: Probar buffer real y numeración ioctl por ABI, estado concurrente y error consumido aun si falla copia; no resolver mediante supuesto errno universal tras retirada.",
+    "L054-I: Calcular códigos y tamaños 32/64 en compilación y probar admisión real del comando compat; no asumir que la comparación con número nativo reconoce todas las codificaciones, ni declarar defecto confirmado. Autoridad/trace efectivo pendiente.",
+    "L054-J: Ensayos de flags, asignación parcial, vida del minor, ACK, flow control, credenciales y revocación; no asegurar correspondencia NCCI/minor o entrega fiable sin ejecución.",
+    "L054-K: Cotejo de negociación CMTP completa, proveedores externos, carreras de attach/ready/detach, estado y contadores procfs; no recuento adicional del socket CMTP ya acreditado ni prueba de ejecución.",
+    "L054-L: No probar socket y autoload bajo configuraciones, módulos externos, permisos efectivos o nombres de dispositivos; EAFNOSUPPORT condicionado a ausencia de provider y camino genérico, no errno universal.",
+    "L054-M: Ensayos de bind, control de canal y límites de datos, opciones, concurrencia, estado de dispositivo y autoridad remota; no certificar compat de estructuras internas ni de constantes por cabecera.",
+    "L054-N: Pruebas de tiempos límite, timeout negativo/anchura, wrap de IDs, concurrencia, cierre, efecto frente a EFAULT y compat; sin afirmar defecto, garantía temporal ni retirada de temporizadores POSIX/timerfd.",
+    "L054-T: cotejo textual frase a frase, avisos/licencias, revisión humana y firma de tarballs; no se han revalidado originales ni ejecutado pruebas de hardware/ABI/autoridad.",
+    "L055-A: Verificar configuración y carga, interfaces de daemon preexistente, presencia efectiva de nodo y clientes externos. No extender la retirada a otros netfs.",
+    "L055-B: Matriz de capacidades, credenciales, espacio de nombres, LSM y sistema de respaldo; reproducir fallos parciales y limpieza. No afirmar equivalencia de asignadores ni de toda seguridad solo por inspección.",
+    "L055-C: Pruebas de órdenes antiguas/nuevas, argumentos y estados anómalos, orden de errores y efectos del bind fallido. No atribuir un único errno a todos los usos de una orden retirada.",
+    "L055-D: Validar empaquetado y tamaños x86-64/i386, límites, agotamiento, fallo de copia, identidad generacional y carreras. No declarar que el máximo documentado constituye comprobación universal.",
+    "L055-E: Matriz de fd duplicado/transferido, autorización LSM, tamaño negativo, argumento escalar x86 compat, solicitud obsoleta y consistencia bytes/confirmación; sin atribuir vulnerabilidad.",
+    "L055-F: Ensayos de concurrencia, interrupción, muerte del daemon, duplicados, referencias y reintentos; verificar limpieza y posibles efectos materiales, no deducir garantía temporal.",
+    "L055-G: Pruebas de buffers, lecturas concurrentes, poll y pérdida/recuperación de observabilidad; no deducir delito ni defecto de seguridad.",
+    "L055-H: Cotejar consumidores reales de preparación de lectura y trazas, política de coherencia/seguridad y rendimiento con carga; no afirmar paridad de cliente ni ausencia global de alternativas.",
+    "L055-I: Verificar configuración y módulos externos, presencia real de registro y montaje; comprobar exposición de la antigua cabecera en headers_install, libros, usuarios y migración sin destruir soportes.",
+    "L055-J: Reproducir fsopen y mount con distinto privilegio/namespace y configuración; examinar autoload, acceso a bloque, LSM, vida del contexto y delta genérico de registro RCU en lote separado.",
+    "L055-K: Ejecutar sobre imágenes no destructivas y casos truncados/corruptos, verificar alineación/endianness, fallos y tratamiento exacto de checksum/particiones; no deducir vulnerabilidad ni comparar con otros parsers.",
+    "L055-L: Verificación humana de mapeo indirecto, tamaño y lectura; probar imagen dañada y límites, metadatos, special nodes y autoridad de apertura por separado. Sin equivalencia garantizada con lector externo.",
+    "L055-M: Pruebas de directorio truncado, buffers, avance de cursor, errores VFS y generación, exportación NFS y name_to_handle/open_by_handle bajo autoridad. No certificar integridad o ausencia por resultado vacío.",
+    "L055-N: Contrastar statfs/fstatfs, compat, desbordamientos de geometría y fsid sobre imágenes válidas/anómalas; luego examinar los cuatro proveedores nuevos de magic.h sin descontar su cobertura por mera referencia de ruta.",
+    "L055-T: cotejo textual frase a frase, avisos/licencias, revisión humana y firma de tarballs; originales no revalidados, pruebas de montaje, ABI/compat, autoridad, concurrencia, hardware y otros proveedores no ejecutadas; conservar delta global de fs/filesystems.c, fs/fs_context.c, netfs y cuatro proveedores de magic.h.",
+    "L056-A: Ensayar configuración built-in/módulo, montaje, statfs/fstatfs y permisos; separación entre identificador declarativo y disponibilidad efectiva.",
+    "L056-B: Cotejar todo delta dcache y persistencia de dentries, desregistro con referencias, fallos de mount y desmontaje; no extrapolar a VFS completo.",
+    "L056-C: Probar callbacks de subsistemas concretos, dependencias, rollback, concurrencia, autoridad y persistencia post-rmdir; no suponer que todo callback es atómico.",
+    "L056-D: Probar transferencia parcial, buffer, callbacks erróneos, desaparición del fragmento, modo, LSM y autoridad del subsistema; diferenciar VFS de callback.",
+    "L056-E: Cotejar código genérico close y callback de consumidores; confirmar con ensayo de callback fallido, duplicación de fd, cierre final y retirada concurrente. Mantener discrepancia documentación/código.",
+    "L056-F: Medir fstatfs del fd en ambos cortes con KVM habilitado y comprobar permisos, errores de inicialización y representación del descriptor; no confundir identidad con autorización.",
+    "L056-G: Verificar gates de arquitectura/capacidades, campo reservado, compatibilidad ioctl y errores de recursos bajo compilación real.",
+    "L056-H: Resolver contradicción textual upstream mediante pruebas mmap con combinaciones permitidas/prohibidas, faltas fuera de rango y configuración/arquitectura; no prometer acceso a memoria privada.",
+    "L056-I: Cotejar callers mm/mempolicy y pruebas mbind/get_mempolicy, CONFIG_NUMA deshabilitado, topología y fallos; no inferir colocación física garantizada.",
+    "L056-J: Probar slots disjuntos, solapados, fd de otra VM y errores de rango, con arquitectura/configuración; revisar interacción con memslots y protección de referencias.",
+    "L056-K: Pruebas fallocate por modo, rango y señales, observación en invitado/host, invalidación de mapeos y concurrencia; revisar integración MMU por arquitectura.",
+    "L056-L: Verificar referencias duplicadas, cierre final, vida del inode, carreras y capacidades de múltiples vistas/migración; no atribuir un contrato público nuevo a un encabezado interno.",
+    "L056-M: Conservar pruebas L003: permisos, raíz, namespace, accesibilidad efectiva y statfs/fstatfs en objetos alcanzables.",
+    "L056-N: Conservar pruebas L003 de anclajes, credenciales, LSM, getcwd y errores reales; no cerrar pendientes previos por esta confirmación.",
+    "L056-T: cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware y otros proveedores no ejecutadas; conservar delta global fs/filesystems.c, fs/fs_context.c y netfs; no recontar L003.",
+    "L057-A: Ensayar configuración base con/sin stats y destino, presencia de nodo y clientes de telemetría; no inferir ausencia de otros productores externos al árbol fijado.",
+    "L057-B: Inyectar fallos de alta de kobject y allocación en base, comprobar ausencia de dependencia en destino, refs, carrera de cierre y efectos de observación.",
+    "L057-C: Probar fd duplicados, heredados, transferidos y cerrados, permisos entre UID/namespaces/LSM, descriptores inaccesibles y consistencia temporal.",
+    "L057-D: Comprobar DEBUG_FS activo/inactivo, montaje/autoridad efectiva, salida formatada en compat, cancelación de lectura y nuevos objetos concurrentes.",
+    "L057-E: Verificar gates de tracing, permisos, formato en tracefs, pérdidas, eventos preexistentes/no observados y correlación con retornos y referencias; investigar consumidores efectivos sin declarar un sustituto de sysfs.",
+    "L057-F: Probar fstatfs, fd erróneo, lseek, mapeo inválido, proveedores sin mmap y credenciales/compat; aclarar comentario SEEK_CUR ya contradictorio en base.",
+    "L057-G: Probar flags, señales/reintentos, poll/epoll con fences y escritura/lectura; controlar coherencia y carreras por proveedor/hardware.",
+    "L057-H: Ensayar falta de CONFIG_SYNC_FILE, flags, fd ajeno, copia de salida errónea y recursos, fences compuestas, compat, carreras con nuevos trabajos y operaciones sync_file restantes.",
+    "L057-I: Probar cambio de nombre con/sin attachments, longitudes, fallos y observación concurrente; resolver documentación upstream sin afirmar que todo caller externo carece de controles.",
+    "L057-J: Contrastar llamadas de cada importer/exporter, revocación acotada, fences, unmap, IOMMU y MMIO; no elevar contrato de callback a garantía de hardware. Mantener pruebas previas L020/L046/L050.",
+    "L057-K: Probar límites/overflow, fd rechazados, sellos y carreras, múltiples folios/hugepages, mapeo y limpieza, credenciales/LSM, compat y proveedor DMA.",
+    "L057-L: Probar longitudes de borde/overflow, variantes ioctl y compat, flags, fd agotados, fallo de salida y permisos del nodo, recursos del proveedor.",
+    "L057-M: Probar configuraciones built-in/módulo, área por defecto por parámetros y DT, nombres antiguos, duplicados y agotamiento de minor; comprobar compat usuarios existentes y discrepancia de guion.",
+    "L057-N: Probar nodos reutilizables/no-map, parámetros de arranque, duplicados, faltas de reserva, nombres completos y relación física de pools; no afirmar disponibilidad universal.",
+    "L057-O: Verificar módulo/boot param y configuración memcg, cargo/descargo, OOM y atribución con transferencia y lifetime; revisar CMA y exporters ajenos de forma separada.",
+    "L057-P: Probar VM con/sin memoria cifrada y HIGHMEM, asignación/descifrado/recifrado fallido, mapeos CPU/DMA, attrs de unmap y contabilidad; no inferir confidencialidad ni acceso de dispositivo sin hardware.",
+    "L057-Q: Probar offset intermedio, segmentos y tamaños, mapeo parcial, fallos, page size/arquitectura, protecciones y llamadas de sincronización; conservar L057-P para ruta cifrada.",
+    "L057-T: cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware y otros proveedores no ejecutadas; mantener pendientes previos y consumidor específico L020/L046/L050.",
+    "L058-A: Buscar consumidores externos y comprobar una compilación diferencial de clientes históricos; no agregar una syscall retirada.",
+    "L058-B: Validar tamaños, alineación, endianidad y límites con blobs legítimos por versión y consumidor; inventariar clientes de compilación externos.",
+    "L058-C: Contrastar fixtures por familia y generador; identificar semánticamente cada campo antes de una eventual migración.",
+    "L058-D: Prueba negativa de magic, ABI fuera de rango, longitud truncada y token incompatible; comprobar errores observables y no confundirlos con errno de una syscall directa.",
+    "L058-E: Probar solicitud, ausencia y fallo de parseo de firmware con AVS; confirmar liberación en todos los caminos y compatibilidad real de fixtures.",
+    "L058-F: Matriz PCI/ACPI/DMI/DMIC, configuración módulos y selección forzada; confirmar resultado real y firmware instalado.",
+    "L058-G: Verificar selección SOF efectiva, modo DSP/dspless, IPC y firmware con plataforma real; contrastar significado del nuevo campo en sus consumidores.",
+    "L058-H: Identificar plataformas Atom correspondientes, validar conservación de controles y el efecto de callbacks PCM con dispositivos y firmware adecuados.",
+    "L058-I: Inyección de fallos por fase, retorno del probe y verificación de cleanup, incluida responsabilidad de inicializador al fallar la captura.",
+    "L058-J: Prueba de probe diferido, descarga de codec, fallo de asignación, identidad de PCM y ciclos de registro/desregistro; no asumir equivalencia de ABI de aplicación.",
+    "L058-K: Diferenciar token 211 WORD/BOOL y 212 BOOL con blobs controlados; localizar un eventual consumidor de 210/212, comprobar generador y firmware; si procede abrir informe técnico posterior.",
+    "L058-L: Validar valores ausentes, cero, agregación, límites y aceptación IPC/firmware, con trazas por dominio y prueba de rechazo.",
+    "L058-M: Contrastar generador AMD, consumidores IPC3 y aceptación de formato bajo firmware y hardware adecuados; conservar como incertidumbre sin prometer cobertura global.",
+    "L058-T: cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware, firmware y otras rutas no ejecutadas; fcntl y mmap requieren revisión de contenido; las diferencias normalizadas no certifican equivalencia; conservar L058-K 211/212.",
+    "L059-A: Contrastar generador de blobs, configuración de plataforma y firmware; identificar valores admitidos por cada dispositivo y conservar identidad del namespace.",
+    "L059-B: Fixtures por token y tipo, duplicados, ausentes, valores fuera de ancho, valores reservados, combinaciones y arrays truncados; validar retorno y vida de recursos.",
+    "L059-C: Contrastar empaquetado, endianness, identificación de instancia, respuesta y estado efectivo DSP por clocks/slots/lanes; considerar normalización sin inferir latencia.",
+    "L059-D: Probar slots/anchos válidos y no válidos, máscaras tx/rx y cero, precedencia, límites y traducción de ID de DAI; observar DSP y señal física.",
+    "L059-E: Probar ausencia de array, tamaño cero, num_elems cero y recuento no consistente mediante fixtures controlados; comprobar garantías de la capa común y error efectivo, no clasificar vulnerabilidad sin prueba.",
+    "L059-F: Matriz prepare/trigger/start/stop/pause/resume, fallos de clk_set_rate y clk_prepare_enable, presencia de clocks, concurrencia y shutdown; observar materialización.",
+    "L059-G: Prueba por tipo de módulo y dirección; repetir prepare con tamaños iguales y cambios de periodos; comprobar errores, ownership, cierre y recuperación.",
+    "L059-H: Inyectar fallo de primer mapeo y éxito del segundo y viceversa, confirmar precondiciones/callers, handle, limpieza, atribución IOMMU/SID, tamaños/alineación y retorno; no corregir upstream sin prueba.",
+    "L059-I: Simular lecturas concurrentes, reinicio de contador, tamaño e índice, pérdida de watermark, operación VI y canal; medir flujo/hardware y validar firmware; dividir protección en revisión posterior si exige ingeniería especializada.",
+    "L059-J: Prueba nativa/compat de layout y número ioctl, consulta de longitud, NUL, insuficiente y reintento, tipo/reserved, punteros inválidos, cambio entre dos lecturas, permisos y desconexión.",
+    "L059-K: Probar 127/128/512 límites, duplicados, strings con prefijo/sufijo, exactitud de truncamiento y NUL, asignación fallida, alta concurrente, liberación y lectura previa/tras desconexión.",
+    "L059-L: Compilar consumidores C y sparse con ambas cabeceras; verificar valores, tamaño y layout en arquitecturas, secuencia PCM, locks y estado observado concurrentemente.",
+    "L059-M: Identificar clientes externos, prueba compilación y layout, eventos de error con/sin filtro, no re-bounce, sanitización de variable y pérdida de evento; no afirmar cobertura global del secuenciador.",
+    "L059-N: Verificación humana de documentación y FIXME, comparar preprocesado/tamaño ABI y proveedores/hardware FireWire antes de afirmar equivalencia operacional.",
+    "L059-T: cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware, firmware y otras rutas no ejecutadas; fcntl y mmap requieren revisión de contenido; las diferencias normalizadas no certifican equivalencia; conservar L059-H y L058-K.",
+    "L060-A: Comprobar layout con compiladores y ABI nativa/compat, endianness y consumidores de alias; revisar historia anterior y restantes formatos sin inferir ausencia universal en 6.18.66.",
+    "L060-B: Contrastar casos frontera y layout, cero bloques frente al comentario, duplicados/orden, callbacks, tamaño/alineación y concurrencia; revisar integración VIDEOBUF2_CORE y cada proveedor. No reproducido error de ejecución.",
+    "L060-C: Verificar inicialización completa, ausencia de datos residuales, tratamiento de error parcial, tipos con tamaño cero, versiones, capacidad y consumidor por proveedor; sin afirmar un formato universal.",
+    "L060-D: Inventariar restantes cambios de videodev2.h y v4l2-ioctl.c por contrato; comprobar ENUM_FMT y formatos en nodos concretos, compat y autorización, sin doble mérito literal futuro.",
+    "L060-E: Contrastar DT, clocks/resets, registro y retirada, rutas del grafo y autoridad efectiva, recursos y selección de variantes; otros nodos de captura/subdev quedan sin revisión exhaustiva.",
+    "L060-F: Medir límites de payload/copia, propiedad DMA-BUF, compat, casos DISABLE y campos por tipo, accesos no autorizados y vida de memoria; validar con hardware sin extrapolar a V4L2 genérico.",
+    "L060-G: Pruebas de transición y error de STREAMON/OFF, PM, orden, flags, secuencia de frame, variantes y registro de reacción física; distinguir aceptación y materialización efectiva.",
+    "L060-H: Confirmar tamaño/layout, zonas reservadas, metering/sincronización, timestamp frente a suspend, ausencia de datos irrelevantes y propiedad del búfer. No afirmar reproducción de discordancia temporal o fuga de datos.",
+    "L060-I: Completar csisp, VSP1, plataforma/DT, reloj, compat, autoridad y módulos no revisados; comprobar admisión en hardware y retirada/recursos.",
+    "L060-J: Determinar tipos efectivos y límites por hardware, estabilidad frente a mutaciones, tratamiento de retorno write y discrepancia de ganancia mediante hardware/documentación; no declarar vulnerabilidad o fallo reproducido.",
+    "L060-K: Contrastar capacidades y tamaño del auxiliar, unidad de pares, reserva de cabecera, tratamiento completo de retorno, fallos y sincronización; validar con VSP-X y sin inferir defecto reproducido.",
+    "L060-L: Comprobar retorno de fill_stats, payload efectivo, buffers parciales y errores, identidad de frame, reserved/flags y validación del lector; no anunciar entrega de seis bloques ni ausencia de errores en ejecución.",
+    "L060-M: Verificar ciclo de vida, open/close, selección de nodo, orden y competencia, errores y concurrencia en cuatro colas, formatos/capacidades y autoridad efectiva; resto de VSP/CSISP pendiente.",
+    "L060-N: Revisión humana y textual, compilar ejemplos corregidos bajo ambas ABI y confirmar con mantenedores; no alterar upstream ni asumir que la documentación sea normativa frente al comportamiento.",
+    "L060-T: Cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware, recursos, firmware y otras rutas no ejecutadas; fcntl y mmap requieren revisión de contenido; normalización no acredita equivalencia.",
+    "L061-A: Comprobar enumeración real, empaquetado OBU, unidad temporal, fragmentación, flush, diagnósticos y diferencia estado/stateless en hardware.",
+    "L061-B: Verificar sondaje, configuración, firmware requerido y formato admitido por variante; pruebas de VIDIOC_ENUM_FMT, TRY/S_FMT, recursos y autoridad.",
+    "L061-C: Verificar perfiles y niveles por sesión/variante, respuesta de firmware, roles, límites y transiciones; no extrapolar API de codificación AV1.",
+    "L061-D: Confirmar semántica y sincronización de grano, superblock, tier y estado de sesión mediante firmware/hardware; auditar el resto de rutas HFI y propiedades.",
+    "L061-E: Probar cambio aislado de color, orden de evento/consulta y continuidad sin realocación; revisar otros decoders; no confundir cambio documental con implementación universal.",
+    "L061-F: Validar layout, tamaños y compat de las dos estructuras, documentación y bitstreams; el protocolo completo de requests y seguridad no queda acreditado.",
+    "L061-G: Probar QUERY_EXT_CTRL, copia, TRY/S_EXT_CTRLS, tamaños no múltiplos, límites y requests, memoria y compat por proveedor; no atribuir capacidad universal.",
+    "L061-H: Contrastar coherencia de cuentas y longitud por request, deltas/índices, casos extremos y compat; ensayar rechazo y normalización antes de hardware.",
+    "L061-I: Confirmar documentación, resolución de 65/64/32, corner cases 0/32/64/65, query de dimensiones y pruebas de consistencia. No afirmar error de memoria reproducido.",
+    "L061-J: Confirmar selección de variante, perfiles, admisión de nodos, cambios de sesión, reset de flags, control supply por request y ciclo de vida; resto de H264/VP9 no revisado.",
+    "L061-K: Probar cache con primer elemento fijo y posteriores variables, cuenta/longitud, reserva fallida, predicción y flags; contrastar rutas superiores y documentación antes de calificar defecto.",
+    "L061-L: Probar buffer y resultado, ausencia parcial y total, errores, transiciones y watchdog; verificar qué comunica user space en cada reacción.",
+    "L061-M: Verificar propagación al estado de buffers, recuperación, IOMMU y continuidad con ambos proveedores físicos; no afirmar seguridad por retorno aislado.",
+    "L061-T: Cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware, recursos, firmware y otras rutas no ejecutadas; fcntl y mmap requieren revisión de contenido; normalización no acredita equivalencia.",
+    "L062-A: Enumerar CID por nodo y códec, consultar valor/rango y aceptar/rechazar valores; comprobar efecto de codificación con configuración y firmware fijados.",
+    "L062-B: Probar consulta, escritura y simultaneidad de instancias; delimitar autoridad sobre descriptor y estado del codificador.",
+    "L062-C: Contrastar control previo y posterior al inicio, nueva sesión, calidad y bitrate, firmware, errores y recursos; separar actualizaciones de colas, EOS y decodificador Wave5 pendientes.",
+    "L062-D: Consultar ambos nodos, comprobar orden de configuración, unidades, sincronización, autoridad y reacciones al modo incorrecto; otros sensores/controladores pendientes.",
+    "L062-E: Medir cuantización, redondeo, máximos, coherencia con exposición, anchura y pixel rate; comprobar si el candidato superior puede sobrepasar rango y el tratamiento del valor inicial 0x1a. No es fallo acreditado.",
+    "L062-F: Medir salida eléctrica, suspensión/reanudación, setup y restauración ante errores; cotejar CCI, límites y bloqueo del estado, sin atribuir pulsos a una escritura aceptada.",
+    "L062-G: Probar estados con cambios de temporización y exposición, rango efectivo/valor cacheado, retención y reacción de error; determinar si queda desfasado al cambiar modo o límites.",
+    "L062-H: Confirmar macros con compilación y documentación, consulta de máscara, significado de cada bloque y otros proveedores; mantener discrepancia nominal como pendiente textual.",
+    "L062-I: Contrastar configuraciones sin PONG, bits reservados 11–15, comportamiento al registrar la máscara y admisión; confirmar hardware y semántica de la lectura.",
+    "L062-J: Ensayar QUERYCTRL/G_EXT_CTRLS, escritura denegada, máscara y múltiples dispositivos concurrentes; revisar vida de controles, compat y autoridad.",
+    "L062-K: Revisar todos los llamantes y parseo, ret frente a handler->error, limpieza y estado de probe; probar orientación no reconocida.",
+    "L062-L: Contrastar definiciones de asignadores, GFP, overflow, recursos, error y concurrencia; conservar como delta interno focalizado.",
+    "L062-T: Cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware, recursos, firmware y otras rutas no ejecutadas; fcntl y mmap requieren revisión de contenido; normalización no acredita equivalencia.",
+    "L063-A: Verificar vida del nodo de lista, orden QBUF/consumo/DQBUF con hilos e interrupciones y múltiples descriptores; interrupción al adquirir feed_lock puede omitir encolado o confundirse con lista vacía. No declarar pérdida reproducida.",
+    "L063-B: Forzar anillo lleno, tamaño igual/mayor, fallo de mapeo o escritura y actualización fallida; comprobar recuperación, retención, orden, valores de consumed y devolución de búferes; revisión de sincronía y contadores.",
+    "L063-C: Probar coherencia temporal de cuentas, alimentación concurrente y desbloqueo por nuevo QBUF, contador negativo/agotado y no confundir cola software con actividad física.",
+    "L063-D: Ensayar QUEUEING_FAIL y demás razones con ret y fail_res, falta de IRQ, reintento y contador; verificar que no se duplica alimentación ni se pierde slot.",
+    "L063-E: Inventariar lectores/escritores de estado y flags, órdenes de bloqueos, IRQ concurrente con ioctl y retornos de transición, ensayar lockdep; no atribuir garantía global.",
+    "L063-F: Ejecutar drenaje normal y sin CAPTURE, resolución dinámica durante drenaje, LAST vacío y evento no suscrito; cotejar orden y devolución de todos los buffers.",
+    "L063-G: Ensayos multiinstancia, ausencia de IRQ, error tras comando, identidad de contexto corriente y liberación una sola vez; revisar núcleo M2M, runtime PM y garantías temporales.",
+    "L063-H: Probar STREAMOFF de ambas colas y en distinto orden, cancelación con firmware activo o suspendido, timeout, flag queuing_fail residual, recursos y autorización; comprobar retorno de errores y limpieza efectiva.",
+    "L063-I: Probar EBUSY repetido, reentrancia, mutex interrumpido, índice 0 y error de get_output_info, contador exacto de intentos y uso de dec_info no inicializado si falla antes de memset.",
+    "L063-J: Contrastar cierre desde NONE, fallos de apertura y firmware, destrucción del mutex, vida de lista y DMA, error output ignorado/error de cierre, PM y concurrencia; revisar resultados observados y ausencia de recursos huérfanos.",
+    "L063-K: Probar interrupción de mutex, DMA con dirección cero, tratamiento de centinela, mensajes y política de observabilidad; sin afirmar que el cambio equivale a errno en ioctl.",
+    "L063-L: Inyectar fallo en creación de hilo/worker, registro IRQ/V4L2, firmware y desregistro; comprobar timer, semáforo, vida de hilos, orden de cleanup y acceso a recursos.",
+    "L063-M: Probar ENUM_FMT, TRY/S_FMT, dimensiones, stride/sizeimage, planes, variantes y configuración; no atribuir los formatos a todos los codecs o dispositivos.",
+    "L063-N: Verificar los cuatro ordenamientos de componentes, colores, stride, plano y endian, aceptación hardware/firmware, rendimiento y compat.",
+    "L063-O: Compilar documentación Sphinx y verificar anclas; contrastar macro de asignación, rechazo, tamaños y limpieza, sin convertir primeras referencias editoriales en novedad semántica.",
+    "L063-T: Cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware, recursos, firmware y otras rutas no ejecutadas; fcntl y mmap requieren revisión de contenido; normalización no acredita equivalencia.",
+    "L064-A: Ensayar asignación concurrente con QUERYBUF, mmap y lectores del proveedor; inspeccionar usos directos de bufs[], sincronización y duración de punteros. Forzar fallo de init y aceptación parcial.",
+    "L064-B: Inyectar rechazo de segunda llamada queue_setup, ausencia de almacenamiento, MMAP/USERPTR/DMABUF y conservación de búferes antiguos; observar propagación del errno e invariantes de reservas.",
+    "L064-C: Comprobar soporte por proveedor, count=0 con tipo válido/inválido, índices extremos, huecos, estados, propiedad de fd y concurrencia. No repetir como nuevo el identificador de ioctl.",
+    "L064-D: Ensayar PREPARE_BUF y retirada, solicitudes asociadas, contadores y callbacks exactamente una vez, error de segundo índice sin retirada parcial, DMA y concurrencia STREAMOFF.",
+    "L064-E: Ensayar varios planos con mismo fd/objeto y longitudes distintas, alloc_dev diferente o nulo, longitud por defecto, offset y validación de backend; revisar DMA/IOMMU y memoria efectiva.",
+    "L064-F: Inyectar error de attach/map en cada índice, duplicación parcial y fallo buf_init/prepare; instrumentar refcounts, detach/unmap únicos y cierre simultáneo.",
+    "L064-G: Inventariar migración de drivers (incluidos fuera del árbol), bloqueos adicionales, compatibilidad de módulos, ioctl concurrente y sueño interrumpido, lockdep; validar que ningún camino inicializa cola sin mutex.",
+    "L064-H: Ensayar parada simultánea, callback y cola liberada, freeze/thaw, fallo de reserva y tamaño; revisar stop en combinación con locks del proveedor y equivalencia de macros.",
+    "L064-I: Separar validación escalar, payload y try_ctrl; construir prueba de dos clústeres, segundo inválido o s_ctrl fallido, error_idx y estado leído después; request y callback propio; cotejo textual humano de la afirmación implícita TRY.",
+    "L064-J: Verificar render Sphinx, existencia de la macro y referencias, resultados de consulta en proveedor y compat32, sin asumir presencia de los controles en todos los dispositivos.",
+    "L064-K: Probar G/S sin opt-in y con opt-in por aperturas independientes o dup, API apagada y nodo RO con TRY/ACTIVE. Verificar traducción errno a usuario y no extrapolar privilegios.",
+    "L064-L: Ensayar len=0, len insuficiente, proveedor fijo, cambio entre dos consultas y validez de puntero; rutas activas máximas, estado TRY separado y señal de hardware.",
+    "L064-M: Ensayar restricciones de mezcla/multiplexación y relación 1:N/N:1, retorno de cada proveedor, distinción errno EINVAL/ENXIO/E2BIG/EPERM y rollback de estado.",
+    "L064-N: Identificar proveedores que usan helper, inicialización de fd y validación de pad antes de indexar, rutas sin entradas, ciclo de dependencias y bloqueo remoto, retornos parciales y formatos reales; comprobar hardware.",
+    "L064-O: Validar Sphinx, macro const y asignaciones; mantener pruebas de proveedores y todas incertidumbres 060–063. No identificar cambios editoriales con novedades semánticas.",
+    "L064-T: Cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware, recursos, firmware y otras rutas no ejecutadas; fcntl y mmap requieren revisión de contenido; normalización no acredita equivalencia.",
+    "L065-A: Compilar Sphinx y verificar enlaces y etiquetas, contrastar implementación por proveedor y selección/crop de dispositivos; no inferir ausencia de otros cambios por igualdad de estos textos.",
+    "L065-B: Validar BUILD del manual, referencias Sphinx, support flags CSC, matrices y cuantización en dispositivos, metadatos HDR y reacción; no repetir AV1 colorimetría del 061.",
+    "L065-C: Verificar render y resolución de referencias, aceptación y dimensiones reales por proveedor, distinción capacidades proclamadas y comportamiento; no considerar 13 revisiones editoriales 13 cambios de política.",
+    "L065-D: Comprobar catálogo con compilación y prueba de lookup, driver ENUM_FMT/TRY_FMT/S_FMT, variantes big endian, tamaños, layout y validación de referencias; no atribuir nuevo fourcc.",
+    "L065-E: Inventariar consumidores de has_alpha, comprobar inicialización de entradas, orden de canales, uso de alfa en composición real y compatibilidad de módulos; no asumir que false significa imposibilidad física.",
+    "L065-F: Revisar todos llamantes, dominio u8 (potencias representables 1–128), validación previa, máximos de anchura/altura, sin desbordamientos ni subasignación, formatos no reconocidos y múltiplos de bloques; ensayos con hardware.",
+    "L065-G: Verificar hipotesis de bpp_div, factores y alineación de todos los formatos de catálogo; probar widths pares/impares, padding y offsets con mplanes, mmap y DMA-BUF, comparar stride anunciado y efectivo; no garantizar aceptación.",
+    "L065-H: Contrastar sensores y receptores CSI-2, enumeración y negociación por enlace, orden de componentes y formatos, verificar medición física y revisión humana; no extrapolar a todos buses.",
+    "L065-I: Revisión humana del valor, rastrear corrección upstream, inventariar proveedores que lo aceptan y compatibilidad de herramienta/userspace; probar que 0x1026 no se confunde con 0x1028. No declarar colisión en el header.",
+    "L065-J: Comprobar activación de códigos en sensores/bridges, orden de mosaico, precisión real, empaquetado y correlación con memoria; renderizar la tabla de datos.",
+    "L065-K: Inspección humana y notificación/seguimiento upstream; revisar cuatro defines sin fila literal extraída y posibles formatos reservados, render y compatibilidad de aplicaciones; todo nuevo mérito es hallazgo, no cambio del código.",
+    "L065-L: Identificar todos llamantes y proveedores CSI2, error no implementado, configuración de bus incompatible, max cero/grande, información desactualizada y fallback; verificar modo y lanes físicos, revisar documentación de retornos.",
+    "L065-M: Verificar llamantes que completan pixelformat/code y tamaños; CSC flags, conversión real, negociación TRY/ACTIVE y pipeline de proveedores; no concluir correspondencia uno a uno.",
+    "L065-N: Ensayar tipos MPLANE/no MPLANE, crop vs compose, targets y flags, state TRY frente ACTIVE, ajustes y rechazo por dispositivo, RO y stream 0; comprobar efectos físicos, no abrir T-015.",
+    "L065-T: Cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware, recursos, firmware y otras rutas no ejecutadas; fcntl y mmap requieren revisión de contenido; normalización no acredita equivalencia.",
+    "L066-A: Compilar Sphinx; contrastar sensores, orden CFA, tamaños, padding, eliminación de componentes y formatos comprimidos por dispositivo; no afirmar cobertura de todos los proveedores.",
+    "L066-B: Verificar numeración, ejemplos, referencias renderizadas, endian, dimensiones, payload por proveedor, conversiones y compatibilidad.",
+    "L066-C: Comprobar Sphinx, frecuencia, signo, resolución, muestreo complejo/real, orden y empaquetado en cada proveedor; distinguir capacidades de ejecución.",
+    "L066-D: Verificar dimensiones y frecuencia de la matriz, signo, unidades y comportamiento real del dispositivo; render Sphinx.",
+    "L066-E: Render y enlaces; contrastar bytes efectivamente transferidos, límites, metadatos de línea, timestamp, estadística y proveedores restantes.",
+    "L066-F: Comprobar ABI por arquitectura y compilador, estructuras consumidoras y alineación de puntero, compatibilidad de inclusión, static_assert de kernel; no afirmar ejecución del kernel por el microensayo de espacio de usuario.",
+    "L066-G: Probar valores V0/V1 y siguientes, tamaños, reserva/copia/errores y situación de compatibilidad; aclarar comentario y enum C3 frente a contrato del helper.",
+    "L066-H: Ensayo defensivo aislado de bloques completos y mínimos permitidos, validación de presencia de datos antes de callback, límites de cada eje, AF y comportamiento sobre hardware; no cerrar una incidencia estática sin pruebas.",
+    "L066-I: Verificar separación de nodos, relación temporal de parámetros y estadísticas, layout, DMA, correlación con hardware, sin atribuir de nuevo la introducción de helper genérico.",
+    "L066-J: Ensayar tipos, fallback, tamaño menor/igual/mayor, solicitud grande, cola ocupada, concurrencia, memoria disponible, mmap/DMA-BUF y dispositivo real.",
+    "L066-K: Verificar llamantes de init, vida de stream, tamaño de payload vs reserva, interrupciones/desconexión, presión de memoria y buffers insuficientes.",
+    "L066-L: Comprobar exposición por dispositivo, bpp real, stride, sizeimage y capacidad de tramas, conversión y datos de diez bits; no asignar nuevo fourcc.",
+    "L066-M: Ensayar timestamp, rollback de reserva y desconexión, semántica de autorización, control nativo/compat y política completa en proveedores; no concluir privacidad efectiva por un rechazo focal.",
+    "L066-N: Ensayar nodos webcam y no webcam, selección de node_type, has_meta_out, consistencia de los cuatro controles, temperatura/otros proveedores y vida de cola; no asumir que nodo ausente se vuelve accesible.",
+    "L066-O: Contrastar implementación de alloc helpers, overflow y error; probar streaming y formatos soportados en vivid, Airspy y HackRF, sin extrapolar a todos SDR.",
+    "L066-P: Validar proveedor gráfico/táctil y eventos, formato y matriz, tamaño y signo, coexistencia con video y carga; no certificar hardware.",
+    "L066-T: Cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware, recursos, firmware y otras rutas no ejecutadas; fcntl y mmap requieren revisión de contenido; normalización no acredita equivalencia.",
+    "L067-A: Renderizar referencias y contrastar por nodo las capacidades, prioridades, señal, frecuencia, normas y errores; no extender la igualdad textual a todos los proveedores.",
+    "L067-B: Resolver referencias y comprobar cada control, límites, capacidades y proveedores; no concluir equivalencia de runtime.",
+    "L067-C: Verificar ejemplos, enlaces externos, figuras y referencias de Sphinx; no afirmar compilación o ejecución.",
+    "L067-D: Comprobar alloc helpers y error, detección de timings, sintonía, frecuencia y hardware; no afirmar equivalencia global.",
+    "L067-E: Compilar manual Sphinx con dependencias fijadas; auditar resolución de todas las referencias, duplicidades heredadas y exclusiones justificadas.",
+    "L067-F: Ejecutar Sphinx, revisar avisos y enlaces fuente/TOC por línea y comprobar referencias reales; separar auditoría referencial maGNUx de la del manual upstream.",
+    "L067-G: Medir señal y contrastar especificación eléctrica, lanes, D-PHY/C-PHY, cálculos, errores, selección y control en cada proveedor.",
+    "L067-H: Enumerar/seleccionar cada patrón, comprobar imagen, validación de índices y correspondencia con registros sin presumir disponibilidad en otro sensor.",
+    "L067-I: Contrastar selección TRY/ACTIVE, recorte, modos, bpp, imagen y hardware; acreditar dominio de caminos antes de atribuir cambio observable global.",
+    "L067-J: Ensayar cambios de modo, HBLANK distinto del mínimo, VBLANK/pixel rate, control de exposición, TRY sin mutación y sensor físico.",
+    "L067-K: Verificar compatibilidad nativa/compat, aviso, permisos, dispositivos y futuras versiones; no afirmar eliminación actual.",
+    "L067-L: Ensayos defensivos con controles permitidos/denegados, nativo/compat, orden de errores y diversidad de hardware; no extrapolar protección por lista a privacidad universal.",
+    "L067-M: Enumerar mapeos, condiciones y límites, compatibilidad de controles, foco y PTZ; verificar hardware.",
+    "L067-N: Probar valores negativos/cero/positivos, límites, step, flags y descriptores incoherentes, sin acreditar movimiento físico.",
+    "L067-O: Verificar asociación real USB, negociación de formatos, inicialización, vida de cola, memoria y captura efectiva.",
+    "L067-T: Cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware, recursos, firmware y otras rutas no ejecutadas; fcntl y mmap requieren revisión de contenido; normalización no acredita equivalencia.",
+    "L068-A: Probar fallo sin/con fallback, error de callback, autorización, estado G/S y transición física, compat y ABI por arquitectura; no concluir garantía universal de fallback.",
+    "L068-B: Ensayar OK/NACK, timeout, arbitraje, desconexión, cambio de dirección, callback y latencia; registrar el status real sin inferir un conteo físico.",
+    "L068-C: Contrastar especificación externa, valores y unidades, versión, adopción por receptores, longitudes exactas/extendidas y mensajes malformados; no presumir soporte de hardware ni certificación HDMI.",
+    "L068-D: Repetir con optimizaciones, GCC/Clang, arquitecturas y filtros; revisar conversión a tipo unsigned antes de desplazar; proponer contraste upstream sujeto a revisión humana sin cambiar fuentes.",
+    "L068-E: Ensayar orden, invalidación, pérdidas, acumulación, memoria agotada, poll, cierre y concurrencia; revisar coherencia del aviso de pérdida.",
+    "L068-F: Ensayar vida y teardown, configuración debugfs, timeout controlado, arbitraje y muestreo en banco; separar superficie diagnóstica de ABI normal.",
+    "L068-G: Compilar Sphinx, revisar enlaces y grafos, compat y proveedores activos; no equiparar identidad de cabecera con igualdad de ejecución.",
+    "L068-H: Localizar proveedores que adoptan la marca, probar cola, completitud, early call, cancel, cierre, poll/timeout y referencias en concurrencia; no universalizar.",
+    "L068-I: Probar FD_PREPARE rollback, CLOEXEC, copyout y lifetime, refcount, bind fallido/rebind, teardown con debugfs y contadores; comprobar implementación de helpers y callbacks de proveedor.",
+    "L068-J: Contrastar tipos y const en compilación de consumidores, CONFIG_MEDIA_CONTROLLER, evaluación de argumentos, reserva/error, topología y concurrencia; no afirmar equivalencia general.",
+    "L068-K: Compilar Sphinx, auditar removidos alias de enum y typedef y resolución de nombres, revisar duplicidades; no traducir de nuevo ni acreditar hardware.",
+    "L068-L: Pruebas DVR y demux blocking/nonblocking, signal, streamoff, doble mutex y lockdep, mmap/close concurrente, DMA-BUF, errores y desconexión; limitación preexistente no cerrada.",
+    "L068-M: Ensayar modos compartidos 0/1/2, lectura/escritura, señales, reemplazo de frontend, bus, errores y carreras de vida; no declarar prueba de exclusión.",
+    "L068-N: Verificar helpers de reserva, overflow, rollback, longitudes, fallos de memoria, feed, filtros, flags, captura y concurrencia; no certificar todos los proveedores.",
+    "L068-O: Probar 499999/500000/500001 y 999999/1000000/1000001 us, longitud impar, ceros, TX modes, proveedor y señal; no extrapolar timeout de recepción.",
+    "L068-P: Contrastar proveedores restantes y rutas alloc/register/unregister/error, raw nulo y tipos, IRQ/thread/timer, re-registro, lifetime, memoria; no asumir que se han auditado todos los llamantes.",
+    "L068-Q: Compilar manual, confirmar exposición de nuevos símbolos en documentación, referencias HTML y justificación de exclusiones; mantener diferencia entre catálogo y render.",
+    "L068-T: Cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware, recursos, firmware y otras rutas no ejecutadas; fcntl y mmap requieren revisión de contenido; normalización no acredita equivalencia.",
+    "L069-A: Contrastar compat x32/i386 y otras arquitecturas, tamaños/flags desconocidos, copyout y disponibilidad del dispositivo; no asumir soporte hardware.",
+    "L069-B: Ensayar permisos de fichero y credenciales, scopes inválidos, condiciones de taint y errores, bloqueo y revocación; no equiparar disponibilidad con autoridad.",
+    "L069-C: Pruebas de open/close, ioctl y unregister concurrentes, teardown, refs y errores; no garantizar equivalencia de runtime.",
+    "L069-D: Comprobar descubrimiento efectivo, permisos, compat, identidad de dispositivo y validez de catálogo por firmware y plataforma; HSI completo pendiente.",
+    "L069-E: Auditar matriz de categorías y permisos frente a especificaciones HSI, firmware, PF/VF y validaciones internas; ensayar denegación y revocación sin presuponer integridad general.",
+    "L069-F: Verificar límites, alineación y layout HSI, fallo parcial, copyout, fallo o reset del firmware y propiedad de buffers; no certificar aislamiento ni efecto sobre usuario.",
+    "L069-G: Contrastar respuestas cortas, sobredimensionadas, error de transporte codificado, error firmware, timeout, reset, validez, copyout y longitud; no ejecutar comandos físicos.",
+    "L069-H: Compilar combinaciones Kconfig y módulo, verificar condiciones de creación y retirada en bnxt.c y vida PCI/auxiliar; no adjudicar competencias.",
+    "L069-I: Contrastar llamantes de stop/start, error de adición, teardown, reset, permisos y carreras; verificar rollback y MSI-X en estudio RDMA, no aquí.",
+    "L069-J: Contrastar propagación errno y representación HWRM en múltiples consumidores y firmware; ensayar completions faltantes/canceladas, validez y rango de longitud, reset y DMA; no generalizar.",
+    "L069-K: Contrastar configuración, proveedores CXL y firmware, comportamiento de reserva y error; no extrapolar identidad de cabecera.",
+    "L069-L: Compilar y revisar bindings, safety invariants, lifetime, exclusión, rollback, cancelación, buffers y consumidores Rust; no iniciar debate diferido de arranque.",
+    "L069-M: Compilar Sphinx, revisar enlaces kernel-doc y navegación; analizar rseq y liveupdate en sus ámbitos, no adelantar su cierre.",
+    "L069-T: Cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware, recursos, firmware y otras rutas no ejecutadas; fcntl y mmap requieren revisión de contenido; normalización no acredita equivalencia.",
+    "L070-A: Contrastar configuraciones, arquitecturas, librerías, selftests, ejecución y expectativas históricas; no equiparar inscripción con V2.",
+    "L070-B: Verificar auxv, layout y compat x32/i386 y otras arquitecturas; límites de longitud, asignación, consumidores de libc; no contar L010 dos veces.",
+    "L070-C: Ensayar registro, repetición, retirada, estados tras fallo de copia, ciclo de vida por fork/exec y accesos inválidos.",
+    "L070-D: Contrastar membarrier, migración, TIF, salida a usuario, señal, debug, hipervisores y concurrencia; no afirmar cobertura de todos los llamantes.",
+    "L070-E: Probar matriz de configuración y errno observado, modo V1/V2, GET sin registro, estados y fallos; conservar L002.",
+    "L070-F: Probar PREEMPT modelos, scheduler, temporizador, IRQ, invalidación, acceso debugfs y autoridad, efectos reales de latencias; no afirmar tiempo garantizado.",
+    "L070-G: Ensayar syscall real, retorno/carrera, aborto por otra syscall, compat y configuración; conservar L016.",
+    "L070-H: Probar otras ABI, macros, consumidor que usó el texto antiguo y referencias Sphinx; no declarar cambio binario por corrección del manual.",
+    "L070-I: Ejecutar pruebas en time namespace, tiempo vencido, infinito, señales, reloj REALTIME y esperas competidas; no afirmar equivalencia universal.",
+    "L070-J: Contrastar macro FD_PREPARE, vida de fichero, limpieza, errores inyectados, concurrencia, seguridad y helpers de reserva; no probar mediante identidad UAPI.",
+    "L070-K: Verificar hardware, microcódigo, SMT, configuración y context switch, pruebas por arquitectura y por tarea; no equiparar bandera a efecto físico.",
+    "L070-L: Cotejar exhaustivamente errores y boot policies por arquitectura, NOEXEC, GET/SET y distintos estados; revisión textual de discrepancias sin cambiar upstream.",
+    "L070-T: Cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware, recursos, kernel y otras rutas no ejecutadas; futex requiere revisión de contenido; normalización no acredita equivalencia.",
+    "L071-A: Contrastar mensajes de familias, tamaño de página, MSG_TRUNC, multipart, ENOBUFS, pérdida, capacidad y memoria real; no repetir acreditación previa.",
+    "L071-B: Ensayar familias y políticas split/legacy, flags estrictos y liberales, atributos desconocidos y mensajes vacíos.",
+    "L071-C: Ensayar suscripción, grupos inexistentes, namespaces, credenciales, lifetime y concurrencia; revisar llamantes y errores.",
+    "L071-D: Comprobar generación contra YAML, registro, disponibilidad/configuración, privilegios y pertenencia a grupos; ejecutar solicitudes y respuestas.",
+    "L071-E: Contrastar pérdidas, rollover seqno, dump concurrente, refcount, suscripción y reintentos; verificar alcance por namespace.",
+    "L071-F: Probar mapas UID/GID, IDs inválidos, caducidad, listas grandes, múltiples entradas, compat y aislamiento; esclarecer validación y correlación seqno.",
+    "L071-G: Probar familias de dirección, clases, configuración, caducidad, entradas negativas, máscaras, namespaces y concurrencia.",
+    "L071-H: Cotejar generación, privilegios y disponibilidad; probar solicitudes, ABI, compat, y consumidores previos.",
+    "L071-I: Probar estado parado/en marcha, valores límite, endian, concurrencia, errores tardíos, lectura y autoridad; no exponer material de claves.",
+    "L071-J: Ensayar resoluciones, FSID, rutas, expiración, caducidad, actualizaciones parciales, namespace y autorización efectiva.",
+    "L071-K: Verificar intención del caso expirado, mapeos, máscaras xprtsec, rollback, durabilidad y efectos de exportación en ejecución.",
+    "L071-L: Probar autoridad, efectos entre namespaces, configuración, rutas, locks por IP/superblock/export y efectos parciales antes de error.",
+    "L071-M: Contrastar permisos proc, tamaños/overflow, sumas concurrentes, documentación histórica, multipart, compat y consumidores.",
+    "L071-N: Probar configuración, alcance de cambios globales/init_net, lectura, privilegios, concurrencia y demás cambios de svc.c.",
+    "L071-T: Cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, namespaces, concurrencia, recursos y kernel no ejecutadas; normalización no acredita equivalencia.",
+    "L072-A: Contrastar consumidores de cabeceras y preprocesador, definición generada completa, protocolo y compatibilidad cliente/servidor.",
+    "L072-B: Contrastar herramientas de exportación, configuración inicial, rotación y coexistencia con otras políticas; no duplicar L071-I.",
+    "L072-C: Ensayar compatibilidad de handles legítimos y migración de configuración en entorno aislado, ciclo de clave, longitudes y validación de todos los llamantes; no se afirma vulnerabilidad ni prueba criptográfica.",
+    "L072-D: Contrastar compat x32/i386 y otras ABI, encabezados instalados, tamaños, flags, copy y errores reales.",
+    "L072-E: Probar propietarios, idmap, permisos y LSM en sockets de distintos proveedores, fd/path, tipos y ciclo de vida; no afirmar cobertura de sockets de otros filesystem.",
+    "L072-F: Cotejar constantes de límites, hash/RCU, LSM, carrera y reemplazo al límite; ensayar listado por tamaño y errores.",
+    "L072-G: Revisar endianness, layouts de otras ABI, herramientas y compatibilidad efectiva del formato, CRC y pruebas de imagen.",
+    "L072-H: Probar copia, error y recursos, delegación de helpers, arquitectura, compat, transacciones y permisos; no montar ni modificar discos reales en esta revisión.",
+    "L072-I: Validar Kconfig, atributos globales/por instancia, contador concurrente y overflow, permisos, cargas y herramientas.",
+    "L072-J: Probar prioridades efectivas, autoridad de helpers, fallo tardío y ciclo de vida hilos, unmount y distintas configuraciones.",
+    "L072-K: Contrastar permisos sysfs, configuración trace/sched accounting, concurrencia, anidación, latencias e interacción con políticas de planificación.",
+    "L072-L: Reconciliar nombre con proveedor y herramientas; validar sólo en entorno de ensayo aislado, Kconfig, permisos y errores; no aplicar diagnóstico a servicio productivo.",
+    "L072-M: Ensayar montaje zoned/no zoned, límites, espacio, redimensionamiento y recuperación en imagen descartable; no declarar garantía de persistencia.",
+    "L072-N: Verificar valor límite y overflow en ABI 32/64, vida de bio/workqueue, desmontaje y rendimiento; no equiparar contexto atómico a persistencia.",
+    "L072-T: Cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, namespaces, concurrencia, recursos y kernel no ejecutadas; normalización no acredita equivalencia.",
+    "L073-A: Revisar límites por scheduler, cambios concurrentes, defaults efectivos, configuración, errores y latencia en entorno aislado.",
+    "L073-B: Verificar inicialización exacta, zoned/convencional, cambios de modo, concurrencia, errores, persistencia y hardware; contrastar declaración rotacional.",
+    "L073-C: Verificar inventario completo de discard, migración de configuración, reclamación y herramientas; no ejecutar borrados físicos.",
+    "L073-D: Contrastar Kconfig, memoria, fallo al asignar lote grande, datos y lectura parcial, persistencia y efectos reales en entorno descartable.",
+    "L073-E: Cotejar cada What, grupo, versión, alias y proveedor, incluidas variantes transporte/auth/passthru; no declarar cobertura integral NVMe.",
+    "L073-F: Verificar permisos de configfs, transporte, enable/disable, autenticación, fallo durante habilitación, ficheros vs bloques y límites efectivos.",
+    "L073-G: Revisar cambios de parsing, límites temporales, Kconfig, conectividad, estado, proveedores y compatibilidad de aplicaciones.",
+    "L073-H: Contrastar unidades, puntos de incremento, overflow, concurrencia, multipath, permisos y transporte; no usar como auditoría irreversible.",
+    "L073-I: Contrastar UAPI instalada, compat, capacidades de ring, proveedores, cancelación, vida de buffers y errores bajo carga.",
+    "L073-J: Comprobar disposición SQE/CQE, autorización, límites, cancelación, errores de copia, estados de dispositivo y proveedores que no implementan la vía; sin transportar comandos reales.",
+    "L073-K: Contrastar proveedores, particiones, modos, capacidad/overflow, usercopy, compat y herramienta; no reservar ni modificar discos.",
+    "L073-L: Probar semántica de generación, truncamiento, reporte, cambios concurrentes, multipath y errores por transporte en hardware de ensayo.",
+    "L073-M: Revisar proveedores, compat32, modo y autorización, herramientas, límites y error; sin emitir passthrough.",
+    "L073-N: Reconciliar documentación de bytes con protocolo, endianness y variantes; contrastar tamaños, permisos, error y proveedores; no ejecutar comandos UFS.",
+    "L073-O: Verificar rutas de dispositivo, sesiones, validación de rangos, autorización, compat, firmware y errores; no modificar claves ni rangos reales.",
+    "L073-P: Contrastar documentación de dirección y copy, firmware/transportes, alcance del reset, estados y recuperación en medios de laboratorio autorizados.",
+    "L073-T: Cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, namespaces, concurrencia, recursos y kernel no ejecutadas; normalización no acredita equivalencia."
+  ],
+  "limites": [
+    "Cotejo estático focalizado y microensayo GNU11 x86-64, GCC 14.2.0 y tipos auxiliares host; sin ejecución del kernel, ioctl, sysfs, I/O físico, diagnóstico, ABI universal, concurrencia, plataforma ni firma. Entrypoints, helpers, hardware y arquitectura no agotados.",
+    "No revalidación de tarballs ni nueva traducción/cotejo frase a frase; no equivalencia por cribado.",
+    "No extrapolar layout a ABI universal, estado de configfs a autoridad general, contadores a evidencia inmutable, profundidad a límite físico ni reset a borrado. Discrepancias textuales conservadas; no se afirman fallos de seguridad reproducidos.",
+    "Conservar los pendientes anteriores íntegros, no cerrar T-002 ni abrir T-015; no adjudicar competencias ni alterar semilla, T-001/GCC-R01 o PD-001."
+  ],
+  "siguiente": "074: seleccionar grupo coherente de almacenamiento residual (DRBD, RAID y otros según inventario y proveedores), sin doble cómputo. Mantener proveedores pendientes, VFS/fs_context/netfs, QCE/crypto físicos, GPIB, IIO/GPIO/Comedi, DMA-BUF, audio, multimedia, L073-A–P/T, incertidumbres históricas, revisión humana/textual y pruebas. Inventario literal userspace-api agotado, no equivale a cierre semántico. No cerrar T-002 por proyección.",
+  "prevision_finalizacion": {
+    "corte": 73,
+    "inventario": "../inventario.json",
+    "total_rutas": 514,
+    "primeras_referencias_acumuladas": 320,
+    "residual_literal": 194,
+    "nuevas_rutas": [
+      "Documentation/ABI/stable/configfs-nvmet",
+      "Documentation/ABI/stable/sysfs-block",
+      "Documentation/ABI/stable/sysfs-nvme",
+      "Documentation/ABI/testing/sysfs-block-bcache",
+      "Documentation/ABI/testing/sysfs-block-zram",
+      "include/uapi/linux/bsg.h",
+      "include/uapi/linux/cciss_ioctl.h",
+      "include/uapi/linux/pr.h",
+      "include/uapi/linux/sed-opal.h",
+      "include/uapi/scsi/scsi_bsg_ufs.h"
+    ],
+    "ventanas": [
+      {
+        "ventana": 5,
+        "rutas": 30,
+        "contratos": 69,
+        "media_rutas": 6.0,
+        "media_contratos": 13.8,
+        "lotes_adicionales": 33,
+        "horizonte": 106
+      },
+      {
+        "ventana": 10,
+        "rutas": 169,
+        "contratos": 146,
+        "media_rutas": 16.9,
+        "media_contratos": 14.6,
+        "lotes_adicionales": 12,
+        "horizonte": 85
+      },
+      {
+        "ventana": 15,
+        "rutas": 195,
+        "contratos": 214,
+        "media_rutas": 13.0,
+        "media_contratos": 14.266666666666667,
+        "lotes_adicionales": 15,
+        "horizonte": 88
+      }
+    ],
+    "principal": "media móvil de 10 publicaciones, serie corregida 059",
+    "proyeccion_principal": {
+      "ventana": 10,
+      "rutas": 169,
+      "contratos": 146,
+      "media_rutas": 16.9,
+      "media_contratos": 14.6,
+      "lotes_adicionales": 12,
+      "horizonte": 85
+    },
+    "comparacion_corte_anterior": {
+      "residual_literal": 204,
+      "media_rutas": 16.4,
+      "media_contratos": 14.5,
+      "lotes_adicionales": 13,
+      "horizonte": 85
+    },
+    "sensibilidad": "Ventanas 5/15: 33 y 15 adicionales (horizontes 106 y 88); no intervalo estadístico ni fecha.",
+    "circunstancias": "Diez primeras referencias de API/ABI de almacenamiento. Priorizar contratos frente a volumen literal; lotes editoriales 065–067 siguen afectando a la media móvil.",
+    "limites": "Sin denominador contractual fiable, ni fecha ni certificación de cierre semántico."
+  },
+  "control_publicacion": {
+    "base_maGNUx": "534951002cba68c10734cac95fb4c61e56e894ab",
+    "previos": "441/441 incertidumbres conservadas intactas; 17 nuevas.",
+    "auditoria_global": "Corte anterior 072: navegación y grafo success. El grafo y navegación del nuevo corte deberán verificar sus ejecuciones CI.",
+    "retirada": "Recuperación 072 ya retirada por autor. 073 sujeta a comparación candidato/master. Cuatro ramas permanentes conservadas.",
+    "criterio": "Regresión referencial 001–073 y control de blobs/rangos; publicar solo tras cotejo candidato y base, conservar evidencias. No cierre T-002."
+  }
+}

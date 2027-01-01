@@ -206,6 +206,12 @@ Reanudación: master 47877c4c23fc4529b6669f5b6aee66eb2648b753. CI grafo y navega
 
 Reanudación: master 1646b7fa1194807ac3053408954f1f76ccbabfcb. CI grafo y navegación del 071 exitosas; recuperación 071 retirada. Adquisición y análisis 072 guardados y 50 instancias revalidadas. Microensayo x86-64: layouts xattr_args/NILFS2 muestreados iguales; dos macros NFSv4 retiradas de UAPI, valores internos preservados; nueva bandera SIGN_FH. Sin ejecución de kernel, NFS, ioctl, sysfs, I/O físico o diagnóstico. Candidato sujeto a control; mantener rama hasta verificar integración y ausencia de evidencia necesaria exclusiva. Conservar permanentemente master, export GCC, archive e investigación. Siguiente 073: grupo coherente de almacenamiento y dispositivos de bloques, incertidumbres conservadas, T-015 bloqueada.
 
+### Informe de previsión y recuperación — corte 073 (01-01-2027)
+
+[Manifiesto 073](lote-073.json) · [control referencial 001–073](control-referencial-073.json). 320/514 rutas con referencia literal, residual 194. Diez primeras referencias; 16 entradas focalizadas, 31 pares y dos incorporaciones unilaterales, 64 instancias, 24 directorios fijados; 441 incertidumbres anteriores conservadas y 17 nuevas. Ventanas 5/10/15: 30/169/195 primeras referencias, 69/146/214 entradas focalizadas, medias de rutas 6/16,9/13. Previsión principal 12 lotes adicionales hasta agotamiento literal (horizonte 85), frente a 13 (85) en corte 072; sensibilidad 33 y 15 adicionales (106 y 88). No es cierre semántico ni fecha.
+
+Reanudación: master 534951002cba68c10734cac95fb4c61e56e894ab. CI grafo y navegación del 072 exitosas; recuperación 072 retirada. Adquisición y análisis 073 guardados y 64 instancias revalidadas. Microensayo x86-64: layouts comunes muestreados iguales, BSG 80 bytes, PR 16 bytes, 256 roundtrips de finalización BSG correctos. Sin ejecución de kernel, ioctl, sysfs, I/O físico o administración. Candidato sujeto a control; mantener rama hasta verificar integración y ausencia de evidencia necesaria exclusiva. Conservar permanentemente master, export GCC, archive e investigación. Siguiente 074: almacenamiento residual, incertidumbres conservadas, T-015 bloqueada.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../../../README.md)

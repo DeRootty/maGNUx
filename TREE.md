@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2321 entradas: 2205 archivos, 116 directorios y 0 submódulos. 1392 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `6f562498dd8a839e7ce80a137dce72b786182ffc717ea461bcf6c177d7aa9dc6`.
+**Inventario generado de las rutas versionadas.** 2328 entradas: 2212 archivos, 116 directorios y 0 submódulos. 1397 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `373e83fab475c964a36021d83bbe4a41b868d5a244d40ad6647688abbbb3ef19`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1529,6 +1529,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   ├── revision-semantica/
 │   │       │   │   ├── acceso-entre-procesos.md
 │   │       │   │   ├── almacenamiento-bloques.md
+│   │       │   │   ├── almacenamiento-cciss-ufs-opal.md
 │   │       │   │   ├── alsa-control-seq-firewire.md
 │   │       │   │   ├── apertura.md
 │   │       │   │   ├── atributos-y-fs.md
@@ -1540,6 +1541,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── baycom-retirada.md
 │   │       │   │   ├── binfmt-misc-bpf.md
 │   │       │   │   ├── binfmt-misc.md
+│   │       │   │   ├── block-queue-bcache-zram.md
 │   │       │   │   ├── bluetooth-6lowpan.md
 │   │       │   │   ├── bluetooth-bnep-hidp.md
 │   │       │   │   ├── bluetooth-hci-operaciones.md
@@ -1555,6 +1557,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── bpf-programas-observacion.md
 │   │       │   │   ├── bpf-syscall.md
 │   │       │   │   ├── bpf-tracing.md
+│   │       │   │   ├── bsg-pr-ioctl.md
 │   │       │   │   ├── btrfs-remap.md
 │   │       │   │   ├── cachefiles-ondemand-retirada.md
 │   │       │   │   ├── capability.md
@@ -1575,6 +1578,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── control-referencial-070.json
 │   │       │   │   ├── control-referencial-071.json
 │   │       │   │   ├── control-referencial-072.json
+│   │       │   │   ├── control-referencial-073.json
 │   │       │   │   ├── credenciales-dumpability.md
 │   │       │   │   ├── delegaciones.md
 │   │       │   │   ├── dmabuf-descriptores-sincronizacion.md
@@ -1704,6 +1708,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-070.json
 │   │       │   │   ├── lote-071.json
 │   │       │   │   ├── lote-072.json
+│   │       │   │   ├── lote-073.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── mali-c55-control-capacidades.md
@@ -1778,6 +1783,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-070.md
 │   │       │   │   ├── man-pages-lote-071.md
 │   │       │   │   ├── man-pages-lote-072.md
+│   │       │   │   ├── man-pages-lote-073.md
 │   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── media-controller-requests-finalizacion.md
 │   │       │   │   ├── memfd-liveupdate-preservacion.md
@@ -1806,6 +1812,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── notificacion-poll.md
 │   │       │   │   ├── ntsync-documentacion-y-tiempo.md
 │   │       │   │   ├── nullfs-failfs-identidades.md
+│   │       │   │   ├── nvme-configfs-sysfs.md
 │   │       │   │   ├── perf-event.md
 │   │       │   │   ├── pidfd.md
 │   │       │   │   ├── prctl.md
@@ -3217,6 +3224,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 
 - [acceso-entre-procesos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/acceso-entre-procesos.md)
 - [almacenamiento-bloques.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/almacenamiento-bloques.md)
+- [almacenamiento-cciss-ufs-opal.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/almacenamiento-cciss-ufs-opal.md)
 - [alsa-control-seq-firewire.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/alsa-control-seq-firewire.md)
 - [apertura.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/apertura.md)
 - [atributos-y-fs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/atributos-y-fs.md)
@@ -3227,6 +3235,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [baycom-retirada.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/baycom-retirada.md)
 - [binfmt-misc-bpf.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/binfmt-misc-bpf.md)
 - [binfmt-misc.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/binfmt-misc.md)
+- [block-queue-bcache-zram.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/block-queue-bcache-zram.md)
 - [bluetooth-6lowpan.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/bluetooth-6lowpan.md)
 - [bluetooth-bnep-hidp.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/bluetooth-bnep-hidp.md)
 - [bluetooth-hci-operaciones.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/bluetooth-hci-operaciones.md)
@@ -3242,6 +3251,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [bpf-programas-observacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/bpf-programas-observacion.md)
 - [bpf-syscall.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/bpf-syscall.md)
 - [bpf-tracing.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/bpf-tracing.md)
+- [bsg-pr-ioctl.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/bsg-pr-ioctl.md)
 - [btrfs-remap.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/btrfs-remap.md)
 - [cachefiles-ondemand-retirada.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/cachefiles-ondemand-retirada.md)
 - [capability.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/capability.md)
@@ -3380,6 +3390,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-070.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-070.md)
 - [man-pages-lote-071.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-071.md)
 - [man-pages-lote-072.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-072.md)
+- [man-pages-lote-073.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-073.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [media-controller-requests-finalizacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/media-controller-requests-finalizacion.md)
 - [memfd-liveupdate-preservacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memfd-liveupdate-preservacion.md)
@@ -3408,6 +3419,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [notificacion-poll.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/notificacion-poll.md)
 - [ntsync-documentacion-y-tiempo.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/ntsync-documentacion-y-tiempo.md)
 - [nullfs-failfs-identidades.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/nullfs-failfs-identidades.md)
+- [nvme-configfs-sysfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/nvme-configfs-sysfs.md)
 - [perf-event.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/perf-event.md)
 - [pidfd.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/pidfd.md)
 - [prctl.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/prctl.md)

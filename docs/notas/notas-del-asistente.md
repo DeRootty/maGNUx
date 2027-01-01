@@ -1747,3 +1747,13 @@ Se obtuvo el árbol recursivo no truncado; se recuperó el contenido por revisi�
 **Previsión de planificación:** 310/514 rutas literales, residual 204; diez publicaciones, 164 primeras referencias, 145 entradas (16,4/14,5 por lote). 13 adicionales, horizonte literal 85; ventanas 5/15 30 y 17 adicionales (102 y 89), no intervalo estadístico ni fecha.
 
 **Estado:** estático focalizado y microensayo de layout; siguiente 073. T-015 sigue bloqueada hasta cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.
+
+### NA-0153 — T-002: lote 073, evidencia de exposición y control de dispositivos
+
+**Fecha:** 01-01-2027. **Origen:** contraste del [lote 073](../kernel/superficies-expuestas/linux-7.3.10/revision-semantica/lote-073.json) y persistencia incremental. Dieciséis entradas focalizadas; 31 pares y dos incorporaciones, 64 instancias y 24 directorios; 441 incertidumbres anteriores conservadas, diecisiete nuevas. CI del corte anterior exitosas.
+
+**Inferencia I (no mandato del autor):** un atributo administrativo publicado no acredita una garantía física; una cabecera que declara vectores no acredita aceptación por el proveedor (BSG); una consulta de soporte ausente no demuestra ausencia de operación (CCISS). Una dirección de ioctl declarada no agota el contrato de transferencia (OPAL SUM), y una cifra de diagnóstico escribible no es evidencia inmutable (NVMe). Un campo de generación de reserva puede diferir en ausencia de reserva según proveedor. Mantener separación entre contrato genérico, implementación, autoridad, efecto, resultado y evidencia. Conservar discrepancias de comentario UFS y pendientes, sin afirmar fallos reproducidos.
+
+**Previsión de planificación:** 320/514 rutas literales, residual 194; diez publicaciones, 169 primeras referencias y 146 entradas (16,9/14,6 por lote). 12 adicionales, horizonte literal 85; ventanas 5/15 33 y 15 adicionales (106 y 88), no intervalo estadístico ni fecha.
+
+**Estado:** estático focalizado y microensayo de layout; siguiente 074. T-015 sigue bloqueada hasta cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.
