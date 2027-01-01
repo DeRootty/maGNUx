@@ -134,6 +134,12 @@ La comparación de la rama provisional 059 contra el master publicado confirmó 
 
 Reanudación: master 0a136b6134c744d7e2c3cf0954736a2d6e4d8382. Auditoría de navegación del corte 059 exitosa; el [grafo documental](https://github.com/DeRootty/maGNUx/actions/runs/53095222836) falló solo por dos bloques generados obsoletos de SyncLink y SCC del lote 052. Se normalizan los separadores en ambas fichas conforme a document-graph.py, sin cambio técnico, de manifiesto ni mérito nuevo. La regresión referencial del nuevo corte se conserva por separado; los resultados del grafo y navegación globales del nuevo commit se verificarán remotamente. La recuperación 059 permanece y es prescindible (criterio ya comprobado en el acta 001–059); la 060 se mantiene hasta comprobar integración y ausencia de evidencia necesaria exclusiva. Conservar permanentemente master, export GCC, archive e investigación. Siguiente 061: restante delta media/V4L2 de videodev2.h y v4l2-ioctl.c y proveedores asociados, sin repetir lo acreditado.
 
+### Informe de previsión y recuperación — corte 061 (01-01-2027)
+
+[Manifiesto 061](lote-061.json) · [control referencial 001–061](control-referencial-061.json). 144/514 rutas con referencia literal, residual 370. Seis primeras referencias modificadas, 13 entradas focalizadas, 64 instancias de fuentes y diez ausencias acreditadas; 259 incertidumbres anteriores conservadas y 14 nuevas. Ventanas 5/10/15: 24/35/50 primeras referencias, 71/131/207 entradas focalizadas, medias de rutas 4,8/3,5/3,3333 por lote. Previsión principal 106 lotes adicionales hasta agotamiento literal (horizonte 167), anterior 118 (178); sensibilidad 78/111 adicionales (139/172). Sin denominador contractual fiable, ni fecha ni cierre T-002.
+
+Reanudación: master 0544b6598d9f194543cd186005e9240a6f4ef713. CI grafo y navegación del 060 exitosas; ramas provisionales 059 y 060 retiradas al inicio de este lote. Persistencia de adquisición, grupos y candidato 061; mantener la rama hasta comprobar integración y ausencia de evidencia necesaria exclusiva. Conservar permanentemente master, export GCC, archive e investigación. Siguiente 062: restantes controles V4L2 (background detection, flash, Mali-C55 controles) y proveedores, sin repetir 060/061; mantener incertidumbres, sin abrir T-015 ni cláusulas de competencia.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../../../README.md)

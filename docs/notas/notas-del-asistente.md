@@ -1627,3 +1627,13 @@ Se obtuvo el árbol recursivo no truncado; se recuperó el contenido por revisi�
 **Previsión de planificación:** 138/514 rutas literales, residual 376; diez publicaciones, 32 primeras referencias, 135 entradas (3,2/13,5 por lote). 118 adicionales, horizonte literal 178; ventanas 5/15 99 y 120 adicionales (159 y 180), no intervalo estadístico ni fecha.
 
 **Estado:** estático focalizado; siguiente 061. T-015 sigue bloqueada hasta cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.
+
+### NA-0141 — T-002: lote 061, control declarado y reacción dependiente del proveedor
+
+**Fecha:** 01-01-2027. **Origen:** contraste del [lote 061](../kernel/superficies-expuestas/linux-7.3.10/revision-semantica/lote-061.json), con adquisición y persistencia incremental. Trece entradas focalizadas; 37 fuentes, 64 instancias de extremos, diez ausencias y 12 inventarios de directorios comprobados; 259 incertidumbres anteriores conservadas, catorce nuevas. CI del corte anterior exitosas.
+
+**Inferencia I (no mandato del autor):** un CID compuesto genérico no garantiza su registro en todos los proveedores, coherencia con otro control, materialización de su estado ni reacción igual. VDPU381 avisa y continúa cuando faltan RPS; VDPU383 rechaza con EINVAL. Distinción entre comentario de capacidad (65), cuentas SPS y dimensiones 64/32; revisar caché ST, longitud y reserva antes de decidir si existe un defecto reproducible. Separar fourcc AV01 de AV1F, capacidad Iris de firmware y declaración de codificador de implementación efectiva. Véanse L061-A–M/T. No anticipar competencias.
+
+**Previsión de planificación:** 144/514 rutas literales, residual 370; diez publicaciones, 35 primeras referencias, 131 entradas (3,5/13,1 por lote). 106 adicionales, horizonte literal 167; ventanas 5/15 78 y 111 adicionales (139 y 172), no intervalo estadístico ni fecha.
+
+**Estado:** estático focalizado; siguiente 062. T-015 sigue bloqueada hasta cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.
