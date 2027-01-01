@@ -128,6 +128,12 @@ Rectificación de serie: se reconstruyeron los 58 manifiestos por SHA de conteni
 
 La comparación de la rama provisional 059 contra el master publicado confirmó identidad de todos los archivos excepto el checkpoint, 25 fuentes, 14 contratos, 10 inventarios de directorios y rectificación histórica conservados. `recuperacion/T-002-lote-059` es prescindible tras esta verificación; retirada manual pendiente. Ninguna rama permanente se modifica.
 
+### Informe de previsión y recuperación — corte 060 (01-01-2027)
+
+[Manifiesto 060](lote-060.json) · [control referencial 001–060](control-referencial-060.json). 138/514 rutas con referencia literal, residual 376. Nueve primeras referencias (cuatro cabeceras públicas y cinco documentos de media); 14 entradas focalizadas, 55 instancias de fuentes y 35 ausencias contrastadas, 244 incertidumbres anteriores conservadas y 15 nuevas. Ventanas 5/10/15: 19/32/47 primeras referencias, 72/135/208 entradas focalizadas, medias de rutas 3,8/3,2/3,1333 por lote. Previsión principal 118 lotes adicionales hasta agotamiento literal (horizonte 178), anterior 125 (184); sensibilidad 99/120 adicionales (159/180). Sin denominador contractual fiable, ni fecha ni cierre T-002.
+
+Reanudación: master 0a136b6134c744d7e2c3cf0954736a2d6e4d8382. Auditoría de navegación del corte 059 exitosa; el [grafo documental](https://github.com/DeRootty/maGNUx/actions/runs/53095222836) falló solo por dos bloques generados obsoletos de SyncLink y SCC del lote 052. Se normalizan los separadores en ambas fichas conforme a document-graph.py, sin cambio técnico, de manifiesto ni mérito nuevo. La regresión referencial del nuevo corte se conserva por separado; los resultados del grafo y navegación globales del nuevo commit se verificarán remotamente. La recuperación 059 permanece y es prescindible (criterio ya comprobado en el acta 001–059); la 060 se mantiene hasta comprobar integración y ausencia de evidencia necesaria exclusiva. Conservar permanentemente master, export GCC, archive e investigación. Siguiente 061: restante delta media/V4L2 de videodev2.h y v4l2-ioctl.c y proveedores asociados, sin repetir lo acreditado.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../../../README.md)

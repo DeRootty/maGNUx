@@ -43,5 +43,7 @@ Bajo la combinación de configuración HDLC pertinente, el mismo proveedor puede
 **Verificación pendiente:** No se prueba sustitución con otro adaptador, equivalencia del resto de proveedores, ni se afirma el alcance global de SIOCWANDEV.
 
 <!-- magnux:navigation:start -->
+
 > Navegación: [Inicio de maGNUx](../../../../../README.md)
+
 <!-- magnux:navigation:end -->

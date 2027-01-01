@@ -33,5 +33,7 @@ El cotejo textual de los dos pares de archivos muestra únicamente adiciones: en
 **Verificación pendiente:** Rastrear proveedores, operaciones de lectura/escritura y exposición efectiva de ambos identificadores; no inferir nuevas capacidades, número de syscall ni disponibilidad universal. serial.h ya referida en 017.
 
 <!-- magnux:navigation:start -->
+
 > Navegación: [Inicio de maGNUx](../../../../../README.md)
+
 <!-- magnux:navigation:end -->

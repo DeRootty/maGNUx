@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2232 entradas: 2116 archivos, 116 directorios y 0 submódulos. 1329 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `3753d8a4eac04b400b6374b6d6ee8b372bc0ec71d3a58ed1f8e2f5de53ac7c15`.
+**Inventario generado de las rutas versionadas.** 2238 entradas: 2122 archivos, 116 directorios y 0 submódulos. 1333 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `82cf60b369cc261b5630f303becb55c27e4b3a403cf82549c995d0cf44218899`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1561,6 +1561,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── capi-retirada.md
 │   │       │   │   ├── char-retiradas-legacy.md
 │   │       │   │   ├── configfs-identidad-atributos.md
+│   │       │   │   ├── control-referencial-060.json
 │   │       │   │   ├── credenciales-dumpability.md
 │   │       │   │   ├── delegaciones.md
 │   │       │   │   ├── dmabuf-descriptores-sincronizacion.md
@@ -1671,8 +1672,10 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-057.json
 │   │       │   │   ├── lote-058.json
 │   │       │   │   ├── lote-059.json
+│   │       │   │   ├── lote-060.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
+│   │       │   │   ├── mali-c55-metadatos.md
 │   │       │   │   ├── man-pages-lote-002.md
 │   │       │   │   ├── man-pages-lote-003.md
 │   │       │   │   ├── man-pages-lote-005.md
@@ -1730,6 +1733,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-057.md
 │   │       │   │   ├── man-pages-lote-058.md
 │   │       │   │   ├── man-pages-lote-059.md
+│   │       │   │   ├── man-pages-lote-060.md
 │   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── memfd-liveupdate-preservacion.md
 │   │       │   │   ├── memoria.md
@@ -1820,6 +1824,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── rng-fisicos-admision.md
 │   │       │   │   ├── rng-traslados.md
 │   │       │   │   ├── rng-xilinx-semantica.md
+│   │       │   │   ├── rppx1-renesas-metadatos.md
 │   │       │   │   ├── scc-serie-identificadores.md
 │   │       │   │   ├── seccomp.md
 │   │       │   │   ├── serie-proveedores-moxa-bus.md
@@ -1880,6 +1885,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── ublk-batch.md
 │   │       │   │   ├── ublk-control.md
 │   │       │   │   ├── ublk-datos.md
+│   │       │   │   ├── v4l2-isp-formato-comun.md
 │   │       │   │   ├── virt-balloon-reporting.md
 │   │       │   │   ├── virt-consola-vida.md
 │   │       │   │   ├── virt-crypto-finalizacion.md
@@ -3212,6 +3218,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [liveupdate-sesiones-ioctl.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/liveupdate-sesiones-ioctl.md)
 - [madvise-efectos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/madvise-efectos.md)
 - [madvise-validacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/madvise-validacion.md)
+- [mali-c55-metadatos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mali-c55-metadatos.md)
 - [man-pages-lote-002.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-002.md)
 - [man-pages-lote-003.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-003.md)
 - [man-pages-lote-005.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-005.md)
@@ -3269,6 +3276,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-057.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-057.md)
 - [man-pages-lote-058.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-058.md)
 - [man-pages-lote-059.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-059.md)
+- [man-pages-lote-060.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-060.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [memfd-liveupdate-preservacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memfd-liveupdate-preservacion.md)
 - [memoria.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memoria.md)
@@ -3359,6 +3367,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [rng-fisicos-admision.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/rng-fisicos-admision.md)
 - [rng-traslados.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/rng-traslados.md)
 - [rng-xilinx-semantica.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/rng-xilinx-semantica.md)
+- [rppx1-renesas-metadatos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/rppx1-renesas-metadatos.md)
 - [scc-serie-identificadores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/scc-serie-identificadores.md)
 - [seccomp.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/seccomp.md)
 - [serie-proveedores-moxa-bus.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/serie-proveedores-moxa-bus.md)
@@ -3419,6 +3428,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [ublk-batch.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/ublk-batch.md)
 - [ublk-control.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/ublk-control.md)
 - [ublk-datos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/ublk-datos.md)
+- [v4l2-isp-formato-comun.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/v4l2-isp-formato-comun.md)
 - [virt-balloon-reporting.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/virt-balloon-reporting.md)
 - [virt-consola-vida.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/virt-consola-vida.md)
 - [virt-crypto-finalizacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/virt-crypto-finalizacion.md)
