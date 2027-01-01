@@ -194,6 +194,12 @@ Reanudación: master bd2701bf1e3a0a9ec1c1890545af7268b2f8c733. CI grafo y navega
 
 Reanudación: master 64cd850a516f7159a445378440ce0f0a7539311a. CI grafo y navegación del 069 exitosas; recuperación 069 prescindible, 12 archivos definitivos idénticos y único exclusivo checkpoint; rama no retirada. Adquisición y análisis 070 guardados y 26 instancias revalidadas. Microensayo x86-64: RSEQ sizeof 32→64, align 32 constante, end 28→33; NTSYNC layout y tres ioctl comparados iguales. No se ejecutan kernel, syscalls, ioctl, hardware ni Sphinx. Candidato sujeto a control; mantener rama hasta verificar integración y ausencia de evidencia necesaria exclusiva. Conservar permanentemente master, export GCC, archive e investigación. Siguiente 071: netlink/intro.rst y grupo coherente de ABI/UAPI restante según alcance, incertidumbres conservadas, T-015 bloqueada.
 
+### Informe de previsión y recuperación — corte 071 (01-01-2027)
+
+[Manifiesto 071](lote-071.json) · [control referencial 001–071](control-referencial-071.json). 304/514 rutas con referencia literal, residual 210. Cinco primeras referencias; 14 entradas focalizadas, 23 rutas (19 pares y cuatro incorporaciones), 42 instancias y 20 directorios fijados; 411 incertidumbres anteriores conservadas y 15 nuevas. Ventanas 5/10/15: 61/160/184 primeras referencias, 71/143/214 entradas focalizadas, medias de rutas 12,2/16/12,27. Previsión principal 14 lotes adicionales hasta agotamiento literal (horizonte 85), frente a 14 (84) en corte 070; sensibilidad 18 adicionales (89) en ambas ventanas. No es cierre semántico ni fecha. Agotadas rutas literales userspace-api sin agotamiento acreditado de todos sus proveedores.
+
+Reanudación: master 47877c4c23fc4529b6669f5b6aee66eb2648b753. CI grafo y navegación del 070 exitosas; recuperaciones 069/070 retiradas. Adquisición y análisis 071 guardados y 42 instancias revalidadas. Sin compilación o ejecución del kernel, Netlink o NFS. Candidato sujeto a control; mantener rama hasta verificar integración y ausencia de evidencia necesaria exclusiva. Conservar permanentemente master, export GCC, archive e investigación. Siguiente 072: grupo coherente de ABI/UAPI restante, continuidad NFS o interfaces afines; incertidumbres conservadas, T-015 bloqueada.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../../../README.md)

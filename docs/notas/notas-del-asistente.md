@@ -1727,3 +1727,13 @@ Se obtuvo el árbol recursivo no truncado; se recuperó el contenido por revisi�
 **Previsión de planificación:** 299/514 rutas literales, residual 215; diez publicaciones, 161 primeras referencias, 142 entradas (16,1/14,2 por lote). 14 adicionales, horizonte literal 84; ventanas 5/15 10 y 18 adicionales (80 y 88), no intervalo estadístico ni fecha.
 
 **Estado:** estático focalizado y microensayo de layout RSEQ/NTSYNC; siguiente 071. T-015 sigue bloqueada hasta cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.
+
+### NA-0151 — T-002: lote 071, recepción, autoridad y alcance material
+
+**Fecha:** 01-01-2027. **Origen:** contraste del [lote 071](../kernel/superficies-expuestas/linux-7.3.10/revision-semantica/lote-071.json) y persistencia incremental. Catorce entradas focalizadas; 23 rutas, 42 instancias y 20 directorios; 411 incertidumbres anteriores conservadas, quince nuevas. CI del corte anterior exitosas.
+
+**Inferencia I (no mandato del autor):** el tamaño recomendado para recibir mensajes no es un límite absoluto de asignación ni garantía de entrega; distinguir declaración, asignación, truncamiento y efecto. Netlink administrativo exige separar autoridad admitida por el despachador, namespace de encaminamiento y alcance material de operación; un error tardío puede no revertir efectos previos. Una nueva documentación de ABI (DRC) no implica nueva interfaz. Las incertidumbres quedan pendientes sin atribuir competencias ni afirmar fallos reproducidos.
+
+**Previsión de planificación:** 304/514 rutas literales, residual 210; diez publicaciones, 160 primeras referencias, 143 entradas (16/14,3 por lote). 14 adicionales, horizonte literal 85; ventanas 5/15 18 adicionales (89), no intervalo estadístico ni fecha.
+
+**Estado:** estático focalizado; siguiente 072. T-015 sigue bloqueada hasta cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.
