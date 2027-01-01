@@ -146,6 +146,12 @@ Reanudación: master 0544b6598d9f194543cd186005e9240a6f4ef713. CI grafo y navega
 
 Reanudación: master a6cb3056d2f54441e3df63c41de5bb9b27839f4f. CI grafo y navegación del 061 exitosas; recuperación 061 prescindible, 11/11 archivos definitivos idénticos y único exclusivo el checkpoint; retirada manual pendiente. Recuperado checkpoint remoto 062 de adquisición; revalidados sus 22 rutas, 38 blobs y objetos negativos. Persistencia de análisis y candidato 062; mantener esta rama hasta verificar integración y ausencia de evidencia necesaria exclusiva. Conservar permanentemente master, export GCC, archive e investigación. Siguiente 063: cambios Wave5 en colas y vida, otros proveedores media según inventario, sin repetir 060–062; mantener incertidumbres, sin abrir T-015 ni cláusulas de competencia.
 
+### Informe de previsión y recuperación — corte 063 (01-01-2027)
+
+[Manifiesto 063](lote-063.json) · [control referencial 001–063](control-referencial-063.json). 151/514 rutas con referencia literal, residual 363. Cinco primeras referencias documentales V4L2; 15 entradas focalizadas, 19 rutas, 38 instancias de fuentes y cuatro inventarios de directorios fijados; 286 incertidumbres anteriores conservadas y 16 nuevas. Ventanas 5/10/15: 26/38/55 primeras referencias, 68/140/209 entradas focalizadas, medias de rutas 5,2/3,8/3,67 por lote. Previsión principal 96 lotes adicionales hasta agotamiento literal (horizonte 159), anterior 109 (171); sensibilidad 70/99 adicionales (133/162). Sin denominador contractual fiable, ni fecha ni cierre T-002.
+
+Reanudación: master 5e85a51a70503c9ce1037cf9d2396b0a08fb9c48. CI grafo y navegación del 062 exitosas; recuperaciones 061 y 062 ausentes en remoto. Adquisición y análisis 063 guardados; 38 instancias revalidadas (20 reutilizadas, 18 adquiridas), persistencia de candidato 063; mantener rama hasta verificar integración y ausencia de evidencia necesaria exclusiva. Conservar permanentemente master, export GCC, archive e investigación. Siguiente 064: eliminación de buffers y controles/subdispositivos en V4L2 según inventario, sin repetir 060–063; mantener incertidumbres, sin abrir T-015 ni cláusulas de competencia.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../../../README.md)

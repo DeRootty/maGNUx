@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2251 entradas: 2135 archivos, 116 directorios y 0 submódulos. 1342 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `9fa2b0ab81e9094e6548927d4aa114db11ca9ce89dbd8d3e9e406bb8d4cdfbf4`.
+**Inventario generado de las rutas versionadas.** 2258 entradas: 2142 archivos, 116 directorios y 0 submódulos. 1347 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `dcb87822d5e74549fab243f4d2d6f6a0d55f271170f9401b9720c68315ab9a66`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1564,6 +1564,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── control-referencial-060.json
 │   │       │   │   ├── control-referencial-061.json
 │   │       │   │   ├── control-referencial-062.json
+│   │       │   │   ├── control-referencial-063.json
 │   │       │   │   ├── credenciales-dumpability.md
 │   │       │   │   ├── delegaciones.md
 │   │       │   │   ├── dmabuf-descriptores-sincronizacion.md
@@ -1677,6 +1678,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-060.json
 │   │       │   │   ├── lote-061.json
 │   │       │   │   ├── lote-062.json
+│   │       │   │   ├── lote-063.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── mali-c55-control-capacidades.md
@@ -1741,6 +1743,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-060.md
 │   │       │   │   ├── man-pages-lote-061.md
 │   │       │   │   ├── man-pages-lote-062.md
+│   │       │   │   ├── man-pages-lote-063.md
 │   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── memfd-liveupdate-preservacion.md
 │   │       │   │   ├── memoria.md
@@ -1919,6 +1922,10 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── virt-vduse-reaccion.md
 │   │       │   │   ├── virt-vduse-version-control.md
 │   │       │   │   ├── virt-vhost-scsi-test.md
+│   │       │   │   ├── wave5-cierre-flush-recursos.md
+│   │       │   │   ├── wave5-decodificador-alimentacion.md
+│   │       │   │   ├── wave5-decodificador-eos-concurrencia.md
+│   │       │   │   ├── wave5-encoder-formatos-documentacion.md
 │   │       │   │   └── xfs-salud.md
 │   │       │   └── syscalls.md
 │   │       └── README.md
@@ -3293,6 +3300,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-060.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-060.md)
 - [man-pages-lote-061.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-061.md)
 - [man-pages-lote-062.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-062.md)
+- [man-pages-lote-063.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-063.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [memfd-liveupdate-preservacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memfd-liveupdate-preservacion.md)
 - [memoria.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memoria.md)
@@ -3471,6 +3479,10 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [virt-vduse-reaccion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/virt-vduse-reaccion.md)
 - [virt-vduse-version-control.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/virt-vduse-version-control.md)
 - [virt-vhost-scsi-test.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/virt-vhost-scsi-test.md)
+- [wave5-cierre-flush-recursos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/wave5-cierre-flush-recursos.md)
+- [wave5-decodificador-alimentacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/wave5-decodificador-alimentacion.md)
+- [wave5-decodificador-eos-concurrencia.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/wave5-decodificador-eos-concurrencia.md)
+- [wave5-encoder-formatos-documentacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/wave5-encoder-formatos-documentacion.md)
 - [xfs-salud.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/xfs-salud.md)
 
 ### docs/laboratorios/

@@ -1647,3 +1647,13 @@ Se obtuvo el árbol recursivo no truncado; se recuperó el contenido por revisi�
 **Previsión de planificación:** 146/514 rutas literales, residual 368; diez publicaciones, 34 primeras referencias, 136 entradas (3,4/13,6 por lote). 109 adicionales, horizonte literal 171; ventanas 5/15 77 y 109 adicionales (139 y 171), no intervalo estadístico ni fecha.
 
 **Estado:** estático focalizado; siguiente 063. T-015 sigue bloqueada hasta cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.
+
+### NA-0143 — T-002: lote 063, tránsito de recursos y observación de estado
+
+**Fecha:** 01-01-2027. **Origen:** contraste del [lote 063](../kernel/superficies-expuestas/linux-7.3.10/revision-semantica/lote-063.json), con adquisición y persistencia incremental. Quince entradas focalizadas; 19 rutas, 38 instancias, cuatro inventarios de directorios comprobados; 286 incertidumbres anteriores conservadas, dieciséis nuevas. CI del corte anterior exitosas.
+
+**Inferencia I (no mandato del autor):** un recurso puede pertenecer simultáneamente a dos estructuras de seguimiento de distinto propósito: extraerlo de una lista de alimentación no equivale a entregarlo al consumidor ni a devolverlo al espacio de usuario. Un contador de colas no es prueba de incorporación al hardware; un evento EOS encolado no garantiza su recepción por el usuario. Separar destrucción de instancia, liberación del recurso, resultado del comando y testigo de reacción. Las hipótesis de reintento, concurrencia o vida de recursos exigen ensayos; no atribuir un defecto reproducido ni adjudicar competencias.
+
+**Previsión de planificación:** 151/514 rutas literales, residual 363; diez publicaciones, 38 primeras referencias, 140 entradas (3,8/14 por lote). 96 adicionales, horizonte literal 159; ventanas 5/15 70 y 99 adicionales (133 y 162), no intervalo estadístico ni fecha.
+
+**Estado:** estático focalizado; siguiente 064. T-015 sigue bloqueada hasta cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.

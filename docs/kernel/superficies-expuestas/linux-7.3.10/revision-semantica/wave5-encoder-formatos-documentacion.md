@@ -1,0 +1,35 @@
+# Wave5: formatos packed del encoder y cambios documentales
+
+> [Índice semántico](README.md) · [Inicio de maGNUx](../../../../../README.md) · [Manifiesto 063](lote-063.json) · [Cruce man-pages](man-pages-lote-063.md)
+
+**01-01-2027 · Linux 6.18.66 → 7.3.10.** Contraste estático focalizado. No acredita ejecución, revisión textual integral ni reacción de firmware/hardware. No repite 060–062.
+
+## L063-M — Encoder: incorporación de cuatro formatos raw packed
+
+**Clasificación:** ampliación de proveedor identificado y catálogo.
+
+Se añaden YUYV, YVYU, UYVY, VYUY al catálogo raw del encoder Wave5 y MAX_FMTS pasa de 12 a 16. Los helpers por índice y fourcc operan con ese límite; ENUM_FMT entrega formatos raw y TRY_FMT evalúa catálogo o conserva formato corriente cuando no lo encuentra. Los fourcc ya descritos en el manual packed-YUV no son nuevos identificadores UAPI; cambió el proveedor.
+
+**Evidencia:** [wave5-helper.h · 6.18.66 · L11-L16](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/drivers/media/platform/chips-media/wave5/wave5-helper.h#L11-L16) · [wave5-helper.h · 7.3.10 · L11-L16](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/drivers/media/platform/chips-media/wave5/wave5-helper.h#L11-L16) · [wave5-vpu-enc.c · 6.18.66 · L87-L94](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/drivers/media/platform/chips-media/wave5/wave5-vpu-enc.c#L87-L94) · [wave5-vpu-enc.c · 7.3.10 · L90-L110](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/drivers/media/platform/chips-media/wave5/wave5-vpu-enc.c#L90-L110) · [wave5-helper.c · 7.3.10 · L195-L218](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/drivers/media/platform/chips-media/wave5/wave5-helper.c#L195-L218) · [wave5-vpu-enc.c · 7.3.10 · L466-L508](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/drivers/media/platform/chips-media/wave5/wave5-vpu-enc.c#L466-L508) · [pixfmt-packed-yuv.rst · 7.3.10 · L293-L370](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/Documentation/userspace-api/media/v4l/pixfmt-packed-yuv.rst#L293-L370).
+
+**Verificación pendiente:** Probar ENUM_FMT, TRY/S_FMT, dimensiones, stride/sizeimage, planes, variantes y configuración; no atribuir los formatos a todos los codecs o dispositivos.
+
+## L063-N — Encoder: traducción de formato a hardware
+
+**Clasificación:** ampliación de configuración de proveedor.
+
+wave5_set_enc_openparam selecciona FORMAT_422 si hdiv=2 y vdiv=1; traduce los cuatro fourcc empaquetados a los valores PACKED_*. El hardware ya tenía tabla de packed_format que asigna 4–7 y escribe SRC_FORMAT junto con otras opciones. La ampliación hace alcanzable ese recorrido por el nuevo catálogo; no acredita el resultado de crominancia, orden de bytes ni aceptación firmware.
+
+**Evidencia:** [wave5-vpu-enc.c · 7.3.10 · L1142-L1174](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/drivers/media/platform/chips-media/wave5/wave5-vpu-enc.c#L1142-L1174) · [wave5-vpuapi.h · 7.3.10 · L272-L278](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/drivers/media/platform/chips-media/wave5/wave5-vpuapi.h#L272-L278) · [wave5-hw.c · 7.3.10 · L2292-L2314](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/drivers/media/platform/chips-media/wave5/wave5-hw.c#L2292-L2314) · [pixfmt-packed-yuv.rst · 7.3.10 · L321-L370](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/Documentation/userspace-api/media/v4l/pixfmt-packed-yuv.rst#L321-L370).
+
+**Verificación pendiente:** Verificar los cuatro ordenamientos de componentes, colores, stride, plano y endian, aceptación hardware/firmware, rendimiento y compat.
+
+## L063-O — Cambios editoriales del manual e inicialización de memoria
+
+**Clasificación:** modificaciones documentales y de asignación interna.
+
+El contraste completo de dev-encoder, dev-event, dev-mem2mem y pixfmt-packed-yuv muestra solo la adición de namespace V4L; buffer.rst añade directiva de enum v4l2_memory, no varía valores ni reglas de buffers en ese archivo. Son referencias literales nuevas del inventario, sin nuevo contrato de syscall. En apertura del encoder/decoder se usan kzalloc_obj en lugar de kzalloc(sizeof, GFP_KERNEL); se conserva chequeo ENOMEM, sin cotejar aquí expansión/flags. No repetir av1/DRC documental ya descrito ni background detection.
+
+**Evidencia:** [dev-encoder.rst · 6.18.66 · L1-L5](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/Documentation/userspace-api/media/v4l/dev-encoder.rst#L1-L5) · [dev-encoder.rst · 7.3.10 · L1-L6](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/Documentation/userspace-api/media/v4l/dev-encoder.rst#L1-L6) · [dev-event.rst · 6.18.66 · L1-L5](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/Documentation/userspace-api/media/v4l/dev-event.rst#L1-L5) · [dev-event.rst · 7.3.10 · L1-L6](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/Documentation/userspace-api/media/v4l/dev-event.rst#L1-L6) · [dev-mem2mem.rst · 6.18.66 · L1-L5](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/Documentation/userspace-api/media/v4l/dev-mem2mem.rst#L1-L5) · [dev-mem2mem.rst · 7.3.10 · L1-L6](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/Documentation/userspace-api/media/v4l/dev-mem2mem.rst#L1-L6) · [pixfmt-packed-yuv.rst · 6.18.66 · L1-L5](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/Documentation/userspace-api/media/v4l/pixfmt-packed-yuv.rst#L1-L5) · [pixfmt-packed-yuv.rst · 7.3.10 · L1-L6](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/Documentation/userspace-api/media/v4l/pixfmt-packed-yuv.rst#L1-L6) · [buffer.rst · 6.18.66 · L664-L678](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/Documentation/userspace-api/media/v4l/buffer.rst#L664-L678) · [buffer.rst · 7.3.10 · L664-L678](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/Documentation/userspace-api/media/v4l/buffer.rst#L664-L678) · [wave5-vpu-enc.c · 6.18.66 · L1556-L1575](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/drivers/media/platform/chips-media/wave5/wave5-vpu-enc.c#L1556-L1575) · [wave5-vpu-enc.c · 7.3.10 · L1591-L1607](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/drivers/media/platform/chips-media/wave5/wave5-vpu-enc.c#L1591-L1607) · [wave5-vpu-dec.c · 7.3.10 · L1902-L1918](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/drivers/media/platform/chips-media/wave5/wave5-vpu-dec.c#L1902-L1918).
+
+**Verificación pendiente:** Compilar documentación Sphinx y verificar anclas; contrastar macro de asignación, rechazo, tamaños y limpieza, sin convertir primeras referencias editoriales en novedad semántica.
