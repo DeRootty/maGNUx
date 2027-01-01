@@ -188,6 +188,12 @@ Reanudación: master 51255f51d2c9193b2d3ba6ab8f6ce4d09a09698c. CI grafo y navega
 
 Reanudación: master bd2701bf1e3a0a9ec1c1890545af7268b2f8c733. CI grafo y navegación del 068 exitosas; recuperación 068 ausente en remoto. Adquisición y análisis 069 guardados, 53 instancias revalidadas (43 adquiridas y diez destinos idénticos). Microensayo x86-64: dos estructuras genéricas, offsets, dos ioctl y enumeraciones previas coinciden, BNXT 3, info 4, máscara 0xf y límite DMA por buffer 65536. No se abre dispositivo ni se ejecuta kernel, ioctl, firmware o Sphinx. HSI íntegro y llamantes pendientes. Candidato sujeto a control; mantener rama hasta verificar integración y ausencia de evidencia necesaria exclusiva. Conservar permanentemente master, export GCC, archive e investigación. Siguiente 070: rseq, ntsync/spec_ctrl según alcance, mantener otras rutas, ABI/UAPI, incertidumbres y T-015 bloqueada.
 
+### Informe de previsión y recuperación — corte 070 (01-01-2027)
+
+[Manifiesto 070](lote-070.json) · [control referencial 001–070](control-referencial-070.json). 299/514 rutas con referencia literal, residual 215. Tres primeras referencias documentales; 12 entradas focalizadas, 14 rutas (12 pares y dos incorporaciones), 26 instancias y 14 directorios fijados; 398 incertidumbres anteriores conservadas y 13 nuevas. Ventanas 5/10/15: 111/161/180 primeras referencias, 73/142/214 entradas focalizadas, medias de rutas 22,2/16,1/12. Previsión principal 14 lotes adicionales hasta agotamiento literal (horizonte 84) frente a 14 (83) en corte 069; sensibilidad 10/18 adicionales (80/88). No es cierre semántico ni fecha. Sólo queda netlink/intro.rst dentro del inventario literal userspace-api.
+
+Reanudación: master 64cd850a516f7159a445378440ce0f0a7539311a. CI grafo y navegación del 069 exitosas; recuperación 069 prescindible, 12 archivos definitivos idénticos y único exclusivo checkpoint; rama no retirada. Adquisición y análisis 070 guardados y 26 instancias revalidadas. Microensayo x86-64: RSEQ sizeof 32→64, align 32 constante, end 28→33; NTSYNC layout y tres ioctl comparados iguales. No se ejecutan kernel, syscalls, ioctl, hardware ni Sphinx. Candidato sujeto a control; mantener rama hasta verificar integración y ausencia de evidencia necesaria exclusiva. Conservar permanentemente master, export GCC, archive e investigación. Siguiente 071: netlink/intro.rst y grupo coherente de ABI/UAPI restante según alcance, incertidumbres conservadas, T-015 bloqueada.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../../../README.md)

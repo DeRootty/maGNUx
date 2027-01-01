@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2300 entradas: 2184 archivos, 116 directorios y 0 submódulos. 1377 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `f0a0d49513455f13a7b783e1c2a54b1067839c5e4905957625c0b3f19b01adca`.
+**Inventario generado de las rutas versionadas.** 2307 entradas: 2191 archivos, 116 directorios y 0 submódulos. 1382 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `9d9ef0eff3ca628a1df766a5d6c7a4ecdf007de1743bf76a9fadf81d60b482e4`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1572,6 +1572,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── control-referencial-067.json
 │   │       │   │   ├── control-referencial-068.json
 │   │       │   │   ├── control-referencial-069.json
+│   │       │   │   ├── control-referencial-070.json
 │   │       │   │   ├── credenciales-dumpability.md
 │   │       │   │   ├── delegaciones.md
 │   │       │   │   ├── dmabuf-descriptores-sincronizacion.md
@@ -1697,6 +1698,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-067.json
 │   │       │   │   ├── lote-068.json
 │   │       │   │   ├── lote-069.json
+│   │       │   │   ├── lote-070.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── mali-c55-control-capacidades.md
@@ -1768,6 +1770,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-067.md
 │   │       │   │   ├── man-pages-lote-068.md
 │   │       │   │   ├── man-pages-lote-069.md
+│   │       │   │   ├── man-pages-lote-070.md
 │   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── media-controller-requests-finalizacion.md
 │   │       │   │   ├── memfd-liveupdate-preservacion.md
@@ -1789,6 +1792,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── nfc-proveedores-hci-nci.md
 │   │       │   │   ├── notificacion-descriptores.md
 │   │       │   │   ├── notificacion-poll.md
+│   │       │   │   ├── ntsync-documentacion-y-tiempo.md
 │   │       │   │   ├── nullfs-failfs-identidades.md
 │   │       │   │   ├── perf-event.md
 │   │       │   │   ├── pidfd.md
@@ -1862,6 +1866,8 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── rng-traslados.md
 │   │       │   │   ├── rng-xilinx-semantica.md
 │   │       │   │   ├── rppx1-renesas-metadatos.md
+│   │       │   │   ├── rseq-doc-abi-y-registro.md
+│   │       │   │   ├── rseq-extensiones-cesion.md
 │   │       │   │   ├── scc-serie-identificadores.md
 │   │       │   │   ├── seccomp.md
 │   │       │   │   ├── serie-proveedores-moxa-bus.md
@@ -1911,6 +1917,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── sockets-vsock-transporte.md
 │   │       │   │   ├── sockets-x25.md
 │   │       │   │   ├── sof-tokens-topologia.md
+│   │       │   │   ├── spec-ctrl-aclaraciones-x86.md
 │   │       │   │   ├── synclink-retirada.md
 │   │       │   │   ├── tc-acciones-clasificadores.md
 │   │       │   │   ├── tc-cake-multicola.md
@@ -3355,6 +3362,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-067.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-067.md)
 - [man-pages-lote-068.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-068.md)
 - [man-pages-lote-069.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-069.md)
+- [man-pages-lote-070.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-070.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [media-controller-requests-finalizacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/media-controller-requests-finalizacion.md)
 - [memfd-liveupdate-preservacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memfd-liveupdate-preservacion.md)
@@ -3376,6 +3384,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [nfc-proveedores-hci-nci.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/nfc-proveedores-hci-nci.md)
 - [notificacion-descriptores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/notificacion-descriptores.md)
 - [notificacion-poll.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/notificacion-poll.md)
+- [ntsync-documentacion-y-tiempo.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/ntsync-documentacion-y-tiempo.md)
 - [nullfs-failfs-identidades.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/nullfs-failfs-identidades.md)
 - [perf-event.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/perf-event.md)
 - [pidfd.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/pidfd.md)
@@ -3449,6 +3458,8 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [rng-traslados.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/rng-traslados.md)
 - [rng-xilinx-semantica.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/rng-xilinx-semantica.md)
 - [rppx1-renesas-metadatos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/rppx1-renesas-metadatos.md)
+- [rseq-doc-abi-y-registro.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/rseq-doc-abi-y-registro.md)
+- [rseq-extensiones-cesion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/rseq-extensiones-cesion.md)
 - [scc-serie-identificadores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/scc-serie-identificadores.md)
 - [seccomp.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/seccomp.md)
 - [serie-proveedores-moxa-bus.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/serie-proveedores-moxa-bus.md)
@@ -3498,6 +3509,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [sockets-vsock-transporte.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-vsock-transporte.md)
 - [sockets-x25.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sockets-x25.md)
 - [sof-tokens-topologia.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/sof-tokens-topologia.md)
+- [spec-ctrl-aclaraciones-x86.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/spec-ctrl-aclaraciones-x86.md)
 - [synclink-retirada.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/synclink-retirada.md)
 - [tc-acciones-clasificadores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/tc-acciones-clasificadores.md)
 - [tc-cake-multicola.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/tc-cake-multicola.md)

@@ -1717,3 +1717,13 @@ Se obtuvo el árbol recursivo no truncado; se recuperó el contenido por revisi�
 **Previsión de planificación:** 296/514 rutas literales, residual 218; diez publicaciones, 167 primeras referencias, 144 entradas (16,7/14,4 por lote). 14 adicionales, horizonte literal 83; ventanas 5/15 8 y 19 adicionales (77 y 88), no intervalo estadístico ni fecha.
 
 **Estado:** estático focalizado y microensayo de layout FWCTL; siguiente 070. T-015 sigue bloqueada hasta cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.
+
+### NA-0150 — T-002: lote 070, contrato publicado, implementación y semántica observada
+
+**Fecha:** 01-01-2027. **Origen:** contraste del [lote 070](../kernel/superficies-expuestas/linux-7.3.10/revision-semantica/lote-070.json) y persistencia incremental. Doce entradas focalizadas; 14 rutas, 26 instancias y 14 directorios; 398 incertidumbres anteriores conservadas, trece nuevas. CI del corte anterior exitosas.
+
+**Inferencia I (no mandato del autor):** el tamaño y alineación de un tipo C no agotan los requisitos de registro ABI; RSEQ exige diferenciar tamaño activo, alineación de asignación, inscripción, activación y concesión de turno. El documento NTSYNC corregido muestra que una modificación del manual puede restituir concordancia con una UAPI que nunca cambió entre extremos. La polaridad de PR_SPEC_ENABLE depende del selector; un estado de bandera o un retorno de éxito no demuestra mitigación física. Las discrepancias de texto y los recorridos no contrastados quedan pendientes, no se imputan capacidades ni competencias, ni se afirma fallo reproducido.
+
+**Previsión de planificación:** 299/514 rutas literales, residual 215; diez publicaciones, 161 primeras referencias, 142 entradas (16,1/14,2 por lote). 14 adicionales, horizonte literal 84; ventanas 5/15 10 y 18 adicionales (80 y 88), no intervalo estadístico ni fecha.
+
+**Estado:** estático focalizado y microensayo de layout RSEQ/NTSYNC; siguiente 071. T-015 sigue bloqueada hasta cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.
