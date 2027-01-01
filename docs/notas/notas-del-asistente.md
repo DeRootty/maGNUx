@@ -1737,3 +1737,13 @@ Se obtuvo el árbol recursivo no truncado; se recuperó el contenido por revisi�
 **Previsión de planificación:** 304/514 rutas literales, residual 210; diez publicaciones, 160 primeras referencias, 143 entradas (16/14,3 por lote). 14 adicionales, horizonte literal 85; ventanas 5/15 18 adicionales (89), no intervalo estadístico ni fecha.
 
 **Estado:** estático focalizado; siguiente 072. T-015 sigue bloqueada hasta cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.
+
+### NA-0152 — T-002: lote 072, exposición, formato y autoridad de una interfaz
+
+**Fecha:** 01-01-2027. **Origen:** contraste del [lote 072](../kernel/superficies-expuestas/linux-7.3.10/revision-semantica/lote-072.json) y persistencia incremental. Catorce entradas focalizadas; 25 pares, 50 instancias y 20 directorios; 426 incertidumbres anteriores conservadas, quince nuevas. CI del corte anterior exitosas.
+
+**Inferencia I (no mandato del autor):** un valor de protocolo conservado bajo declaración interna no conserva necesariamente su macro pública de C; layout idéntico no acredita identidad de implementación. La etiqueta de integridad de filehandle no autentica por sí sola el sujeto ni constituye cifrado. Los atributos sysfs deben separar detección de capacidad, configuración, medida y efecto, y la declaración textual de un atributo no sustituye su registro efectivo, como muestra inject_timeout_type/inject_lock_timeout. Los mecanismos de prioridad y diagnóstico no son garantías de plazo ni concesiones generales de competencias. Conservar incertidumbres sin afirmar fallos reproducidos.
+
+**Previsión de planificación:** 310/514 rutas literales, residual 204; diez publicaciones, 164 primeras referencias, 145 entradas (16,4/14,5 por lote). 13 adicionales, horizonte literal 85; ventanas 5/15 30 y 17 adicionales (102 y 89), no intervalo estadístico ni fecha.
+
+**Estado:** estático focalizado y microensayo de layout; siguiente 073. T-015 sigue bloqueada hasta cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.

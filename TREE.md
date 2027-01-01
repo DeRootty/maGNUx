@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2314 entradas: 2198 archivos, 116 directorios y 0 submódulos. 1387 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `e912b7a3d8e8b9ddea7590bec331d8973ef2bf869e339d324bb8d091b09485d8`.
+**Inventario generado de las rutas versionadas.** 2321 entradas: 2205 archivos, 116 directorios y 0 submódulos. 1392 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `6f562498dd8a839e7ce80a137dce72b786182ffc717ea461bcf6c177d7aa9dc6`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1574,6 +1574,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── control-referencial-069.json
 │   │       │   │   ├── control-referencial-070.json
 │   │       │   │   ├── control-referencial-071.json
+│   │       │   │   ├── control-referencial-072.json
 │   │       │   │   ├── credenciales-dumpability.md
 │   │       │   │   ├── delegaciones.md
 │   │       │   │   ├── dmabuf-descriptores-sincronizacion.md
@@ -1586,6 +1587,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── epoll-espera.md
 │   │       │   │   ├── exec-identidad.md
 │   │       │   │   ├── f2fs-alias.md
+│   │       │   │   ├── f2fs-sysfs-estado-y-control.md
 │   │       │   │   ├── fadvise-vfs.md
 │   │       │   │   ├── fscrypt-politica.md
 │   │       │   │   ├── fsverity-integridad.md
@@ -1701,6 +1703,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-069.json
 │   │       │   │   ├── lote-070.json
 │   │       │   │   ├── lote-071.json
+│   │       │   │   ├── lote-072.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── mali-c55-control-capacidades.md
@@ -1774,6 +1777,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-069.md
 │   │       │   │   ├── man-pages-lote-070.md
 │   │       │   │   ├── man-pages-lote-071.md
+│   │       │   │   ├── man-pages-lote-072.md
 │   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── media-controller-requests-finalizacion.md
 │   │       │   │   ├── memfd-liveupdate-preservacion.md
@@ -1794,8 +1798,10 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── netfilter-xtables-extensiones.md
 │   │       │   │   ├── netlink-buffer-validacion-multicast.md
 │   │       │   │   ├── nfc-proveedores-hci-nci.md
+│   │       │   │   ├── nfs-constantes-y-filehandles.md
 │   │       │   │   ├── nfsd-lockd-estadisticas.md
 │   │       │   │   ├── nfsd-netlink-exportaciones-estado.md
+│   │       │   │   ├── nilfs2-abi-disco-y-ioctl.md
 │   │       │   │   ├── notificacion-descriptores.md
 │   │       │   │   ├── notificacion-poll.md
 │   │       │   │   ├── ntsync-documentacion-y-tiempo.md
@@ -1982,6 +1988,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── wave5-decodificador-alimentacion.md
 │   │       │   │   ├── wave5-decodificador-eos-concurrencia.md
 │   │       │   │   ├── wave5-encoder-formatos-documentacion.md
+│   │       │   │   ├── xattr-sockets-y-abi.md
 │   │       │   │   └── xfs-salud.md
 │   │       │   └── syscalls.md
 │   │       └── README.md
@@ -3254,6 +3261,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [epoll-espera.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/epoll-espera.md)
 - [exec-identidad.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/exec-identidad.md)
 - [f2fs-alias.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/f2fs-alias.md)
+- [f2fs-sysfs-estado-y-control.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/f2fs-sysfs-estado-y-control.md)
 - [fadvise-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/fadvise-vfs.md)
 - [fscrypt-politica.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/fscrypt-politica.md)
 - [fsverity-integridad.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/fsverity-integridad.md)
@@ -3371,6 +3379,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-069.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-069.md)
 - [man-pages-lote-070.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-070.md)
 - [man-pages-lote-071.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-071.md)
+- [man-pages-lote-072.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-072.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [media-controller-requests-finalizacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/media-controller-requests-finalizacion.md)
 - [memfd-liveupdate-preservacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memfd-liveupdate-preservacion.md)
@@ -3391,8 +3400,10 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [netfilter-xtables-extensiones.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/netfilter-xtables-extensiones.md)
 - [netlink-buffer-validacion-multicast.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/netlink-buffer-validacion-multicast.md)
 - [nfc-proveedores-hci-nci.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/nfc-proveedores-hci-nci.md)
+- [nfs-constantes-y-filehandles.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/nfs-constantes-y-filehandles.md)
 - [nfsd-lockd-estadisticas.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/nfsd-lockd-estadisticas.md)
 - [nfsd-netlink-exportaciones-estado.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/nfsd-netlink-exportaciones-estado.md)
+- [nilfs2-abi-disco-y-ioctl.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/nilfs2-abi-disco-y-ioctl.md)
 - [notificacion-descriptores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/notificacion-descriptores.md)
 - [notificacion-poll.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/notificacion-poll.md)
 - [ntsync-documentacion-y-tiempo.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/ntsync-documentacion-y-tiempo.md)
@@ -3579,6 +3590,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [wave5-decodificador-alimentacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/wave5-decodificador-alimentacion.md)
 - [wave5-decodificador-eos-concurrencia.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/wave5-decodificador-eos-concurrencia.md)
 - [wave5-encoder-formatos-documentacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/wave5-encoder-formatos-documentacion.md)
+- [xattr-sockets-y-abi.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/xattr-sockets-y-abi.md)
 - [xfs-salud.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/xfs-salud.md)
 
 ### docs/laboratorios/

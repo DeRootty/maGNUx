@@ -200,6 +200,12 @@ Reanudación: master 64cd850a516f7159a445378440ce0f0a7539311a. CI grafo y navega
 
 Reanudación: master 47877c4c23fc4529b6669f5b6aee66eb2648b753. CI grafo y navegación del 070 exitosas; recuperaciones 069/070 retiradas. Adquisición y análisis 071 guardados y 42 instancias revalidadas. Sin compilación o ejecución del kernel, Netlink o NFS. Candidato sujeto a control; mantener rama hasta verificar integración y ausencia de evidencia necesaria exclusiva. Conservar permanentemente master, export GCC, archive e investigación. Siguiente 072: grupo coherente de ABI/UAPI restante, continuidad NFS o interfaces afines; incertidumbres conservadas, T-015 bloqueada.
 
+### Informe de previsión y recuperación — corte 072 (01-01-2027)
+
+[Manifiesto 072](lote-072.json) · [control referencial 001–072](control-referencial-072.json). 310/514 rutas con referencia literal, residual 204. Seis primeras referencias; 14 entradas focalizadas, 25 pares, 50 instancias y 20 directorios fijados; 426 incertidumbres anteriores conservadas y 15 nuevas. Ventanas 5/10/15: 34/164/188 primeras referencias, 70/145/211 entradas focalizadas, medias de rutas 6,8/16,4/12,53. Previsión principal 13 lotes adicionales hasta agotamiento literal (horizonte 85), frente a 14 (85) en corte 071; sensibilidad 30 y 17 adicionales (102 y 89). No es cierre semántico ni fecha. Ventana corta indica sensibilidad a cortes de pocas primeras referencias.
+
+Reanudación: master 1646b7fa1194807ac3053408954f1f76ccbabfcb. CI grafo y navegación del 071 exitosas; recuperación 071 retirada. Adquisición y análisis 072 guardados y 50 instancias revalidadas. Microensayo x86-64: layouts xattr_args/NILFS2 muestreados iguales; dos macros NFSv4 retiradas de UAPI, valores internos preservados; nueva bandera SIGN_FH. Sin ejecución de kernel, NFS, ioctl, sysfs, I/O físico o diagnóstico. Candidato sujeto a control; mantener rama hasta verificar integración y ausencia de evidencia necesaria exclusiva. Conservar permanentemente master, export GCC, archive e investigación. Siguiente 073: grupo coherente de almacenamiento y dispositivos de bloques, incertidumbres conservadas, T-015 bloqueada.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../../../README.md)
