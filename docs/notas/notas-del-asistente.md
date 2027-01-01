@@ -1677,3 +1677,13 @@ Se obtuvo el árbol recursivo no truncado; se recuperó el contenido por revisi�
 **Previsión de planificación:** 188/514 rutas literales, residual 326; diez publicaciones, 69 primeras referencias, 141 entradas (6,9/14,1 por lote). 48 adicionales, horizonte literal 113; ventanas 5/15 33 y 60 adicionales (98 y 125), no intervalo estadístico ni fecha. 27 primeras referencias sólo editoriales explican gran parte del cambio de ritmo.
 
 **Estado:** estático focalizado; siguiente 066. T-015 sigue bloqueada hasta cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.
+
+### NA-0146 — T-002: lote 066, compatibilidad de layout, precondiciones y reserva
+
+**Fecha:** 01-01-2027. **Origen:** contraste del [lote 066](../kernel/superficies-expuestas/linux-7.3.10/revision-semantica/lote-066.json), con adquisición y persistencia incremental. Dieciséis entradas focalizadas; 77 rutas, 151 instancias, 22 inventarios; 333 incertidumbres anteriores conservadas, diecisiete nuevas. CI del corte anterior exitosas.
+
+**Inferencia I (no mandato del autor):** conservar valores y tamaños no demuestra equivalencia de alineación; un microensayo C de espacio de usuario x86-64 acredita dos alineaciones 4→8 en UAPI C3, no una ruptura ABI universal ni ejecución del kernel. Delegar validación no garantiza preservar el dominio de admisión original: C3 pasa del chequeo propio de versión V0 al helper que admite V0/V1; el contrato documental aún declara V0. El permiso de un bloque mínimo y la precondición del callback específico requieren coherencia; registrar incertidumbre L066-H sin concluir vulnerabilidad reproducida. En UVC, solicitud, formato ajustado, tamaño reservado y bytes entregados son estados diferentes; P010 conserva identificador y cambia el stride anunciado por el proveedor. En vivid el rechazo local retirado no equivale a habilitación universal de nodo; la existencia de fourcc tampoco acredita capacidad del dispositivo. L066-A–P/T conservan pruebas y límites; no adjudicar competencias.
+
+**Previsión de planificación:** 243/514 rutas literales, residual 271; diez publicaciones, 123 primeras referencias, 143 entradas (12,3/14,3 por lote). 23 adicionales, horizonte literal 89; ventanas 5/15 14 y 31 adicionales (80 y 97), no intervalo estadístico ni fecha. 54 primeras referencias sólo editoriales explican gran parte del cambio de ritmo.
+
+**Estado:** estático focalizado más microensayo UAPI; siguiente 067. T-015 sigue bloqueada hasta cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.

@@ -164,6 +164,12 @@ Reanudación: master f7c999e7ce8bbe3393c7b5d83c8589cd571804dc. CI grafo y navega
 
 Reanudación: master 7723006779553c8b37031d0b57c3f4ff8e12351c. CI grafo y navegación del 064 exitosas; recuperaciones 063 y 064 ausentes en remoto. Adquisición y análisis 065 guardados; 82 instancias revalidadas (14 reutilizadas, 68 adquiridas), persistencia de candidato 065; mantener rama hasta verificar integración y ausencia de evidencia necesaria exclusiva. Conservar permanentemente master, export GCC, archive e investigación. Siguiente 066: formatos de píxel específicos y proveedores pertinentes, priorizar cambios sustantivos y agrupar por igualdad editorial comprobada; mantener incertidumbres, sin abrir T-015 ni cláusulas de competencia.
 
+### Informe de previsión y recuperación — corte 066 (01-01-2027)
+
+[Manifiesto 066](lote-066.json) · [control referencial 001–066](control-referencial-066.json). 243/514 rutas con referencia literal, residual 271. Cincuenta y cinco primeras referencias (54 documentos exclusivamente editoriales y una cabecera UAPI C3 con cambios efectivos); 16 entradas focalizadas, 77 rutas, 151 instancias de fuentes y 22 inventarios de directorios fijados; 333 incertidumbres anteriores conservadas y 17 nuevas. Ventanas 5/10/15: 99/123/134 primeras referencias, 72/143/203 entradas focalizadas, medias de rutas 19,8/12,3/8,93 por lote. Previsión principal 23 lotes adicionales hasta agotamiento literal (horizonte 89), anterior 48 (113); sensibilidad 14/31 adicionales (80/97). La agrupación editorial acelera excepcionalmente la proyección; sin denominador contractual fiable, ni fecha ni cierre T-002.
+
+Reanudación: master 73ac4c1f69a3e4b9a7d486ce19ecaa6ccdf46dbf. CI grafo y navegación del 065 exitosas; recuperaciones 064 y 065 ausentes en remoto. Adquisición y análisis 066 guardados; 151 instancias revalidadas (6 recuperadas localmente, 145 adquiridas de nuevo, incluyendo tres ya acreditadas); persistencia de candidato 066. Microensayo de layout UAPI C3 x86-64 incorporado con programa y salida; no prueba de ejecución del kernel. Mantener rama hasta verificar integración y ausencia de evidencia necesaria exclusiva. Conservar permanentemente master, export GCC, archive e investigación. Siguiente 067: completar documentos V4L2 pendientes de dispositivos, controles, estándares y ejemplos con contraste focal de proveedores; priorizar diferencias sustantivas, mantener incertidumbres, sin abrir T-015 ni cláusulas de competencia.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../../../README.md)

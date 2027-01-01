@@ -1,0 +1,45 @@
+# V4L2: Amlogic C3 ISP, compatibilidad y validación
+
+> [Índice semántico](README.md) · [Inicio de maGNUx](../../../../../README.md) · [Manifiesto 066](lote-066.json) · [Cruce man-pages](man-pages-lote-066.md)
+
+**01-01-2027 · Linux 6.18.66 → 7.3.10.** Contraste estático focalizado y microensayo local de layout UAPI C3 en espacio de usuario. No acredita ejecución del kernel, revisión textual integral ni reacción de firmware/hardware. No repite trabajo acreditado 060–065.
+
+## L066-F — C3 adopta cabecera y flags ISP genéricos
+
+**Clasificación:** refactor de contrato UAPI con cambio de alineación observado.
+
+C3 conserva numeración de ocho tipos, versión enumerada 0 y flags 1/2, pero su cabecera de bloque pasa de estructura propia a alias de la genérica; Kconfig selecciona V4L2_ISP y hay static_assert del tamaño del prefijo de cfg en kernel. Prueba local de compilación de un programa C de usuario con ambas cabeceras fijadas (GCC 14.2.0, x86-64, tipos UAPI de sistema y macro __counted_by neutralizada cuando no está disponible): tamaños de cabecera 8, BLC 16, cfg 1736 y MAX_SIZE 1728 en ambos; los offsets seleccionados y números coinciden. Alineación de cabecera y BLC 4→8; las demás alineaciones muestreadas se conservan. No es certificación ABI general: pueden cambiar estructuras exteriores definidas por consumidor. Fuente del experimento, salida y comandos constan en manifiesto.
+
+**Evidencia:** [c3-isp-config.h · 6.18.66 · L141-L235](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/linux/media/amlogic/c3-isp-config.h#L141-L235) · [c3-isp-config.h · 7.3.10 · L143-L200](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/media/amlogic/c3-isp-config.h#L143-L200) · [c3-isp-config.h · 6.18.66 · L472-L564](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/linux/media/amlogic/c3-isp-config.h#L472-L564) · [c3-isp-config.h · 7.3.10 · L438-L520](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/media/amlogic/c3-isp-config.h#L438-L520) · [v4l2-isp.h · 7.3.10 · L30-L88](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/media/v4l2-isp.h#L30-L88) · [v4l2-isp.h · 7.3.10 · L121-L133](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/media/v4l2-isp.h#L121-L133) · [Kconfig · 6.18.66 · L6-L18](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/drivers/media/platform/amlogic/c3/isp/Kconfig#L6-L18) · [Kconfig · 7.3.10 · L6-L19](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/drivers/media/platform/amlogic/c3/isp/Kconfig#L6-L19).
+
+**Verificación pendiente:** Comprobar ABI por arquitectura y compilador, estructuras consumidoras y alineación de puntero, compatibilidad de inclusión, static_assert de kernel; no afirmar ejecución del kernel por el microensayo de espacio de usuario.
+
+## L066-G — Delegación y versión de parámetros
+
+**Clasificación:** cambio de validación efectiva estática.
+
+La preparación C3 antes exigía V0, tamaño coincidente y tamaño completo por bloque; después valida tamaño de payload, conserva copia scratch y delega revisión de contenido al helper genérico con ocho tipos. El helper admite V0 y V1 como dos identificadores del mismo primer layout; el comentario C3 todavía declara sólo V0. No hay un filtro de versión adicional visible en la ruta contrastada. Se documenta ampliación efectiva de admisión por el helper y discrepancia de alcance, no nueva versión de layout ni prueba de ejecución.
+
+**Evidencia:** [c3-isp-params.c · 6.18.66 · L773-L877](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/drivers/media/platform/amlogic/c3/isp/c3-isp-params.c#L773-L877) · [c3-isp-params.c · 7.3.10 · L802-L827](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/drivers/media/platform/amlogic/c3/isp/c3-isp-params.c#L802-L827) · [c3-isp-config.h · 7.3.10 · L464-L471](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/media/amlogic/c3-isp-config.h#L464-L471) · [v4l2-isp.c · 7.3.10 · L16-L69](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/drivers/media/v4l2-core/v4l2-isp.c#L16-L69) · [v4l2-isp.h · 7.3.10 · L56-L98](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/media/v4l2-isp.h#L56-L98) · [v4l2-isp.h · 7.3.10 · L15-L44](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/media/v4l2-isp.h#L15-L44).
+
+**Verificación pendiente:** Probar valores V0/V1 y siguientes, tamaños, reserva/copia/errores y situación de compatibilidad; aclarar comentario y enum C3 frente a contrato del helper.
+
+## L066-H — Validación por tipo y configuración de zonas
+
+**Clasificación:** cambio de admisión y discrepancia de precondición.
+
+La tabla C3 añade callbacks de validación AWB/AE: exige que el producto de zonas no supere el máximo, antes la aplicación acotaba número de pesos. Se conserva recorrido de aplicación y separación de scratch y cola. El helper genérico admite bloque de desactivación de sólo cabecera, pero invoca callback de tipo también en ese caso; los callbacks AWB/AE leen campos de configuración sin comprobar por sí mismos que el payload del bloque esté presente. Los handlers de aplicación sí retornan al desactivar. Registrar incertidumbre de coherencia de precondición, sin afirmar vulnerabilidad reproducida, lectura física concreta ni explotación.
+
+**Evidencia:** [c3-isp-params.c · 6.18.66 · L102-L115](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/drivers/media/platform/amlogic/c3/isp/c3-isp-params.c#L102-L115) · [c3-isp-params.c · 6.18.66 · L222-L235](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/drivers/media/platform/amlogic/c3/isp/c3-isp-params.c#L222-L235) · [c3-isp-params.c · 7.3.10 · L153-L178](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/drivers/media/platform/amlogic/c3/isp/c3-isp-params.c#L153-L178) · [c3-isp-params.c · 7.3.10 · L273-L303](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/drivers/media/platform/amlogic/c3/isp/c3-isp-params.c#L273-L303) · [c3-isp-params.c · 7.3.10 · L527-L615](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/drivers/media/platform/amlogic/c3/isp/c3-isp-params.c#L527-L615) · [v4l2-isp.c · 7.3.10 · L71-L144](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/drivers/media/v4l2-core/v4l2-isp.c#L71-L144) · [v4l2-isp.h · 7.3.10 · L56-L74](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/media/v4l2-isp.h#L56-L74).
+
+**Verificación pendiente:** Ensayo defensivo aislado de bloques completos y mínimos permitidos, validación de presencia de datos antes de callback, límites de cada eje, AF y comportamiento sobre hardware; no cerrar una incidencia estática sin pruebas.
+
+## L066-I — Estadísticas C3 conservadas y roles separados
+
+**Clasificación:** igualdad de blobs contextuales.
+
+El archivo c3-isp-stats.c y cabecera c3-isp-common.h son idénticos. C3 anuncia C3ISP_STATS y sizeof de su estructura propia como tamaño de estadísticas. El cambio de preparación de parámetros no convierte automáticamente la salida de estadísticas en la serialización genérica; los helpers genéricos de estadísticas del lote 060 no prueban adopción por C3.
+
+**Evidencia:** [c3-isp-stats.c · 6.18.66 · L100-L125](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/drivers/media/platform/amlogic/c3/isp/c3-isp-stats.c#L100-L125) · [c3-isp-stats.c · 7.3.10 · L100-L125](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/drivers/media/platform/amlogic/c3/isp/c3-isp-stats.c#L100-L125) · [c3-isp-stats.c · 7.3.10 · L176-L194](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/drivers/media/platform/amlogic/c3/isp/c3-isp-stats.c#L176-L194) · [c3-isp-stats.c · 7.3.10 · L237-L248](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/drivers/media/platform/amlogic/c3/isp/c3-isp-stats.c#L237-L248) · [c3-isp-common.h · 6.18.66 · L105-L132](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/drivers/media/platform/amlogic/c3/isp/c3-isp-common.h#L105-L132) · [c3-isp-common.h · 7.3.10 · L105-L132](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/drivers/media/platform/amlogic/c3/isp/c3-isp-common.h#L105-L132) · [v4l2-isp.c · 7.3.10 · L146-L195](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/drivers/media/v4l2-core/v4l2-isp.c#L146-L195).
+
+**Verificación pendiente:** Verificar separación de nodos, relación temporal de parámetros y estadísticas, layout, DMA, correlación con hardware, sin atribuir de nuevo la introducción de helper genérico.
