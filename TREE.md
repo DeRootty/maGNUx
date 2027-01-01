@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2279 entradas: 2163 archivos, 116 directorios y 0 submódulos. 1362 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `1666ff259ff1c1aff3583bf5320f377c0202370925694510a6764bc1fe111935`.
+**Inventario generado de las rutas versionadas.** 2286 entradas: 2170 archivos, 116 directorios y 0 submódulos. 1367 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `02aeb0c4903ec674800cb33cca30ae081ee14e6ada11c952ceef0e6bd7bfc6a9`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1568,6 +1568,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── control-referencial-064.json
 │   │       │   │   ├── control-referencial-065.json
 │   │       │   │   ├── control-referencial-066.json
+│   │       │   │   ├── control-referencial-067.json
 │   │       │   │   ├── credenciales-dumpability.md
 │   │       │   │   ├── delegaciones.md
 │   │       │   │   ├── dmabuf-descriptores-sincronizacion.md
@@ -1685,6 +1686,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-064.json
 │   │       │   │   ├── lote-065.json
 │   │       │   │   ├── lote-066.json
+│   │       │   │   ├── lote-067.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── mali-c55-control-capacidades.md
@@ -1753,6 +1755,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-064.md
 │   │       │   │   ├── man-pages-lote-065.md
 │   │       │   │   ├── man-pages-lote-066.md
+│   │       │   │   ├── man-pages-lote-067.md
 │   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── memfd-liveupdate-preservacion.md
 │   │       │   │   ├── memoria.md
@@ -1911,13 +1914,17 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── v4l2-catalogo-alineacion-formatos.md
 │   │       │   │   ├── v4l2-controles-consulta-validacion.md
 │   │       │   │   ├── v4l2-controles-error-recursos.md
+│   │       │   │   ├── v4l2-dispositivos-controles-editoriales.md
 │   │       │   │   ├── v4l2-flash-ov9282.md
 │   │       │   │   ├── v4l2-formatos-editorial-seleccion.md
 │   │       │   │   ├── v4l2-formatos-especificos-editoriales.md
+│   │       │   │   ├── v4l2-frecuencia-imx219-tiempos.md
 │   │       │   │   ├── v4l2-hevc-rps-controles.md
 │   │       │   │   ├── v4l2-isp-formato-comun.md
+│   │       │   │   ├── v4l2-manual-namespace-referencias.md
 │   │       │   │   ├── v4l2-media-bus-identificadores.md
 │   │       │   │   ├── v4l2-subdev-rutas-descriptores.md
+│   │       │   │   ├── v4l2-uvc-controles-proveedores.md
 │   │       │   │   ├── v4l2-uvc-formatos-colas-metadatos.md
 │   │       │   │   ├── v4l2-vb2-dmabuf-espera.md
 │   │       │   │   ├── v4l2-vb2-publicacion-retirada.md
@@ -3325,6 +3332,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-064.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-064.md)
 - [man-pages-lote-065.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-065.md)
 - [man-pages-lote-066.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-066.md)
+- [man-pages-lote-067.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-067.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [memfd-liveupdate-preservacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memfd-liveupdate-preservacion.md)
 - [memoria.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memoria.md)
@@ -3483,13 +3491,17 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [v4l2-catalogo-alineacion-formatos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/v4l2-catalogo-alineacion-formatos.md)
 - [v4l2-controles-consulta-validacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/v4l2-controles-consulta-validacion.md)
 - [v4l2-controles-error-recursos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/v4l2-controles-error-recursos.md)
+- [v4l2-dispositivos-controles-editoriales.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/v4l2-dispositivos-controles-editoriales.md)
 - [v4l2-flash-ov9282.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/v4l2-flash-ov9282.md)
 - [v4l2-formatos-editorial-seleccion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/v4l2-formatos-editorial-seleccion.md)
 - [v4l2-formatos-especificos-editoriales.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/v4l2-formatos-especificos-editoriales.md)
+- [v4l2-frecuencia-imx219-tiempos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/v4l2-frecuencia-imx219-tiempos.md)
 - [v4l2-hevc-rps-controles.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/v4l2-hevc-rps-controles.md)
 - [v4l2-isp-formato-comun.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/v4l2-isp-formato-comun.md)
+- [v4l2-manual-namespace-referencias.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/v4l2-manual-namespace-referencias.md)
 - [v4l2-media-bus-identificadores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/v4l2-media-bus-identificadores.md)
 - [v4l2-subdev-rutas-descriptores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/v4l2-subdev-rutas-descriptores.md)
+- [v4l2-uvc-controles-proveedores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/v4l2-uvc-controles-proveedores.md)
 - [v4l2-uvc-formatos-colas-metadatos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/v4l2-uvc-formatos-colas-metadatos.md)
 - [v4l2-vb2-dmabuf-espera.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/v4l2-vb2-dmabuf-espera.md)
 - [v4l2-vb2-publicacion-retirada.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/v4l2-vb2-publicacion-retirada.md)

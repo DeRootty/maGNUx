@@ -1687,3 +1687,13 @@ Se obtuvo el árbol recursivo no truncado; se recuperó el contenido por revisi�
 **Previsión de planificación:** 243/514 rutas literales, residual 271; diez publicaciones, 123 primeras referencias, 143 entradas (12,3/14,3 por lote). 23 adicionales, horizonte literal 89; ventanas 5/15 14 y 31 adicionales (80 y 97), no intervalo estadístico ni fecha. 54 primeras referencias sólo editoriales explican gran parte del cambio de ritmo.
 
 **Estado:** estático focalizado más microensayo UAPI; siguiente 067. T-015 sigue bloqueada hasta cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.
+
+### NA-0147 — T-002: lote 067, cualificación referencial y semántica de controles
+
+**Fecha:** 01-01-2027. **Origen:** contraste del [lote 067](../kernel/superficies-expuestas/linux-7.3.10/revision-semantica/lote-067.json), con adquisición y persistencia incremental. Quince entradas focalizadas; 47 rutas, 94 instancias, 16 inventarios; 350 incertidumbres anteriores conservadas, dieciséis nuevas. CI del corte anterior exitosas.
+
+**Inferencia I (no mandato del autor):** cualificar referencias en el texto y conservar el multiconjunto de reglas no garantiza que Sphinx las resuelva; la auditoría de enlaces maGNUx tampoco sustituye un build upstream. Se distingue agotamiento literal de rutas del inventario V4L de cobertura contractual. El valor read-only de un menú de frecuencia y el helper de cálculo no son mediciones físicas. Un aviso explícito de deprecación no prueba retirada del ioctl: ID, despacho y política deben cotejarse separadamente; una lista restrictiva focal no certifica privacidad. En UVC la simetría nueva de mínimo/máximo se trata conjuntamente en consulta y ajuste, sin extrapolar a todos los controles PTZ. En IMX219 conservar el ID del patrón no fija el dominio de valores; un cambio de valor de HBLANK al seleccionar formato no acredita respuesta física. Mantener L067-A–O/T; no adjudicar competencias.
+
+**Previsión de planificación:** 276/514 rutas literales, residual 238; diez publicaciones, 154 primeras referencias, 141 entradas (15,4/14,1 por lote). 16 adicionales, horizonte literal 83; ventanas 5/15 10 y 22 adicionales (77 y 89), no intervalo estadístico ni fecha. 26 primeras referencias exclusivamente namespace contribuyen a acelerar el ritmo.
+
+**Estado:** estático focalizado; siguiente 068. T-015 sigue bloqueada hasta cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.
