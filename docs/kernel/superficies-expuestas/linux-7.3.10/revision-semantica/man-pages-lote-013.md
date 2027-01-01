@@ -1,6 +1,6 @@
 # Cruce con Linux man-pages 6.20 → 6.21: lote 013
 
-> [Índice semántico](README.md) · [Diferencial general del manual](../man-pages.md) · [Manifiesto SHA-256](../man-pages.json)
+> [Índice semántico](README.md) · [Diferencial general del manual](../man-pages.md) · [Manifiesto SHA-256](../man-pages.json) · [Manifiesto del lote 013](lote-013.json)
 
 **Fecha:** 23-12-2026. Se criban 33 originales relacionados con archivos, resolución de ruta, E/S, epoll, pipes y atributos. Se reutiliza el manifiesto de ambos tarballs; no se repiten aliases y algunos originales ya se examinaron en otros lotes. Se ha comprobado la presencia de las 33 fichas en el índice español histórico. **17 idénticos por hash; 12 modificados normalizados idénticos; 4 requieren cotejo textual.** El cribado no es una revisión textual directa del original 6.21 ni una nueva traducción.
 

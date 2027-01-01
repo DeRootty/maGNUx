@@ -4,6 +4,8 @@
 
 Los lotes fijan evidencia de las dos revisiones exactas del kernel. Se mantienen independientes el inventario de archivos, la revisión por contrato y las pruebas de ejecución. Una modificación meramente editorial de una cabecera no demuestra que la implementación sea semánticamente idéntica.
 
+**Auditoría referencial 001–059 (01-01-2027):** [acta de cierre y evidencia](auditoria-referencial-001-059.md). Rectificación no contabilizable como lote; 129/514 rutas referenciadas, residual 385. El 060 sigue siendo el siguiente lote natural, no iniciado por esta auditoría.
+
 | Lote | Contrato | Estado |
 |---|---|---|
 | 001 | [Landlock: ABI 7 → 11, derechos, auditoría y credenciales](landlock.md) | Revisión estática focalizada; cambios confirmados; pruebas y cobertura exhaustiva pendientes |

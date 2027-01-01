@@ -226,6 +226,14 @@
       "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/landlock/audit_test.c",
       "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/landlock/audit_test.c",
       "revision": "consulta selectiva"
+    },
+    {
+      "ruta": "security/landlock/audit.c",
+      "blob_base": "60ff217ab95b5dcf4aee907a5d2971aa0ad7cfd8",
+      "blob_destino": "e02963834e4836296c6b99400c4b967a7fe10b78",
+      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/security/landlock/audit.c",
+      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/security/landlock/audit.c",
+      "revision": "Rectificación referencial 2027-01-01: fuente base ya citada en landlock.md; destino identificado por objeto Git en auditoría, no nuevo cotejo semántico ni mérito de inventario."
     }
   ],
   "pruebas_ejecutadas": false,

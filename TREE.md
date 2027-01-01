@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2229 entradas: 2113 archivos, 116 directorios y 0 submódulos. 1328 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `8caa41ffd05d2f657b9f757457dc719a1918f073b0f874961bd0d70c25ccdd0a`.
+**Inventario generado de las rutas versionadas.** 2232 entradas: 2116 archivos, 116 directorios y 0 submódulos. 1329 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `3753d8a4eac04b400b6374b6d6ee8b372bc0ec71d3a58ed1f8e2f5de53ac7c15`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1535,6 +1535,8 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── audioreach-flujo-dsp.md
 │   │       │   │   ├── audioreach-topologia-qaif.md
 │   │       │   │   ├── audit.md
+│   │       │   │   ├── auditoria-referencial-001-059.json
+│   │       │   │   ├── auditoria-referencial-001-059.md
 │   │       │   │   ├── baycom-retirada.md
 │   │       │   │   ├── binfmt-misc-bpf.md
 │   │       │   │   ├── binfmt-misc.md
@@ -2118,6 +2120,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   ├── add-kernel-config-navigation.sh
 │   ├── audit-gcc-corpus.py
 │   ├── audit-navigation.py
+│   ├── check-t002-references.py
 │   ├── consolidate-gcc-indices.py
 │   ├── document-graph.py
 │   ├── monitor-http.py
@@ -3131,6 +3134,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [audioreach-flujo-dsp.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/audioreach-flujo-dsp.md)
 - [audioreach-topologia-qaif.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/audioreach-topologia-qaif.md)
 - [audit.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/audit.md)
+- [auditoria-referencial-001-059.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/auditoria-referencial-001-059.md)
 - [baycom-retirada.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/baycom-retirada.md)
 - [binfmt-misc-bpf.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/binfmt-misc-bpf.md)
 - [binfmt-misc.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/binfmt-misc.md)

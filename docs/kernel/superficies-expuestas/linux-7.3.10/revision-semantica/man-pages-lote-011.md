@@ -1,6 +1,6 @@
 # Cruce con Linux man-pages 6.20 → 6.21: lote 011
 
-> [Índice semántico](README.md) · [Diferencial general del manual](../man-pages.md) · [Manifiesto SHA-256](../man-pages.json)
+> [Índice semántico](README.md) · [Diferencial general del manual](../man-pages.md) · [Manifiesto SHA-256](../man-pages.json) · [Manifiesto del lote 011](lote-011.json)
 
 **Fecha:** 23-12-2026. Se criban 20 originales seleccionados de las 501 fichas existentes, por dependencia con los recursos, mapeos, colas, operaciones de red y cancelación de io_uring. Se reutiliza el manifiesto ya contrastado con ambos tarballs, sin duplicar la ficha cuando un original abarca varios nombres o aliases. 8 idénticos en bytes; 9 modificados pero con contenido normalizado idéntico bajo el método de cribado previo; 3 necesitan cotejo textual. El estado de cribado no valida por sí mismo la equivalencia de traducción frase a frase ni que los contratos del kernel sean idénticos.
 

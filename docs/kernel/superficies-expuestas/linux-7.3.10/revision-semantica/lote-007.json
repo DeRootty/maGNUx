@@ -208,5 +208,14 @@
     "perf/audit/ptrace y resto de io_uring",
     "revisión textual man-pages",
     "ejecución y verificación humana"
+  ],
+  "referencias_contextuales": [
+    {
+      "tipo": "tree",
+      "path": "kernel/bpf",
+      "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+      "tree": "13716de0facaae1e9fdc8ff74cd1326193a9db80",
+      "alcance": "directorio contextual, no blob ni nueva ruta del inventario"
+    }
   ]
 }

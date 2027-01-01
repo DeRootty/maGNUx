@@ -1,6 +1,6 @@
 # Cruce con Linux man-pages 6.20 → 6.21: lote 012
 
-> [Índice semántico](README.md) · [Diferencial general del manual](../man-pages.md) · [Manifiesto SHA-256](../man-pages.json)
+> [Índice semántico](README.md) · [Diferencial general del manual](../man-pages.md) · [Manifiesto SHA-256](../man-pages.json) · [Manifiesto del lote 012](lote-012.json)
 
 **Fecha:** 23-12-2026. Se criban 26 originales relacionados con tiempo, espera, señalización, futex, sondeo, ejecución diferida y BPF. Se reutiliza el manifiesto ya contrastado con ambos tarballs y se usa un original por ficha temática, no se duplica por aliases: clock_gettime pertenece a clock_getres. Algunas páginas ya se cribaron en lotes anteriores; son cruces de dependencia, no nuevas fichas únicas. 9 idénticos en bytes; 9 modificados con contenido normalizado idéntico bajo el método de cribado previo; 8 requieren cotejo textual. No equiparar cribado con equivalencia semántica entre implementaciones ni con validación de traducción frase a frase.
 

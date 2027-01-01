@@ -1,6 +1,6 @@
 # Cruce con Linux man-pages 6.20 → 6.21: lote 014
 
-> [Índice semántico](README.md) · [Diferencial general del manual](../man-pages.md) · [Manifiesto SHA-256](../man-pages.json)
+> [Índice semántico](README.md) · [Diferencial general del manual](../man-pages.md) · [Manifiesto SHA-256](../man-pages.json) · [Manifiesto del lote 014](lote-014.json)
 
 **Fecha:** 23-12-2026. Cribado de 18 originales relacionados con control de dispositivos, mmap de descriptores, memoria compartida, E/S y sockets, verificados en el índice español histórico. **8 idénticos por hash, 7 modificados normalizados idénticos, 3 requieren revisión textual.** Se usa el manifiesto de tarballs previo; algunos cruces ya aparecieron en otros lotes, no son 18 fichas nuevas ni equivalencia frase a frase.
 

@@ -32,15 +32,15 @@ Fuentes: `net/hsr/hsr_netlink.c`, `net/hsr/hsr_framereg.c`, `net/hsr/hsr_slave.c
 
 | Ruta | Base | Destino |
 |---|---|---|
-| `include/uapi/linux/hsr_netlink.h` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/linux/hsr_netlink.h) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a42805de530979d773340ee0cc0/include/uapi/linux/hsr_netlink.h) |
-| `include/uapi/linux/if_link.h` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/linux/if_link.h) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a42805de530979d773340ee0cc0/include/uapi/linux/if_link.h) |
-| `net/hsr/hsr_device.c` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/net/hsr/hsr_device.c) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a42805de530979d773340ee0cc0/net/hsr/hsr_device.c) |
-| `net/hsr/hsr_forward.c` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/net/hsr/hsr_forward.c) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a42805de530979d773340ee0cc0/net/hsr/hsr_forward.c) |
-| `net/hsr/hsr_framereg.c` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/net/hsr/hsr_framereg.c) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a42805de530979d773340ee0cc0/net/hsr/hsr_framereg.c) |
-| `net/hsr/hsr_framereg.h` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/net/hsr/hsr_framereg.h) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a42805de530979d773340ee0cc0/net/hsr/hsr_framereg.h) |
-| `net/hsr/hsr_netlink.c` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/net/hsr/hsr_netlink.c) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a42805de530979d773340ee0cc0/net/hsr/hsr_netlink.c) |
-| `net/hsr/hsr_slave.c` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/net/hsr/hsr_slave.c) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a42805de530979d773340ee0cc0/net/hsr/hsr_slave.c) |
-| `tools/testing/selftests/net/hsr/hsr_prp_redbox.sh` | Ausente según inventario | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a42805de530979d773340ee0cc0/tools/testing/selftests/net/hsr/hsr_prp_redbox.sh) |
+| `include/uapi/linux/hsr_netlink.h` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/linux/hsr_netlink.h) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/hsr_netlink.h) |
+| `include/uapi/linux/if_link.h` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/uapi/linux/if_link.h) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/uapi/linux/if_link.h) |
+| `net/hsr/hsr_device.c` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/net/hsr/hsr_device.c) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/net/hsr/hsr_device.c) |
+| `net/hsr/hsr_forward.c` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/net/hsr/hsr_forward.c) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/net/hsr/hsr_forward.c) |
+| `net/hsr/hsr_framereg.c` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/net/hsr/hsr_framereg.c) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/net/hsr/hsr_framereg.c) |
+| `net/hsr/hsr_framereg.h` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/net/hsr/hsr_framereg.h) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/net/hsr/hsr_framereg.h) |
+| `net/hsr/hsr_netlink.c` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/net/hsr/hsr_netlink.c) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/net/hsr/hsr_netlink.c) |
+| `net/hsr/hsr_slave.c` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/net/hsr/hsr_slave.c) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/net/hsr/hsr_slave.c) |
+| `tools/testing/selftests/net/hsr/hsr_prp_redbox.sh` | Ausente según inventario | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/net/hsr/hsr_prp_redbox.sh) |
 
 <!-- magnux:navigation:start -->
 

@@ -24,10 +24,10 @@ Fuentes: `net/hsr/hsr_framereg.c`, `net/hsr/hsr_framereg.h`, `net/hsr/hsr_device
 
 | Ruta | Base | Destino |
 |---|---|---|
-| `net/hsr/hsr_device.c` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/net/hsr/hsr_device.c) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a42805de530979d773340ee0cc0/net/hsr/hsr_device.c) |
-| `net/hsr/hsr_framereg.c` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/net/hsr/hsr_framereg.c) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a42805de530979d773340ee0cc0/net/hsr/hsr_framereg.c) |
-| `net/hsr/hsr_framereg.h` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/net/hsr/hsr_framereg.h) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a42805de530979d773340ee0cc0/net/hsr/hsr_framereg.h) |
-| `net/hsr/hsr_main.h` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/net/hsr/hsr_main.h) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a42805de530979d773340ee0cc0/net/hsr/hsr_main.h) |
+| `net/hsr/hsr_device.c` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/net/hsr/hsr_device.c) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/net/hsr/hsr_device.c) |
+| `net/hsr/hsr_framereg.c` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/net/hsr/hsr_framereg.c) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/net/hsr/hsr_framereg.c) |
+| `net/hsr/hsr_framereg.h` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/net/hsr/hsr_framereg.h) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/net/hsr/hsr_framereg.h) |
+| `net/hsr/hsr_main.h` | [6.18.66](https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/net/hsr/hsr_main.h) | [7.3.10](https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/net/hsr/hsr_main.h) |
 
 <!-- magnux:navigation:start -->
 

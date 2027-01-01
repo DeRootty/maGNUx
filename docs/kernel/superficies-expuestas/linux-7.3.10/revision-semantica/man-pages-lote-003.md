@@ -1,6 +1,6 @@
 # Cruce con man-pages 6.20 → 6.21 — lote 003
 
-> [Índice](README.md) · [Cotejo global de man-pages](../man-pages.md) · [Manifiesto SHA-256](../man-pages.json)
+> [Índice](README.md) · [Cotejo global de man-pages](../man-pages.md) · [Manifiesto SHA-256](../man-pages.json) · [Manifiesto del lote 003](lote-003.json)
 
 La documentación kernel y el corpus de manuales evolucionan de forma independiente. Se reutilizan las comparaciones de archivo del primer corte, sin certificar todavía traducciones de 6.21.
 

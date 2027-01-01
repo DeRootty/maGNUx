@@ -151,8 +151,8 @@
       "ruta": "include/linux/prctl.h",
       "blob_base": null,
       "blob_destino": null,
-      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/include/linux/prctl.h",
-      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/include/linux/prctl.h",
+      "base": null,
+      "destino": null,
       "revision": "consulta selectiva"
     },
     {
@@ -191,7 +191,7 @@
       "ruta": "arch/riscv/kernel/usercfi.c",
       "blob_base": null,
       "blob_destino": "86141e5bab8227231861f44a11e7f419ea40343b",
-      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/arch/riscv/kernel/usercfi.c",
+      "base": null,
       "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/arch/riscv/kernel/usercfi.c",
       "revision": "consulta selectiva"
     },
@@ -231,7 +231,7 @@
       "ruta": "tools/testing/selftests/rseq/slice_test.c",
       "blob_base": null,
       "blob_destino": "e402d4440bc27f4f086bfcab109112dc966fd0b2",
-      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/rseq/slice_test.c",
+      "base": null,
       "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/rseq/slice_test.c",
       "revision": "consulta selectiva"
     },
@@ -247,7 +247,7 @@
       "ruta": "tools/testing/selftests/pidfd/pidfd_autoreap_test.c",
       "blob_base": null,
       "blob_destino": "1c586482f25b914b8cf9de17a29e9ffca6176f72",
-      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/pidfd/pidfd_autoreap_test.c",
+      "base": null,
       "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/pidfd/pidfd_autoreap_test.c",
       "revision": "consulta selectiva"
     },
@@ -287,7 +287,7 @@
       "ruta": "arch/riscv/include/asm/usercfi.h",
       "blob_base": null,
       "blob_destino": "61ee02cee29720e40b71f53364ac8798f77ae846",
-      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/arch/riscv/include/asm/usercfi.h",
+      "base": null,
       "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/arch/riscv/include/asm/usercfi.h",
       "revision": "consulta selectiva"
     }

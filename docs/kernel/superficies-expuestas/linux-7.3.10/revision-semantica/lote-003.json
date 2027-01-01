@@ -35,8 +35,8 @@
       "ruta": "fs/statmount.c",
       "blob_base": null,
       "blob_destino": null,
-      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/statmount.c",
-      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/statmount.c",
+      "base": null,
+      "destino": null,
       "revision": "consulta selectiva"
     },
     {
@@ -155,7 +155,7 @@
       "ruta": "fs/failfs.c",
       "blob_base": null,
       "blob_destino": "66a36da3d236d6d2964781a100cdb4a3b4f22b98",
-      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/failfs.c",
+      "base": null,
       "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/failfs.c",
       "revision": "consulta selectiva"
     },
@@ -171,7 +171,7 @@
       "ruta": "fs/nullfs.c",
       "blob_base": null,
       "blob_destino": "e7221bc8aedb622c59d0292245c0cb4f5d0273c6",
-      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/nullfs.c",
+      "base": null,
       "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/nullfs.c",
       "revision": "consulta selectiva"
     },
@@ -331,8 +331,8 @@
       "ruta": "fs/tmpfs.c",
       "blob_base": null,
       "blob_destino": null,
-      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/fs/tmpfs.c",
-      "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/fs/tmpfs.c",
+      "base": null,
+      "destino": null,
       "revision": "consulta selectiva"
     },
     {
@@ -355,7 +355,7 @@
       "ruta": "tools/testing/selftests/filesystems/failfs/failfs_test.c",
       "blob_base": null,
       "blob_destino": "29a3c294127e32601ba7b3c13596321a61affaeb",
-      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/filesystems/failfs/failfs_test.c",
+      "base": null,
       "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/filesystems/failfs/failfs_test.c",
       "revision": "consulta selectiva"
     },
@@ -363,7 +363,7 @@
       "ruta": "tools/testing/selftests/filesystems/open_tree_ns/open_tree_ns_covered_test.c",
       "blob_base": null,
       "blob_destino": "27f5cddfb9ef7a9d170282722806037bc0f48fac",
-      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/filesystems/open_tree_ns/open_tree_ns_covered_test.c",
+      "base": null,
       "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/filesystems/open_tree_ns/open_tree_ns_covered_test.c",
       "revision": "consulta selectiva"
     },
@@ -371,7 +371,7 @@
       "ruta": "tools/testing/selftests/filesystems/fsmount_ns/fsmount_ns_test.c",
       "blob_base": null,
       "blob_destino": "b70b3051eed48faab1e4413de3a2b1575c013baf",
-      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/filesystems/fsmount_ns/fsmount_ns_test.c",
+      "base": null,
       "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/filesystems/fsmount_ns/fsmount_ns_test.c",
       "revision": "consulta selectiva"
     },
@@ -379,7 +379,7 @@
       "ruta": "tools/testing/selftests/filesystems/open_tree_ns/open_tree_ns_test.c",
       "blob_base": null,
       "blob_destino": "82f3c8c02c9ac8e31fc430fe71f1ba4a9b972835",
-      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/filesystems/open_tree_ns/open_tree_ns_test.c",
+      "base": null,
       "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/filesystems/open_tree_ns/open_tree_ns_test.c",
       "revision": "consulta selectiva"
     },
@@ -387,7 +387,7 @@
       "ruta": "tools/testing/selftests/filesystems/empty_mntns/empty_mntns_test.c",
       "blob_base": null,
       "blob_destino": "43e296b97d84b0d2cf50095ec2e130007b261597",
-      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/filesystems/empty_mntns/empty_mntns_test.c",
+      "base": null,
       "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/filesystems/empty_mntns/empty_mntns_test.c",
       "revision": "consulta selectiva"
     },
@@ -395,7 +395,7 @@
       "ruta": "tools/testing/selftests/filesystems/openat2/emptypath_test.c",
       "blob_base": null,
       "blob_destino": "be37ccba57ecfe18b56fdbfecb6677496f971b9c",
-      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/filesystems/openat2/emptypath_test.c",
+      "base": null,
       "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/filesystems/openat2/emptypath_test.c",
       "revision": "consulta selectiva"
     },
@@ -411,7 +411,7 @@
       "ruta": "tools/testing/selftests/filesystems/openat2/openat2_test.c",
       "blob_base": null,
       "blob_destino": "6f5afbe2d8d3101e2e4ede33e9c09ba4a64759d0",
-      "base": "https://github.com/gregkh/linux/blob/2c7bb1d0212c23234a9f85123eb7a36eecc76776/tools/testing/selftests/filesystems/openat2/openat2_test.c",
+      "base": null,
       "destino": "https://github.com/gregkh/linux/blob/ea5adf2e9e933a41805de530979d773340ee0cc0/tools/testing/selftests/filesystems/openat2/openat2_test.c",
       "revision": "consulta selectiva"
     }
