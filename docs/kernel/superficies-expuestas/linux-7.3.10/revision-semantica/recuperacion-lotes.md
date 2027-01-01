@@ -152,6 +152,12 @@ Reanudación: master a6cb3056d2f54441e3df63c41de5bb9b27839f4f. CI grafo y navega
 
 Reanudación: master 5e85a51a70503c9ce1037cf9d2396b0a08fb9c48. CI grafo y navegación del 062 exitosas; recuperaciones 061 y 062 ausentes en remoto. Adquisición y análisis 063 guardados; 38 instancias revalidadas (20 reutilizadas, 18 adquiridas), persistencia de candidato 063; mantener rama hasta verificar integración y ausencia de evidencia necesaria exclusiva. Conservar permanentemente master, export GCC, archive e investigación. Siguiente 064: eliminación de buffers y controles/subdispositivos en V4L2 según inventario, sin repetir 060–063; mantener incertidumbres, sin abrir T-015 ni cláusulas de competencia.
 
+### Informe de previsión y recuperación — corte 064 (01-01-2027)
+
+[Manifiesto 064](lote-064.json) · [control referencial 001–064](control-referencial-064.json). 159/514 rutas con referencia literal, residual 355. Ocho primeras referencias documentales V4L2; 15 entradas focalizadas, 24 rutas, 48 instancias de fuentes y diez inventarios de directorios fijados; 302 incertidumbres anteriores conservadas y 16 nuevas. Ventanas 5/10/15: 30/42/61 primeras referencias, 69/141/209 entradas focalizadas, medias de rutas 6/4,2/4,07 por lote. Previsión principal 85 lotes adicionales hasta agotamiento literal (horizonte 149), anterior 96 (159); sensibilidad 60/88 adicionales (124/152). Sin denominador contractual fiable, ni fecha ni cierre T-002.
+
+Reanudación: master f7c999e7ce8bbe3393c7b5d83c8589cd571804dc. CI grafo y navegación del 063 exitosas; recuperaciones 061 y 062 ausentes en remoto; 063 prescindible, 12/12 archivos definitivos idénticos y único exclusivo checkpoint. Adquisición y análisis 064 guardados; 48 instancias revalidadas (8 reutilizadas, 40 adquiridas), persistencia de candidato 064; mantener rama hasta verificar integración y ausencia de evidencia necesaria exclusiva. Conservar permanentemente master, export GCC, archive e investigación. Siguiente 065: formato, selección y colorimetría V4L2 según inventario, sin repetir 060–064; mantener incertidumbres, sin abrir T-015 ni cláusulas de competencia.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../../../README.md)
