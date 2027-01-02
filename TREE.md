@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2328 entradas: 2212 archivos, 116 directorios y 0 submódulos. 1397 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `373e83fab475c964a36021d83bbe4a41b868d5a244d40ad6647688abbbb3ef19`.
+**Inventario generado de las rutas versionadas.** 2335 entradas: 2219 archivos, 116 directorios y 0 submódulos. 1402 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `933b3f3f837d55e512b4bd25069be01b12adbc88587752c5a3229b644b2f9ff3`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1579,11 +1579,14 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── control-referencial-071.json
 │   │       │   │   ├── control-referencial-072.json
 │   │       │   │   ├── control-referencial-073.json
+│   │       │   │   ├── control-referencial-074.json
 │   │       │   │   ├── credenciales-dumpability.md
+│   │       │   │   ├── dax-cxl-control-regiones.md
 │   │       │   │   ├── delegaciones.md
 │   │       │   │   ├── dmabuf-descriptores-sincronizacion.md
 │   │       │   │   ├── dmabuf-estadisticas-observabilidad.md
 │   │       │   │   ├── dmabuf-heaps-proveedores.md
+│   │       │   │   ├── drbd-uapi-genetlink.md
 │   │       │   │   ├── dvb-documentacion-demux-frontend.md
 │   │       │   │   ├── efs-retirada.md
 │   │       │   │   ├── elf-coredump.md
@@ -1709,6 +1712,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-071.json
 │   │       │   │   ├── lote-072.json
 │   │       │   │   ├── lote-073.json
+│   │       │   │   ├── lote-074.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── mali-c55-control-capacidades.md
@@ -1784,6 +1788,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-071.md
 │   │       │   │   ├── man-pages-lote-072.md
 │   │       │   │   ├── man-pages-lote-073.md
+│   │       │   │   ├── man-pages-lote-074.md
 │   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── media-controller-requests-finalizacion.md
 │   │       │   │   ├── memfd-liveupdate-preservacion.md
@@ -1819,6 +1824,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── procesos.md
 │   │       │   │   ├── procfs.md
 │   │       │   │   ├── ptrace.md
+│   │       │   │   ├── raid-md-ubi.md
 │   │       │   │   ├── raiz-vfs.md
 │   │       │   │   ├── rc-lirc-duracion-vida.md
 │   │       │   │   ├── README.md
@@ -1949,6 +1955,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── ublk-batch.md
 │   │       │   │   ├── ublk-control.md
 │   │       │   │   ├── ublk-datos.md
+│   │       │   │   ├── ufs-qos.md
 │   │       │   │   ├── v4l2-av1-stateful-iris.md
 │   │       │   │   ├── v4l2-bus-capacidades-seleccion.md
 │   │       │   │   ├── v4l2-c3-isp-compatibilidad-validacion.md
@@ -3260,10 +3267,12 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [char-retiradas-legacy.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/char-retiradas-legacy.md)
 - [configfs-identidad-atributos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/configfs-identidad-atributos.md)
 - [credenciales-dumpability.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/credenciales-dumpability.md)
+- [dax-cxl-control-regiones.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/dax-cxl-control-regiones.md)
 - [delegaciones.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/delegaciones.md)
 - [dmabuf-descriptores-sincronizacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/dmabuf-descriptores-sincronizacion.md)
 - [dmabuf-estadisticas-observabilidad.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/dmabuf-estadisticas-observabilidad.md)
 - [dmabuf-heaps-proveedores.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/dmabuf-heaps-proveedores.md)
+- [drbd-uapi-genetlink.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/drbd-uapi-genetlink.md)
 - [dvb-documentacion-demux-frontend.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/dvb-documentacion-demux-frontend.md)
 - [efs-retirada.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/efs-retirada.md)
 - [elf-coredump.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/elf-coredump.md)
@@ -3391,6 +3400,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-071.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-071.md)
 - [man-pages-lote-072.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-072.md)
 - [man-pages-lote-073.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-073.md)
+- [man-pages-lote-074.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-074.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [media-controller-requests-finalizacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/media-controller-requests-finalizacion.md)
 - [memfd-liveupdate-preservacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memfd-liveupdate-preservacion.md)
@@ -3426,6 +3436,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [procesos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/procesos.md)
 - [procfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/procfs.md)
 - [ptrace.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/ptrace.md)
+- [raid-md-ubi.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/raid-md-ubi.md)
 - [raiz-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/raiz-vfs.md)
 - [rc-lirc-duracion-vida.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/rc-lirc-duracion-vida.md)
 - [README.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/README.md)
@@ -3556,6 +3567,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [ublk-batch.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/ublk-batch.md)
 - [ublk-control.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/ublk-control.md)
 - [ublk-datos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/ublk-datos.md)
+- [ufs-qos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/ufs-qos.md)
 - [v4l2-av1-stateful-iris.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/v4l2-av1-stateful-iris.md)
 - [v4l2-bus-capacidades-seleccion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/v4l2-bus-capacidades-seleccion.md)
 - [v4l2-c3-isp-compatibilidad-validacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/v4l2-c3-isp-compatibilidad-validacion.md)

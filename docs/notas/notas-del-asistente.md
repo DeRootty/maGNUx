@@ -1757,3 +1757,13 @@ Se obtuvo el árbol recursivo no truncado; se recuperó el contenido por revisi�
 **Previsión de planificación:** 320/514 rutas literales, residual 194; diez publicaciones, 169 primeras referencias y 146 entradas (16,9/14,6 por lote). 12 adicionales, horizonte literal 85; ventanas 5/15 33 y 15 adicionales (106 y 88), no intervalo estadístico ni fecha.
 
 **Estado:** estático focalizado y microensayo de layout; siguiente 074. T-015 sigue bloqueada hasta cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.
+
+### NA-0154 — T-002: lote 074, estabilidad de identificador frente a estabilidad de contrato
+
+**Fecha:** 02-01-2027. **Origen:** contraste del [lote 074](../kernel/superficies-expuestas/linux-7.3.10/revision-semantica/lote-074.json) y persistencia incremental. Catorce entradas focalizadas; 27 pares y 11 rutas unilaterales (reubicaciones incluidas), 65 instancias y 30 directorios; 458 incertidumbres anteriores conservadas, quince nuevas. CI del corte anterior exitosas.
+
+**Inferencia I (no mandato del autor):** un cambio de ubicación a UAPI hace explícita la superficie sin demostrar creación de contrato nuevo; conservar números no equivale a conservar flags/política. El padding constituye reserva contractual, no espacio libre sin consecuencias: MD usa bytes reservados para LBS y un lector antiguo rechaza padding no cero; UBI interpreta el antiguo padding al adjuntar dispositivo. Preservar compatibilidad de tamaño no es garantizar compatibilidad de contenido/efecto. Notificación sustituible no es histórico confiable; DAX prueba que el estado de grupo no prueba cada miembro ni el éxito de rollback; CXL obliga a distinguir retirada de objeto software de reset físico y a cotejar las precondiciones de locked. Registrar discrepancias sin afirmar fallos reproducidos.
+
+**Previsión de planificación:** 328/514 rutas literales, residual 186; diez publicaciones, 169 primeras referencias y 145 entradas (16,9/14,5 por lote). 12 adicionales, horizonte literal 86; ventanas 5/15 30 y 15 adicionales (104 y 89), no intervalo estadístico ni fecha.
+
+**Estado:** estático focalizado, comparación de identificadores y microensayo de layout; siguiente 075. T-015 sigue bloqueada hasta cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.

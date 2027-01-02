@@ -212,6 +212,12 @@ Reanudación: master 1646b7fa1194807ac3053408954f1f76ccbabfcb. CI grafo y navega
 
 Reanudación: master 534951002cba68c10734cac95fb4c61e56e894ab. CI grafo y navegación del 072 exitosas; recuperación 072 retirada. Adquisición y análisis 073 guardados y 64 instancias revalidadas. Microensayo x86-64: layouts comunes muestreados iguales, BSG 80 bytes, PR 16 bytes, 256 roundtrips de finalización BSG correctos. Sin ejecución de kernel, ioctl, sysfs, I/O físico o administración. Candidato sujeto a control; mantener rama hasta verificar integración y ausencia de evidencia necesaria exclusiva. Conservar permanentemente master, export GCC, archive e investigación. Siguiente 074: almacenamiento residual, incertidumbres conservadas, T-015 bloqueada.
 
+### Informe de previsión y recuperación — corte 074 (02-01-2027)
+
+[Manifiesto 074](lote-074.json) · [control referencial 001–074](control-referencial-074.json). 328/514 rutas con referencia literal, residual 186. Ocho primeras referencias; 14 entradas focalizadas, 27 pares, 5 adiciones y 6 retiradas de ruta (incluidas reubicaciones DRBD), 65 instancias, 30 directorios fijados; 458 incertidumbres anteriores conservadas y 15 nuevas. Ventanas 5/10/15: 32/169/199 primeras referencias, 70/145/214 entradas focalizadas, medias de rutas 6,4/16,9/13,27. Previsión principal 12 lotes adicionales hasta agotamiento literal (horizonte 86), frente a 12 (85) en corte 073; por redondeo 186/16,9 queda ligeramente por encima de 11. Sensibilidad 30 y 15 adicionales (104 y 89). No es cierre semántico ni fecha.
+
+Reanudación: master 8393e7f2324b5453ddda428bc0350d1ffd8a756d. CI grafo y navegación del 073 exitosas; recuperación 073 retirada. Adquisición y análisis 074 guardados y 65 instancias revalidadas (ampliación de una cabecera base tras adquisición inicial). Microensayo x86-64: layouts comunes muestreados iguales, 198 IDs nominales DRBD conservados tras siete renombres; campos MD/UBI ocupan antiguo padding, con consecuencias de compatibilidad. Sin ejecución de kernel, netlink, ioctl, sysfs, I/O físico o administración. Candidato sujeto a control; mantener rama hasta verificar integración y ausencia de evidencia necesaria exclusiva. Conservar permanentemente master, export GCC, archive e investigación. Siguiente 075: grupo coherente de energía/plataforma; incertidumbres conservadas, T-015 bloqueada.
+
 <!-- magnux:navigation:start -->
 
 > Navegación: [Inicio de maGNUx](../../../../../README.md)
