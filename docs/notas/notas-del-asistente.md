@@ -1777,3 +1777,13 @@ Se obtuvo el árbol recursivo no truncado; se recuperó el contenido por revisi�
 **Previsión de planificación:** 339/514 rutas literales, residual 175; diez publicaciones, 151 primeras referencias y 146 entradas (15,1/14,6 por lote). 12 adicionales, horizonte literal 87; ventanas 5/15 22 y 14 adicionales (97 y 89), no intervalo estadístico ni fecha.
 
 **Estado:** estático focalizado y microensayos C de cabeceras, no runtime. Siguiente 076. T-015 sigue bloqueada hasta cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.
+
+### NA-0156 — T-002: lote 076, descubrimiento y realización de un contrato
+
+**Fecha:** 02-01-2027. **Origen:** contraste del [lote 076](../kernel/superficies-expuestas/linux-7.3.10/revision-semantica/lote-076.json) y persistencia incremental. Dieciséis entradas focalizadas; 48 pares y dos rutas unilaterales, 98 instancias y 44 directorios; 489 incertidumbres anteriores conservadas, diecisiete nuevas. CI del corte anterior exitosas.
+
+**Inferencia I (no mandato del autor):** el descubrimiento de una opción no prueba autorización ni ejecución: reboot-mode lista argumentos, no necesariamente magic útil ni resultado de escritura. Instancia de prioridad Type-C y selección efectiva son distintas; declaración de capacidad PDO no prueba contrato de potencia activo. Alias VFS proxy no es nuevo endpoint hardware. Distinguir compatibilidad de fuente y binaria en CDC; se reprodujo incidencia nominal sin ejecutar kernel. Modelo de longitud y refcount requieren verificación de proveedor. FPDT bruto, geometría RSU reportada y cadena SoC son evidencia con autoridad limitada, no identidad inmutable ni autenticidad. No asignar competencias sin revisar contratos y dependencias.
+
+**Previsión de planificación:** 353/514 rutas literales, residual 161; diez publicaciones, 110 primeras referencias y 146 entradas (11/14,6 por lote). 15 adicionales, horizonte literal 91; ventanas 5/15 17 y 12 adicionales (93 y 88), no intervalo estadístico ni fecha.
+
+**Estado:** estático focalizado y microensayos C de cabeceras y longitud modelada, no runtime. Siguiente 077. T-015 sigue bloqueada hasta cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.

@@ -1,0 +1,2655 @@
+{
+  "lote": "076",
+  "fecha": "2027-01-02",
+  "base": {
+    "version": "6.18.66",
+    "commit": "2c7bb1d0212c23234a9f85123eb7a36eecc76776"
+  },
+  "destino": {
+    "version": "7.3.10",
+    "commit": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+  },
+  "estado": "documentado-estatico-focalizado-y-microensayo-USB-REBOOT-FIRMWARE",
+  "base_maGNUx": "880be1bff672c1d65876bc6b110d5b3bc4411ecf",
+  "recuperacion": {
+    "rama": "recuperacion/T-002-lote-076",
+    "checkpoint": "b86e3b5e037e6513f6308d556926cb947cf632d3",
+    "checkpoints": [
+      "6c23c2443cfa1936e5d8f02acd590114d9ca49f7",
+      "b86e3b5e037e6513f6308d556926cb947cf632d3"
+    ],
+    "criterio": "Adquisición y análisis guardados, 98 instancias revalidadas, borradores y microensayos persistidos. Sin dependencia de rama provisional."
+  },
+  "fuentes": [
+    {
+      "path": "Documentation/ABI/obsolete/sysfs-bus-usb",
+      "base_blob": "bd096d33fbc73edb45358f5bdf8c20d99be82dcb",
+      "base_sha256": "8eceb53eea62dfe79cd7d0f1de2feb69af76bec0443b3bd7aacd9501d5209313",
+      "target_blob": "067016e62e11b89b10f6dbbcb616239cd9524446",
+      "target_sha256": "06248733a40789a286bdb4797b4e50d78c9e88a75b27fa75c3ceee8cbcb41b70",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "Documentation/ABI/testing/sysfs-bus-usb",
+      "base_blob": "af9b653422f169f18b2db09905f3e4a659c9aa6e",
+      "base_sha256": "1165ad2771edc977a6c552eacc0f6219cea00e23a95260b651af9de2cdddb5e3",
+      "target_blob": "baf4bf6d32ee37fee8f0cb7522ae08fc27a47895",
+      "target_sha256": "1e40731d337c4b45eec26b68276e9c3eb5f816e9cd8b762f2c7a77672f933da4",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "Documentation/ABI/testing/sysfs-class-firmware",
+      "base_blob": "fba87a55f3cafd263fbbe809e29833b802c4b69e",
+      "base_sha256": "1601d8d88badc73e9846c935dfa874423274e6858b32d4011f4442bd39121f21",
+      "target_blob": "44ca1b78a0e1e1e85631373d458bde0002f3dbfe",
+      "target_sha256": "d27fe24312da4d45511593035e04982d09a5ad6544ae991baf90fa49f4e59c3d",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "Documentation/ABI/testing/sysfs-class-reboot-mode-reboot_modes",
+      "base_blob": null,
+      "base_sha256": null,
+      "target_blob": "4306966b7fcc33f2dfd4c48828950a09e1077a1f",
+      "target_sha256": "8c9cbc18320b250f63cf51bf0ad9aecba9b59cd1644e213753df3f61f3bbe563",
+      "acreditacion_previa": [],
+      "estado": "incorporada"
+    },
+    {
+      "path": "Documentation/ABI/testing/sysfs-class-typec",
+      "base_blob": "38e101c17a0048d9daeec4e12896a11f85ba1e9d",
+      "base_sha256": "f0b662ff34b65f28e5b95e479d57a500fe7a09d43043b67117d3418b642a6c55",
+      "target_blob": "737b76828b509298ed3fbc610934ea071ed63001",
+      "target_sha256": "147295d1b1bf4f36850ecc1d266a2ada8fc4b00d812f5eb9f9011e2e19c830c5",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "Documentation/ABI/testing/sysfs-class-usb_power_delivery",
+      "base_blob": "61d233c320ea7f6e2e81890f166c89f65e9b0e84",
+      "base_sha256": "41d777f3e6f4869db49ad289a8097fc994ecad0ebddca008ab624b30a0be68c8",
+      "target_blob": "c754458a527e7f32aeb951a72754f63fed61265b",
+      "target_sha256": "d08694311805f6352bb7752e5accf61a528402875715623e92341e4782fd996b",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "Documentation/ABI/testing/sysfs-devices-platform-stratix10-rsu",
+      "base_blob": "ee253b033280e9abe74c50a0e70e619c31fdf97a",
+      "base_sha256": "759acc25da994349dd61937ac2d536b8e145ec7f78dc940943c0b9d3df5a0b55",
+      "target_blob": "b93341e4471d02531acfdf82a7c1e4284c72ffea",
+      "target_sha256": "e7e7a5b696661110c25b8cc68d7e438eaef18fb35c9a2a060844c1ddb2d2a922",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "Documentation/ABI/testing/sysfs-devices-soc",
+      "base_blob": "5269808ec35f8e2b18516556f886c77f5fac9401",
+      "base_sha256": "0b384946d9f15bd36802c5bff5665adb6b003a159fbaea6fbc8684921f0992c2",
+      "target_blob": "cb6776a4afe02a76fe27ac6fc236babdc7865287",
+      "target_sha256": "8653ce5000efd6214b9f50ab0e21f5099f31c8b8334afc769ecf2f5ff31bb93e",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "Documentation/ABI/testing/sysfs-firmware-acpi",
+      "base_blob": "72e7c9161ce7a792a9512339780d2ea37e493de7",
+      "base_sha256": "8577ac38865d0f3b717e62b94fb03e6504b715669f585c1bf43b9920a46a6c41",
+      "target_blob": "fa33dda331f2440a12ec9d106ce22d8f389d5874",
+      "target_sha256": "73b3c7838f55d330832f36c7afb761dd8cd0ce91c2920ecabbc23d808f7067b7",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "Documentation/ABI/testing/sysfs-firmware-gsmi",
+      "base_blob": "7a558354c1ee0182d354fe3c490d0c571abf96cb",
+      "base_sha256": "17f55a8605c9c50fc10116fff47c0af242a0818dac39589eeb2cee2727eacc86",
+      "target_blob": "3b3c3ae6f458daf42e05e35c00afb58247cbd7cd",
+      "target_sha256": "b8a9d0e3dd25e7da334dbd66a88190faa323769f44791bb9709814f7c9fc427c",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/acpi/acpi_fpdt.c",
+      "base_blob": "058d1ad47699afa3cc6e3194619d2845edf5c03f",
+      "base_sha256": "e61864be0257b3f6785474080381572da78d0630e3145037b42a6a440a9e1b10",
+      "target_blob": "79191ed20f767a36e70ce9249ef724b5faf741cb",
+      "target_sha256": "71b62cc5900766d2701b1c4c0c9ae210a304a2c9b4d6cbeee8dad224f7b6f039",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/base/class.c",
+      "base_blob": "e0e5a9ee9131198efa6b292d562a27d1f140fcd6",
+      "base_sha256": "0fd3d445498aa37ddd693a5fe01a18b5fa1be81864aaf10131176975d973cab7",
+      "target_blob": "ffab0a9c8ccbaece83b5a19b6ec1664e26cab584",
+      "target_sha256": "46f854c0d0b78fd0673c87817fd92524875966621b4d9107e21ce958a1979b0a",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/base/firmware_loader/sysfs.c",
+      "base_blob": "add0b9b75eddc99132c9650cd7e3b132e40504bd",
+      "base_sha256": "bdecd409f50cac0a202e75faacc000e1c301aff4bbda02f1c1ef3efd42a6e34d",
+      "target_blob": "29a10d2ad53755f8b8b22391546b63daba68c609",
+      "target_sha256": "bed4a9912b673a0789f8a603ba424e61963d38dba90fe6eabe0df1694446ef86",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/base/firmware_loader/sysfs_upload.c",
+      "base_blob": "cab79e7fcfcf8a6c5ef04ca382562db8acbc20c1",
+      "base_sha256": "4e8ca9d6750045b1aa61e287237f936b9a030998f605ef57037f799450328198",
+      "target_blob": "efc33294212fd82bb1a8c426d7430ef96c6620b2",
+      "target_sha256": "a7ddf5bf01e3272a2e5991a8fbcc168cd98ffd6fe3eb700713a24836be78da77",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/base/soc.c",
+      "base_blob": "c43940940aa344c4d9164eaaf5d3d2af32f85db4",
+      "base_sha256": "c7928e68b813d7426fcfcade00304741f622e0f6e2f9f44a91d60fed13be581c",
+      "target_blob": "af7d71393774bf992d56417808d2a94bc2ed17a3",
+      "target_sha256": "e2abdfc3bf83b13d44fb6babe22e19ebe65d12c5f7ab4efd7e1ac487c7b38d45",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/firmware/efi/vars.c",
+      "base_blob": "3700e98697676d8e6f04f061f447391503f9abba",
+      "base_sha256": "33de8559fcd1d53d8b69347f627d79084441f48cccfebf97872a0bd0f36e9915",
+      "target_blob": "f9c28fbdb26dfbe1f2f534338c98cfafd1597cd8",
+      "target_sha256": "4d276d155bd74a8f1e1fba442dcc956f970eac5580e9ba1cbc7627938f0af4dc",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/firmware/google/gsmi.c",
+      "base_blob": "0ceccde5a3026696067c3e247820e7f42806cc19",
+      "base_sha256": "5949d952f16d0ae0ba7416da81c9fa28c032a9e5b52efbabaa9987c39d453313",
+      "target_blob": "e21e7408cc6dbcfc628fcabcf5cfcad58554c5a7",
+      "target_sha256": "15b5fd260ea4411bc0b32974b37a3ba9dbaa49c211c1af4bad3e6a6d9e2f2ea8",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/firmware/stratix10-rsu.c",
+      "base_blob": "1ea39a0a76c787c6396300734b636b4b3a0ae04d",
+      "base_sha256": "193bef2e9b63d7473f6fd9f009875d3d9a98021ef67982d72eb66875311f4340",
+      "target_blob": "b360f752d191fb398ffed03071506bd987b4f38e",
+      "target_sha256": "d36978cb5e157a117ba19edb7d383c536cc0bc3e53d6bbf3a4b267f6bc54fe6a",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/firmware/stratix10-svc.c",
+      "base_blob": "d2bce209d21790076eb3f9a06421fe9a13d5ab5b",
+      "base_sha256": "21ec0abf53376eecde9e4526f276d507c4c9c06031f87aef3b70a7b525125d26",
+      "target_blob": "659ad14151349a68f7aa553d6780be07e194aa2d",
+      "target_sha256": "da29b4e962f02b8439588b8b408849b932b317a33212bf9f2d035065c0716d63",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/power/reset/nvmem-reboot-mode.c",
+      "base_blob": "d260715fccf67f9f072bb56c5defbf885750650e",
+      "base_sha256": "657e71f6da642703ad721f90a4b29e2331161ce81e94e51ede965860fe5a75c0",
+      "target_blob": "d260715fccf67f9f072bb56c5defbf885750650e",
+      "target_sha256": "657e71f6da642703ad721f90a4b29e2331161ce81e94e51ede965860fe5a75c0",
+      "acreditacion_previa": [],
+      "estado": "identica"
+    },
+    {
+      "path": "drivers/power/reset/reboot-mode.c",
+      "base_blob": "fba53f638da04655e756b5f8b7d2d666d1379535",
+      "base_sha256": "d6576ba869b0cc24c43b2c245474290308e6d27d06bc170e65adbd47ebc54bfa",
+      "target_blob": "3611bed341e14cc87fb2578d7678696c588bba79",
+      "target_sha256": "c9bde91d25cc60ad4b3ae2f3c94f897e80c3be3aced524f6e655deb8d0ab6886",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/power/reset/syscon-reboot-mode.c",
+      "base_blob": "e0772c9f70f7a19cd8ec8a0b7fdbbaa7ba44afd0",
+      "base_sha256": "3f27f3e6a3bf0b681e71ee05a9decaba7538bc3f293c2e229071f982f43b5082",
+      "target_blob": "e0772c9f70f7a19cd8ec8a0b7fdbbaa7ba44afd0",
+      "target_sha256": "3f27f3e6a3bf0b681e71ee05a9decaba7538bc3f293c2e229071f982f43b5082",
+      "acreditacion_previa": [],
+      "estado": "identica"
+    },
+    {
+      "path": "drivers/usb/class/cdc-acm.c",
+      "base_blob": "2191f56598f41844fea8bcc6d19bfd260ac9321e",
+      "base_sha256": "e1a0d61cc7d5ab7fc5c4468a23d5918d4a3879637e4e6a4fc952bd246bdf7eb6",
+      "target_blob": "6281b184bc20a3a94f2010858f3bb420cd3aab77",
+      "target_sha256": "01e6eb2767f1f27a858a98f317d1bda20d03a53ad0e9cbcef48fd9d1d5af0f34",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/usb/common/common.c",
+      "base_blob": "fc0845f681bee0d4ae85497705abee4397192bf9",
+      "base_sha256": "87dd54c6d42b2f4151bc559bd42ed86c261ab4e1010100953f9ebfe14378496f",
+      "target_blob": "fc0845f681bee0d4ae85497705abee4397192bf9",
+      "target_sha256": "87dd54c6d42b2f4151bc559bd42ed86c261ab4e1010100953f9ebfe14378496f",
+      "acreditacion_previa": [],
+      "estado": "identica"
+    },
+    {
+      "path": "drivers/usb/core/config.c",
+      "base_blob": "a09633f1dd940052e73bd354f8d2ed61896061b4",
+      "base_sha256": "ab743458a359f987770a0556242d5080e0d0e33bf5ee4f33d1d5342867cf55f7",
+      "target_blob": "0e79b7f8a73de9c6fa5c66759575d238b081f13b",
+      "target_sha256": "f08c050d4903ae126b6c77481280f0dd432d90b21f409e39e0897d77ba7e31ae",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/usb/core/hub.c",
+      "base_blob": "eedbe84a4812f73c511fe65a83c0fecc12cbe5ad",
+      "base_sha256": "601dc58c6aefbd40e58df040cc4da523276f479143943a50bdac868519779a79",
+      "target_blob": "b446905b48be78aea7bbfc66dd980e18561d77b4",
+      "target_sha256": "423fb46bfc93821994a414e2e0511add525ef225dbc0dd3331d017452038988a",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/usb/core/message.c",
+      "base_blob": "2dd5def9dfb418982b1ef7e8f2954e16fea1e35a",
+      "base_sha256": "0a11911640ca37805cd722728b78d126436e26674b60965edd85990a5d74617d",
+      "target_blob": "276768f47558a9e3c89b3b32274e3969df94361f",
+      "target_sha256": "eadf0b2baa2fa296407bebff4049f404bde9e318dfdd6754c2eaff1c35734599",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/usb/core/sysfs.c",
+      "base_blob": "d22dc78457d791d0d71b84a0795c3ebdc4a4fa7a",
+      "base_sha256": "459100ffae9e5e75c5be7350a9844e2ec9900fd42c6ac3b7a74da18d6e6b125f",
+      "target_blob": "d22dc78457d791d0d71b84a0795c3ebdc4a4fa7a",
+      "target_sha256": "459100ffae9e5e75c5be7350a9844e2ec9900fd42c6ac3b7a74da18d6e6b125f",
+      "acreditacion_previa": [],
+      "estado": "identica"
+    },
+    {
+      "path": "drivers/usb/core/usb.c",
+      "base_blob": "048cf28efd4ee19a570243836a8056fb3f6800ec",
+      "base_sha256": "86e261ccadb07c8906e44a41feb7c4f16d1f25c9023d8bdcc5bb32c3e6e1842a",
+      "target_blob": "df166cafe1061976c802e096da4a5a6a830d1511",
+      "target_sha256": "d90471c5385d2609fdeb1d865a2ca430f7b47f841342605b6931c4bde596b3d2",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/usb/gadget/composite.c",
+      "base_blob": "6945cc63d8825b7bf6dc468c29ecaa2e509bdab7",
+      "base_sha256": "95b1d65df39baf4c30c4162713a77f56b87eb48208bf4b88820e72a73a3cc2aa",
+      "target_blob": "de677685069a22a64152a6ba198e1d1d9fb66b91",
+      "target_sha256": "45203b58299f64dc67a746e6c9ac3ba721a37309d4a13185a6b1170950f6d198",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/usb/gadget/function/f_fs.c",
+      "base_blob": "fb485cbaa4952957039a58136951cf30cbae3a06",
+      "base_sha256": "627055918fb48fdb878039a32649904bd6e07286dde054e33e00e9840f7c8dcd",
+      "target_blob": "5408931464f3e4aeac9f156ff8ba5df8a84e42c2",
+      "target_sha256": "81dc33603288acb988ef37dfd3e9580aa1a40f93d164b7906bc9bb24958ab5f7",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/usb/gadget/function/u_fs.h",
+      "base_blob": "4b3365f23fd7508f0ef363a2374b738ce69f0cac",
+      "base_sha256": "2205f575fc420ca10c7b6b6dea88b7957e9fc193ba9e0126db2d7d036d9769d4",
+      "target_blob": "c280c495fbd21ee0eb13b5437c94e615c40f82c6",
+      "target_sha256": "8dac5ab3e69285febdad047dde0d44b8429daebc297001fccc1f423b3cfd77de",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/usb/typec/bus.c",
+      "base_blob": "a884cec9ab7e88ae2a9f971121470119a2584bff",
+      "base_sha256": "ffdf6a7a2550eed615caa9c782a523a02f98f25a8fb7e558179f1d90f062c130",
+      "target_blob": "e84b134a3381332a639d8d9a8f6b554ebbbfcd2a",
+      "target_sha256": "0161047d5d454e9460f94e4def4870f6ad865055d02bc3ebdf36ce5dcf479912",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/usb/typec/class.c",
+      "base_blob": "851dda428f5520c39aeba4024012b57b70fa6c3b",
+      "base_sha256": "334d7567be2fc4211268299e5c3aaf06bd0ca6f7e31d7af0c37fd0d75d5db6c9",
+      "target_blob": "9d9703c708209ef92994dcede01b1a7a26dc675d",
+      "target_sha256": "eede7d41b9cd438ff7bd742654f0c19f9e416ac6dca02dd42cd24f8474cdcd38",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/usb/typec/class.h",
+      "base_blob": "db2fe96c48ff0fb7ad70151e41353978b2383b7b",
+      "base_sha256": "523f9d38d54e639359069f40030e2786daca6038c6c54af54b52503ffdcd367e",
+      "target_blob": "d3435936ee7c81db0a8cac0b67a9f0d0a1b82d5f",
+      "target_sha256": "b000266aa3ff7a8093789f7567fb6e76d248afde2765e6a770eec0ec5a340ce7",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/usb/typec/mode_selection.c",
+      "base_blob": null,
+      "base_sha256": null,
+      "target_blob": "cd376f67e4457da1516e506a86409248bc08d051",
+      "target_sha256": "3e3f55ec432671c70a69c84d7984b6671903dd17f92649dc43d59851dde8e391",
+      "acreditacion_previa": [],
+      "estado": "incorporada"
+    },
+    {
+      "path": "drivers/usb/typec/pd.c",
+      "base_blob": "d78c04a421bc2e7a52cdfe659245887bbae870ae",
+      "base_sha256": "978a0fd544e8ef044e49d700e51b0f4784885ea80f77a30b84fae1ea64bea837",
+      "target_blob": "766c76d633281bacd716f60024c622b1fca53242",
+      "target_sha256": "bf3f0b87695def080a06f4470178ce65328ee901262b840f5bea09832008a6a2",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/usb/typec/ucsi/ucsi.c",
+      "base_blob": "29ec586f3895ebc8342e5913c76f5da7b2c0cab0",
+      "base_sha256": "751405a97b1ba407f15020c78f02d5cdc3732086ecbd63ef26b7e398c49f733c",
+      "target_blob": "787a431281bf27ac1ba079ec82ad72ff6fa19e62",
+      "target_sha256": "c1ddc1c40c3ea34d8dc8e62cd8115f5ae066af14eecd7d4f7204e1c778098778",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "fs/sysfs/file.c",
+      "base_blob": "b20614fe9d6dc677686acb278b525eb94b96f7cc",
+      "base_sha256": "1e4ad0f925c0a003911dd4c0cf0288b3dc68d8682ee3ca1530d1455ff429ed23",
+      "target_blob": "cd5bb0f9fee6ddbcfe327bdfb545caf52b5ad0cc",
+      "target_sha256": "e64ae573ee41a0db6e707abf721201ac5ca1d98cb5b4720daca2e58cad9a7d35",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "include/linux/firmware/intel/stratix10-smc.h",
+      "base_blob": "f0d0f980b079818bf0613fcbd1c4660f021a13da",
+      "base_sha256": "a6f9e8ba8bc61d7facc31ae68cb47cb4dad80524e2097d119464cc139ccb2893",
+      "target_blob": "366309260121f3efcf8ae3eda11b1312627a12db",
+      "target_sha256": "a9e0db0ce15c36fc83a6495dd23adfe79d8f7dc1425a98137052147ea5155b6d",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "include/linux/firmware/intel/stratix10-svc-client.h",
+      "base_blob": "60ed82112680e3674b6b7e9852d315922ffff33e",
+      "base_sha256": "e265f2fc4a13b8c0773636f5c59b68798b28add079711fbf076a452629cb595b",
+      "target_blob": "af13dacdf5ac1e46a54ac2d42d065ad67248d173",
+      "target_sha256": "167bf62f4827d79d385284db659a9e8eb1964ce5105d92f650db95e2f755d65d",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "include/linux/reboot-mode.h",
+      "base_blob": "4a2abb38d1d612ec0fdf05eb18c98b210f631b7f",
+      "base_sha256": "70802cf00ff3db8f7ad75991e2027fef3ba21fd84e739a423642207e761eaaa5",
+      "target_blob": "4a2abb38d1d612ec0fdf05eb18c98b210f631b7f",
+      "target_sha256": "70802cf00ff3db8f7ad75991e2027fef3ba21fd84e739a423642207e761eaaa5",
+      "acreditacion_previa": [],
+      "estado": "identica"
+    },
+    {
+      "path": "include/linux/usb/gadget.h",
+      "base_blob": "8285b19a25e02cce4d21aef9b46fb5aeb2b0999a",
+      "base_sha256": "f2fac734cba75d9547d56faab068cc9b79e838b42a72c7d7701fee79aaebf031",
+      "target_blob": "8285b19a25e02cce4d21aef9b46fb5aeb2b0999a",
+      "target_sha256": "f2fac734cba75d9547d56faab068cc9b79e838b42a72c7d7701fee79aaebf031",
+      "acreditacion_previa": [],
+      "estado": "identica"
+    },
+    {
+      "path": "include/linux/usb/pd.h",
+      "base_blob": "3068c3084eb6176d7d9184c3959a4110282a9fa0",
+      "base_sha256": "857ac864d625dc8e866c1799d0e00c4f16eb93018a1a61481188238f21c920de",
+      "target_blob": "914e78f8acfdb49271b1fdbbaa63c5e756364f5c",
+      "target_sha256": "c844b3db3f0e4f3cf760d68ba3ff96145d73988c8d030aad8c29b2c1e9a88b50",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "include/linux/usb/typec.h",
+      "base_blob": "252af3f7703968ea260b2ba38cdf95d15f2dbd9f",
+      "base_sha256": "4f0e5864e59af483b35b8aa59c283b0feb99ba0d965dd7eb0fe4eadef1b55e06",
+      "target_blob": "10a783b738efd984f4823e6d81cf3ae3ef79d62d",
+      "target_sha256": "a19188e1e92ed7f57bae8dcff4e65e232f2957b59deecbc2d7b2dce5cd06d2e4",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "include/linux/usb/typec_altmode.h",
+      "base_blob": "b3c0866ea70f9faa78ba6f061ee6285966ea6947",
+      "base_sha256": "8e505136e1f5c968abbb19d508b5ad936acaf8d5aa0dcc86048352ad7db025cb",
+      "target_blob": "ef21ead551be45f8dc15dd4753458f8cbe6cbc3e",
+      "target_sha256": "d934b5d661883983fd6bb662e059db007fb06d526bb31d05d45e6cf4a0a706be",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "include/uapi/linux/stddef.h",
+      "base_blob": "9a28f7d9a3342d04f2e6b7a2b70f13311557d9b6",
+      "base_sha256": "69910a7b45c6bc74d0a59f0d4404ad9dbd9e1ba47d144461eaed09fb41a6a418",
+      "target_blob": "111b097ec00b0a3b53b1f2b3de6ef432042dc107",
+      "target_sha256": "3703ea363b0f4d3b75a3a1f59b7daaa0b81f2e18cc459fedd6b1df331e8662b8",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "include/uapi/linux/usb/cdc.h",
+      "base_blob": "1924cf665448d09f9083350eff9f2959902b9887",
+      "base_sha256": "922bd199d3d8163be1027d3b7a8ab679fd8a7fba98f1f67f4f597d5e36adce81",
+      "target_blob": "7bd5d12d8b26c994a01ef4bac1fb9ccc121e1204",
+      "target_sha256": "59508aa8454dc926f1aabd5c26ff621eaa98bd12400fce8b794b5ab8076dc735",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "include/uapi/linux/usb/ch9.h",
+      "base_blob": "8003243a4937469f6a8af5b315f70666869d1ce7",
+      "base_sha256": "c319386b75c3748f12980875af6c53ae0933764cb869537b858bed248811538f",
+      "target_blob": "c3e59337837731f0e181a05784e3a3fc5f5dfce8",
+      "target_sha256": "56ac789006af0e76a0cdfc671540aabc8da3f1edcab0c034518e2314c3e72ff8",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "include/uapi/linux/usb/functionfs.h",
+      "base_blob": "beef1752e36e160009b2552ffa0f2ff930fb8153",
+      "base_sha256": "9fc516f0fb0f0d4023c20fbe37c6b79c56c860f04196ab3bd5f883446b3d29f1",
+      "target_blob": "290308c9dd92b2c0267da05dab052f986cc23a2c",
+      "target_sha256": "ae53f9275ed77cd4dcae1fe7ad1319864945026462ae77d723f4135b95408362",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    }
+  ],
+  "control_fuentes": {
+    "rutas_con_contenido": 50,
+    "pares": 48,
+    "instancias": 98,
+    "modificadas": 42,
+    "identicas": 6,
+    "unilaterales": 2,
+    "incorporadas": 2,
+    "retiradas": 0,
+    "previas": 0,
+    "verificacion": "98/98 SHA-1 Git y SHA-256 recalculados y cotejados con 44 árboles de directorios completos fijados; entradas relevantes seleccionadas en registro. Anclas comprobadas contra blobs locales exactos.",
+    "delimitacion": "16 entradas focalizadas: catorce primeras referencias; USB Type-C/PD, CDC/FunctionFS, arranque y firmware. No se atribuye cobertura global.",
+    "inventarios_directorio": [
+      {
+        "extremo": "base",
+        "path": "Documentation/ABI/obsolete",
+        "tree_sha": "81984063109c18cea2c718d6b4ab83fc85f497b9",
+        "total": 24,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "sysfs-bus-usb",
+            "sha": "bd096d33fbc73edb45358f5bdf8c20d99be82dcb",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "Documentation/ABI/testing",
+        "tree_sha": "ab8eaec384f02ee24e905295884050b6396efe0a",
+        "total": 569,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "sysfs-bus-usb",
+            "sha": "af9b653422f169f18b2db09905f3e4a659c9aa6e",
+            "type": "file"
+          },
+          {
+            "name": "sysfs-class-firmware",
+            "sha": "fba87a55f3cafd263fbbe809e29833b802c4b69e",
+            "type": "file"
+          },
+          {
+            "name": "sysfs-class-typec",
+            "sha": "38e101c17a0048d9daeec4e12896a11f85ba1e9d",
+            "type": "file"
+          },
+          {
+            "name": "sysfs-class-usb_power_delivery",
+            "sha": "61d233c320ea7f6e2e81890f166c89f65e9b0e84",
+            "type": "file"
+          },
+          {
+            "name": "sysfs-devices-platform-stratix10-rsu",
+            "sha": "ee253b033280e9abe74c50a0e70e619c31fdf97a",
+            "type": "file"
+          },
+          {
+            "name": "sysfs-devices-soc",
+            "sha": "5269808ec35f8e2b18516556f886c77f5fac9401",
+            "type": "file"
+          },
+          {
+            "name": "sysfs-firmware-acpi",
+            "sha": "72e7c9161ce7a792a9512339780d2ea37e493de7",
+            "type": "file"
+          },
+          {
+            "name": "sysfs-firmware-gsmi",
+            "sha": "7a558354c1ee0182d354fe3c490d0c571abf96cb",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "drivers/acpi",
+        "tree_sha": "0412b8f4d7ab51f11d16f02d10c36f5edfe466e8",
+        "total": 98,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "acpi_fpdt.c",
+            "sha": "058d1ad47699afa3cc6e3194619d2845edf5c03f",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "drivers/base",
+        "tree_sha": "2692a3164953d297ecd7c3b007d67df88649af55",
+        "total": 46,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "class.c",
+            "sha": "e0e5a9ee9131198efa6b292d562a27d1f140fcd6",
+            "type": "file"
+          },
+          {
+            "name": "firmware_loader",
+            "sha": "5ab2226e6afc441837bf4e6bf32576f16a24be50",
+            "type": "dir"
+          },
+          {
+            "name": "soc.c",
+            "sha": "c43940940aa344c4d9164eaaf5d3d2af32f85db4",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "drivers/base/firmware_loader",
+        "tree_sha": "5ab2226e6afc441837bf4e6bf32576f16a24be50",
+        "total": 13,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "sysfs.c",
+            "sha": "add0b9b75eddc99132c9650cd7e3b132e40504bd",
+            "type": "file"
+          },
+          {
+            "name": "sysfs_upload.c",
+            "sha": "cab79e7fcfcf8a6c5ef04ca382562db8acbc20c1",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "drivers/firmware",
+        "tree_sha": "f29df71077a4294987abc694b13572a96092a5b6",
+        "total": 38,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "google",
+            "sha": "2271beeef14a5c1ecb50fa943521fac1f7c5456b",
+            "type": "dir"
+          },
+          {
+            "name": "stratix10-rsu.c",
+            "sha": "1ea39a0a76c787c6396300734b636b4b3a0ae04d",
+            "type": "file"
+          },
+          {
+            "name": "stratix10-svc.c",
+            "sha": "d2bce209d21790076eb3f9a06421fe9a13d5ab5b",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "drivers/firmware/efi",
+        "tree_sha": "cd9f434f6626c72fe8f3781b17852002207cb5f1",
+        "total": 35,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "vars.c",
+            "sha": "3700e98697676d8e6f04f061f447391503f9abba",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "drivers/firmware/google",
+        "tree_sha": "2271beeef14a5c1ecb50fa943521fac1f7c5456b",
+        "total": 14,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "gsmi.c",
+            "sha": "0ceccde5a3026696067c3e247820e7f42806cc19",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "drivers/power/reset",
+        "tree_sha": "0ded5ddb609551f615faff8e520309c5f76f561f",
+        "total": 43,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "nvmem-reboot-mode.c",
+            "sha": "d260715fccf67f9f072bb56c5defbf885750650e",
+            "type": "file"
+          },
+          {
+            "name": "reboot-mode.c",
+            "sha": "fba53f638da04655e756b5f8b7d2d666d1379535",
+            "type": "file"
+          },
+          {
+            "name": "syscon-reboot-mode.c",
+            "sha": "e0772c9f70f7a19cd8ec8a0b7fdbbaa7ba44afd0",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "drivers/usb/class",
+        "tree_sha": "ee73f508510c24c7386ec9558ae98780f91d7ea7",
+        "total": 7,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "cdc-acm.c",
+            "sha": "2191f56598f41844fea8bcc6d19bfd260ac9321e",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "drivers/usb/common",
+        "tree_sha": "2c4bbd5f50c127170a367f1829393fd72ddd6000",
+        "total": 9,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "common.c",
+            "sha": "fc0845f681bee0d4ae85497705abee4397192bf9",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "drivers/usb/core",
+        "tree_sha": "1d272afd04504fc9896c9ac622afa73f5a8de682",
+        "total": 29,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "config.c",
+            "sha": "a09633f1dd940052e73bd354f8d2ed61896061b4",
+            "type": "file"
+          },
+          {
+            "name": "hub.c",
+            "sha": "eedbe84a4812f73c511fe65a83c0fecc12cbe5ad",
+            "type": "file"
+          },
+          {
+            "name": "message.c",
+            "sha": "2dd5def9dfb418982b1ef7e8f2954e16fea1e35a",
+            "type": "file"
+          },
+          {
+            "name": "sysfs.c",
+            "sha": "d22dc78457d791d0d71b84a0795c3ebdc4a4fa7a",
+            "type": "file"
+          },
+          {
+            "name": "usb.c",
+            "sha": "048cf28efd4ee19a570243836a8056fb3f6800ec",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "drivers/usb/gadget",
+        "tree_sha": "cb4a37a925ddc7279bed0933b7e4efafb30fcc56",
+        "total": 14,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "composite.c",
+            "sha": "6945cc63d8825b7bf6dc468c29ecaa2e509bdab7",
+            "type": "file"
+          },
+          {
+            "name": "function",
+            "sha": "e9e21a3c2473a578aa8247a0d286c2bfafcd6c25",
+            "type": "dir"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "drivers/usb/gadget/function",
+        "tree_sha": "e9e21a3c2473a578aa8247a0d286c2bfafcd6c25",
+        "total": 68,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "f_fs.c",
+            "sha": "fb485cbaa4952957039a58136951cf30cbae3a06",
+            "type": "file"
+          },
+          {
+            "name": "u_fs.h",
+            "sha": "4b3365f23fd7508f0ef363a2374b738ce69f0cac",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "drivers/usb/typec",
+        "tree_sha": "2ca8da0e02f1f9d2c1e7db4e98a8b983c3abf805",
+        "total": 23,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "bus.c",
+            "sha": "a884cec9ab7e88ae2a9f971121470119a2584bff",
+            "type": "file"
+          },
+          {
+            "name": "class.c",
+            "sha": "851dda428f5520c39aeba4024012b57b70fa6c3b",
+            "type": "file"
+          },
+          {
+            "name": "class.h",
+            "sha": "db2fe96c48ff0fb7ad70151e41353978b2383b7b",
+            "type": "file"
+          },
+          {
+            "name": "pd.c",
+            "sha": "d78c04a421bc2e7a52cdfe659245887bbae870ae",
+            "type": "file"
+          },
+          {
+            "name": "ucsi",
+            "sha": "e2b35c80aa994a2cbbcf429bf374f4e204d0131f",
+            "type": "dir"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "drivers/usb/typec/ucsi",
+        "tree_sha": "e2b35c80aa994a2cbbcf429bf374f4e204d0131f",
+        "total": 16,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "ucsi.c",
+            "sha": "29ec586f3895ebc8342e5913c76f5da7b2c0cab0",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "fs/sysfs",
+        "tree_sha": "d7f6902cad82530d8f8c28f1922d6c5787508143",
+        "total": 8,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "file.c",
+            "sha": "b20614fe9d6dc677686acb278b525eb94b96f7cc",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "include/linux",
+        "tree_sha": "0139a04923f9fc41c36f95b69ddda0616594f3ff",
+        "total": 1588,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "firmware",
+            "sha": "06fca00b147ac8f0aa294ee7d191fda97e846c3f",
+            "type": "dir"
+          },
+          {
+            "name": "reboot-mode.h",
+            "sha": "4a2abb38d1d612ec0fdf05eb18c98b210f631b7f",
+            "type": "file"
+          },
+          {
+            "name": "usb",
+            "sha": "7b0bc4e280c9694b3f90b8e046360442b6981787",
+            "type": "dir"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "include/linux/firmware/intel",
+        "tree_sha": "a8263d64fce4672f8713d19911d4a02ae78a0d05",
+        "total": 2,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "stratix10-smc.h",
+            "sha": "f0d0f980b079818bf0613fcbd1c4660f021a13da",
+            "type": "file"
+          },
+          {
+            "name": "stratix10-svc-client.h",
+            "sha": "60ed82112680e3674b6b7e9852d315922ffff33e",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "include/linux/usb",
+        "tree_sha": "7b0bc4e280c9694b3f90b8e046360442b6981787",
+        "total": 75,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "gadget.h",
+            "sha": "8285b19a25e02cce4d21aef9b46fb5aeb2b0999a",
+            "type": "file"
+          },
+          {
+            "name": "pd.h",
+            "sha": "3068c3084eb6176d7d9184c3959a4110282a9fa0",
+            "type": "file"
+          },
+          {
+            "name": "typec.h",
+            "sha": "252af3f7703968ea260b2ba38cdf95d15f2dbd9f",
+            "type": "file"
+          },
+          {
+            "name": "typec_altmode.h",
+            "sha": "b3c0866ea70f9faa78ba6f061ee6285966ea6947",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "include/uapi/linux",
+        "tree_sha": "8d5170b0fb595086a1b0500562b39d528484b627",
+        "total": 605,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "stddef.h",
+            "sha": "9a28f7d9a3342d04f2e6b7a2b70f13311557d9b6",
+            "type": "file"
+          },
+          {
+            "name": "usb",
+            "sha": "3132fcd6e5fbbc746db3f0a36a719bf000f986d4",
+            "type": "dir"
+          }
+        ]
+      },
+      {
+        "extremo": "base",
+        "path": "include/uapi/linux/usb",
+        "tree_sha": "3132fcd6e5fbbc746db3f0a36a719bf000f986d4",
+        "total": 15,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "cdc.h",
+            "sha": "1924cf665448d09f9083350eff9f2959902b9887",
+            "type": "file"
+          },
+          {
+            "name": "ch9.h",
+            "sha": "8003243a4937469f6a8af5b315f70666869d1ce7",
+            "type": "file"
+          },
+          {
+            "name": "functionfs.h",
+            "sha": "beef1752e36e160009b2552ffa0f2ff930fb8153",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "Documentation/ABI/obsolete",
+        "tree_sha": "82f71c87a7fef5f5c918ca44ace043ab28fd8899",
+        "total": 26,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "sysfs-bus-usb",
+            "sha": "067016e62e11b89b10f6dbbcb616239cd9524446",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "Documentation/ABI/testing",
+        "tree_sha": "d45b3fba480f0a5045648fcefe71ea34b18dff86",
+        "total": 603,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "sysfs-bus-usb",
+            "sha": "baf4bf6d32ee37fee8f0cb7522ae08fc27a47895",
+            "type": "file"
+          },
+          {
+            "name": "sysfs-class-firmware",
+            "sha": "44ca1b78a0e1e1e85631373d458bde0002f3dbfe",
+            "type": "file"
+          },
+          {
+            "name": "sysfs-class-reboot-mode-reboot_modes",
+            "sha": "4306966b7fcc33f2dfd4c48828950a09e1077a1f",
+            "type": "file"
+          },
+          {
+            "name": "sysfs-class-typec",
+            "sha": "737b76828b509298ed3fbc610934ea071ed63001",
+            "type": "file"
+          },
+          {
+            "name": "sysfs-class-usb_power_delivery",
+            "sha": "c754458a527e7f32aeb951a72754f63fed61265b",
+            "type": "file"
+          },
+          {
+            "name": "sysfs-devices-platform-stratix10-rsu",
+            "sha": "b93341e4471d02531acfdf82a7c1e4284c72ffea",
+            "type": "file"
+          },
+          {
+            "name": "sysfs-devices-soc",
+            "sha": "cb6776a4afe02a76fe27ac6fc236babdc7865287",
+            "type": "file"
+          },
+          {
+            "name": "sysfs-firmware-acpi",
+            "sha": "fa33dda331f2440a12ec9d106ce22d8f389d5874",
+            "type": "file"
+          },
+          {
+            "name": "sysfs-firmware-gsmi",
+            "sha": "3b3c3ae6f458daf42e05e35c00afb58247cbd7cd",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "drivers/acpi",
+        "tree_sha": "6ec680607adbbfe96b3c7177e7442b8345df65bc",
+        "total": 98,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "acpi_fpdt.c",
+            "sha": "79191ed20f767a36e70ce9249ef724b5faf741cb",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "drivers/base",
+        "tree_sha": "5c922c0791f781b7e93a3e2734bb3ac657f83985",
+        "total": 45,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "class.c",
+            "sha": "ffab0a9c8ccbaece83b5a19b6ec1664e26cab584",
+            "type": "file"
+          },
+          {
+            "name": "firmware_loader",
+            "sha": "ac88a253426767cf6472f5b4d9cdb835276816ca",
+            "type": "dir"
+          },
+          {
+            "name": "soc.c",
+            "sha": "af7d71393774bf992d56417808d2a94bc2ed17a3",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "drivers/base/firmware_loader",
+        "tree_sha": "ac88a253426767cf6472f5b4d9cdb835276816ca",
+        "total": 13,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "sysfs.c",
+            "sha": "29a10d2ad53755f8b8b22391546b63daba68c609",
+            "type": "file"
+          },
+          {
+            "name": "sysfs_upload.c",
+            "sha": "efc33294212fd82bb1a8c426d7430ef96c6620b2",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "drivers/firmware",
+        "tree_sha": "ca341bc310a3a095ae41d3576678d382c5a82546",
+        "total": 39,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "google",
+            "sha": "07a065e3e37ed4c969d9daf16de3c6de6713b61b",
+            "type": "dir"
+          },
+          {
+            "name": "stratix10-rsu.c",
+            "sha": "b360f752d191fb398ffed03071506bd987b4f38e",
+            "type": "file"
+          },
+          {
+            "name": "stratix10-svc.c",
+            "sha": "659ad14151349a68f7aa553d6780be07e194aa2d",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "drivers/firmware/efi",
+        "tree_sha": "2d59e0d36002bcb7f3ae799b2fef69999358afc8",
+        "total": 35,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "vars.c",
+            "sha": "f9c28fbdb26dfbe1f2f534338c98cfafd1597cd8",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "drivers/firmware/google",
+        "tree_sha": "07a065e3e37ed4c969d9daf16de3c6de6713b61b",
+        "total": 14,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "gsmi.c",
+            "sha": "e21e7408cc6dbcfc628fcabcf5cfcad58554c5a7",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "drivers/power/reset",
+        "tree_sha": "bfa340205225ebc41d5acca68bf12bf7eca5800d",
+        "total": 46,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "nvmem-reboot-mode.c",
+            "sha": "d260715fccf67f9f072bb56c5defbf885750650e",
+            "type": "file"
+          },
+          {
+            "name": "reboot-mode.c",
+            "sha": "3611bed341e14cc87fb2578d7678696c588bba79",
+            "type": "file"
+          },
+          {
+            "name": "syscon-reboot-mode.c",
+            "sha": "e0772c9f70f7a19cd8ec8a0b7fdbbaa7ba44afd0",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "drivers/usb/class",
+        "tree_sha": "dfe5a03d5f4d2d3dba990d25fddf983791aa8779",
+        "total": 7,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "cdc-acm.c",
+            "sha": "6281b184bc20a3a94f2010858f3bb420cd3aab77",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "drivers/usb/common",
+        "tree_sha": "07381adf0a445c9703de4b54ee1d903143fc4e79",
+        "total": 9,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "common.c",
+            "sha": "fc0845f681bee0d4ae85497705abee4397192bf9",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "drivers/usb/core",
+        "tree_sha": "0fb36253185475e95282d1f27eb8c96489668880",
+        "total": 31,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "config.c",
+            "sha": "0e79b7f8a73de9c6fa5c66759575d238b081f13b",
+            "type": "file"
+          },
+          {
+            "name": "hub.c",
+            "sha": "b446905b48be78aea7bbfc66dd980e18561d77b4",
+            "type": "file"
+          },
+          {
+            "name": "message.c",
+            "sha": "276768f47558a9e3c89b3b32274e3969df94361f",
+            "type": "file"
+          },
+          {
+            "name": "sysfs.c",
+            "sha": "d22dc78457d791d0d71b84a0795c3ebdc4a4fa7a",
+            "type": "file"
+          },
+          {
+            "name": "usb.c",
+            "sha": "df166cafe1061976c802e096da4a5a6a830d1511",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "drivers/usb/gadget",
+        "tree_sha": "a352a5c250e30ce55256ddb8eb2e1353b061d1f6",
+        "total": 14,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "composite.c",
+            "sha": "de677685069a22a64152a6ba198e1d1d9fb66b91",
+            "type": "file"
+          },
+          {
+            "name": "function",
+            "sha": "7e6f42cfdbf1036bccf88ac173b4add765c23f43",
+            "type": "dir"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "drivers/usb/gadget/function",
+        "tree_sha": "7e6f42cfdbf1036bccf88ac173b4add765c23f43",
+        "total": 68,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "f_fs.c",
+            "sha": "5408931464f3e4aeac9f156ff8ba5df8a84e42c2",
+            "type": "file"
+          },
+          {
+            "name": "u_fs.h",
+            "sha": "c280c495fbd21ee0eb13b5437c94e615c40f82c6",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "drivers/usb/typec",
+        "tree_sha": "544953ef4d0eb6384c2104185c27333394955f86",
+        "total": 24,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "bus.c",
+            "sha": "e84b134a3381332a639d8d9a8f6b554ebbbfcd2a",
+            "type": "file"
+          },
+          {
+            "name": "class.c",
+            "sha": "9d9703c708209ef92994dcede01b1a7a26dc675d",
+            "type": "file"
+          },
+          {
+            "name": "class.h",
+            "sha": "d3435936ee7c81db0a8cac0b67a9f0d0a1b82d5f",
+            "type": "file"
+          },
+          {
+            "name": "mode_selection.c",
+            "sha": "cd376f67e4457da1516e506a86409248bc08d051",
+            "type": "file"
+          },
+          {
+            "name": "pd.c",
+            "sha": "766c76d633281bacd716f60024c622b1fca53242",
+            "type": "file"
+          },
+          {
+            "name": "ucsi",
+            "sha": "03711869b64239a6041d13372df00680896905fb",
+            "type": "dir"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "drivers/usb/typec/ucsi",
+        "tree_sha": "03711869b64239a6041d13372df00680896905fb",
+        "total": 17,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "ucsi.c",
+            "sha": "787a431281bf27ac1ba079ec82ad72ff6fa19e62",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "fs/sysfs",
+        "tree_sha": "cd09138dd54b5e714dbc5e1e58aafe97a3732329",
+        "total": 8,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "file.c",
+            "sha": "cd5bb0f9fee6ddbcfe327bdfb545caf52b5ad0cc",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "include/linux",
+        "tree_sha": "69d2da5632bd63c21c40525d2f0d101cc5eda60d",
+        "total": 1603,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "firmware",
+            "sha": "62dd04eebc58c362514038a54747778bf944303b",
+            "type": "dir"
+          },
+          {
+            "name": "reboot-mode.h",
+            "sha": "4a2abb38d1d612ec0fdf05eb18c98b210f631b7f",
+            "type": "file"
+          },
+          {
+            "name": "usb",
+            "sha": "f0f00d037dd8423987b6d4068868356c255e2b64",
+            "type": "dir"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "include/linux/firmware/intel",
+        "tree_sha": "eb29d2b83e161964cd0a5def482d0ee22d8d63b4",
+        "total": 2,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "stratix10-smc.h",
+            "sha": "366309260121f3efcf8ae3eda11b1312627a12db",
+            "type": "file"
+          },
+          {
+            "name": "stratix10-svc-client.h",
+            "sha": "af13dacdf5ac1e46a54ac2d42d065ad67248d173",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "include/linux/usb",
+        "tree_sha": "f0f00d037dd8423987b6d4068868356c255e2b64",
+        "total": 74,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "gadget.h",
+            "sha": "8285b19a25e02cce4d21aef9b46fb5aeb2b0999a",
+            "type": "file"
+          },
+          {
+            "name": "pd.h",
+            "sha": "914e78f8acfdb49271b1fdbbaa63c5e756364f5c",
+            "type": "file"
+          },
+          {
+            "name": "typec.h",
+            "sha": "10a783b738efd984f4823e6d81cf3ae3ef79d62d",
+            "type": "file"
+          },
+          {
+            "name": "typec_altmode.h",
+            "sha": "ef21ead551be45f8dc15dd4753458f8cbe6cbc3e",
+            "type": "file"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "include/uapi/linux",
+        "tree_sha": "0c1d9b8ec4dff21d73f7d9512d8050902e8da67f",
+        "total": 597,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "stddef.h",
+            "sha": "111b097ec00b0a3b53b1f2b3de6ef432042dc107",
+            "type": "file"
+          },
+          {
+            "name": "usb",
+            "sha": "b6a0fc8c237f32bca8702b095d4a013af96a9c1c",
+            "type": "dir"
+          }
+        ]
+      },
+      {
+        "extremo": "destino",
+        "path": "include/uapi/linux/usb",
+        "tree_sha": "b6a0fc8c237f32bca8702b095d4a013af96a9c1c",
+        "total": 15,
+        "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+        "entradas": [
+          {
+            "name": "cdc.h",
+            "sha": "7bd5d12d8b26c994a01ef4bac1fb9ccc121e1204",
+            "type": "file"
+          },
+          {
+            "name": "ch9.h",
+            "sha": "c3e59337837731f0e181a05784e3a3fc5f5dfce8",
+            "type": "file"
+          },
+          {
+            "name": "functionfs.h",
+            "sha": "290308c9dd92b2c0267da05dab052f986cc23a2c",
+            "type": "file"
+          }
+        ]
+      }
+    ],
+    "acreditacion_previa_contextual": []
+  },
+  "control_layout": {
+    "arquitectura": "x86_64",
+    "compilador": "GCC Debian 14.2.0-19",
+    "metodo": "GNU11 -Wall -Wextra -Werror, cabeceras públicas exactas de cada corte y auxiliares del host; sizeof, alignof, offsetof y constantes, sin kernel ni ioctl, no headers_install.",
+    "fuente": "#include <stdio.h>\n#include <stddef.h>\n#include <sys/ioctl.h>\n#include <linux/usb/ch9.h>\n#include <linux/usb/cdc.h>\n#include <linux/usb/functionfs.h>\n#define S(t) printf(#t \"=%zu/%zu\\n\",sizeof(struct t),_Alignof(struct t))\n#define O(t,m) printf(#t \".\" #m \"=%zu\\n\",offsetof(struct t,m))\n#define I(x) printf(#x \"=%lu/%u/%u\\n\",(unsigned long)(x),(unsigned)_IOC_SIZE(x),(unsigned)_IOC_DIR(x))\nint main(void){\nS(usb_ctrlrequest); S(usb_device_descriptor); S(usb_endpoint_descriptor); S(usb_cdc_union_desc); O(usb_cdc_union_desc,bSlaveInterface0); S(usb_cdc_country_functional_desc);\nS(usb_functionfs_descs_head_v2); S(usb_ffs_dmabuf_transfer_req); I(FUNCTIONFS_DMABUF_ATTACH); I(FUNCTIONFS_DMABUF_DETACH); I(FUNCTIONFS_DMABUF_TRANSFER);\nprintf(\"ffs.common_flags=%u/%u\\n\",FUNCTIONFS_ALL_CTRL_RECIP,FUNCTIONFS_CONFIG0_SETUP);\n#ifdef TARGET\nO(usb_cdc_union_desc,bSlaveInterfaces); O(usb_cdc_country_functional_desc,wCountryCode0); O(usb_cdc_country_functional_desc,wCountryCodes);\nS(usb_authentication_capability_descriptor); O(usb_authentication_capability_descriptor,bmAttributes); O(usb_authentication_capability_descriptor,bcdProtocolVersion);\nprintf(\"ch9.new=%u/%u/%u\\n\",USB_REQ_AUTH_IN,USB_REQ_AUTH_OUT,USB_DEVICE_BULK_MAX_PACKET_UPDATE);\nprintf(\"ffs.proxy=%u\\n\",FUNCTIONFS_RW_PROXY_EPS); I(FUNCTIONFS_ENDPOINT_ENABLE_ZLP);\n#else\nO(usb_cdc_country_functional_desc,wCountyCode0);\n#endif\n}\n",
+    "base": {
+      "usb_ctrlrequest": "8/1",
+      "usb_device_descriptor": "18/1",
+      "usb_endpoint_descriptor": "9/1",
+      "usb_cdc_union_desc": "5/1",
+      "usb_cdc_union_desc.bSlaveInterface0": "4",
+      "usb_cdc_country_functional_desc": "6/1",
+      "usb_functionfs_descs_head_v2": "12/1",
+      "usb_ffs_dmabuf_transfer_req": "16/1",
+      "FUNCTIONFS_DMABUF_ATTACH": "1074030467/4/1",
+      "FUNCTIONFS_DMABUF_DETACH": "1074030468/4/1",
+      "FUNCTIONFS_DMABUF_TRANSFER": "1074816901/16/1",
+      "ffs.common_flags": "64/128",
+      "usb_cdc_country_functional_desc.wCountyCode0": "4"
+    },
+    "destino": {
+      "usb_ctrlrequest": "8/1",
+      "usb_device_descriptor": "18/1",
+      "usb_endpoint_descriptor": "9/1",
+      "usb_cdc_union_desc": "5/1",
+      "usb_cdc_union_desc.bSlaveInterface0": "4",
+      "usb_cdc_country_functional_desc": "6/1",
+      "usb_functionfs_descs_head_v2": "12/1",
+      "usb_ffs_dmabuf_transfer_req": "16/1",
+      "FUNCTIONFS_DMABUF_ATTACH": "1074030467/4/1",
+      "FUNCTIONFS_DMABUF_DETACH": "1074030468/4/1",
+      "FUNCTIONFS_DMABUF_TRANSFER": "1074816901/16/1",
+      "ffs.common_flags": "64/128",
+      "usb_cdc_union_desc.bSlaveInterfaces": "4",
+      "usb_cdc_country_functional_desc.wCountryCode0": "4",
+      "usb_cdc_country_functional_desc.wCountryCodes": "4",
+      "usb_authentication_capability_descriptor": "5/1",
+      "usb_authentication_capability_descriptor.bmAttributes": "2",
+      "usb_authentication_capability_descriptor.bcdProtocolVersion": "3",
+      "ch9.new": "24/25/8",
+      "ffs.proxy": "256",
+      "FUNCTIONFS_ENDPOINT_ENABLE_ZLP": "1074030470/4/1"
+    },
+    "cambios_comunes": {},
+    "compatibilidad_fuente_CDC": {
+      "fuente": "#include <stddef.h>\n#include <linux/usb/cdc.h>\nsize_t old_member = offsetof(struct usb_cdc_country_functional_desc, wCountyCode0);\n",
+      "base": "exit 0",
+      "destino": "exit 1",
+      "diagnostico": "In file included from lote076/cdc-old.c:1:\nlote076/cdc-old.c:3:70: error: ‘struct usb_cdc_country_functional_desc’ has no member named ‘wCountyCode0’; did you mean ‘wCountryCode0’?\n    3 | size_t old_member = offsetof(struct usb_cdc_country_functional_desc, wCountyCode0);\n      |                                                                      ^~~~~~~~~~~~\n"
+    },
+    "macro_stddef": {
+      "fuente": "#include <linux/stddef.h>\n#ifdef __counted_by_ptr\nint main(void){ return 0; }\n#else\n#error \"no __counted_by_ptr fallback\"\n#endif\n",
+      "base": "exit 1",
+      "destino": "exit 0",
+      "diagnostico": "lote076/stddef-test.c:5:2: error: #error \"no __counted_by_ptr fallback\"\n    5 | #error \"no __counted_by_ptr fallback\"\n      |  ^~~~~\n"
+    },
+    "modelo_longitud_reboot": {
+      "fuente": "/* Model only: userspace snprintf stand-in for sysfs_emit_at, buffers well below page size. */\n#include <stdio.h>\n#include <string.h>\nint main(void){\n char b[4096]={0}; int size=0;\n const char *names[]={\"normal\",\"recovery\"};\n for (unsigned i=0;i<sizeof(names)/sizeof(names[0]);i++) size+=snprintf(b+size,sizeof(b)-size,\"%s \",names[i]);\n int n=snprintf(b+size-1,sizeof(b)-size+1,\"\\n\");\n printf(\"size=%d final_emit=%d returned=%d strlen=%zu following_byte=%u\\n\",size,n,size+n,strlen(b),(unsigned char)b[strlen(b)]);\n}\n",
+      "resultado": "size=16 final_emit=1 returned=17 strlen=16 following_byte=0\n",
+      "limite": "Modelo snprintf, no kernel ni sysfs real."
+    }
+  },
+  "contratos": [
+    {
+      "id": "L076-A",
+      "descripcion": "Type-C: prioridad de modos alternativos",
+      "estado": "nuevo atributo RW condicionado",
+      "fuentes": [
+        "Documentation/ABI/testing/sysfs-class-typec",
+        "drivers/usb/typec/class.c",
+        "drivers/usb/typec/class.h",
+        "include/linux/usb/typec_altmode.h"
+      ],
+      "ficha": "usb-typec-pd.md",
+      "pendiente": "Validar concurrencia, colisiones y overflow con dispositivos simulados, visibilidad y permisos por proveedor; no alterar puerto físico."
+    },
+    {
+      "id": "L076-B",
+      "descripcion": "Type-C: selección automática e instantánea de prioridades",
+      "estado": "nuevo consumidor de política, no garantía de modo activo",
+      "fuentes": [
+        "drivers/usb/typec/bus.c",
+        "drivers/usb/typec/class.h",
+        "drivers/usb/typec/mode_selection.c",
+        "drivers/usb/typec/ucsi/ucsi.c",
+        "include/linux/usb/typec.h",
+        "include/linux/usb/typec_altmode.h"
+      ],
+      "ficha": "usb-typec-pd.md",
+      "pendiente": "Contrastar selección por SVID vs modo, callbacks y lista vacía, prioridades modificadas durante selección, timeout/lifetime y todos los drivers; sin negociar."
+    },
+    {
+      "id": "L076-C",
+      "descripcion": "USB Power Delivery: PDO SPR AVS",
+      "estado": "nuevos atributos de capacidad, no medida",
+      "fuentes": [
+        "Documentation/ABI/testing/sysfs-class-usb_power_delivery",
+        "drivers/usb/typec/pd.c",
+        "include/linux/usb/pd.h"
+      ],
+      "ficha": "usb-typec-pd.md",
+      "pendiente": "Contrastar revisión PD por proveedor, codificación pico, actualizaciones de PDO y errores, EPR no acreditado; no operar carga."
+    },
+    {
+      "id": "L076-D",
+      "descripcion": "USB bus: corrección editorial y obsolescencia",
+      "estado": "cambio documental, no recuperación de ABI",
+      "fuentes": [
+        "Documentation/ABI/obsolete/sysfs-bus-usb",
+        "Documentation/ABI/testing/sysfs-bus-usb",
+        "drivers/usb/common/common.c",
+        "drivers/usb/core/sysfs.c",
+        "drivers/usb/core/usb.c"
+      ],
+      "ficha": "usb-typec-pd.md",
+      "pendiente": "Verificar visibilidad por configuración, control runtime PM, parámetros y documentación normativa; no modificar dispositivos."
+    },
+    {
+      "id": "L076-E",
+      "descripcion": "USB capítulo 9: declaraciones de protocolo",
+      "estado": "nuevos identificadores y estructura pública, alcance de proveedor indeterminado",
+      "fuentes": [
+        "drivers/usb/core/config.c",
+        "drivers/usb/core/hub.c",
+        "drivers/usb/core/message.c",
+        "drivers/usb/gadget/composite.c",
+        "include/uapi/linux/usb/ch9.h"
+      ],
+      "ficha": "usb-uapi-functionfs.md",
+      "pendiente": "Rastrear proveedores restantes, especificación/certificación de autenticación, host y gadget, compatibilidad e integridad; no transmitir peticiones."
+    },
+    {
+      "id": "L076-F",
+      "descripcion": "CDC: descriptores flexibles y compatibilidad de fuente",
+      "estado": "layout muestreado preservado, ruptura nominal reproducida",
+      "fuentes": [
+        "drivers/usb/class/cdc-acm.c",
+        "drivers/usb/core/message.c",
+        "include/uapi/linux/usb/cdc.h"
+      ],
+      "ficha": "usb-uapi-functionfs.md",
+      "pendiente": "Revisar todos los consumidores libc/kernel, C++, longitudes impares, descriptores malformados y headers_install; sin conectar dispositivos."
+    },
+    {
+      "id": "L076-G",
+      "descripcion": "stddef UAPI: anotación __counted_by_ptr",
+      "estado": "fallback de compilación, no garantía de bounds checking",
+      "fuentes": [
+        "include/uapi/linux/stddef.h"
+      ],
+      "ficha": "usb-uapi-functionfs.md",
+      "pendiente": "Contrastar toolchains, headers_install, C/C++ y usos de anotación; evaluar instrumentación separadamente."
+    },
+    {
+      "id": "L076-H",
+      "descripcion": "FunctionFS: endpoints proxy lectura/escritura",
+      "estado": "nuevo flag de descriptores v2 y archivos VFS",
+      "fuentes": [
+        "drivers/usb/gadget/function/f_fs.c",
+        "drivers/usb/gadget/function/u_fs.h",
+        "include/uapi/linux/usb/functionfs.h"
+      ],
+      "ficha": "usb-uapi-functionfs.md",
+      "pendiente": "Verificar semántica grupos/velocidades, nombres y posibles colisiones, lectura/escritura concurrentes y O_NONBLOCK, lifecycle y retorno de errores; no montar gadget."
+    },
+    {
+      "id": "L076-I",
+      "descripcion": "FunctionFS: apéndice ZLP configurable",
+      "estado": "nuevo ioctl con estado por endpoint",
+      "fuentes": [
+        "drivers/usb/gadget/function/f_fs.c",
+        "include/linux/usb/gadget.h",
+        "include/uapi/linux/usb/functionfs.h"
+      ],
+      "ficha": "usb-uapi-functionfs.md",
+      "pendiente": "Contrastar direcciones, estado previo a habilitación, reset del flag, DMA-buf y todos UDC, exactitud de paquetes y compat32; no emitir ioctl ni I/O."
+    },
+    {
+      "id": "L076-J",
+      "descripcion": "Reboot-mode: descubrimiento de argumentos",
+      "estado": "nueva clase sysfs de observación RO",
+      "fuentes": [
+        "Documentation/ABI/testing/sysfs-class-reboot-mode-reboot_modes",
+        "drivers/power/reset/nvmem-reboot-mode.c",
+        "drivers/power/reset/reboot-mode.c",
+        "drivers/power/reset/syscon-reboot-mode.c",
+        "include/linux/reboot-mode.h"
+      ],
+      "ficha": "arranque-reboot-fpdt.md",
+      "pendiente": "Contrastar reboot syscall/competencias previas, DT y nombres, magic cero, resultado de callback, permisos y firmware; no reiniciar."
+    },
+    {
+      "id": "L076-K",
+      "descripcion": "Reboot-mode: longitud de salida textual",
+      "estado": "discrepancia estática reproducida en modelo C",
+      "fuentes": [
+        "drivers/power/reset/reboot-mode.c",
+        "fs/sysfs/file.c"
+      ],
+      "ficha": "arranque-reboot-fpdt.md",
+      "pendiente": "Verificar en entorno kernel con lectura no mutante, longitud en límites PAGE_SIZE y compatibilidad parser; no ejecutar reboot."
+    },
+    {
+      "id": "L076-L",
+      "descripcion": "Reboot-mode: vida y nombre de dispositivo",
+      "estado": "cambios de registro/retirada, incertidumbre de referencia",
+      "fuentes": [
+        "drivers/base/class.c",
+        "drivers/power/reset/reboot-mode.c"
+      ],
+      "ficha": "arranque-reboot-fpdt.md",
+      "pendiente": "Contrastar altas duplicadas, error antes/después de registro de notifier, refcount/lifecycle y accesos concurrentes; no desregistrar plataforma."
+    },
+    {
+      "id": "L076-M",
+      "descripcion": "ACPI FPDT: exposición binaria de subtables",
+      "estado": "dos nuevos bin_attributes de sólo lectura 0400",
+      "fuentes": [
+        "Documentation/ABI/testing/sysfs-firmware-acpi",
+        "drivers/acpi/acpi_fpdt.c",
+        "fs/sysfs/file.c"
+      ],
+      "ficha": "arranque-reboot-fpdt.md",
+      "pendiente": "Validar límites, vida del mapeo, subtables duplicadas y limpieza, autoridad, consistencia de datos tras S3 y especificación ACPI; no mapear memoria física."
+    },
+    {
+      "id": "L076-N",
+      "descripcion": "Stratix10 RSU: geometría de flash desde firmware",
+      "estado": "ocho nuevos atributos RO por cuatro slots",
+      "fuentes": [
+        "Documentation/ABI/testing/sysfs-devices-platform-stratix10-rsu",
+        "drivers/firmware/stratix10-rsu.c",
+        "drivers/firmware/stratix10-svc.c",
+        "include/linux/firmware/intel/stratix10-smc.h",
+        "include/linux/firmware/intel/stratix10-svc-client.h"
+      ],
+      "ficha": "firmware-rsu-soc.md",
+      "pendiente": "Contrastar firmware/SMCCC, actualización de caché, errores/timeout, sentinel y representación por arquitecturas, coherencia con proveedor MTD; no consultar ni modificar flash real."
+    },
+    {
+      "id": "L076-O",
+      "descripcion": "Firmware class: mantenimiento editorial frente a contrato",
+      "estado": "cambio de contacto; discrepancia de estado/error persistente",
+      "fuentes": [
+        "Documentation/ABI/testing/sysfs-class-firmware",
+        "drivers/base/firmware_loader/sysfs.c",
+        "drivers/base/firmware_loader/sysfs_upload.c"
+      ],
+      "ficha": "firmware-rsu-soc.md",
+      "pendiente": "Contrastar consumidores y callbacks, hook LSM, origen/firma, control y rollback, eventos de error y estados; no cargar firmware."
+    },
+    {
+      "id": "L076-P",
+      "descripcion": "GSMI y SoC: corrección de documentación, no identidad física",
+      "estado": "ajustes editoriales y alcance de proveedor",
+      "fuentes": [
+        "Documentation/ABI/testing/sysfs-devices-soc",
+        "Documentation/ABI/testing/sysfs-firmware-gsmi",
+        "drivers/base/soc.c",
+        "drivers/firmware/efi/vars.c",
+        "drivers/firmware/google/gsmi.c"
+      ],
+      "ficha": "firmware-rsu-soc.md",
+      "pendiente": "Contrastar ruta EFI histórica y consumidores, proveedor de identidad, semántica de machine/family y fixtures, licencias y referencias; no leer variables reales."
+    }
+  ],
+  "control_inventario": {
+    "manifiesto": "../inventario.json",
+    "metodo": "75 manifiestos exactos de master, esquema histórico corregido en auditoría 001–059, cruce literal de rutas y objetos 076; sin cobertura semántica.",
+    "rutas_distintas_referenciadas_001_075": 3037,
+    "grupos": [
+      {
+        "familia": "Documentation/ABI",
+        "rutas_inventario": 103,
+        "sin_referencia_literal_001_075": 79,
+        "sin_referencia_literal_001_076": 69
+      },
+      {
+        "familia": "Documentation/userspace-api",
+        "rutas_inventario": 167,
+        "sin_referencia_literal_001_075": 0,
+        "sin_referencia_literal_001_076": 0
+      },
+      {
+        "familia": "include/uapi",
+        "rutas_inventario": 235,
+        "sin_referencia_literal_001_075": 92,
+        "sin_referencia_literal_001_076": 88
+      },
+      {
+        "familia": "arch/x86/include/uapi",
+        "rutas_inventario": 7,
+        "sin_referencia_literal_001_075": 4,
+        "sin_referencia_literal_001_076": 4
+      },
+      {
+        "familia": "arch/x86/entry/syscalls",
+        "rutas_inventario": 2,
+        "sin_referencia_literal_001_075": 0,
+        "sin_referencia_literal_001_076": 0
+      }
+    ],
+    "coincidencias": [
+      {
+        "path": "Documentation/ABI/obsolete/sysfs-bus-usb",
+        "estado_inventario": "modified",
+        "base_inventario": "bd096d33fbc73edb45358f5bdf8c20d99be82dcb",
+        "base_cotejo": "bd096d33fbc73edb45358f5bdf8c20d99be82dcb",
+        "destino_inventario": "067016e62e11b89b10f6dbbcb616239cd9524446",
+        "destino_cotejo": "067016e62e11b89b10f6dbbcb616239cd9524446"
+      },
+      {
+        "path": "Documentation/ABI/testing/sysfs-bus-usb",
+        "estado_inventario": "modified",
+        "base_inventario": "af9b653422f169f18b2db09905f3e4a659c9aa6e",
+        "base_cotejo": "af9b653422f169f18b2db09905f3e4a659c9aa6e",
+        "destino_inventario": "baf4bf6d32ee37fee8f0cb7522ae08fc27a47895",
+        "destino_cotejo": "baf4bf6d32ee37fee8f0cb7522ae08fc27a47895"
+      },
+      {
+        "path": "Documentation/ABI/testing/sysfs-class-firmware",
+        "estado_inventario": "modified",
+        "base_inventario": "fba87a55f3cafd263fbbe809e29833b802c4b69e",
+        "base_cotejo": "fba87a55f3cafd263fbbe809e29833b802c4b69e",
+        "destino_inventario": "44ca1b78a0e1e1e85631373d458bde0002f3dbfe",
+        "destino_cotejo": "44ca1b78a0e1e1e85631373d458bde0002f3dbfe"
+      },
+      {
+        "path": "Documentation/ABI/testing/sysfs-class-reboot-mode-reboot_modes",
+        "estado_inventario": "added",
+        "base_inventario": null,
+        "base_cotejo": null,
+        "destino_inventario": "4306966b7fcc33f2dfd4c48828950a09e1077a1f",
+        "destino_cotejo": "4306966b7fcc33f2dfd4c48828950a09e1077a1f"
+      },
+      {
+        "path": "Documentation/ABI/testing/sysfs-class-typec",
+        "estado_inventario": "modified",
+        "base_inventario": "38e101c17a0048d9daeec4e12896a11f85ba1e9d",
+        "base_cotejo": "38e101c17a0048d9daeec4e12896a11f85ba1e9d",
+        "destino_inventario": "737b76828b509298ed3fbc610934ea071ed63001",
+        "destino_cotejo": "737b76828b509298ed3fbc610934ea071ed63001"
+      },
+      {
+        "path": "Documentation/ABI/testing/sysfs-class-usb_power_delivery",
+        "estado_inventario": "modified",
+        "base_inventario": "61d233c320ea7f6e2e81890f166c89f65e9b0e84",
+        "base_cotejo": "61d233c320ea7f6e2e81890f166c89f65e9b0e84",
+        "destino_inventario": "c754458a527e7f32aeb951a72754f63fed61265b",
+        "destino_cotejo": "c754458a527e7f32aeb951a72754f63fed61265b"
+      },
+      {
+        "path": "Documentation/ABI/testing/sysfs-devices-platform-stratix10-rsu",
+        "estado_inventario": "modified",
+        "base_inventario": "ee253b033280e9abe74c50a0e70e619c31fdf97a",
+        "base_cotejo": "ee253b033280e9abe74c50a0e70e619c31fdf97a",
+        "destino_inventario": "b93341e4471d02531acfdf82a7c1e4284c72ffea",
+        "destino_cotejo": "b93341e4471d02531acfdf82a7c1e4284c72ffea"
+      },
+      {
+        "path": "Documentation/ABI/testing/sysfs-devices-soc",
+        "estado_inventario": "modified",
+        "base_inventario": "5269808ec35f8e2b18516556f886c77f5fac9401",
+        "base_cotejo": "5269808ec35f8e2b18516556f886c77f5fac9401",
+        "destino_inventario": "cb6776a4afe02a76fe27ac6fc236babdc7865287",
+        "destino_cotejo": "cb6776a4afe02a76fe27ac6fc236babdc7865287"
+      },
+      {
+        "path": "Documentation/ABI/testing/sysfs-firmware-acpi",
+        "estado_inventario": "modified",
+        "base_inventario": "72e7c9161ce7a792a9512339780d2ea37e493de7",
+        "base_cotejo": "72e7c9161ce7a792a9512339780d2ea37e493de7",
+        "destino_inventario": "fa33dda331f2440a12ec9d106ce22d8f389d5874",
+        "destino_cotejo": "fa33dda331f2440a12ec9d106ce22d8f389d5874"
+      },
+      {
+        "path": "Documentation/ABI/testing/sysfs-firmware-gsmi",
+        "estado_inventario": "modified",
+        "base_inventario": "7a558354c1ee0182d354fe3c490d0c571abf96cb",
+        "base_cotejo": "7a558354c1ee0182d354fe3c490d0c571abf96cb",
+        "destino_inventario": "3b3c3ae6f458daf42e05e35c00afb58247cbd7cd",
+        "destino_cotejo": "3b3c3ae6f458daf42e05e35c00afb58247cbd7cd"
+      },
+      {
+        "path": "include/uapi/linux/stddef.h",
+        "estado_inventario": "modified",
+        "base_inventario": "9a28f7d9a3342d04f2e6b7a2b70f13311557d9b6",
+        "base_cotejo": "9a28f7d9a3342d04f2e6b7a2b70f13311557d9b6",
+        "destino_inventario": "111b097ec00b0a3b53b1f2b3de6ef432042dc107",
+        "destino_cotejo": "111b097ec00b0a3b53b1f2b3de6ef432042dc107"
+      },
+      {
+        "path": "include/uapi/linux/usb/cdc.h",
+        "estado_inventario": "modified",
+        "base_inventario": "1924cf665448d09f9083350eff9f2959902b9887",
+        "base_cotejo": "1924cf665448d09f9083350eff9f2959902b9887",
+        "destino_inventario": "7bd5d12d8b26c994a01ef4bac1fb9ccc121e1204",
+        "destino_cotejo": "7bd5d12d8b26c994a01ef4bac1fb9ccc121e1204"
+      },
+      {
+        "path": "include/uapi/linux/usb/ch9.h",
+        "estado_inventario": "modified",
+        "base_inventario": "8003243a4937469f6a8af5b315f70666869d1ce7",
+        "base_cotejo": "8003243a4937469f6a8af5b315f70666869d1ce7",
+        "destino_inventario": "c3e59337837731f0e181a05784e3a3fc5f5dfce8",
+        "destino_cotejo": "c3e59337837731f0e181a05784e3a3fc5f5dfce8"
+      },
+      {
+        "path": "include/uapi/linux/usb/functionfs.h",
+        "estado_inventario": "modified",
+        "base_inventario": "beef1752e36e160009b2552ffa0f2ff930fb8153",
+        "base_cotejo": "beef1752e36e160009b2552ffa0f2ff930fb8153",
+        "destino_inventario": "290308c9dd92b2c0267da05dab052f986cc23a2c",
+        "destino_cotejo": "290308c9dd92b2c0267da05dab052f986cc23a2c"
+      }
+    ],
+    "eleccion_siguiente": "077: grupo de interfaces de seguridad, integridad y firmware pendientes (TEE, TSM, EVM, IMA, secvar y proveedores pertinentes según alcance verificado). Conservar L076-A–P/T, energía/plataforma, almacenamiento/memoria, VFS, QCE/crypto físicos, GPIB, IIO/GPIO/Comedi, DMA-BUF, audio, multimedia y todos los pendientes históricos. Inventario literal userspace-api agotado, no equivale a cierre semántico. No cerrar T-002 por proyección."
+  },
+  "man_pages": {
+    "manifiesto_previo_blob": "7a21118db6d583089f09f4fdce69ee82f6018f3b",
+    "archivos_sha256_registrados_previamente": [
+      {
+        "file": "man-pages-6.20.tar.xz",
+        "sha256": "180f0d16a2142dd9671760ac0afeadcc25e861f695eb420293e1206a87ca083f"
+      },
+      {
+        "file": "man-pages-6.21.tar.xz",
+        "sha256": "074b40760c7cf9ad5c8c26e92616435d433870a5d78cbaf6269aeea11b833aa6"
+      }
+    ],
+    "tarballs_revalidados_en_lote": false,
+    "firma_verificada": false,
+    "paginas": [
+      {
+        "path": "man/man2/close.2",
+        "translation": "close.md",
+        "old_sha256": "e0c8f89f4339b77600a4da4466332de612fb4b54b98ff6051c469d1b7d62667e",
+        "new_sha256": "e0c8f89f4339b77600a4da4466332de612fb4b54b98ff6051c469d1b7d62667e",
+        "status": "identical",
+        "new_license": "Linux-man-pages-copyleft"
+      },
+      {
+        "path": "man/man2/ioctl.2",
+        "translation": "ioctl.md",
+        "old_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "new_sha256": "5e075cbf96ab503407143463266a9d36d7e67797c79c0aff250b77beb662813d",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC"
+      },
+      {
+        "path": "man/man2/mmap.2",
+        "translation": "mmap.md",
+        "old_sha256": "8446f9f8951047c799c484662a38bcac83b57a2b25524ae308046502856969c5",
+        "new_sha256": "7bce2d74f79812712a5aa3b727215eb7339ff9681f92661ef294a1ed98855ce6",
+        "status": "changed",
+        "screening": "requires-content-review",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/msync.2",
+        "translation": "msync.md",
+        "old_sha256": "bcc4f0e32233431b7b486b1202bc6a3a123218b73eadc2588ad45c3dd071c959",
+        "new_sha256": "fc67dd83825cfedf29e2bd0e83bda98e0d2a4dac602df19be536442939981af8",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/open.2",
+        "translation": "open.md",
+        "old_sha256": "145a6f784af3c7dbeb92dd3905e8f2bd202a456d3d0207b8705e5d4a6c7d591e",
+        "new_sha256": "79370d9a92723f1ef29f4163e94ed35a49fb1db722a02e6e912347b830d66956",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": true,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/read.2",
+        "translation": "read.md",
+        "old_sha256": "338ffacab563d4ba3b5a13918a108bc564f8d285d7a06eca15e487447202d697",
+        "new_sha256": "8b97a7009d27f23b331d7d46c15fffbcacd660ccb11f802b8ab1d89552e6d4dc",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/recv.2",
+        "translation": "recv.md",
+        "old_sha256": "84ce49863514a05a9ef076b50bb1f2fefb878c7757e4688c21b458a41ab9593f",
+        "new_sha256": "808c11ae2737f4603ee488d9c3cee24da043d3b5727d293a27af2358563d3d65",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/send.2",
+        "translation": "send.md",
+        "old_sha256": "e94809fae5e60c5cf288b232ab3f76c64b1beb920b5fd55d444ea74e270ec508",
+        "new_sha256": "93c10d96586648f6984a883bb9adb15289eb52d394ca6cd5bbac2a11770a92ee",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "BSD-4-Clause-UC",
+        "notice_review": {
+          "old_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "new_license": [
+            "BSD-4-Clause-UC"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      },
+      {
+        "path": "man/man2/socket.2",
+        "translation": "socket.md",
+        "old_sha256": "24c3e05fe0d95a1079e47df7d2a5f777335f0418cc0b0ee507f6772e50108f54",
+        "new_sha256": "24c3e05fe0d95a1079e47df7d2a5f777335f0418cc0b0ee507f6772e50108f54",
+        "status": "identical",
+        "new_license": "BSD-4-Clause-UC"
+      },
+      {
+        "path": "man/man2/write.2",
+        "translation": "write.md",
+        "old_sha256": "4bec21b46f12e201aa448bd637bdd2301f3a9a687462c21c6647e5a3c138e4d0",
+        "new_sha256": "ee1deb458d54a57ea5f0ad0b3e6ff734d05fc5030c340b374e89bb5aec2f496a",
+        "status": "changed",
+        "screening": "normalized-identical",
+        "new_license": "Linux-man-pages-copyleft",
+        "notice_review": {
+          "old_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "new_license": [
+            "Linux-man-pages-copyleft"
+          ],
+          "license_changed": false,
+          "attribution_changed": false,
+          "comment_changed": false,
+          "header_changed": true,
+          "header_non_date_changed": false
+        }
+      }
+    ],
+    "pendiente": "L076-T"
+  },
+  "incertidumbres_abiertas": [
+    "L051-A–D: disponibilidad 0400 y perfil, filtros allocinfo, cursor/lectura/errores, generación de ID, límites de representación, exactitud y concurrencia de contadores, credenciales/LSM, compat x86 y pruebas; no atribuir identidad fuerte al nombre ni contabilidad instantánea.",
+    "L051-E/F: admisión LUO y exclusividad del dispositivo, autoridad efectiva, ABI y tamaños, compat, código de retorno y discrepancia de registro 0xBA 00–0F frente a 40–43; revisión textual UAPI, pruebas y configuración.",
+    "L051-G–J: nombres de sesión, token aportado por usuario, selección de proveedores, referencias y publicación de fd, efecto parcial después de -EFAULT, cierre/repetición y discrepancia sobre retrieve implícito; riesgo de restitución parcial, autoridad/compat/concurrencia y pruebas.",
+    "L051-K–M: retirada control debugfs, KHO y kexec, autoridad/carga, serialización, locks, FLB, versión compatible y errores temprano vs primer open, rollback, hardware/DMA, recursos y ensayos; no afirmar continuidad global, ni imponer systemd o adjudicar dominio maGNUx.",
+    "L051-N–Q: admisión memfd, seals, huecos, pin/swap/CMA, mapping freeze frente a escrituras, restitución y memcg, limpieza, CLOEXEC de nuevo FD y posible alta de sellos posterior a preserve no registrada; hipótesis de discrepancia por contrastar, no fallo demostrado. Otros proveedores y compat/autoridad/hardware pendientes.",
+    "L051-T: cotejo textual integral, licencias/atribución, firma/tarballs man-pages, equivalencia frase a frase y revisión humana; cuatro consultas sin contenido no prueban ausencia, 22 instancias con acreditación histórica conservada; Synclink reservado 052, GPIB IIO/GPIO/Comedi, QCE/crypto físicos, media y otras superficies pendientes; ejecutar auditorías globales y conservar todos los registros previos.",
+    "L050-A–C: tipos IIO coverage/volumeflow/quaternionaxis, otros atributos nuevos/documentados y proveedores, representación float, decimal fijo signed64, truncamiento/desbordamiento, compat, licencias y parseadores; no inferir hardware por nombres.",
+    "L050-D/E: repeat/padding, posición timestamp, tamaño y retorno, DMA-BUF detach/fences, transición directa/buffer, disparador, errores de reserva, concurrencia, restitución y datos; validar binario y perfiles.",
+    "L050-F–I: SLF3S, identificación, CRC, escala, estado de medio y recuperación/PM, Cros EC calibración/firmware, traslado documental frecuencia, AD7192 y temporización; comprobar error, medición, firmware y hardware.",
+    "L050-J–N: GPIO v1/v2, nodo y chip, read/poll/epoll ante retirada, IRQ/HTE/desconexión, labels/flags/trace, FD_PREPARE, rollback y efecto de petición múltiple, autoridad/ACL/LSM, compat y ejecución.",
+    "L050-O–Q: hog/firmware, lookup, GPIO compartido y proxy, hipótesis de alta auxiliar incompleta, arbitraje usecnt/cfgcnt/votecnt y posible divergencia tras fallo de release/config, permisos y restitución. No diagnóstico de fallo sin contraste.",
+    "L050-R/S/T: mux y otros proveedores GPIO, Comedi solo cribado, documentación restante IIO/GPIO; cotejo textual/humano, licencias y firmas, ensayos, complementarias. Preservar GPIB restante, alloc_tag/liveupdate/Synclink, media, QCE/crypto y restantes superficies, auditorías globales.",
+    "L049-A/B: promoción de GPIB y cabeceras públicas, verificar exportación, layouts y comandos por ABI x86-64/i386/x32, endianness, perfiles, integración y licencias; no acreditar nueva capacidad por traslado.",
+    "L049-C–F: autoload, circuito clase/nodos, permisos, capacidades, locking_pid, selección e interfaz online, descriptor/file y fallo de copia; probar hotplug, compat, concurrencia, restitución y autoridad efectiva.",
+    "L049-G/H: longitud solicitada, parcial y entregada, error, IBCMD y status, espera y descarte de eventos; probar datos, límites/copia, tiempo, sincronización y efecto en bus independiente.",
+    "L049-I–K: referencias en USB NI/Agilent, serial ausente, exclusión de coincidencia estática LPVO y raw; verificar selección, enlace, autoridad de nodo, desconexión, errores y transporte real.",
+    "L049-L–O: proveedor Ines XL y lectura de señales, hipótesis de restitución asimétrica en fallo de registro, otros proveedores/reservas/macros PCI y carga/descarga; contrastar cabeceras restantes, hardware y fallos; no declarar defecto confirmado.",
+    "L049-T: cotejo textual/humano y legal, firmas, pruebas, complementarias; conservar GPIB auxiliar no consultado, IIO/GPIO/Comedi según inventario, alloc_tag/liveupdate/Synclink, media, QCE/crypto y restantes superficies, análisis de autoridad y auditorías globales.",
+    "L048-A–C: DTLK/Applicom/Mwave, retirar integración sin atribuir desaparición general de números, syscalls ni sustitutos. Confirmar módulos externos, nodos, autoridad, compat, hardware, cambios de perfiles y números reservados; AC_MINOR residual.",
+    "L048-D–G/N: OMAP/RZ-N1, secuencia de restitución PM/clock, HiSilicon V2, calidad, acceso y lectura HWRNG; validar binding, no bloqueo, tiempo de respuesta, autoridad, selección/medición, hardware y crédito; no duplicar L047-J.",
+    "L048-H/I: Qualcomm traslado (símbolo, autoload, perfiles), bind sin servicio, clock, lectura/errores y autoridad; no elevar contrato conservado a nuevo delta.",
+    "L048-J–L: Xilinx traslado, dependencia SHA512, reseed, borrado, estado de salud, contador acumulado, perfiles y fallos; no certificar calidad ni no bloqueo.",
+    "L048-M: Exynos PRNG y exclusión HASH, selección de Crypto API/AF_ALG y TRNG separado; limpieza y diagnóstico S5P, otros drivers crypto/QCE y cambios Kconfig pendientes; no duplicar política 026.",
+    "L048-T: cotejo textual y humano, licencias y firma, ensayos, complementarias; consultas sin contenido, inventario literal sin cobertura por contrato, otros registros ioctl (alloc_tag, liveupdate y retirada Synclink), documentación de nombre SCSI CD-ROM, GPIB, media y superficies restantes no concluidas.",
+    "L047-A–E: consola HVC/virtio-ports, freeze/restore, hot-unplug, propiedad y confirmación de entrega; probar errores, autoridad, concurrencia, virtqueue y host.",
+    "L047-F–H: crypto BH, selección NUMA, cierre de sesión, PM, autoridad, perfil y backend; comprobar AF_ALG indirecto sin duplicar 026.",
+    "L047-I/J: alineación DMA, hwrng PM y sysfs, calidad y crédito de entropía, acceso directo, otros RNG físicos; validar arquitectura, host y fallos.",
+    "L047-K: ALSA PCM/eventos/jack, asignación, compat y proveedores; no concluir equivalencia de sonido completo.",
+    "L047-T: cruce textual y humano, licencias, firma, ensayos, complementarias; media sigue no acreditada.",
+    "L046-A–E: tag/canal y vida, ENOSPC/-ENOMEM, evidencia de respuesta no escrita, FORGET, DAX, concurrencia, perfiles y autoridad; no repetir 006.",
+    "L046-F–H: alineación válida y offsets, negociación, ioctl 48→56 y compat, validación de hints, mapeo diferido y retorno/estado ante fallos.",
+    "L046-I–L: PM/VIRGL, reset, drain y restitución parcial, vida lógica/material, recursos importados/exportados, host y compat.",
+    "L046-M–N: vblank lógico vs efecto físico, timing, modoset, blend, errores y hardware.",
+    "L046-T: revisión textual/humana, tarballs/firma, residuos mmap/mount, media sin implementación localizada (ID 044-S), proveedores virtio restantes; conservar todos los anteriores.",
+    "L045-A–E: tamaños de ring, orden, delay, contabilidad/migración, OOM, ciclo de vida, estadísticas y fallos; revisar nuevo proveedor balloon y perfiles.",
+    "L045-F–H: kdump sin/con VMCORE, compat, DMA no coherente, reloj/clocksource, perfil hardware y pruebas de observación.",
+    "L045-I–K: admission broken, carreras ACK/done, errores, durabilidad física, refs, freeze/restore y retirada.",
+    "L045-L–O: autoridad parameter sysfs, límites/recurso, selección de completion fabric, máscaras de features y pruebas test/SCSI; no contabilidad repetida de 025/043.",
+    "L045-T: cruce textual man-pages, firma/tarballs, revisión humana/bilingüe y documentación específica; restantes media, fs, GPU y otros dispositivos virtio y proveedores no revisados.",
+    "L044-A–C: negociación v0/v1, GET con efecto de selección, features opcionales, autoridad FD, grupos y ASID, secuencias inválidas, estados, compat y pruebas.",
+    "L044-D–F: IOTLB_GET_FD2, precedencia errno, transferencia de FD, mmap, UMEM, contabilidad, compat i386, discrepancias documentación/código y compilación headers/ejemplo.",
+    "L044-G–H: ready, ACK/rechazo/timeout, suspensión, trabajos/locks, reset, continuidad, pérdida de proveedor y efecto efectivo.",
+    "L044-I–J: mlx5 estado/MAC, reglas/restauración parcial, MTT alineación y recursos, perfil hardware y fallos.",
+    "L044-K–N: eventos OCTEP ACK/no-op, vida/IRQ y límites de reserva/liberación, retorno de solicitud IRQ ignorado, Alibaba/PDS admisión, alocación y diagnóstico, firmware y ensayos.",
+    "L044-O–Q: IN_ORDER split/packed, completado por lotes, longitud, wrap, sincronización, READ_ONCE, DMA_ATTR y garantía del llamante, cabeceras/compat, pruebas.",
+    "L044-R–S: vida DT, VF, espera reset MMIO v3, afinidad vDPA, PCI, VIRTIO_ID_MEDIA, BALLOON y cadencia herramientas, compilación/perfiles/hardware; demás dispositivos/backends fuera de alcance.",
+    "L044-T: revisión textual integral, avisos/licencias/traducción, residuos bind.2 y mmap.2, netlink.7/socket.7, alcance mmap/munmap, documentación específica VDUSE (group/asid, campos planos FD2 frente al ejemplo y comentario), virtio/vDPA; verificar tarballs/firma según disponibilidad, revisión humana y ensayos; preservar todos los anteriores.",
+    "L043-A–C: autoridad devlink/debugfs, ciclo vida PF/VF, límite VF, recursos de puerto, default runtime y driverinit, notifiers, locking, operaciones abiertas, recarga y pruebas.",
+    "L043-D–G: loopback/carrier, significado RX/GRO, filtros VLAN/offload simulado, BPF/Flower/ETS/TAPRIO, PSP SPI/rotación/RCU y fallo de recreación, estadísticas, rastrear reemplazos de pruebas ethtool-ring/MACsec, perfiles y ejecución.",
+    "L043-H–I: page pool, referencias DMA/SKB/XDP, modo big/mergeable/XSK, no coherencia, validación de tamaños, unwind, recursos, transporte, fallos y hardware.",
+    "L043-J–L: progreso/refill NAPI, necesidad wakeup AF_XDP, contadores TX, negociación GRO HW, failover, notificador, migración y autoridad, concurrencia, perfiles y ensayos.",
+    "L043-M–N: VHOST_VDPA_SET_GROUP_ASID admisión y precedencia de errno, ASID, autoridad/IOMMU, reset kick, registro management, vdpa providers físicos, VDUSE, virtio-pci, fallos y ensayos.",
+    "L043-O–P: backend TUN/TAP, locks, disponibilidad, IOTLB mensajes y poll/read/UPDATE/INVALIDATE, reset, rangos, owner, recursos, compat y ejecución.",
+    "L043-Q–R: used ring, count/nheads, efectos parciales, get_user/put_user, compat de cabeceras, negociación features, pruebas y proveedores fuera de este alcance.",
+    "L043-T: cotejo textual integral, avisos/licencias/traducción, residuo bind.2, netlink.7/socket.7 y existencia de documentación específica netdevsim, virtio/vhost/vDPA, failover; verificar tarballs/firma según disponibilidad, revisión humana y ensayos; preservar todos los anteriores.",
+    "L042-A–C: planificador netdev_work y cancelación, MTU, link-state, features, loose/bridge binding, QoS RCU, dumps/proc, ENOBUFS, promisc/allmulti, autoridades, filtros, topologías y ensayos.",
+    "L042-D–E: proveedores skb y consumidores, metadata, XDP, VLAN apilada, offset y profundidad, EtherType cero, fallback, compat y offload; no doble acreditación 040.",
+    "L042-F–H: vida SA/SC, RCU/workqueue y unload, crypto, replay XPN, cambio parcial, visibilidad y autoridad, rollback offload, contadores, hardware/PHY/MAC, compat y pruebas.",
+    "L042-I–K: admisión interlink PRP e índice inexistente, namespaces y autoridad, SAN/DANP, TLV/EOT, clasificación, filtros, dumps y secuencias/ifindex, restauración MAC, notificación, iproute2, perfiles y concurrencia.",
+    "L042-L–M: deduplicación, reordenamiento, memoria, caducidad/evicción, wrap, reinicio, fusión, asignaciones fallidas, locks/RCU, estado por puerto, carga y ensayos; no afirmar conformidad IEC.",
+    "L042-N: ejecutar KUnit y selftests por configuración y dependencias, netdevsim y hardware; distinguir FAIL/SKIP, no atribuir éxito ni repetir prueba bond_vlan_real_dev acreditada.",
+    "L042-T: cotejo textual integral, avisos/licencias/traducción, residuo bind.2, netlink.7/socket.7 y existencia de documentación específica VLAN, MACsec, HSR/PRP; tarballs/firma según disponibilidad, revisión humana y ensayos; preservar todos los anteriores.",
+    "L041-A–C: autoridad inicial, namespace del lowerdev y autoridad efectiva; MACVTAP, multicast MAC compartida, duplicados, backlog, extack, serialización, RCU, perfiles, concurrencia, recursos y ensayos.",
+    "L041-D–G: IPv4/IPv6/ARP/NS, entrega, cola, modo/flags compartidos, refcount_t, pnodes_lock, IPVTAP y módulos, vida de FDs TAP, migración, lockdep, compat y pruebas.",
+    "L041-H–L: admisión tipos de puerto, extack, visibilidad netlink/sysfs/proc, LACP/velocidades, XDP, memoria, netpoll, monitor y notificaciones, autoridad, hardware, concurrencia y perfiles.",
+    "L041-M–O: compatibilidad nominal team y clientes previos, RX/TX separados, eventos, longitudes, éxito parcial, permisos, modos, recursos, carga modular, concurrencia, hardware y ensayos.",
+    "L041-P: vida de dst IPv4/IPv6, proveedor dst_dev_put, configuración, fallos init, concurrencia/retirada de VRF, autoridad y pruebas.",
+    "L041-Q: ejecutar selftests registrados por perfil y dependencias; estudiar proveedores de header_ops/VLAN, distinguir FAIL/SKIP, no atribuir fixes sin cotejo ni repetir mérito.",
+    "L041-T: cotejo textual integral, avisos/licencias/traducción, residuo bind.2, netlink.7/socket.7 y existencia de documentación específica de MACVLAN/IPVLAN/TAP, bonding, team, VRF; tarballs/firma según disponibilidad, revisión humana y ensayos; preservar todos los anteriores.",
+    "L040-A–C: UAPI/esquemas, compatibilidad de símbolos y clientes, autoridad efectiva, recursos de datapath y tabla/caché, memoria, semilla hash, concurrencia, perfiles y ensayos.",
+    "L040-D–G: offset transporte IPv6, errores y representación de claves, reescritura IP, checksums y punteros ante skb no lineal/compartido, fragmentación, perfiles IPv6, offload/hardware, rollback no acreditado y ensayos.",
+    "L040-H–J: CT skb/zonas/refs, RCU y lockdep, reservas y contabilidad, meter flexible con counted_by, compilador, límites, coerción y estadísticas, permisos y ejecución.",
+    "L040-K: psample, grupos, multicast/autoridad efectiva, metadatos de muestras, truncamiento, receptores, pérdidas, perfiles y pruebas.",
+    "L040-L–N: distinguir SET sin acciones de reemplazo, UFID, representación y validación de cliente VLAN/TTL/ENCAP, claves ICMPv6/SCTP, diagnóstico, dependencias, FAIL/SKIP, ejecución y reproducibilidad; precisa L039-S sin duplicar mérito.",
+    "L040-T: conservar revisión textual integral, avisos/licencias/traducción, bind.2, netlink.7/socket.7 y originales específicos OVS/psample, tarballs/firma según disponibilidad, revisión humana y ensayos.",
+    "L039-A–D: VXLAN, vida de sockets/RCU, IPv6 y resolución de vecinos, doble encapsulación, GSO, checksum, autoridad, perfiles, concurrencia, hardware y ensayos.",
+    "L039-E–F: MDB VNI, asignación, estadísticas, notificaciones, consistencia y errores; validar clientes/herramientas y ejecución.",
+    "L039-G–J: BareUDP, mutex por red, vida de sockets, cabeceras, metadatos de protocolo efectivo, IPv4/IPv6, MPLS, concurrencia/autoridad y ejecución.",
+    "L039-K–M: GTP, vida de sockets, contexto PDP, Echo y skb->dev, permisos, compatibilidad IPv4/IPv6, concurrencia y ensayos; no concluir equivalencia por control idéntico.",
+    "L039-N–S: migración vports legacy OVS a netdev, números UAPI y discrepancia de ovs_vport.yaml, opciones NEW/SET/GET, proveedor packet/upcall, skb no legible, clientes, herramientas, tests VXLAN/OVS, perfiles y autoridad; restantes flows/acciones/upcalls/psample por cotejar.",
+    "L039-T: preservar revisión textual integral, avisos/licencias/traducción, bind.2, netlink.7/socket.7 y presencia de originales específicos VXLAN/BareUDP/GTP/OVS, tarballs/firma según disponibilidad, revisión humana y ensayos.",
+    "L038-A–E: regeneración YNL, compatibilidad de símbolos UAPI y clientes, GET/SET y validación de cabecera/anidados, extack, permisos de red receptora/creación, coherencia, claves, efectos parciales y ensayos.",
+    "L038-F–I: WireGuard AllowedIPs/RCU, vida de peer/sockets, proveedor BLAKE2s/Noise, perfiles, memoria, estados, compat y ejecución de selftests.",
+    "L038-J–M: IPIP/GRE, MTU, contadores ICMP/recepción, cabeceras, migración OVS GRE legacy, herramientas, autoridad, compat, módulos externos y ejecución; no reabrir L021.",
+    "L038-N–P: SIT/PRL/6rd, TLV, PMTU, cabeceras GRE IPv6 y ERSPAN, nombres, headroom, contadores, concurrencia, perfiles y ensayos.",
+    "L038-Q–S: FOU/GUE+UDP, skb, multicast, longitudes grandes, GRO/GSO, checksum, NIC, herramientas, autoridad, capacidades y pruebas no ejecutadas; proveedores restantes.",
+    "L038-T: preservar revisión textual integral, avisos/licencias/traducción, bind.2, netlink.7/socket.7 y presencia de originales específicos, tarballs/firma según disponibilidad, revisión humana y ensayos.",
+    "L037-A–D: ATM USB, configuración, selección de dispositivo/firmware, AAL5, VCC, URB, memoria, errores/copyout, vida de referencia, hot-unplug, autoridad, compat, hardware y ensayos.",
+    "L037-E–J: CXACRU cancelación y sysfs, SpeedTouch firmware, UEagle índice sync_wait y nombre CMV, XUSBATM parámetros y selección de interfaz; efectos parciales, permisos, concurrencia, hardware/firmware y ensayos.",
+    "L037-K/L: documentos retirados FORE200E/Interphase; sch_atm ausencia bilateral, identificadores TC/CAKE, consumidores externos y documentos específicos; no retirada diferencial de sch_atm ni nuevo cotejo CAKE.",
+    "L037-M–P: TTY PPP sync/async, TIOCSETD, ldisc y autoridad, ioctls de canal, MRU, framing/error, compat, scheduling y hardware/ensayos; preservar controles PPP previos.",
+    "L037-Q–S: PPP BSD/Deflate/MPPE, CCP, FIPS y dependencias, errores de admisión, estado y buffers, compat, autoridad y pruebas; no cierre criptográfico, ni de todos los proveedores PPP.",
+    "L037-T: preservar revisión textual integral, avisos/licencias/traducción, bind.2, socket.7 y originales específicos, tarballs y firma según disponibilidad, revisión humana y ensayos.",
+    "L036-A–E: AF_ATMPVC, perfil, autoridad/LSM, dirección, VPI/VCI, disponibilidad, QoS/AAL3/4, copy-out SO_SETCLP int/long y compat, errores parciales, poll, referencias, memoria, concurrencia, hardware y ensayos.",
+    "L036-F–I: retirada AF_ATMSVC, as_connect/listen/accept, señalización, dirección, multipunto, autoridad histórica y compat, posibles módulos externos, migración y pruebas.",
+    "L036-J–M: retirada CLIP/LANE/MPOA, dummy/ATMTCP y drivers seleccionados; verificar consumidores, módulos y perfiles, hardware/firmware, ejecución y otros proveedores ATM (USB, sch_atm); no cotejados cuerpos de otros drivers retirados.",
+    "L036-N–P: PPPoATM y BR2684, canal, filtros, autoridad, MTU, encapsulación, buffers, compat, concurrencia, perfiles y hardware; resto PPP no cerrado.",
+    "L036-Q–S: ioctl nativo/compat y precedencia de error sioc_len, SONET, proveedores, callbacks, proc/sysfs, UAPI/identificadores supervivientes; herramientas, permisos y ejecución.",
+    "L036-T: conservar revisión textual bilingüe, avisos/licencias y traducción, bind.2, complementarias, alias y originales específicos, tarballs y firma según disponibilidad, revisión humana y ensayos.",
+    "L035-A–D: AF_IUCV, z/VM, HiperSockets, Kconfig/registro, autoridad CP, netns, opciones y longitud/copia/errores, compat, DMA/referencias/IRQ, hardware y ensayos.",
+    "L035-E–H: AF_PHONET/PEP, admisión, GPRS, tramas, tamaños, copia parcial, inode, netlink/proc, autoridad, compat, dispositivos y ensayos.",
+    "L035-I–M: L2TP, Kconfig, UDP, multicast y escucha inter-netns, política IPv6, flowlabel, debugfs parsers, nombres y dispositivos, autoridad y ejecución.",
+    "L035-N–S: PPPoL2TP (headroom y opciones), PPPoX Kconfig, reenvío PPPoE retirado, GRO/GSO, cola PPTP, PPP /dev/ppp y proveedores externos, carreras/RCU/locks/refcount, compat, HW y ensayos; pendiente PPPoATM, TTY, compresión y multilink no exhaustivos.",
+    "L035-T: recuperar tarballs y firmas, revisión textual de bind.2, complementarias y originales específicos si existen, traducción/licencias; revisión humana y ensayos.",
+    "L034-A–G: AppleTalk, autoridad histórica y compat frente a comprobación nativa, efectos, configuración, namespace, identificadores, soporte SNAP y hardware; contrastar errores según proveedor, módulos externos y ejecución.",
+    "L034-H–M: CAIF, autoridad, conexión/flujo, protocolo/opciones, RTNL, namespace, cabeceras exportadas, efectos y compat; ensayos.",
+    "L034-N–O: transportes CAIF TTY/virtio/USB, registros, configuración, módulos externos, consumidores y hardware; compat y pruebas.",
+    "L034-P–S: HIPPI, tipo de dispositivo, RoadRunner, firmware y controles privados, auxiliares, identificadores UAPI remanentes, libc/toolchain, módulos externos, hardware, compat y ejecución; no inventar familia AF.",
+    "L034-T: recuperar tarballs y firmas, revisión textual de bind.2, complementarias y originales específicos si existen, traducción/licencias; revisión humana y ensayos.",
+    "L033-A–F: KCM BPF, perfil, autoridad, admisión raw/stream, concurrencia de callbacks, exclusión TLS y otros ULP, fd/copyout, longitud/compat y pruebas.",
+    "L033-G–M: X25 bind, ruta/vecino en EINPROGRESS, LSM y accept, copia de opciones, asignaciones, representación inode y proc, drivers/LAPB, controles y compat.",
+    "L033-N–Q: retirada AX25/ROSE/NETROM, configuración base/destino, cabezas de registro, autoridad/compat, interfaces, toolchain y módulos externos; no certificar ejecución de proveedor.",
+    "L033-R–S: drivers hamradio, disciplinas TTY, UAPI remanente o retirada, libc, error de apertura condicionado, consumidores/hardware; demás proveedores de retirada detectados no cotejados.",
+    "L033-T: recuperar tarballs/firmas, revisión textual y páginas específicas si existen, traducción/licencias, revisión humana y ensayos.",
+    "L032-A–G: Kconfig, BPF/verificador, permisos/namespace, herencia/RCU, SYN/SYN-ACK y fallback, precedencias, errores de conexión asíncrona, compat y ejecución.",
+    "L032-H–L: valores efectivos WR/QP, ENOMEM, unidades y tallas de buffers, perfil de memoria, RDMA/PNET/ISM, concurrencia, hardware y documentación.",
+    "L032-M–O: longitudes, autoridad, copyout y errores, compat, tags/ioctl, filtros, extensiones y entrega MCTP.",
+    "L032-P–S: cambios de EID, rutas/gateway, refcount/RCU, destino nulo, umbrales MTU, errores parciales y KUnit no ejecutado.",
+    "L032-T: recuperación de tarballs/firma, cotejo textual, avisos/licencias/traducción y páginas específicas si existen; contraste humano y pruebas.",
+    "L031-A–C: disponibilidad, permisos, compat, copia parcial y estado posterior de sesión BNEP.",
+    "L031-D–G: compat HIDP, descarga concurrente, dev_init, semáforo y refs, recepción de orden por par, compilación CONTEXT_ANALYSIS y asignaciones.",
+    "L031-H–K: propiedad skb, errores, créditos y contadores, orden de locks, RCU, cierre listener, debugfs y autoridad/hardware.",
+    "L031-L–N: identidad de dispositivo y autoconfiguración, warning de longitud UDP y extremos, fragmentos duplicados/desordenados, cuotas, vencimiento y pruebas.",
+    "L031-O–R: asignación y registro de proveedores NFC, TTY/ldisc, drivers, SE/LLCP, perfil/compat, firmware y hardware.",
+    "L031-T: revisión textual, firmas, licencias y referencias específicas; pruebas y contraste humano.",
+    "L030-A–C: autoridad y compat, discrepancia de descubrimiento READ_COMMANDS, SCI, éxito parcial de carga y resultado asíncrono.",
+    "L030-D–E: destinatarios, nivel/tipo, orden de eventos, errores y desconexión, seguridad efectiva y controladores.",
+    "L030-F–J: rangos y autoridad de configuración, creación de parámetros, identidad, Mesh handles y carreras, anuncios y hardware.",
+    "L030-K–N: HCI comandos, correlación de handle, PHY/PAST, features, debugfs y autoridad, hardware y ensayos.",
+    "L030-O–S: proveedor AES/CMAC, ECDH, claves, OOB, RCU, registro BR/EDR, autoensayos sin ejecutar, perfiles de seguridad y validación por controlador/par.",
+    "L030-T: cruce textual y firma, complementarias, revisión humana integral; rectificación L029-B pendiente ejecución y compat de anchura/optlen.",
+    "Conservar L029-A–R/T, HCI/Management restantes, SMP y otros proveedores, BNEP/HIDP/6LoWPAN/NFC; L028-A–R/T, FIPS/Kconfig, KUnit y otros; L027-A–T, SCTP restante, L026-C/D, H/I, R/T, L025-D/E/T e I/O, L024-E/H y compat Q/R, BPF/verificador/JIT, TC/offloads, L020-H, TCP_INFO compat, dispositivos/FS, URING_CMD, MM/VFS, epoll y otros.",
+    "L052-A: Disponibilidad de configuraciones y tarjetas concretas, inventarios /dev y estrategia de migración externa; no se examinó proveedor fuera del árbol.",
+    "L052-B: No calculados layouts y números ioctl por arquitectura mediante compilación; no equiparar macros debatidas con comandos realmente despachados ni fijar errno universal tras la retirada.",
+    "L052-C: Sin hardware ni ensayo de carreras, señales, GPIO y resultados de syscall visibles; ERESTARTSYS es código interno y no errno público directo.",
+    "L052-D: No se prueba sustitución con otro adaptador, equivalencia del resto de proveedores, ni se afirma el alcance global de SIOCWANDEV.",
+    "L052-E: No se ha probado hardware, sustitución, redes aisladas ni equivalentes fuera del árbol. El mérito anterior L033-R sobre hamradio no se vuelve a contabilizar.",
+    "L052-F: No se ha trazado cada ruta externa desde el núcleo de red, autoridad efectiva en namespaces, layout compat de cada estructura ni errno tras retirada; no inferirlo del despachador interno.",
+    "L052-G: Rastrear proveedores, operaciones de lectura/escritura y exposición efectiva de ambos identificadores; no inferir nuevas capacidades, número de syscall ni disponibilidad universal. serial.h ya referida en 017.",
+    "L052-T: cotejo textual, avisos/licencias, revisión humana y firma de los tarballs; no se han revalidado los originales ni ejecutado las pruebas de hardware/ABI/autoridad.",
+    "L053-A: Hardware y configuración reales, correspondencia exacta de modelos/recursos y nombres de dispositivo; no afirmar disponibilidad universal a partir de PORT_MUEX50.",
+    "L053-B: Ensayar errores en cada registro y correspondencia ordinal físico ↔ port_id asignado ↔ línea, incluido reuso, retirada y reinserción; no se ha demostrado defecto ni equivalencia de identidades.",
+    "L053-C: Permisos efectivos, estado de hardware, concurrente y compat; pruebas de cada modelo/modo y copia al usuario después de aplicar una acción; no asumir soporte de todas las combinaciones.",
+    "L053-D: Probar valores frontera y semántica física de umbral, vida de dispositivo y sincronización; derechos reales del atributo y capacidades del hardware.",
+    "L053-E: No se garantiza vaciado, entrega de datos, temporización, integridad de errores ni respuesta de hardware sin ensayo bajo tráfico, hangup y desconexión.",
+    "L053-F: No inventario exhaustivo de proveedores, ni garantías de compatibilidad para aplicaciones que interpreten io_type; probar TIOCGSERIAL y observación procfs con hardware SPI/I2C y ajustes de TIOCSSERIAL.",
+    "L053-G: No certifica equivalencia funcional integral de i2c-dev, ABI de 32 bits ni todos los errores; ensayar límites RDWR, copia, flags de dirección, asignación y transferencias reales.",
+    "L053-H: Pruebas de competencia por ID, fallos de Host Notify, registro y reapertura durante retirada, orden de referencias y nodos de dispositivo; sin garantía de atomicidad global ni identidad persistente.",
+    "L053-I: Comparar alcance de device_match_fwnode y dev_fwnode, proveedores firmware, referencias y adaptación de clientes; no inferir que el cambio añade una nueva ruta UAPI ni que coincide universalmente con el comportamiento previo.",
+    "L053-J: GPIO single-ended, hardware, concurrencia, fallos y reintentos, arbitraje y retorno a estado operativo; el cambio de condición de instalación de callback no prueba recuperación exitosa.",
+    "L053-K: Sin reproducir lectura malformada, transferencia parcial, PEC, bloques dinámicos o efecto de un adaptador concreto; no declarar vulnerabilidad, fallo de datos ni corrección confirmados.",
+    "L053-T: cotejo textual frase a frase, avisos/licencias, revisión humana y firma de tarballs; no se han revalidado originales ni ejecutado pruebas de hardware/ABI/autoridad.",
+    "L054-A: Hardware, disponibilidad con configuraciones concretas, registro parcial, apertura y cierre de puertos y estrategia de sustitución externa; no inferir ausencia universal de AX.25 ni repetir mérito del directorio hamradio L033-R.",
+    "L054-B: No probar layouts exactos, compat y traducción de errno del núcleo de red, namespaces, efectos físicos o capacidades efectivas. -ENOIOCTLCMD es interno; no fijar errno único tras retirada.",
+    "L054-C: Ensayos de copias usuario, tamaños/representación 32/64, estado del módem y permisos efectivos en la ruta superior. No inferir que el estado de depuración certifique acción, ni que todas las variantes soporten el comando.",
+    "L054-D: No asegurar compat, calibración, límites y desbordamiento en todas las rutas; verificar configuración !64BIT, dispositivos, paralelismo y reacción material; no afirmar fallo confirmado.",
+    "L054-E: No probar disponibilidad/nodos de dispositivo por configuración, número major, compatibilidad de aplicaciones o proveedores externos; catálogos históricos no son registro efectivo.",
+    "L054-F: Probar registros simultáneos, límites, referencias, reinicio y cierre frente a callbacks; no certificar disponibilidad de controlador por registro de aplicación.",
+    "L054-G: Ensayos de buffers, longitud, cola, señales, controladores bloqueados, desconexión y entrega; no convertir readiness en garantía de envío ni errno en estado material.",
+    "L054-H: Probar buffer real y numeración ioctl por ABI, estado concurrente y error consumido aun si falla copia; no resolver mediante supuesto errno universal tras retirada.",
+    "L054-I: Calcular códigos y tamaños 32/64 en compilación y probar admisión real del comando compat; no asumir que la comparación con número nativo reconoce todas las codificaciones, ni declarar defecto confirmado. Autoridad/trace efectivo pendiente.",
+    "L054-J: Ensayos de flags, asignación parcial, vida del minor, ACK, flow control, credenciales y revocación; no asegurar correspondencia NCCI/minor o entrega fiable sin ejecución.",
+    "L054-K: Cotejo de negociación CMTP completa, proveedores externos, carreras de attach/ready/detach, estado y contadores procfs; no recuento adicional del socket CMTP ya acreditado ni prueba de ejecución.",
+    "L054-L: No probar socket y autoload bajo configuraciones, módulos externos, permisos efectivos o nombres de dispositivos; EAFNOSUPPORT condicionado a ausencia de provider y camino genérico, no errno universal.",
+    "L054-M: Ensayos de bind, control de canal y límites de datos, opciones, concurrencia, estado de dispositivo y autoridad remota; no certificar compat de estructuras internas ni de constantes por cabecera.",
+    "L054-N: Pruebas de tiempos límite, timeout negativo/anchura, wrap de IDs, concurrencia, cierre, efecto frente a EFAULT y compat; sin afirmar defecto, garantía temporal ni retirada de temporizadores POSIX/timerfd.",
+    "L054-T: cotejo textual frase a frase, avisos/licencias, revisión humana y firma de tarballs; no se han revalidado originales ni ejecutado pruebas de hardware/ABI/autoridad.",
+    "L055-A: Verificar configuración y carga, interfaces de daemon preexistente, presencia efectiva de nodo y clientes externos. No extender la retirada a otros netfs.",
+    "L055-B: Matriz de capacidades, credenciales, espacio de nombres, LSM y sistema de respaldo; reproducir fallos parciales y limpieza. No afirmar equivalencia de asignadores ni de toda seguridad solo por inspección.",
+    "L055-C: Pruebas de órdenes antiguas/nuevas, argumentos y estados anómalos, orden de errores y efectos del bind fallido. No atribuir un único errno a todos los usos de una orden retirada.",
+    "L055-D: Validar empaquetado y tamaños x86-64/i386, límites, agotamiento, fallo de copia, identidad generacional y carreras. No declarar que el máximo documentado constituye comprobación universal.",
+    "L055-E: Matriz de fd duplicado/transferido, autorización LSM, tamaño negativo, argumento escalar x86 compat, solicitud obsoleta y consistencia bytes/confirmación; sin atribuir vulnerabilidad.",
+    "L055-F: Ensayos de concurrencia, interrupción, muerte del daemon, duplicados, referencias y reintentos; verificar limpieza y posibles efectos materiales, no deducir garantía temporal.",
+    "L055-G: Pruebas de buffers, lecturas concurrentes, poll y pérdida/recuperación de observabilidad; no deducir delito ni defecto de seguridad.",
+    "L055-H: Cotejar consumidores reales de preparación de lectura y trazas, política de coherencia/seguridad y rendimiento con carga; no afirmar paridad de cliente ni ausencia global de alternativas.",
+    "L055-I: Verificar configuración y módulos externos, presencia real de registro y montaje; comprobar exposición de la antigua cabecera en headers_install, libros, usuarios y migración sin destruir soportes.",
+    "L055-J: Reproducir fsopen y mount con distinto privilegio/namespace y configuración; examinar autoload, acceso a bloque, LSM, vida del contexto y delta genérico de registro RCU en lote separado.",
+    "L055-K: Ejecutar sobre imágenes no destructivas y casos truncados/corruptos, verificar alineación/endianness, fallos y tratamiento exacto de checksum/particiones; no deducir vulnerabilidad ni comparar con otros parsers.",
+    "L055-L: Verificación humana de mapeo indirecto, tamaño y lectura; probar imagen dañada y límites, metadatos, special nodes y autoridad de apertura por separado. Sin equivalencia garantizada con lector externo.",
+    "L055-M: Pruebas de directorio truncado, buffers, avance de cursor, errores VFS y generación, exportación NFS y name_to_handle/open_by_handle bajo autoridad. No certificar integridad o ausencia por resultado vacío.",
+    "L055-N: Contrastar statfs/fstatfs, compat, desbordamientos de geometría y fsid sobre imágenes válidas/anómalas; luego examinar los cuatro proveedores nuevos de magic.h sin descontar su cobertura por mera referencia de ruta.",
+    "L055-T: cotejo textual frase a frase, avisos/licencias, revisión humana y firma de tarballs; originales no revalidados, pruebas de montaje, ABI/compat, autoridad, concurrencia, hardware y otros proveedores no ejecutadas; conservar delta global de fs/filesystems.c, fs/fs_context.c, netfs y cuatro proveedores de magic.h.",
+    "L056-A: Ensayar configuración built-in/módulo, montaje, statfs/fstatfs y permisos; separación entre identificador declarativo y disponibilidad efectiva.",
+    "L056-B: Cotejar todo delta dcache y persistencia de dentries, desregistro con referencias, fallos de mount y desmontaje; no extrapolar a VFS completo.",
+    "L056-C: Probar callbacks de subsistemas concretos, dependencias, rollback, concurrencia, autoridad y persistencia post-rmdir; no suponer que todo callback es atómico.",
+    "L056-D: Probar transferencia parcial, buffer, callbacks erróneos, desaparición del fragmento, modo, LSM y autoridad del subsistema; diferenciar VFS de callback.",
+    "L056-E: Cotejar código genérico close y callback de consumidores; confirmar con ensayo de callback fallido, duplicación de fd, cierre final y retirada concurrente. Mantener discrepancia documentación/código.",
+    "L056-F: Medir fstatfs del fd en ambos cortes con KVM habilitado y comprobar permisos, errores de inicialización y representación del descriptor; no confundir identidad con autorización.",
+    "L056-G: Verificar gates de arquitectura/capacidades, campo reservado, compatibilidad ioctl y errores de recursos bajo compilación real.",
+    "L056-H: Resolver contradicción textual upstream mediante pruebas mmap con combinaciones permitidas/prohibidas, faltas fuera de rango y configuración/arquitectura; no prometer acceso a memoria privada.",
+    "L056-I: Cotejar callers mm/mempolicy y pruebas mbind/get_mempolicy, CONFIG_NUMA deshabilitado, topología y fallos; no inferir colocación física garantizada.",
+    "L056-J: Probar slots disjuntos, solapados, fd de otra VM y errores de rango, con arquitectura/configuración; revisar interacción con memslots y protección de referencias.",
+    "L056-K: Pruebas fallocate por modo, rango y señales, observación en invitado/host, invalidación de mapeos y concurrencia; revisar integración MMU por arquitectura.",
+    "L056-L: Verificar referencias duplicadas, cierre final, vida del inode, carreras y capacidades de múltiples vistas/migración; no atribuir un contrato público nuevo a un encabezado interno.",
+    "L056-M: Conservar pruebas L003: permisos, raíz, namespace, accesibilidad efectiva y statfs/fstatfs en objetos alcanzables.",
+    "L056-N: Conservar pruebas L003 de anclajes, credenciales, LSM, getcwd y errores reales; no cerrar pendientes previos por esta confirmación.",
+    "L056-T: cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware y otros proveedores no ejecutadas; conservar delta global fs/filesystems.c, fs/fs_context.c y netfs; no recontar L003.",
+    "L057-A: Ensayar configuración base con/sin stats y destino, presencia de nodo y clientes de telemetría; no inferir ausencia de otros productores externos al árbol fijado.",
+    "L057-B: Inyectar fallos de alta de kobject y allocación en base, comprobar ausencia de dependencia en destino, refs, carrera de cierre y efectos de observación.",
+    "L057-C: Probar fd duplicados, heredados, transferidos y cerrados, permisos entre UID/namespaces/LSM, descriptores inaccesibles y consistencia temporal.",
+    "L057-D: Comprobar DEBUG_FS activo/inactivo, montaje/autoridad efectiva, salida formatada en compat, cancelación de lectura y nuevos objetos concurrentes.",
+    "L057-E: Verificar gates de tracing, permisos, formato en tracefs, pérdidas, eventos preexistentes/no observados y correlación con retornos y referencias; investigar consumidores efectivos sin declarar un sustituto de sysfs.",
+    "L057-F: Probar fstatfs, fd erróneo, lseek, mapeo inválido, proveedores sin mmap y credenciales/compat; aclarar comentario SEEK_CUR ya contradictorio en base.",
+    "L057-G: Probar flags, señales/reintentos, poll/epoll con fences y escritura/lectura; controlar coherencia y carreras por proveedor/hardware.",
+    "L057-H: Ensayar falta de CONFIG_SYNC_FILE, flags, fd ajeno, copia de salida errónea y recursos, fences compuestas, compat, carreras con nuevos trabajos y operaciones sync_file restantes.",
+    "L057-I: Probar cambio de nombre con/sin attachments, longitudes, fallos y observación concurrente; resolver documentación upstream sin afirmar que todo caller externo carece de controles.",
+    "L057-J: Contrastar llamadas de cada importer/exporter, revocación acotada, fences, unmap, IOMMU y MMIO; no elevar contrato de callback a garantía de hardware. Mantener pruebas previas L020/L046/L050.",
+    "L057-K: Probar límites/overflow, fd rechazados, sellos y carreras, múltiples folios/hugepages, mapeo y limpieza, credenciales/LSM, compat y proveedor DMA.",
+    "L057-L: Probar longitudes de borde/overflow, variantes ioctl y compat, flags, fd agotados, fallo de salida y permisos del nodo, recursos del proveedor.",
+    "L057-M: Probar configuraciones built-in/módulo, área por defecto por parámetros y DT, nombres antiguos, duplicados y agotamiento de minor; comprobar compat usuarios existentes y discrepancia de guion.",
+    "L057-N: Probar nodos reutilizables/no-map, parámetros de arranque, duplicados, faltas de reserva, nombres completos y relación física de pools; no afirmar disponibilidad universal.",
+    "L057-O: Verificar módulo/boot param y configuración memcg, cargo/descargo, OOM y atribución con transferencia y lifetime; revisar CMA y exporters ajenos de forma separada.",
+    "L057-P: Probar VM con/sin memoria cifrada y HIGHMEM, asignación/descifrado/recifrado fallido, mapeos CPU/DMA, attrs de unmap y contabilidad; no inferir confidencialidad ni acceso de dispositivo sin hardware.",
+    "L057-Q: Probar offset intermedio, segmentos y tamaños, mapeo parcial, fallos, page size/arquitectura, protecciones y llamadas de sincronización; conservar L057-P para ruta cifrada.",
+    "L057-T: cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware y otros proveedores no ejecutadas; mantener pendientes previos y consumidor específico L020/L046/L050.",
+    "L058-A: Buscar consumidores externos y comprobar una compilación diferencial de clientes históricos; no agregar una syscall retirada.",
+    "L058-B: Validar tamaños, alineación, endianidad y límites con blobs legítimos por versión y consumidor; inventariar clientes de compilación externos.",
+    "L058-C: Contrastar fixtures por familia y generador; identificar semánticamente cada campo antes de una eventual migración.",
+    "L058-D: Prueba negativa de magic, ABI fuera de rango, longitud truncada y token incompatible; comprobar errores observables y no confundirlos con errno de una syscall directa.",
+    "L058-E: Probar solicitud, ausencia y fallo de parseo de firmware con AVS; confirmar liberación en todos los caminos y compatibilidad real de fixtures.",
+    "L058-F: Matriz PCI/ACPI/DMI/DMIC, configuración módulos y selección forzada; confirmar resultado real y firmware instalado.",
+    "L058-G: Verificar selección SOF efectiva, modo DSP/dspless, IPC y firmware con plataforma real; contrastar significado del nuevo campo en sus consumidores.",
+    "L058-H: Identificar plataformas Atom correspondientes, validar conservación de controles y el efecto de callbacks PCM con dispositivos y firmware adecuados.",
+    "L058-I: Inyección de fallos por fase, retorno del probe y verificación de cleanup, incluida responsabilidad de inicializador al fallar la captura.",
+    "L058-J: Prueba de probe diferido, descarga de codec, fallo de asignación, identidad de PCM y ciclos de registro/desregistro; no asumir equivalencia de ABI de aplicación.",
+    "L058-K: Diferenciar token 211 WORD/BOOL y 212 BOOL con blobs controlados; localizar un eventual consumidor de 210/212, comprobar generador y firmware; si procede abrir informe técnico posterior.",
+    "L058-L: Validar valores ausentes, cero, agregación, límites y aceptación IPC/firmware, con trazas por dominio y prueba de rechazo.",
+    "L058-M: Contrastar generador AMD, consumidores IPC3 y aceptación de formato bajo firmware y hardware adecuados; conservar como incertidumbre sin prometer cobertura global.",
+    "L058-T: cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware, firmware y otras rutas no ejecutadas; fcntl y mmap requieren revisión de contenido; las diferencias normalizadas no certifican equivalencia; conservar L058-K 211/212.",
+    "L059-A: Contrastar generador de blobs, configuración de plataforma y firmware; identificar valores admitidos por cada dispositivo y conservar identidad del namespace.",
+    "L059-B: Fixtures por token y tipo, duplicados, ausentes, valores fuera de ancho, valores reservados, combinaciones y arrays truncados; validar retorno y vida de recursos.",
+    "L059-C: Contrastar empaquetado, endianness, identificación de instancia, respuesta y estado efectivo DSP por clocks/slots/lanes; considerar normalización sin inferir latencia.",
+    "L059-D: Probar slots/anchos válidos y no válidos, máscaras tx/rx y cero, precedencia, límites y traducción de ID de DAI; observar DSP y señal física.",
+    "L059-E: Probar ausencia de array, tamaño cero, num_elems cero y recuento no consistente mediante fixtures controlados; comprobar garantías de la capa común y error efectivo, no clasificar vulnerabilidad sin prueba.",
+    "L059-F: Matriz prepare/trigger/start/stop/pause/resume, fallos de clk_set_rate y clk_prepare_enable, presencia de clocks, concurrencia y shutdown; observar materialización.",
+    "L059-G: Prueba por tipo de módulo y dirección; repetir prepare con tamaños iguales y cambios de periodos; comprobar errores, ownership, cierre y recuperación.",
+    "L059-H: Inyectar fallo de primer mapeo y éxito del segundo y viceversa, confirmar precondiciones/callers, handle, limpieza, atribución IOMMU/SID, tamaños/alineación y retorno; no corregir upstream sin prueba.",
+    "L059-I: Simular lecturas concurrentes, reinicio de contador, tamaño e índice, pérdida de watermark, operación VI y canal; medir flujo/hardware y validar firmware; dividir protección en revisión posterior si exige ingeniería especializada.",
+    "L059-J: Prueba nativa/compat de layout y número ioctl, consulta de longitud, NUL, insuficiente y reintento, tipo/reserved, punteros inválidos, cambio entre dos lecturas, permisos y desconexión.",
+    "L059-K: Probar 127/128/512 límites, duplicados, strings con prefijo/sufijo, exactitud de truncamiento y NUL, asignación fallida, alta concurrente, liberación y lectura previa/tras desconexión.",
+    "L059-L: Compilar consumidores C y sparse con ambas cabeceras; verificar valores, tamaño y layout en arquitecturas, secuencia PCM, locks y estado observado concurrentemente.",
+    "L059-M: Identificar clientes externos, prueba compilación y layout, eventos de error con/sin filtro, no re-bounce, sanitización de variable y pérdida de evento; no afirmar cobertura global del secuenciador.",
+    "L059-N: Verificación humana de documentación y FIXME, comparar preprocesado/tamaño ABI y proveedores/hardware FireWire antes de afirmar equivalencia operacional.",
+    "L059-T: cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware, firmware y otras rutas no ejecutadas; fcntl y mmap requieren revisión de contenido; las diferencias normalizadas no certifican equivalencia; conservar L059-H y L058-K.",
+    "L060-A: Comprobar layout con compiladores y ABI nativa/compat, endianness y consumidores de alias; revisar historia anterior y restantes formatos sin inferir ausencia universal en 6.18.66.",
+    "L060-B: Contrastar casos frontera y layout, cero bloques frente al comentario, duplicados/orden, callbacks, tamaño/alineación y concurrencia; revisar integración VIDEOBUF2_CORE y cada proveedor. No reproducido error de ejecución.",
+    "L060-C: Verificar inicialización completa, ausencia de datos residuales, tratamiento de error parcial, tipos con tamaño cero, versiones, capacidad y consumidor por proveedor; sin afirmar un formato universal.",
+    "L060-D: Inventariar restantes cambios de videodev2.h y v4l2-ioctl.c por contrato; comprobar ENUM_FMT y formatos en nodos concretos, compat y autorización, sin doble mérito literal futuro.",
+    "L060-E: Contrastar DT, clocks/resets, registro y retirada, rutas del grafo y autoridad efectiva, recursos y selección de variantes; otros nodos de captura/subdev quedan sin revisión exhaustiva.",
+    "L060-F: Medir límites de payload/copia, propiedad DMA-BUF, compat, casos DISABLE y campos por tipo, accesos no autorizados y vida de memoria; validar con hardware sin extrapolar a V4L2 genérico.",
+    "L060-G: Pruebas de transición y error de STREAMON/OFF, PM, orden, flags, secuencia de frame, variantes y registro de reacción física; distinguir aceptación y materialización efectiva.",
+    "L060-H: Confirmar tamaño/layout, zonas reservadas, metering/sincronización, timestamp frente a suspend, ausencia de datos irrelevantes y propiedad del búfer. No afirmar reproducción de discordancia temporal o fuga de datos.",
+    "L060-I: Completar csisp, VSP1, plataforma/DT, reloj, compat, autoridad y módulos no revisados; comprobar admisión en hardware y retirada/recursos.",
+    "L060-J: Determinar tipos efectivos y límites por hardware, estabilidad frente a mutaciones, tratamiento de retorno write y discrepancia de ganancia mediante hardware/documentación; no declarar vulnerabilidad o fallo reproducido.",
+    "L060-K: Contrastar capacidades y tamaño del auxiliar, unidad de pares, reserva de cabecera, tratamiento completo de retorno, fallos y sincronización; validar con VSP-X y sin inferir defecto reproducido.",
+    "L060-L: Comprobar retorno de fill_stats, payload efectivo, buffers parciales y errores, identidad de frame, reserved/flags y validación del lector; no anunciar entrega de seis bloques ni ausencia de errores en ejecución.",
+    "L060-M: Verificar ciclo de vida, open/close, selección de nodo, orden y competencia, errores y concurrencia en cuatro colas, formatos/capacidades y autoridad efectiva; resto de VSP/CSISP pendiente.",
+    "L060-N: Revisión humana y textual, compilar ejemplos corregidos bajo ambas ABI y confirmar con mantenedores; no alterar upstream ni asumir que la documentación sea normativa frente al comportamiento.",
+    "L060-T: Cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware, recursos, firmware y otras rutas no ejecutadas; fcntl y mmap requieren revisión de contenido; normalización no acredita equivalencia.",
+    "L061-A: Comprobar enumeración real, empaquetado OBU, unidad temporal, fragmentación, flush, diagnósticos y diferencia estado/stateless en hardware.",
+    "L061-B: Verificar sondaje, configuración, firmware requerido y formato admitido por variante; pruebas de VIDIOC_ENUM_FMT, TRY/S_FMT, recursos y autoridad.",
+    "L061-C: Verificar perfiles y niveles por sesión/variante, respuesta de firmware, roles, límites y transiciones; no extrapolar API de codificación AV1.",
+    "L061-D: Confirmar semántica y sincronización de grano, superblock, tier y estado de sesión mediante firmware/hardware; auditar el resto de rutas HFI y propiedades.",
+    "L061-E: Probar cambio aislado de color, orden de evento/consulta y continuidad sin realocación; revisar otros decoders; no confundir cambio documental con implementación universal.",
+    "L061-F: Validar layout, tamaños y compat de las dos estructuras, documentación y bitstreams; el protocolo completo de requests y seguridad no queda acreditado.",
+    "L061-G: Probar QUERY_EXT_CTRL, copia, TRY/S_EXT_CTRLS, tamaños no múltiplos, límites y requests, memoria y compat por proveedor; no atribuir capacidad universal.",
+    "L061-H: Contrastar coherencia de cuentas y longitud por request, deltas/índices, casos extremos y compat; ensayar rechazo y normalización antes de hardware.",
+    "L061-I: Confirmar documentación, resolución de 65/64/32, corner cases 0/32/64/65, query de dimensiones y pruebas de consistencia. No afirmar error de memoria reproducido.",
+    "L061-J: Confirmar selección de variante, perfiles, admisión de nodos, cambios de sesión, reset de flags, control supply por request y ciclo de vida; resto de H264/VP9 no revisado.",
+    "L061-K: Probar cache con primer elemento fijo y posteriores variables, cuenta/longitud, reserva fallida, predicción y flags; contrastar rutas superiores y documentación antes de calificar defecto.",
+    "L061-L: Probar buffer y resultado, ausencia parcial y total, errores, transiciones y watchdog; verificar qué comunica user space en cada reacción.",
+    "L061-M: Verificar propagación al estado de buffers, recuperación, IOMMU y continuidad con ambos proveedores físicos; no afirmar seguridad por retorno aislado.",
+    "L061-T: Cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware, recursos, firmware y otras rutas no ejecutadas; fcntl y mmap requieren revisión de contenido; normalización no acredita equivalencia.",
+    "L062-A: Enumerar CID por nodo y códec, consultar valor/rango y aceptar/rechazar valores; comprobar efecto de codificación con configuración y firmware fijados.",
+    "L062-B: Probar consulta, escritura y simultaneidad de instancias; delimitar autoridad sobre descriptor y estado del codificador.",
+    "L062-C: Contrastar control previo y posterior al inicio, nueva sesión, calidad y bitrate, firmware, errores y recursos; separar actualizaciones de colas, EOS y decodificador Wave5 pendientes.",
+    "L062-D: Consultar ambos nodos, comprobar orden de configuración, unidades, sincronización, autoridad y reacciones al modo incorrecto; otros sensores/controladores pendientes.",
+    "L062-E: Medir cuantización, redondeo, máximos, coherencia con exposición, anchura y pixel rate; comprobar si el candidato superior puede sobrepasar rango y el tratamiento del valor inicial 0x1a. No es fallo acreditado.",
+    "L062-F: Medir salida eléctrica, suspensión/reanudación, setup y restauración ante errores; cotejar CCI, límites y bloqueo del estado, sin atribuir pulsos a una escritura aceptada.",
+    "L062-G: Probar estados con cambios de temporización y exposición, rango efectivo/valor cacheado, retención y reacción de error; determinar si queda desfasado al cambiar modo o límites.",
+    "L062-H: Confirmar macros con compilación y documentación, consulta de máscara, significado de cada bloque y otros proveedores; mantener discrepancia nominal como pendiente textual.",
+    "L062-I: Contrastar configuraciones sin PONG, bits reservados 11–15, comportamiento al registrar la máscara y admisión; confirmar hardware y semántica de la lectura.",
+    "L062-J: Ensayar QUERYCTRL/G_EXT_CTRLS, escritura denegada, máscara y múltiples dispositivos concurrentes; revisar vida de controles, compat y autoridad.",
+    "L062-K: Revisar todos los llamantes y parseo, ret frente a handler->error, limpieza y estado de probe; probar orientación no reconocida.",
+    "L062-L: Contrastar definiciones de asignadores, GFP, overflow, recursos, error y concurrencia; conservar como delta interno focalizado.",
+    "L062-T: Cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware, recursos, firmware y otras rutas no ejecutadas; fcntl y mmap requieren revisión de contenido; normalización no acredita equivalencia.",
+    "L063-A: Verificar vida del nodo de lista, orden QBUF/consumo/DQBUF con hilos e interrupciones y múltiples descriptores; interrupción al adquirir feed_lock puede omitir encolado o confundirse con lista vacía. No declarar pérdida reproducida.",
+    "L063-B: Forzar anillo lleno, tamaño igual/mayor, fallo de mapeo o escritura y actualización fallida; comprobar recuperación, retención, orden, valores de consumed y devolución de búferes; revisión de sincronía y contadores.",
+    "L063-C: Probar coherencia temporal de cuentas, alimentación concurrente y desbloqueo por nuevo QBUF, contador negativo/agotado y no confundir cola software con actividad física.",
+    "L063-D: Ensayar QUEUEING_FAIL y demás razones con ret y fail_res, falta de IRQ, reintento y contador; verificar que no se duplica alimentación ni se pierde slot.",
+    "L063-E: Inventariar lectores/escritores de estado y flags, órdenes de bloqueos, IRQ concurrente con ioctl y retornos de transición, ensayar lockdep; no atribuir garantía global.",
+    "L063-F: Ejecutar drenaje normal y sin CAPTURE, resolución dinámica durante drenaje, LAST vacío y evento no suscrito; cotejar orden y devolución de todos los buffers.",
+    "L063-G: Ensayos multiinstancia, ausencia de IRQ, error tras comando, identidad de contexto corriente y liberación una sola vez; revisar núcleo M2M, runtime PM y garantías temporales.",
+    "L063-H: Probar STREAMOFF de ambas colas y en distinto orden, cancelación con firmware activo o suspendido, timeout, flag queuing_fail residual, recursos y autorización; comprobar retorno de errores y limpieza efectiva.",
+    "L063-I: Probar EBUSY repetido, reentrancia, mutex interrumpido, índice 0 y error de get_output_info, contador exacto de intentos y uso de dec_info no inicializado si falla antes de memset.",
+    "L063-J: Contrastar cierre desde NONE, fallos de apertura y firmware, destrucción del mutex, vida de lista y DMA, error output ignorado/error de cierre, PM y concurrencia; revisar resultados observados y ausencia de recursos huérfanos.",
+    "L063-K: Probar interrupción de mutex, DMA con dirección cero, tratamiento de centinela, mensajes y política de observabilidad; sin afirmar que el cambio equivale a errno en ioctl.",
+    "L063-L: Inyectar fallo en creación de hilo/worker, registro IRQ/V4L2, firmware y desregistro; comprobar timer, semáforo, vida de hilos, orden de cleanup y acceso a recursos.",
+    "L063-M: Probar ENUM_FMT, TRY/S_FMT, dimensiones, stride/sizeimage, planes, variantes y configuración; no atribuir los formatos a todos los codecs o dispositivos.",
+    "L063-N: Verificar los cuatro ordenamientos de componentes, colores, stride, plano y endian, aceptación hardware/firmware, rendimiento y compat.",
+    "L063-O: Compilar documentación Sphinx y verificar anclas; contrastar macro de asignación, rechazo, tamaños y limpieza, sin convertir primeras referencias editoriales en novedad semántica.",
+    "L063-T: Cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware, recursos, firmware y otras rutas no ejecutadas; fcntl y mmap requieren revisión de contenido; normalización no acredita equivalencia.",
+    "L064-A: Ensayar asignación concurrente con QUERYBUF, mmap y lectores del proveedor; inspeccionar usos directos de bufs[], sincronización y duración de punteros. Forzar fallo de init y aceptación parcial.",
+    "L064-B: Inyectar rechazo de segunda llamada queue_setup, ausencia de almacenamiento, MMAP/USERPTR/DMABUF y conservación de búferes antiguos; observar propagación del errno e invariantes de reservas.",
+    "L064-C: Comprobar soporte por proveedor, count=0 con tipo válido/inválido, índices extremos, huecos, estados, propiedad de fd y concurrencia. No repetir como nuevo el identificador de ioctl.",
+    "L064-D: Ensayar PREPARE_BUF y retirada, solicitudes asociadas, contadores y callbacks exactamente una vez, error de segundo índice sin retirada parcial, DMA y concurrencia STREAMOFF.",
+    "L064-E: Ensayar varios planos con mismo fd/objeto y longitudes distintas, alloc_dev diferente o nulo, longitud por defecto, offset y validación de backend; revisar DMA/IOMMU y memoria efectiva.",
+    "L064-F: Inyectar error de attach/map en cada índice, duplicación parcial y fallo buf_init/prepare; instrumentar refcounts, detach/unmap únicos y cierre simultáneo.",
+    "L064-G: Inventariar migración de drivers (incluidos fuera del árbol), bloqueos adicionales, compatibilidad de módulos, ioctl concurrente y sueño interrumpido, lockdep; validar que ningún camino inicializa cola sin mutex.",
+    "L064-H: Ensayar parada simultánea, callback y cola liberada, freeze/thaw, fallo de reserva y tamaño; revisar stop en combinación con locks del proveedor y equivalencia de macros.",
+    "L064-I: Separar validación escalar, payload y try_ctrl; construir prueba de dos clústeres, segundo inválido o s_ctrl fallido, error_idx y estado leído después; request y callback propio; cotejo textual humano de la afirmación implícita TRY.",
+    "L064-J: Verificar render Sphinx, existencia de la macro y referencias, resultados de consulta en proveedor y compat32, sin asumir presencia de los controles en todos los dispositivos.",
+    "L064-K: Probar G/S sin opt-in y con opt-in por aperturas independientes o dup, API apagada y nodo RO con TRY/ACTIVE. Verificar traducción errno a usuario y no extrapolar privilegios.",
+    "L064-L: Ensayar len=0, len insuficiente, proveedor fijo, cambio entre dos consultas y validez de puntero; rutas activas máximas, estado TRY separado y señal de hardware.",
+    "L064-M: Ensayar restricciones de mezcla/multiplexación y relación 1:N/N:1, retorno de cada proveedor, distinción errno EINVAL/ENXIO/E2BIG/EPERM y rollback de estado.",
+    "L064-N: Identificar proveedores que usan helper, inicialización de fd y validación de pad antes de indexar, rutas sin entradas, ciclo de dependencias y bloqueo remoto, retornos parciales y formatos reales; comprobar hardware.",
+    "L064-O: Validar Sphinx, macro const y asignaciones; mantener pruebas de proveedores y todas incertidumbres 060–063. No identificar cambios editoriales con novedades semánticas.",
+    "L064-T: Cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware, recursos, firmware y otras rutas no ejecutadas; fcntl y mmap requieren revisión de contenido; normalización no acredita equivalencia.",
+    "L065-A: Compilar Sphinx y verificar enlaces y etiquetas, contrastar implementación por proveedor y selección/crop de dispositivos; no inferir ausencia de otros cambios por igualdad de estos textos.",
+    "L065-B: Validar BUILD del manual, referencias Sphinx, support flags CSC, matrices y cuantización en dispositivos, metadatos HDR y reacción; no repetir AV1 colorimetría del 061.",
+    "L065-C: Verificar render y resolución de referencias, aceptación y dimensiones reales por proveedor, distinción capacidades proclamadas y comportamiento; no considerar 13 revisiones editoriales 13 cambios de política.",
+    "L065-D: Comprobar catálogo con compilación y prueba de lookup, driver ENUM_FMT/TRY_FMT/S_FMT, variantes big endian, tamaños, layout y validación de referencias; no atribuir nuevo fourcc.",
+    "L065-E: Inventariar consumidores de has_alpha, comprobar inicialización de entradas, orden de canales, uso de alfa en composición real y compatibilidad de módulos; no asumir que false significa imposibilidad física.",
+    "L065-F: Revisar todos llamantes, dominio u8 (potencias representables 1–128), validación previa, máximos de anchura/altura, sin desbordamientos ni subasignación, formatos no reconocidos y múltiplos de bloques; ensayos con hardware.",
+    "L065-G: Verificar hipotesis de bpp_div, factores y alineación de todos los formatos de catálogo; probar widths pares/impares, padding y offsets con mplanes, mmap y DMA-BUF, comparar stride anunciado y efectivo; no garantizar aceptación.",
+    "L065-H: Contrastar sensores y receptores CSI-2, enumeración y negociación por enlace, orden de componentes y formatos, verificar medición física y revisión humana; no extrapolar a todos buses.",
+    "L065-I: Revisión humana del valor, rastrear corrección upstream, inventariar proveedores que lo aceptan y compatibilidad de herramienta/userspace; probar que 0x1026 no se confunde con 0x1028. No declarar colisión en el header.",
+    "L065-J: Comprobar activación de códigos en sensores/bridges, orden de mosaico, precisión real, empaquetado y correlación con memoria; renderizar la tabla de datos.",
+    "L065-K: Inspección humana y notificación/seguimiento upstream; revisar cuatro defines sin fila literal extraída y posibles formatos reservados, render y compatibilidad de aplicaciones; todo nuevo mérito es hallazgo, no cambio del código.",
+    "L065-L: Identificar todos llamantes y proveedores CSI2, error no implementado, configuración de bus incompatible, max cero/grande, información desactualizada y fallback; verificar modo y lanes físicos, revisar documentación de retornos.",
+    "L065-M: Verificar llamantes que completan pixelformat/code y tamaños; CSC flags, conversión real, negociación TRY/ACTIVE y pipeline de proveedores; no concluir correspondencia uno a uno.",
+    "L065-N: Ensayar tipos MPLANE/no MPLANE, crop vs compose, targets y flags, state TRY frente ACTIVE, ajustes y rechazo por dispositivo, RO y stream 0; comprobar efectos físicos, no abrir T-015.",
+    "L065-T: Cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware, recursos, firmware y otras rutas no ejecutadas; fcntl y mmap requieren revisión de contenido; normalización no acredita equivalencia.",
+    "L066-A: Compilar Sphinx; contrastar sensores, orden CFA, tamaños, padding, eliminación de componentes y formatos comprimidos por dispositivo; no afirmar cobertura de todos los proveedores.",
+    "L066-B: Verificar numeración, ejemplos, referencias renderizadas, endian, dimensiones, payload por proveedor, conversiones y compatibilidad.",
+    "L066-C: Comprobar Sphinx, frecuencia, signo, resolución, muestreo complejo/real, orden y empaquetado en cada proveedor; distinguir capacidades de ejecución.",
+    "L066-D: Verificar dimensiones y frecuencia de la matriz, signo, unidades y comportamiento real del dispositivo; render Sphinx.",
+    "L066-E: Render y enlaces; contrastar bytes efectivamente transferidos, límites, metadatos de línea, timestamp, estadística y proveedores restantes.",
+    "L066-F: Comprobar ABI por arquitectura y compilador, estructuras consumidoras y alineación de puntero, compatibilidad de inclusión, static_assert de kernel; no afirmar ejecución del kernel por el microensayo de espacio de usuario.",
+    "L066-G: Probar valores V0/V1 y siguientes, tamaños, reserva/copia/errores y situación de compatibilidad; aclarar comentario y enum C3 frente a contrato del helper.",
+    "L066-H: Ensayo defensivo aislado de bloques completos y mínimos permitidos, validación de presencia de datos antes de callback, límites de cada eje, AF y comportamiento sobre hardware; no cerrar una incidencia estática sin pruebas.",
+    "L066-I: Verificar separación de nodos, relación temporal de parámetros y estadísticas, layout, DMA, correlación con hardware, sin atribuir de nuevo la introducción de helper genérico.",
+    "L066-J: Ensayar tipos, fallback, tamaño menor/igual/mayor, solicitud grande, cola ocupada, concurrencia, memoria disponible, mmap/DMA-BUF y dispositivo real.",
+    "L066-K: Verificar llamantes de init, vida de stream, tamaño de payload vs reserva, interrupciones/desconexión, presión de memoria y buffers insuficientes.",
+    "L066-L: Comprobar exposición por dispositivo, bpp real, stride, sizeimage y capacidad de tramas, conversión y datos de diez bits; no asignar nuevo fourcc.",
+    "L066-M: Ensayar timestamp, rollback de reserva y desconexión, semántica de autorización, control nativo/compat y política completa en proveedores; no concluir privacidad efectiva por un rechazo focal.",
+    "L066-N: Ensayar nodos webcam y no webcam, selección de node_type, has_meta_out, consistencia de los cuatro controles, temperatura/otros proveedores y vida de cola; no asumir que nodo ausente se vuelve accesible.",
+    "L066-O: Contrastar implementación de alloc helpers, overflow y error; probar streaming y formatos soportados en vivid, Airspy y HackRF, sin extrapolar a todos SDR.",
+    "L066-P: Validar proveedor gráfico/táctil y eventos, formato y matriz, tamaño y signo, coexistencia con video y carga; no certificar hardware.",
+    "L066-T: Cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware, recursos, firmware y otras rutas no ejecutadas; fcntl y mmap requieren revisión de contenido; normalización no acredita equivalencia.",
+    "L067-A: Renderizar referencias y contrastar por nodo las capacidades, prioridades, señal, frecuencia, normas y errores; no extender la igualdad textual a todos los proveedores.",
+    "L067-B: Resolver referencias y comprobar cada control, límites, capacidades y proveedores; no concluir equivalencia de runtime.",
+    "L067-C: Verificar ejemplos, enlaces externos, figuras y referencias de Sphinx; no afirmar compilación o ejecución.",
+    "L067-D: Comprobar alloc helpers y error, detección de timings, sintonía, frecuencia y hardware; no afirmar equivalencia global.",
+    "L067-E: Compilar manual Sphinx con dependencias fijadas; auditar resolución de todas las referencias, duplicidades heredadas y exclusiones justificadas.",
+    "L067-F: Ejecutar Sphinx, revisar avisos y enlaces fuente/TOC por línea y comprobar referencias reales; separar auditoría referencial maGNUx de la del manual upstream.",
+    "L067-G: Medir señal y contrastar especificación eléctrica, lanes, D-PHY/C-PHY, cálculos, errores, selección y control en cada proveedor.",
+    "L067-H: Enumerar/seleccionar cada patrón, comprobar imagen, validación de índices y correspondencia con registros sin presumir disponibilidad en otro sensor.",
+    "L067-I: Contrastar selección TRY/ACTIVE, recorte, modos, bpp, imagen y hardware; acreditar dominio de caminos antes de atribuir cambio observable global.",
+    "L067-J: Ensayar cambios de modo, HBLANK distinto del mínimo, VBLANK/pixel rate, control de exposición, TRY sin mutación y sensor físico.",
+    "L067-K: Verificar compatibilidad nativa/compat, aviso, permisos, dispositivos y futuras versiones; no afirmar eliminación actual.",
+    "L067-L: Ensayos defensivos con controles permitidos/denegados, nativo/compat, orden de errores y diversidad de hardware; no extrapolar protección por lista a privacidad universal.",
+    "L067-M: Enumerar mapeos, condiciones y límites, compatibilidad de controles, foco y PTZ; verificar hardware.",
+    "L067-N: Probar valores negativos/cero/positivos, límites, step, flags y descriptores incoherentes, sin acreditar movimiento físico.",
+    "L067-O: Verificar asociación real USB, negociación de formatos, inicialización, vida de cola, memoria y captura efectiva.",
+    "L067-T: Cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware, recursos, firmware y otras rutas no ejecutadas; fcntl y mmap requieren revisión de contenido; normalización no acredita equivalencia.",
+    "L068-A: Probar fallo sin/con fallback, error de callback, autorización, estado G/S y transición física, compat y ABI por arquitectura; no concluir garantía universal de fallback.",
+    "L068-B: Ensayar OK/NACK, timeout, arbitraje, desconexión, cambio de dirección, callback y latencia; registrar el status real sin inferir un conteo físico.",
+    "L068-C: Contrastar especificación externa, valores y unidades, versión, adopción por receptores, longitudes exactas/extendidas y mensajes malformados; no presumir soporte de hardware ni certificación HDMI.",
+    "L068-D: Repetir con optimizaciones, GCC/Clang, arquitecturas y filtros; revisar conversión a tipo unsigned antes de desplazar; proponer contraste upstream sujeto a revisión humana sin cambiar fuentes.",
+    "L068-E: Ensayar orden, invalidación, pérdidas, acumulación, memoria agotada, poll, cierre y concurrencia; revisar coherencia del aviso de pérdida.",
+    "L068-F: Ensayar vida y teardown, configuración debugfs, timeout controlado, arbitraje y muestreo en banco; separar superficie diagnóstica de ABI normal.",
+    "L068-G: Compilar Sphinx, revisar enlaces y grafos, compat y proveedores activos; no equiparar identidad de cabecera con igualdad de ejecución.",
+    "L068-H: Localizar proveedores que adoptan la marca, probar cola, completitud, early call, cancel, cierre, poll/timeout y referencias en concurrencia; no universalizar.",
+    "L068-I: Probar FD_PREPARE rollback, CLOEXEC, copyout y lifetime, refcount, bind fallido/rebind, teardown con debugfs y contadores; comprobar implementación de helpers y callbacks de proveedor.",
+    "L068-J: Contrastar tipos y const en compilación de consumidores, CONFIG_MEDIA_CONTROLLER, evaluación de argumentos, reserva/error, topología y concurrencia; no afirmar equivalencia general.",
+    "L068-K: Compilar Sphinx, auditar removidos alias de enum y typedef y resolución de nombres, revisar duplicidades; no traducir de nuevo ni acreditar hardware.",
+    "L068-L: Pruebas DVR y demux blocking/nonblocking, signal, streamoff, doble mutex y lockdep, mmap/close concurrente, DMA-BUF, errores y desconexión; limitación preexistente no cerrada.",
+    "L068-M: Ensayar modos compartidos 0/1/2, lectura/escritura, señales, reemplazo de frontend, bus, errores y carreras de vida; no declarar prueba de exclusión.",
+    "L068-N: Verificar helpers de reserva, overflow, rollback, longitudes, fallos de memoria, feed, filtros, flags, captura y concurrencia; no certificar todos los proveedores.",
+    "L068-O: Probar 499999/500000/500001 y 999999/1000000/1000001 us, longitud impar, ceros, TX modes, proveedor y señal; no extrapolar timeout de recepción.",
+    "L068-P: Contrastar proveedores restantes y rutas alloc/register/unregister/error, raw nulo y tipos, IRQ/thread/timer, re-registro, lifetime, memoria; no asumir que se han auditado todos los llamantes.",
+    "L068-Q: Compilar manual, confirmar exposición de nuevos símbolos en documentación, referencias HTML y justificación de exclusiones; mantener diferencia entre catálogo y render.",
+    "L068-T: Cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware, recursos, firmware y otras rutas no ejecutadas; fcntl y mmap requieren revisión de contenido; normalización no acredita equivalencia.",
+    "L069-A: Contrastar compat x32/i386 y otras arquitecturas, tamaños/flags desconocidos, copyout y disponibilidad del dispositivo; no asumir soporte hardware.",
+    "L069-B: Ensayar permisos de fichero y credenciales, scopes inválidos, condiciones de taint y errores, bloqueo y revocación; no equiparar disponibilidad con autoridad.",
+    "L069-C: Pruebas de open/close, ioctl y unregister concurrentes, teardown, refs y errores; no garantizar equivalencia de runtime.",
+    "L069-D: Comprobar descubrimiento efectivo, permisos, compat, identidad de dispositivo y validez de catálogo por firmware y plataforma; HSI completo pendiente.",
+    "L069-E: Auditar matriz de categorías y permisos frente a especificaciones HSI, firmware, PF/VF y validaciones internas; ensayar denegación y revocación sin presuponer integridad general.",
+    "L069-F: Verificar límites, alineación y layout HSI, fallo parcial, copyout, fallo o reset del firmware y propiedad de buffers; no certificar aislamiento ni efecto sobre usuario.",
+    "L069-G: Contrastar respuestas cortas, sobredimensionadas, error de transporte codificado, error firmware, timeout, reset, validez, copyout y longitud; no ejecutar comandos físicos.",
+    "L069-H: Compilar combinaciones Kconfig y módulo, verificar condiciones de creación y retirada en bnxt.c y vida PCI/auxiliar; no adjudicar competencias.",
+    "L069-I: Contrastar llamantes de stop/start, error de adición, teardown, reset, permisos y carreras; verificar rollback y MSI-X en estudio RDMA, no aquí.",
+    "L069-J: Contrastar propagación errno y representación HWRM en múltiples consumidores y firmware; ensayar completions faltantes/canceladas, validez y rango de longitud, reset y DMA; no generalizar.",
+    "L069-K: Contrastar configuración, proveedores CXL y firmware, comportamiento de reserva y error; no extrapolar identidad de cabecera.",
+    "L069-L: Compilar y revisar bindings, safety invariants, lifetime, exclusión, rollback, cancelación, buffers y consumidores Rust; no iniciar debate diferido de arranque.",
+    "L069-M: Compilar Sphinx, revisar enlaces kernel-doc y navegación; analizar rseq y liveupdate en sus ámbitos, no adelantar su cierre.",
+    "L069-T: Cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware, recursos, firmware y otras rutas no ejecutadas; fcntl y mmap requieren revisión de contenido; normalización no acredita equivalencia.",
+    "L070-A: Contrastar configuraciones, arquitecturas, librerías, selftests, ejecución y expectativas históricas; no equiparar inscripción con V2.",
+    "L070-B: Verificar auxv, layout y compat x32/i386 y otras arquitecturas; límites de longitud, asignación, consumidores de libc; no contar L010 dos veces.",
+    "L070-C: Ensayar registro, repetición, retirada, estados tras fallo de copia, ciclo de vida por fork/exec y accesos inválidos.",
+    "L070-D: Contrastar membarrier, migración, TIF, salida a usuario, señal, debug, hipervisores y concurrencia; no afirmar cobertura de todos los llamantes.",
+    "L070-E: Probar matriz de configuración y errno observado, modo V1/V2, GET sin registro, estados y fallos; conservar L002.",
+    "L070-F: Probar PREEMPT modelos, scheduler, temporizador, IRQ, invalidación, acceso debugfs y autoridad, efectos reales de latencias; no afirmar tiempo garantizado.",
+    "L070-G: Ensayar syscall real, retorno/carrera, aborto por otra syscall, compat y configuración; conservar L016.",
+    "L070-H: Probar otras ABI, macros, consumidor que usó el texto antiguo y referencias Sphinx; no declarar cambio binario por corrección del manual.",
+    "L070-I: Ejecutar pruebas en time namespace, tiempo vencido, infinito, señales, reloj REALTIME y esperas competidas; no afirmar equivalencia universal.",
+    "L070-J: Contrastar macro FD_PREPARE, vida de fichero, limpieza, errores inyectados, concurrencia, seguridad y helpers de reserva; no probar mediante identidad UAPI.",
+    "L070-K: Verificar hardware, microcódigo, SMT, configuración y context switch, pruebas por arquitectura y por tarea; no equiparar bandera a efecto físico.",
+    "L070-L: Cotejar exhaustivamente errores y boot policies por arquitectura, NOEXEC, GET/SET y distintos estados; revisión textual de discrepancias sin cambiar upstream.",
+    "L070-T: Cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, concurrencia, hardware, recursos, kernel y otras rutas no ejecutadas; futex requiere revisión de contenido; normalización no acredita equivalencia.",
+    "L071-A: Contrastar mensajes de familias, tamaño de página, MSG_TRUNC, multipart, ENOBUFS, pérdida, capacidad y memoria real; no repetir acreditación previa.",
+    "L071-B: Ensayar familias y políticas split/legacy, flags estrictos y liberales, atributos desconocidos y mensajes vacíos.",
+    "L071-C: Ensayar suscripción, grupos inexistentes, namespaces, credenciales, lifetime y concurrencia; revisar llamantes y errores.",
+    "L071-D: Comprobar generación contra YAML, registro, disponibilidad/configuración, privilegios y pertenencia a grupos; ejecutar solicitudes y respuestas.",
+    "L071-E: Contrastar pérdidas, rollover seqno, dump concurrente, refcount, suscripción y reintentos; verificar alcance por namespace.",
+    "L071-F: Probar mapas UID/GID, IDs inválidos, caducidad, listas grandes, múltiples entradas, compat y aislamiento; esclarecer validación y correlación seqno.",
+    "L071-G: Probar familias de dirección, clases, configuración, caducidad, entradas negativas, máscaras, namespaces y concurrencia.",
+    "L071-H: Cotejar generación, privilegios y disponibilidad; probar solicitudes, ABI, compat, y consumidores previos.",
+    "L071-I: Probar estado parado/en marcha, valores límite, endian, concurrencia, errores tardíos, lectura y autoridad; no exponer material de claves.",
+    "L071-J: Ensayar resoluciones, FSID, rutas, expiración, caducidad, actualizaciones parciales, namespace y autorización efectiva.",
+    "L071-K: Verificar intención del caso expirado, mapeos, máscaras xprtsec, rollback, durabilidad y efectos de exportación en ejecución.",
+    "L071-L: Probar autoridad, efectos entre namespaces, configuración, rutas, locks por IP/superblock/export y efectos parciales antes de error.",
+    "L071-M: Contrastar permisos proc, tamaños/overflow, sumas concurrentes, documentación histórica, multipart, compat y consumidores.",
+    "L071-N: Probar configuración, alcance de cambios globales/init_net, lectura, privilegios, concurrencia y demás cambios de svc.c.",
+    "L071-T: Cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, namespaces, concurrencia, recursos y kernel no ejecutadas; normalización no acredita equivalencia.",
+    "L072-A: Contrastar consumidores de cabeceras y preprocesador, definición generada completa, protocolo y compatibilidad cliente/servidor.",
+    "L072-B: Contrastar herramientas de exportación, configuración inicial, rotación y coexistencia con otras políticas; no duplicar L071-I.",
+    "L072-C: Ensayar compatibilidad de handles legítimos y migración de configuración en entorno aislado, ciclo de clave, longitudes y validación de todos los llamantes; no se afirma vulnerabilidad ni prueba criptográfica.",
+    "L072-D: Contrastar compat x32/i386 y otras ABI, encabezados instalados, tamaños, flags, copy y errores reales.",
+    "L072-E: Probar propietarios, idmap, permisos y LSM en sockets de distintos proveedores, fd/path, tipos y ciclo de vida; no afirmar cobertura de sockets de otros filesystem.",
+    "L072-F: Cotejar constantes de límites, hash/RCU, LSM, carrera y reemplazo al límite; ensayar listado por tamaño y errores.",
+    "L072-G: Revisar endianness, layouts de otras ABI, herramientas y compatibilidad efectiva del formato, CRC y pruebas de imagen.",
+    "L072-H: Probar copia, error y recursos, delegación de helpers, arquitectura, compat, transacciones y permisos; no montar ni modificar discos reales en esta revisión.",
+    "L072-I: Validar Kconfig, atributos globales/por instancia, contador concurrente y overflow, permisos, cargas y herramientas.",
+    "L072-J: Probar prioridades efectivas, autoridad de helpers, fallo tardío y ciclo de vida hilos, unmount y distintas configuraciones.",
+    "L072-K: Contrastar permisos sysfs, configuración trace/sched accounting, concurrencia, anidación, latencias e interacción con políticas de planificación.",
+    "L072-L: Reconciliar nombre con proveedor y herramientas; validar sólo en entorno de ensayo aislado, Kconfig, permisos y errores; no aplicar diagnóstico a servicio productivo.",
+    "L072-M: Ensayar montaje zoned/no zoned, límites, espacio, redimensionamiento y recuperación en imagen descartable; no declarar garantía de persistencia.",
+    "L072-N: Verificar valor límite y overflow en ABI 32/64, vida de bio/workqueue, desmontaje y rendimiento; no equiparar contexto atómico a persistencia.",
+    "L072-T: Cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, namespaces, concurrencia, recursos y kernel no ejecutadas; normalización no acredita equivalencia.",
+    "L073-A: Revisar límites por scheduler, cambios concurrentes, defaults efectivos, configuración, errores y latencia en entorno aislado.",
+    "L073-B: Verificar inicialización exacta, zoned/convencional, cambios de modo, concurrencia, errores, persistencia y hardware; contrastar declaración rotacional.",
+    "L073-C: Verificar inventario completo de discard, migración de configuración, reclamación y herramientas; no ejecutar borrados físicos.",
+    "L073-D: Contrastar Kconfig, memoria, fallo al asignar lote grande, datos y lectura parcial, persistencia y efectos reales en entorno descartable.",
+    "L073-E: Cotejar cada What, grupo, versión, alias y proveedor, incluidas variantes transporte/auth/passthru; no declarar cobertura integral NVMe.",
+    "L073-F: Verificar permisos de configfs, transporte, enable/disable, autenticación, fallo durante habilitación, ficheros vs bloques y límites efectivos.",
+    "L073-G: Revisar cambios de parsing, límites temporales, Kconfig, conectividad, estado, proveedores y compatibilidad de aplicaciones.",
+    "L073-H: Contrastar unidades, puntos de incremento, overflow, concurrencia, multipath, permisos y transporte; no usar como auditoría irreversible.",
+    "L073-I: Contrastar UAPI instalada, compat, capacidades de ring, proveedores, cancelación, vida de buffers y errores bajo carga.",
+    "L073-J: Comprobar disposición SQE/CQE, autorización, límites, cancelación, errores de copia, estados de dispositivo y proveedores que no implementan la vía; sin transportar comandos reales.",
+    "L073-K: Contrastar proveedores, particiones, modos, capacidad/overflow, usercopy, compat y herramienta; no reservar ni modificar discos.",
+    "L073-L: Probar semántica de generación, truncamiento, reporte, cambios concurrentes, multipath y errores por transporte en hardware de ensayo.",
+    "L073-M: Revisar proveedores, compat32, modo y autorización, herramientas, límites y error; sin emitir passthrough.",
+    "L073-N: Reconciliar documentación de bytes con protocolo, endianness y variantes; contrastar tamaños, permisos, error y proveedores; no ejecutar comandos UFS.",
+    "L073-O: Verificar rutas de dispositivo, sesiones, validación de rangos, autorización, compat, firmware y errores; no modificar claves ni rangos reales.",
+    "L073-P: Contrastar documentación de dirección y copy, firmware/transportes, alcance del reset, estados y recuperación en medios de laboratorio autorizados.",
+    "L073-T: Cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, namespaces, concurrencia, recursos y kernel no ejecutadas; normalización no acredita equivalencia.",
+    "L074-A: Verificar exportación headers_install y consumidores, licencias/avisos, bitfields/endianness en otras ABI, macros históricas y documentación del campo volume.",
+    "L074-B: Verificar todos los tipos, flags, máximos, notificaciones, compatibilidad de herramientas y alcance de namespaces; contrastar generación frente a esquema anterior.",
+    "L074-C: Contrastar implementación histórica de parser, recepción de bit 14, atributos desconocidos/anidados, error extack vs ret_code, todas las operaciones y compatibilidad cruzada.",
+    "L074-D: Cotejar todos los callbacks doit/dumpit, namespaces y credenciales, redacción de difusión y salida; sin emitir peticiones ni material sensible.",
+    "L074-E: Revisar todos los formatos 1.x y 0.90, checksum, múltiples miembros, ensamblaje/reversión, herramientas y compatibilidad en imágenes descartables; no aplicar cambios a discos.",
+    "L074-F: Validar cola y tamaño permitido, carreras (incluido camino activo), momento de escritura, errores, seguridad y herramientas; no ejecutar modificación.",
+    "L074-G: Contrastar todas las personalidades, propagación de error RAID5, nivel lógico vs físico, validación de cola, reconfiguración y compatibilidad.",
+    "L074-H: Contrastar consumidores y cero inicializado, compat32, defaults, attach/error de copia y efectos durables en MTD virtual; no emitir ioctl.",
+    "L074-I: Verificar defaults Kconfig, límites/equidad, selección libre, fastmap, scrubbing, carga y errores; no prometer vida útil ni ejecutar desgaste.",
+    "L074-J: Contrastar dispositivo/firmware, permisos y rutas de evento, polling, pérdida de bits y concurrentes, lifecycle y lectura hexadecimal; no forzar errores.",
+    "L074-K: Contrastar visibilidad, estado fuera de banda, políticas MMOP, autoridad, configuración, dependencias y errores de reanudación; sin quitar memoria.",
+    "L074-L: Ensayar en VM con hotplug virtual, memoria ocupada, fallos de reserva/rollback/remove, rutas sin HOTREMOVE y estado de rangos; no operar memoria real.",
+    "L074-M: Verificar fuentes HMAT/CFMWS, todos los proveedores y traducciones HPA/DPA, límites, detección y herramientas; no inferir capacidad sumando sin contexto.",
+    "L074-N: Verificar precondiciones de root y región, detach_target/release, plataforma/firmware, reset y desmontaje bajo concurrencia y permisos; no ejecutar destrucción.",
+    "L074-T: Cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, namespaces, concurrencia, recursos y kernel no ejecutadas; normalización no acredita equivalencia.",
+    "L075-A: Contrastar tamaños 0, pequeños y grandes, compat32 (conversión a size_t), headers instalados, registro fallido y manejo de errores; no ejecutar ioctl.",
+    "L075-B: Comprobar instalación de cabeceras, inclusión autónoma en consumidores C/C++, arquitectura y eventual corrección upstream.",
+    "L075-C: Contrastar todos los escritores y unidades, estado sin TEE, lifetime tras unbind, exclusión y autorización efectiva; no asumir simultaneidad ni detección real.",
+    "L075-D: Contrastar registro, paginación, ID desaparecido/reutilizado, errores, permisos y namespaces con consultas no mutantes en entorno de ensayo.",
+    "L075-E: Verificar flags, fuentes de estimación, comportamiento con pérdida de eventos, namespaces, escala y actualización; no confundir con instrumento de medición.",
+    "L075-F: Contrastar proveedores, elecciones ocultas, alimentación, política de restauración y errores parciales; no activar perfiles.",
+    "L075-G: Revisar todos los proveedores de nuevas químicas y negociación SPR AVS, unidades y estados; comprobar consumidores de strings.",
+    "L075-H: Contrastar chips/registros, modelo de batería y permisos, interacción regulación; no alterar protección de carga.",
+    "L075-I: Verificar redondeo, errores de regmap, límites y concurrencia con otro control, estado de carga y autoridad; sin modificar circuitos.",
+    "L075-J: Contrastar formatos del macro RW, disponibilidad del registro, bits reservados, concurrencia firmware y limpieza; no modificar plataforma.",
+    "L075-K: Contrastar arquitectura, CPU hotplug, IRQ y parámetros de arranque, cpusets y máscaras; no prometer latencia.",
+    "L075-L: Verificar límites y formato, clamp inválido por truncamiento, concurrencia, asignación, algoritmo y compatibilidad en VM con imágenes descartables; no hibernar equipo.",
+    "L075-M: Validar I2C/I3C, lifecycle open/unbind, permisos, compat32, interacción hwmon, restricciones de registro y cambios fuera de banda; no ejecutar transferencias.",
+    "L075-N: Validar PPR y compatibilidad por protocolo, descriptor y modo fd, errores de firmware, consumidores históricos; no enviar comandos.",
+    "L075-O: Revisar protocolos y tamaños firmware, mapeo/lifetime, privilegios y compat32, coherencia, carreras, errores de copia y compatibilidad de herramientas; sin hardware.",
+    "L075-T: Cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, namespaces, concurrencia, recursos y kernel no ejecutadas; normalización no acredita equivalencia.",
+    "L076-A: Validar concurrencia, colisiones y overflow con dispositivos simulados, visibilidad y permisos por proveedor; no alterar puerto físico.",
+    "L076-B: Contrastar selección por SVID vs modo, callbacks y lista vacía, prioridades modificadas durante selección, timeout/lifetime y todos los drivers; sin negociar.",
+    "L076-C: Contrastar revisión PD por proveedor, codificación pico, actualizaciones de PDO y errores, EPR no acreditado; no operar carga.",
+    "L076-D: Verificar visibilidad por configuración, control runtime PM, parámetros y documentación normativa; no modificar dispositivos.",
+    "L076-E: Rastrear proveedores restantes, especificación/certificación de autenticación, host y gadget, compatibilidad e integridad; no transmitir peticiones.",
+    "L076-F: Revisar todos los consumidores libc/kernel, C++, longitudes impares, descriptores malformados y headers_install; sin conectar dispositivos.",
+    "L076-G: Contrastar toolchains, headers_install, C/C++ y usos de anotación; evaluar instrumentación separadamente.",
+    "L076-H: Verificar semántica grupos/velocidades, nombres y posibles colisiones, lectura/escritura concurrentes y O_NONBLOCK, lifecycle y retorno de errores; no montar gadget.",
+    "L076-I: Contrastar direcciones, estado previo a habilitación, reset del flag, DMA-buf y todos UDC, exactitud de paquetes y compat32; no emitir ioctl ni I/O.",
+    "L076-J: Contrastar reboot syscall/competencias previas, DT y nombres, magic cero, resultado de callback, permisos y firmware; no reiniciar.",
+    "L076-K: Verificar en entorno kernel con lectura no mutante, longitud en límites PAGE_SIZE y compatibilidad parser; no ejecutar reboot.",
+    "L076-L: Contrastar altas duplicadas, error antes/después de registro de notifier, refcount/lifecycle y accesos concurrentes; no desregistrar plataforma.",
+    "L076-M: Validar límites, vida del mapeo, subtables duplicadas y limpieza, autoridad, consistencia de datos tras S3 y especificación ACPI; no mapear memoria física.",
+    "L076-N: Contrastar firmware/SMCCC, actualización de caché, errores/timeout, sentinel y representación por arquitecturas, coherencia con proveedor MTD; no consultar ni modificar flash real.",
+    "L076-O: Contrastar consumidores y callbacks, hook LSM, origen/firma, control y rollback, eventos de error y estados; no cargar firmware.",
+    "L076-P: Contrastar ruta EFI histórica y consumidores, proveedor de identidad, semántica de machine/family y fixtures, licencias y referencias; no leer variables reales.",
+    "L076-T: Cotejo textual frase a frase, avisos/licencias, revisión humana y firma; originales no revalidados, pruebas de ABI/compat, autoridad, namespaces, concurrencia, recursos y kernel no ejecutadas; normalización no acredita equivalencia."
+  ],
+  "limites": [
+    "Cotejo estático focalizado y microensayo GNU11 x86-64, GCC 14.2.0 y tipos auxiliares host; sin ejecución del kernel, netlink, ioctl, sysfs, I/O físico, diagnóstico, ABI universal, concurrencia, plataforma ni firma. Entrypoints, helpers, hardware y arquitectura no agotados.",
+    "No revalidación de tarballs ni nueva traducción/cotejo frase a frase; no equivalencia por cribado.",
+    "No extrapolar layout a ABI universal ni capacidad a estado efectivo. Nombre CDC incompatible en fuente y macro stddef comprobados con cabeceras públicas y auxiliares host, no headers_install. Modelo de longitud de reboot-mode no equivale a read real del kernel. Discrepancias estáticas conservadas; no se afirman fallos de seguridad reproducidos.",
+    "Conservar los pendientes anteriores íntegros, no cerrar T-002 ni abrir T-015; no adjudicar competencias ni alterar semilla, T-001/GCC-R01 o PD-001."
+  ],
+  "siguiente": "077: grupo de interfaces de seguridad, integridad y firmware pendientes (TEE, TSM, EVM, IMA, secvar y proveedores pertinentes según alcance verificado). Conservar L076-A–P/T, energía/plataforma, almacenamiento/memoria, VFS, QCE/crypto físicos, GPIB, IIO/GPIO/Comedi, DMA-BUF, audio, multimedia y todos los pendientes históricos. Inventario literal userspace-api agotado, no equivale a cierre semántico. No cerrar T-002 por proyección.",
+  "prevision_finalizacion": {
+    "corte": 76,
+    "inventario": "../inventario.json",
+    "total_rutas": 514,
+    "primeras_referencias_acumuladas": 353,
+    "residual_literal": 161,
+    "nuevas_rutas": [
+      "Documentation/ABI/obsolete/sysfs-bus-usb",
+      "Documentation/ABI/testing/sysfs-bus-usb",
+      "Documentation/ABI/testing/sysfs-class-firmware",
+      "Documentation/ABI/testing/sysfs-class-reboot-mode-reboot_modes",
+      "Documentation/ABI/testing/sysfs-class-typec",
+      "Documentation/ABI/testing/sysfs-class-usb_power_delivery",
+      "Documentation/ABI/testing/sysfs-devices-platform-stratix10-rsu",
+      "Documentation/ABI/testing/sysfs-devices-soc",
+      "Documentation/ABI/testing/sysfs-firmware-acpi",
+      "Documentation/ABI/testing/sysfs-firmware-gsmi",
+      "include/uapi/linux/stddef.h",
+      "include/uapi/linux/usb/cdc.h",
+      "include/uapi/linux/usb/ch9.h",
+      "include/uapi/linux/usb/functionfs.h"
+    ],
+    "ventanas": [
+      {
+        "ventana": 5,
+        "rutas": 49,
+        "contratos": 75,
+        "media_rutas": 9.8,
+        "media_contratos": 15.0,
+        "lotes_adicionales": 17,
+        "horizonte": 93
+      },
+      {
+        "ventana": 10,
+        "rutas": 110,
+        "contratos": 146,
+        "media_rutas": 11.0,
+        "media_contratos": 14.6,
+        "lotes_adicionales": 15,
+        "horizonte": 91
+      },
+      {
+        "ventana": 15,
+        "rutas": 209,
+        "contratos": 218,
+        "media_rutas": 13.933333333333334,
+        "media_contratos": 14.533333333333333,
+        "lotes_adicionales": 12,
+        "horizonte": 88
+      }
+    ],
+    "principal": "media móvil de 10 publicaciones, serie corregida 059",
+    "proyeccion_principal": {
+      "ventana": 10,
+      "rutas": 110,
+      "contratos": 146,
+      "media_rutas": 11.0,
+      "media_contratos": 14.6,
+      "lotes_adicionales": 15,
+      "horizonte": 91
+    },
+    "comparacion_corte_anterior": {
+      "residual_literal": 175,
+      "media_rutas": 15.1,
+      "media_contratos": 14.6,
+      "lotes_adicionales": 12,
+      "horizonte": 87
+    },
+    "sensibilidad": "Ventanas 5/15: 17 y 12 adicionales (horizontes 93 y 88); no intervalo estadístico ni fecha.",
+    "circunstancias": "Catorce primeras referencias de API/ABI USB, arranque y firmware. Priorizar contratos frente a volumen literal; lotes editoriales 065–067 siguen afectando a la media móvil.",
+    "limites": "Sin denominador contractual fiable, ni fecha ni certificación de cierre semántico."
+  },
+  "control_publicacion": {
+    "base_maGNUx": "880be1bff672c1d65876bc6b110d5b3bc4411ecf",
+    "previos": "489/489 incertidumbres conservadas intactas; 17 nuevas.",
+    "auditoria_global": "Corte anterior 075: navegación y grafo success. El grafo y navegación del nuevo corte deberán verificar sus ejecuciones CI.",
+    "retirada": "Recuperación 075 ya retirada por autor. 076 sujeta a comparación candidato/master. Cuatro ramas permanentes conservadas.",
+    "criterio": "Regresión referencial 001–076 y control de blobs/rangos; publicar solo tras cotejo candidato y base, conservar evidencias. No cierre T-002."
+  }
+}

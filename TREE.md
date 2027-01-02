@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2342 entradas: 2226 archivos, 116 directorios y 0 submódulos. 1407 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `4993c076c3d8a0752df0a24703b11d6c4efdc377ae4497107ee1a50f30e02643`.
+**Inventario generado de las rutas versionadas.** 2349 entradas: 2233 archivos, 116 directorios y 0 submódulos. 1412 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `f4ab27898b6e8c5b1ed101604ce80dc1e4088b028dd3d0c58f51a057e6acbe58`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1534,6 +1534,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── amd-apml-hsmp.md
 │   │       │   │   ├── amd-pmf-energy-model.md
 │   │       │   │   ├── apertura.md
+│   │       │   │   ├── arranque-reboot-fpdt.md
 │   │       │   │   ├── atributos-y-fs.md
 │   │       │   │   ├── audioreach-flujo-dsp.md
 │   │       │   │   ├── audioreach-topologia-qaif.md
@@ -1583,6 +1584,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── control-referencial-073.json
 │   │       │   │   ├── control-referencial-074.json
 │   │       │   │   ├── control-referencial-075.json
+│   │       │   │   ├── control-referencial-076.json
 │   │       │   │   ├── cpu-hibernacion.md
 │   │       │   │   ├── credenciales-dumpability.md
 │   │       │   │   ├── dax-cxl-control-regiones.md
@@ -1600,6 +1602,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── f2fs-alias.md
 │   │       │   │   ├── f2fs-sysfs-estado-y-control.md
 │   │       │   │   ├── fadvise-vfs.md
+│   │       │   │   ├── firmware-rsu-soc.md
 │   │       │   │   ├── fscrypt-politica.md
 │   │       │   │   ├── fsverity-integridad.md
 │   │       │   │   ├── fuse.md
@@ -1718,6 +1721,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-073.json
 │   │       │   │   ├── lote-074.json
 │   │       │   │   ├── lote-075.json
+│   │       │   │   ├── lote-076.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── mali-c55-control-capacidades.md
@@ -1795,6 +1799,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-073.md
 │   │       │   │   ├── man-pages-lote-074.md
 │   │       │   │   ├── man-pages-lote-075.md
+│   │       │   │   ├── man-pages-lote-076.md
 │   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── media-controller-requests-finalizacion.md
 │   │       │   │   ├── memfd-liveupdate-preservacion.md
@@ -1963,6 +1968,8 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── ublk-control.md
 │   │       │   │   ├── ublk-datos.md
 │   │       │   │   ├── ufs-qos.md
+│   │       │   │   ├── usb-typec-pd.md
+│   │       │   │   ├── usb-uapi-functionfs.md
 │   │       │   │   ├── v4l2-av1-stateful-iris.md
 │   │       │   │   ├── v4l2-bus-capacidades-seleccion.md
 │   │       │   │   ├── v4l2-c3-isp-compatibilidad-validacion.md
@@ -3243,6 +3250,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [amd-apml-hsmp.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/amd-apml-hsmp.md)
 - [amd-pmf-energy-model.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/amd-pmf-energy-model.md)
 - [apertura.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/apertura.md)
+- [arranque-reboot-fpdt.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/arranque-reboot-fpdt.md)
 - [atributos-y-fs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/atributos-y-fs.md)
 - [audioreach-flujo-dsp.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/audioreach-flujo-dsp.md)
 - [audioreach-topologia-qaif.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/audioreach-topologia-qaif.md)
@@ -3292,6 +3300,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [f2fs-alias.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/f2fs-alias.md)
 - [f2fs-sysfs-estado-y-control.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/f2fs-sysfs-estado-y-control.md)
 - [fadvise-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/fadvise-vfs.md)
+- [firmware-rsu-soc.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/firmware-rsu-soc.md)
 - [fscrypt-politica.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/fscrypt-politica.md)
 - [fsverity-integridad.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/fsverity-integridad.md)
 - [fuse.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/fuse.md)
@@ -3412,6 +3421,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-073.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-073.md)
 - [man-pages-lote-074.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-074.md)
 - [man-pages-lote-075.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-075.md)
+- [man-pages-lote-076.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-076.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [media-controller-requests-finalizacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/media-controller-requests-finalizacion.md)
 - [memfd-liveupdate-preservacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memfd-liveupdate-preservacion.md)
@@ -3580,6 +3590,8 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [ublk-control.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/ublk-control.md)
 - [ublk-datos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/ublk-datos.md)
 - [ufs-qos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/ufs-qos.md)
+- [usb-typec-pd.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/usb-typec-pd.md)
+- [usb-uapi-functionfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/usb-uapi-functionfs.md)
 - [v4l2-av1-stateful-iris.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/v4l2-av1-stateful-iris.md)
 - [v4l2-bus-capacidades-seleccion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/v4l2-bus-capacidades-seleccion.md)
 - [v4l2-c3-isp-compatibilidad-validacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/v4l2-c3-isp-compatibilidad-validacion.md)
