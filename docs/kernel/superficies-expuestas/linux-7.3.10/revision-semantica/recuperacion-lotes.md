@@ -10,6 +10,17 @@
 2. **Análisis incremental.** Por cada grupo coherente de contratos/fichas, conservar borradores y evidencia de cada caso, estados (confirmado estáticamente, incertidumbre, pendiente), límites y acciones restantes. Guardar otro checkpoint al terminar cada grupo; si se aproxima una restricción o interrupción, guardar también el estado alcanzado sin esperar una ficha completa.
 3. **Integración provisional.** Guardar manifiesto, borradores y detalle de pendientes antes de ejecutar auditorías de navegación, integridad o de publicación; anotar el resultado de cada prueba y la versión exacta a la que corresponde. Guardar inmediatamente si una auditoría falla o queda pendiente.
 4. **Cierre del alcance.** Solo tras revisar los criterios de cierre documental del índice, verificar que el árbol preparado corresponde al auditado y publicar en la rama principal sin sobrescribir avances ajenos. Registrar commit y verificar head/manifiesto en remoto; distinguir cotejo estático focalizado, textual/bilingüe y ejecución. El siguiente lote se propone solo tras esta comprobación.
+
+   **Control local obligatorio del grafo antes de publicar en `master` (desde el lote 077).** Ejecutar desde la raíz sobre el candidato final, con todos los archivos del lote incluidos en el índice de Git y sin cambios pendientes entre el índice y el árbol de trabajo. Usar las mismas dependencias que [Grafo documental maGNUx](../../../../../.github/workflows/document-graph.yml).
+
+   ```bash
+   python3 scripts/document-graph.py --check --output document-graph.json
+   ```
+
+   Publicar solo si el comando termina con código `0` y el informe de esa ejecución contiene `errors: []` y `modified_files: []`. Registrar el resultado y el árbol comprobado en el checkpoint. Mantener el informe fuera del índice de Git.
+
+   Si la prueba falla o queda pendiente, guardar el avance según el paso 3 y detener la publicación. Ante `generated_navigation_stale`, revisar los archivos indicados, regenerar la navegación con `python3 scripts/document-graph.py --apply --output document-graph.json` y revisar el diff antes de incorporar las correcciones. Repetir `--check` tras cualquier cambio del candidato, incluida una reconciliación con `master`.
+
 5. **Retirada de artefactos provisionales.** Una vez verificada la publicación definitiva y comprobado que no queda evidencia exclusiva en la rama provisional, eliminar la rama de recuperación y sus borradores/cachés exclusivos que ya no resulten necesarios. Conservar en master las fuentes identificadas, hashes, contratos, alcance, auditorías y pendientes necesarios para la revisión humana. Verificar que la rama provisional ya no existe; no confundir retirada de la referencia con borrado físico inmediato de objetos Git. Si la herramienta no permite eliminar la rama, registrar la retirada pendiente y comunicarlo; no marcarla eliminada sin comprobarlo.
 
 ## Formato y ubicación
