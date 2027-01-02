@@ -1767,3 +1767,13 @@ Se obtuvo el árbol recursivo no truncado; se recuperó el contenido por revisi�
 **Previsión de planificación:** 328/514 rutas literales, residual 186; diez publicaciones, 169 primeras referencias y 145 entradas (16,9/14,5 por lote). 12 adicionales, horizonte literal 86; ventanas 5/15 30 y 15 adicionales (104 y 89), no intervalo estadístico ni fecha.
 
 **Estado:** estático focalizado, comparación de identificadores y microensayo de layout; siguiente 075. T-015 sigue bloqueada hasta cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.
+
+### NA-0155 — T-002: lote 075, capacidad declarada frente a evidencia física
+
+**Fecha:** 02-01-2027. **Origen:** contraste del [lote 075](../kernel/superficies-expuestas/linux-7.3.10/revision-semantica/lote-075.json) y persistencia incremental. Quince entradas focalizadas; 31 pares y 17 rutas unilaterales, 79 instancias y 34 directorios; 473 incertidumbres anteriores conservadas, dieciséis nuevas. CI del corte anterior exitosas.
+
+**Inferencia I (no mandato del autor):** el tamaño codificado en ioctl no acredita tamaño de su transferencia semántica; distinguir negociación de longitud, estructura y copia indirecta. Capacidad declarada, perfil, modelo de consumo, telemetría, estado y garantía física son evidencias distintas. La limpieza de indicadores CPPC no es regulación; lista housekeeping no prueba aislamiento temporal. Watchdog RT9756 redondea petición y puede quedar parcial si falla escritura; hibernación tiene discrepancia estática de conversión de tipo. PMF muestra incidencia reproducida en expansión de macro pública sin afirmar fallo del kernel. APML/HSMP exigen distinguir autoridad de acceso y seguridad de actuación, sin inferir compatibilidad de firmware. No asignar competencias sin revisar contratos y dependencias.
+
+**Previsión de planificación:** 339/514 rutas literales, residual 175; diez publicaciones, 151 primeras referencias y 146 entradas (15,1/14,6 por lote). 12 adicionales, horizonte literal 87; ventanas 5/15 22 y 14 adicionales (97 y 89), no intervalo estadístico ni fecha.
+
+**Estado:** estático focalizado y microensayos C de cabeceras, no runtime. Siguiente 076. T-015 sigue bloqueada hasta cierre explícito de T-002 y antes de revisión humana; PD-001 tras revisión humana, T-001/GCC-R01 y semilla intactos.

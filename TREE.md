@@ -2,7 +2,7 @@
 
 > [Inicio](README.md) · [Documentación](docs/README.md) · [Manifiesto](docs/manifesto/README.md) · [Política de navegación](docs/NAVIGATION.md)
 
-**Inventario generado de las rutas versionadas.** 2335 entradas: 2219 archivos, 116 directorios y 0 submódulos. 1402 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `933b3f3f837d55e512b4bd25069be01b12adbc88587752c5a3229b644b2f9ff3`.
+**Inventario generado de las rutas versionadas.** 2342 entradas: 2226 archivos, 116 directorios y 0 submódulos. 1407 documentos Markdown (sin distinguir mayúsculas). SHA-256 de rutas ordenadas: `4993c076c3d8a0752df0a24703b11d6c4efdc377ae4497107ee1a50f30e02643`.
 
 No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regenera con `python3 scripts/document-graph.py --apply`; la auditoría comprueba que el árbol y las relaciones no queden desactualizados.
 
@@ -1531,6 +1531,8 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── almacenamiento-bloques.md
 │   │       │   │   ├── almacenamiento-cciss-ufs-opal.md
 │   │       │   │   ├── alsa-control-seq-firewire.md
+│   │       │   │   ├── amd-apml-hsmp.md
+│   │       │   │   ├── amd-pmf-energy-model.md
 │   │       │   │   ├── apertura.md
 │   │       │   │   ├── atributos-y-fs.md
 │   │       │   │   ├── audioreach-flujo-dsp.md
@@ -1580,6 +1582,8 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── control-referencial-072.json
 │   │       │   │   ├── control-referencial-073.json
 │   │       │   │   ├── control-referencial-074.json
+│   │       │   │   ├── control-referencial-075.json
+│   │       │   │   ├── cpu-hibernacion.md
 │   │       │   │   ├── credenciales-dumpability.md
 │   │       │   │   ├── dax-cxl-control-regiones.md
 │   │       │   │   ├── delegaciones.md
@@ -1713,6 +1717,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── lote-072.json
 │   │       │   │   ├── lote-073.json
 │   │       │   │   ├── lote-074.json
+│   │       │   │   ├── lote-075.json
 │   │       │   │   ├── madvise-efectos.md
 │   │       │   │   ├── madvise-validacion.md
 │   │       │   │   ├── mali-c55-control-capacidades.md
@@ -1789,6 +1794,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── man-pages-lote-072.md
 │   │       │   │   ├── man-pages-lote-073.md
 │   │       │   │   ├── man-pages-lote-074.md
+│   │       │   │   ├── man-pages-lote-075.md
 │   │       │   │   ├── mapeos-mm-vfs.md
 │   │       │   │   ├── media-controller-requests-finalizacion.md
 │   │       │   │   ├── memfd-liveupdate-preservacion.md
@@ -1819,6 +1825,7 @@ No incluye directorios vacíos, archivos sin versionar ni otras ramas. Se regene
 │   │       │   │   ├── nullfs-failfs-identidades.md
 │   │       │   │   ├── nvme-configfs-sysfs.md
 │   │       │   │   ├── perf-event.md
+│   │       │   │   ├── perfil-potencia-y-carga.md
 │   │       │   │   ├── pidfd.md
 │   │       │   │   ├── prctl.md
 │   │       │   │   ├── procesos.md
@@ -3233,6 +3240,8 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [almacenamiento-bloques.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/almacenamiento-bloques.md)
 - [almacenamiento-cciss-ufs-opal.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/almacenamiento-cciss-ufs-opal.md)
 - [alsa-control-seq-firewire.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/alsa-control-seq-firewire.md)
+- [amd-apml-hsmp.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/amd-apml-hsmp.md)
+- [amd-pmf-energy-model.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/amd-pmf-energy-model.md)
 - [apertura.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/apertura.md)
 - [atributos-y-fs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/atributos-y-fs.md)
 - [audioreach-flujo-dsp.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/audioreach-flujo-dsp.md)
@@ -3266,6 +3275,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [cec-direcciones-eventos-latencia.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/cec-direcciones-eventos-latencia.md)
 - [char-retiradas-legacy.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/char-retiradas-legacy.md)
 - [configfs-identidad-atributos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/configfs-identidad-atributos.md)
+- [cpu-hibernacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/cpu-hibernacion.md)
 - [credenciales-dumpability.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/credenciales-dumpability.md)
 - [dax-cxl-control-regiones.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/dax-cxl-control-regiones.md)
 - [delegaciones.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/delegaciones.md)
@@ -3401,6 +3411,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [man-pages-lote-072.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-072.md)
 - [man-pages-lote-073.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-073.md)
 - [man-pages-lote-074.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-074.md)
+- [man-pages-lote-075.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/man-pages-lote-075.md)
 - [mapeos-mm-vfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/mapeos-mm-vfs.md)
 - [media-controller-requests-finalizacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/media-controller-requests-finalizacion.md)
 - [memfd-liveupdate-preservacion.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/memfd-liveupdate-preservacion.md)
@@ -3431,6 +3442,7 @@ Cada entrada lleva al archivo vigente de esta revisión. La agrupación es por r
 - [nullfs-failfs-identidades.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/nullfs-failfs-identidades.md)
 - [nvme-configfs-sysfs.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/nvme-configfs-sysfs.md)
 - [perf-event.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/perf-event.md)
+- [perfil-potencia-y-carga.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/perfil-potencia-y-carga.md)
 - [pidfd.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/pidfd.md)
 - [prctl.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/prctl.md)
 - [procesos.md](docs/kernel/superficies-expuestas/linux-7.3.10/revision-semantica/procesos.md)
