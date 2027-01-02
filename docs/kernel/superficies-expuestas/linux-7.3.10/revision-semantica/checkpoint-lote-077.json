@@ -1,0 +1,1564 @@
+{
+  "lote": "077",
+  "estado": "Adquisición verificada, análisis en curso; NO publicar como cierre",
+  "master": "cea5d1cc51a8a5f6d4b29a9f3aa9e72104e27d63",
+  "refs": {
+    "base": "2c7bb1d0212c23234a9f85123eb7a36eecc76776",
+    "target": "ea5adf2e9e933a41805de530979d773340ee0cc0"
+  },
+  "fuentes": [
+    {
+      "path": "Documentation/ABI/testing/configfs-tsm-report",
+      "base_blob": "534408bc1408fdeccf31e68041e317bc27430147",
+      "base_sha256": "0696d9915fff3e863eee9c838e355a29c92e297bcc6a57f7e0633cf8000d4e3a",
+      "target_blob": "7a6a5045a7d5d7158a738254abc7084ea8d1bfd6",
+      "target_sha256": "359737f6c1df529e81f06e9146ea602c04e2e7fdbb1eb66544d3175962f5626f",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "Documentation/ABI/testing/evm",
+      "base_blob": "44750a933db498a833791aa29a461a2623aab39c",
+      "base_sha256": "a7fb36c83deed54ae5ba966f8c1d68fa50917d9e9e8486341a6323848ed20388",
+      "target_blob": "db3007babb58cbf268028a65c867236ca3791e8f",
+      "target_sha256": "b9850dec615292a8959ccd2c99224a1fa5243d861f193ec50d1ef745d8e12bcb",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "Documentation/ABI/testing/ima_policy",
+      "base_blob": "c2385183826cbb004291b72379515e544e2c069c",
+      "base_sha256": "6e8f644c51ad9a7d8d632f31322ef82264b57641bec376f586e34ebe017d0203",
+      "target_blob": "b8a763e4c9fb1a5ccca97518e80e0452554c9e96",
+      "target_sha256": "badf1e9ef35c51a06794938545fa44a756fcf883e430c07ee76bcb1fb30a9b61",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "Documentation/ABI/testing/sysfs-class-tee",
+      "base_blob": "c9144d16003e6f7a53b8d35e2fc0c96284da15a8",
+      "base_sha256": "3caa16354d26afa6a629ba5e3a02b67db7d49ab69500cfc2303eeb8c4564ef6b",
+      "target_blob": "1a0a3050aaa9b2af1c9b7f38958c78658b07bb51",
+      "target_sha256": "eb1421f14763c12317d6ed51c45e7b981858113fc34899fa079486b06abd1b3e",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "Documentation/ABI/testing/sysfs-class-tsm",
+      "base_blob": null,
+      "base_sha256": null,
+      "target_blob": "2949468deaf72c5c0eabbf70ab3b6ec7afb62b44",
+      "target_sha256": "e31a86125b55c55dc0848ec54ad476022a37a6b3f43edc6d17276478721d48ec",
+      "acreditacion_previa": [],
+      "estado": "incorporada"
+    },
+    {
+      "path": "Documentation/ABI/testing/sysfs-driver-ccp",
+      "base_blob": "ee6b787eee7a0332e6071143bd618feec3d3b4ce",
+      "base_sha256": "93d37aa199f8aeb6470de7ada6178c723f380f94897bf18bd85bedc3d8bf13dc",
+      "target_blob": "6ec74b9a292a71419b3da1d663c023ffa1f302ee",
+      "target_sha256": "3412d5bccc6265ad88672fb648795779f66e9d41bfed8eba68ead5bc5558f014",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "Documentation/ABI/testing/sysfs-firmware-plpks",
+      "base_blob": null,
+      "base_sha256": null,
+      "target_blob": "cba061e4eee2a24e9171c94a128ac8fe0d3c4702",
+      "target_sha256": "cd29f9634615ca9447ad8546d7a589232e9261a5cb76c07f112748d8347f2272",
+      "acreditacion_previa": [],
+      "estado": "incorporada"
+    },
+    {
+      "path": "Documentation/ABI/testing/sysfs-firmware-sev-vulnerabilities",
+      "base_blob": null,
+      "base_sha256": null,
+      "target_blob": "964362558bb2c1f421c23dd2a64106bd436cc91f",
+      "target_sha256": "3b5e01614d5425e063390f9c9533253187d325e9d577970cf28b10e4533f80ff",
+      "acreditacion_previa": [],
+      "estado": "incorporada"
+    },
+    {
+      "path": "Documentation/ABI/testing/sysfs-secvar",
+      "base_blob": "1016967a730f7840e7ca64eeede03afc1e7a301b",
+      "base_sha256": "db6a21b73ef0a67a6e78e819aa4e05fda45d59900936e37e0906bd7bea4845b5",
+      "target_blob": "c52a5fd157095c9eb94bca19424c9f4432ff0419",
+      "target_sha256": "51c307d999d4cffb73f48f4afc5becf38d04aea3986013504076ce7908549e79",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "arch/powerpc/include/asm/plpks.h",
+      "base_blob": "7a84069759b032dc61c2545773550417bf177d64",
+      "base_sha256": "1757c68ed5c2bf6171fa2a19751dd813c73800b80964ed2440227cffd5eacd14",
+      "target_blob": "e87f90e40d4e74d25687ded237f5d54947eca853",
+      "target_sha256": "7c0307d10cd47067a217da6ce3f6e6ff5b7d692868973fef8df131c82b2d3695",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "arch/powerpc/include/asm/secvar.h",
+      "base_blob": "4828e0ab7e3c73a9ff685656b965347bd84f1884",
+      "base_sha256": "4831fa6c6e82d27dd561a792b664b2f4c81815e4191c252324ab351aead1e5cb",
+      "target_blob": "fd5006307f2a6275d349ea17ca262b3a87136546",
+      "target_sha256": "844ec055925379bd90a8020fc405539d062aa3b65fe9b5409dd5766c802e80f8",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "arch/powerpc/kernel/secvar-sysfs.c",
+      "base_blob": "ec900bce0257feedf721a954e9043e65fddc48ff",
+      "base_sha256": "69b7ce0ddedc281a9a755c925372eaa576b5705703c9d69e3eb10725e566a377",
+      "target_blob": "395399bbab2c69340515d1d4dd46ee2c73bb07fc",
+      "target_sha256": "2ca4ab0c7ecd1d4a73142019b4bd3e57e95f7de03853316b138bb46fd660c7d3",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "arch/powerpc/platforms/powernv/opal-secvar.c",
+      "base_blob": "6ac410f4d3c7ecf809a945d4545778ca3699cdf4",
+      "base_sha256": "0a62a5634294a1145cd9cbbde8fa09087975918b27c966155a1889dd5a4afe1c",
+      "target_blob": "6ac410f4d3c7ecf809a945d4545778ca3699cdf4",
+      "target_sha256": "0a62a5634294a1145cd9cbbde8fa09087975918b27c966155a1889dd5a4afe1c",
+      "acreditacion_previa": [],
+      "estado": "identica"
+    },
+    {
+      "path": "arch/powerpc/platforms/pseries/plpks-secvar.c",
+      "base_blob": "f9e9cc40c9d071adabfd0c882810d582074853b3",
+      "base_sha256": "9376d968c4ee0884df79121e8f085be77d6fec24122dfb3065e64a99c00ab409",
+      "target_blob": "a50ff6943d800e3ddfda880dd7c5f23a05169d93",
+      "target_sha256": "e05dabfc2d7aefdd3335145d7689834e8293dbb3dba1e5f05efc3881b4bd8d01",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "arch/powerpc/platforms/pseries/plpks-sysfs.c",
+      "base_blob": null,
+      "base_sha256": null,
+      "target_blob": "f2436229f323342a8cf0b4a13b4bd843d1dd9cd7",
+      "target_sha256": "a0961d768f91f3f8ee5b5cae17ca20975168615bc14d8eba68170fb15ae39627",
+      "acreditacion_previa": [],
+      "estado": "incorporada"
+    },
+    {
+      "path": "arch/powerpc/platforms/pseries/plpks.c",
+      "base_blob": "719f7e513c5a498ed04b03f20e3749ea9414c8ec",
+      "base_sha256": "7eccba0f26ee41ad46a680ec3ba2f73bcf030fc8efe9e5631fe4a1c558221aad",
+      "target_blob": "896eda3eb65f4eb1cf4e6c12dad7a9665e621d5f",
+      "target_sha256": "a5ec4d264fa5a0cc45068fe11bde588829ba1cc53525ec4446af76360d5fa16f",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "arch/x86/include/uapi/asm/sgx.h",
+      "base_blob": "2dd35bbdc822af0401226685dd128a629c53dc4a",
+      "base_sha256": "0f32dfc0e813a13a41cd41c2663419c5b23f67b78098e97034f1408d5927c592",
+      "target_blob": "3c4d520721890431c5e552363a4ca53ec8f17897",
+      "target_sha256": "fcbf49b9c4d404d32f3aa0730369c07296f4ee35148f9499da587de8251b9309",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "arch/x86/kernel/cpu/sgx/driver.c",
+      "base_blob": "7f8d1e11dbee24be7482fcd19f6eb51c75e5e49e",
+      "base_sha256": "8f7b04d3f00215cd237dfc9deba49cf420ac1aa21fbe22180089d80315adae61",
+      "target_blob": "9268289cd9f923fa7af311e7ff7991cf14ee92c3",
+      "target_sha256": "6a324f70e32c147ce0088700c38f43a415e0b3292fad90b02997742d2f40d5f3",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "arch/x86/kernel/cpu/sgx/ioctl.c",
+      "base_blob": "66f1efa16fbb7213354b2c37bdeadef8be339b0f",
+      "base_sha256": "8a3cffdfa1136bf10f23ff6e0985a362a8813262f79845afff9d643277bcc383",
+      "target_blob": "c236a8ac78a868fd8a296e64df44bbcd42cbc9ed",
+      "target_sha256": "f7cf8289b35cda5d0b9ded9a1305dce177458ecde394fb3fd41f1652482e412b",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/crypto/ccp/hsti.c",
+      "base_blob": "c29c6a9c0f3f94161a3da845734cee7c57eccc68",
+      "base_sha256": "7763ccd2c7c7a219de55ca66aa65ff3326f4c1d75d2995979913cd7b249b52ea",
+      "target_blob": "df09e03223046f0c1def62efb98b2188309c28b9",
+      "target_sha256": "6ffc2333b85648cb677b70610ff27821c69a9f4adf1c428ac542d0b5aba5eb84",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/crypto/ccp/psp-dev.c",
+      "base_blob": "b14ce51065d5dac65b23596a4454d8456ec1d19e",
+      "base_sha256": "acae4587ea5199dadbd74dec937ca81f11a92bcef8b39b097128c9b7b41596c3",
+      "target_blob": "b14ce51065d5dac65b23596a4454d8456ec1d19e",
+      "target_sha256": "acae4587ea5199dadbd74dec937ca81f11a92bcef8b39b097128c9b7b41596c3",
+      "acreditacion_previa": [],
+      "estado": "identica"
+    },
+    {
+      "path": "drivers/crypto/ccp/sev-dev.c",
+      "base_blob": "8820efe5ef0afc81c66e7a103878b5f638c2e498",
+      "base_sha256": "ca322716a16a31ebafe9a9d350adcf6bc9e66730f474f5bff9f24def86dff93b",
+      "target_blob": "f833cb7e4da3606d0fc927554d2b78fe5dc9efce",
+      "target_sha256": "66b9715a854bc08abe6284e280d23f2814c008a8d16d7145260eb2716d07fd39",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/crypto/ccp/sev-dev.h",
+      "base_blob": "ac03bd0848f74e662b5268e4e2223c53de6c15a2",
+      "base_sha256": "07e1b13e4f3b22e3c8dc4b8a14ed193426bf80e56cf323e407cbfa29b7b0825c",
+      "target_blob": "d5e596606defc7e81518cad42bb9647c395343f6",
+      "target_sha256": "b5d68e76f945c1fcf4ba8e8a5fe5402f6d793e06d9e89898530fe64ba232b945",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/crypto/ccp/sfs.c",
+      "base_blob": "bc962009ba17519ac178e45b1e00a838775312b7",
+      "base_sha256": "7928def6eb168abfb8f83470b75cd041fe248b66456982133f884c9bae4f0333",
+      "target_blob": "530141f8bc743bc81e1dc6d604dc3d0a436a45fb",
+      "target_sha256": "bd84a9a5773a2a5246091ad2324b8004f4128ae6d6cf5b732c8e081c2b2f2361",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/crypto/ccp/sp-pci.c",
+      "base_blob": "6ac805d99ccb30164b55ba1e629fa7bc9e753474",
+      "base_sha256": "865a699558f2df06e9f69875e98b2ee09a95fb746fb38327566c7c6ab21c88fc",
+      "target_blob": "ede6ff9ad0c24e3207df0f8aa449d6b7b8ec5744",
+      "target_sha256": "58b1b12be5ccd2702bc26fa9a52a717a2446f1889c272da913fa530b9acd3bea",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/pci/tsm.c",
+      "base_blob": null,
+      "base_sha256": null,
+      "target_blob": "5fdcd7f2e82075ce71bd95d5d53e2293ab615e86",
+      "target_sha256": "9eb3ffd541503d4b54533cfc4211a0700b3111a637fdf504187e3838ddcc597e",
+      "acreditacion_previa": [],
+      "estado": "incorporada"
+    },
+    {
+      "path": "drivers/tee/amdtee/core.c",
+      "base_blob": "fb39d9a19c6989026b3c08d8959690ff7b9ae7e6",
+      "base_sha256": "d60d81f469deb8384c771f5bb71cb4eeb8fbf36345fb4bcbbf55478e82eafb0c",
+      "target_blob": "0e56f4cf2697b407f8f36503ff054f45181a862c",
+      "target_sha256": "dbf8f2b32112605259188293aa8bf86e02356eeb8b0b0eee5a4e33732fdc3ca0",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/tee/optee/core.c",
+      "base_blob": "5b62139714ce973cd0af9f5cebd30fc25b0cbb65",
+      "base_sha256": "b8bb698d2c8a632f638f4df1c21151493f2864001895702cb23375b9db3069c2",
+      "target_blob": "a52c1f498b9966532cbd1a37b37f5542ac57cb78",
+      "target_sha256": "34dda714acaec3b586d7582259de273a49cbbac2b7d948ccf221b936e2c7750f",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/tee/optee/ffa_abi.c",
+      "base_blob": "41bb103221bc64124c61e62c0cd271dadce4bc5d",
+      "base_sha256": "8102420f913b5da4fd64f73497f43704ed4d7e5194c73d79d6a97499f5615668",
+      "target_blob": "d027fe7ce86fd762a0056b64e6c7fc14d5bc024b",
+      "target_sha256": "b2962a4302a72fe0d6929bd04e1e60e363bc7936ea95ab2ea99f816623d8f186",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/tee/optee/smc_abi.c",
+      "base_blob": "bf51019e063b7b6d894b70f2af2906ca13085348",
+      "base_sha256": "6b9a27eb8cd93da3bf996556855e1fb20572938d10d54d889965e321f01b7c98",
+      "target_blob": "51624443359bfb481af6db64cb0f50c2d5d3d284",
+      "target_sha256": "9ac50d237ccad8f3c5ed4eebe2bbe9da182144f48b7d940baea755f96ddde827",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/tee/qcomtee/core.c",
+      "base_blob": "10717434275b1ba92a89f2a4f621ecb8a1416f79",
+      "base_sha256": "eb3116e6457db7ce4ee94d8a4acd12f73078241d46fd7bbfa622367616b2c125",
+      "target_blob": "60fe3b5776e36dac60e9b7fbbbc01e3191ca8e72",
+      "target_sha256": "305beb52f001e8d5485d46219a70bd3db5cfca84aaee108b25d1ff2a6d2e9d81",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/tee/tee_core.c",
+      "base_blob": "d65d47cc154e34cd02037525b68a640b8f5ee99f",
+      "base_sha256": "eaa84a68687efbe176bae028e36292fb0a5256709ba603dbc3250b4779fd1a91",
+      "target_blob": "489c39d5b35f4b7c13850ac33692f89222213971",
+      "target_sha256": "05c202fc9945f56a02feca99421c2e67a1c9b7c9f1237aa31ba639c9794f9989",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/tee/tee_private.h",
+      "base_blob": "6bde688bfcb151f11792bdb9cf929b69a2c0206b",
+      "base_sha256": "a7bb3089651968eb19a5e63fa7a5df5a0523bffb73a2d69642993f2d341cb90f",
+      "target_blob": "6bde688bfcb151f11792bdb9cf929b69a2c0206b",
+      "target_sha256": "a7bb3089651968eb19a5e63fa7a5df5a0523bffb73a2d69642993f2d341cb90f",
+      "acreditacion_previa": [],
+      "estado": "identica"
+    },
+    {
+      "path": "drivers/tee/tstee/core.c",
+      "base_blob": "533425e9e9e72df17b41101799fc3d2d82ec9ca7",
+      "base_sha256": "a9430055a0c15c5f92ac19a126fcdc3eed9f61a58b775ccb10942449f81496d7",
+      "target_blob": "79ae5d161638a9f3fd363cbb4233a60a5ef388e2",
+      "target_sha256": "e3347516f1fb73bb6af2d89b647ac2fcb8614a9bef7ea9f2aafe401c78648178",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/virt/coco/guest/report.c",
+      "base_blob": "d3d18fc22bc2e46c7d054a4ac66ce21be9222037",
+      "base_sha256": "950424dcbf28508080e4de4bfaee36be4f0eca5162ffd8de13620f742f83c48d",
+      "target_blob": "b254a14162865e170b41f3ad7a4ef5bf03953d58",
+      "target_sha256": "9433d67dd7f33a8ea2fb03ea2fa7e143411cc7d13c86e2b713d010b2299579ce",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/virt/coco/sev-guest/sev-guest.c",
+      "base_blob": "b6315cfe52bc1195cb1ec9556bfdb614f04d5eb1",
+      "base_sha256": "ccd5779b51d4ee3e43366eaaaba4219bffbffd1518893b59bc1ee15e117d1f37",
+      "target_blob": "935537a41469b0b9a61ebf332f3290011ad80cd0",
+      "target_sha256": "81fea967f4192b44580831b5a48a21ed4178993b1412c41d04dd7dac5d080fae",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/virt/coco/tdx-guest/tdx-guest.c",
+      "base_blob": "40b53b4da72813aa5b09690190778c799e7a2c60",
+      "base_sha256": "797d0946f711ded714f6e5b946c613e054a88d1a86c478ee81ce3c097893eb51",
+      "target_blob": "d0303e31e81610b9d10ef4bf5b3822b3f01d0635",
+      "target_sha256": "16576f642d3f62fa7085cfb43c2ed0fada4dfb055615f75464be8a32036adaa4",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "drivers/virt/coco/tsm-core.c",
+      "base_blob": null,
+      "base_sha256": null,
+      "target_blob": "e784993353d8f36cb13fd5f308a74f77ac393437",
+      "target_sha256": "b8b84a6f69a74704eb0febec6a869e456a290a49156f49ce6f66bdf45bfc95b6",
+      "acreditacion_previa": [],
+      "estado": "incorporada"
+    },
+    {
+      "path": "include/linux/module_signature.h",
+      "base_blob": "7eb4b00381aca5610c171ca132001fbc10c66d84",
+      "base_sha256": "8937e21537c92f7b989a1cdb1d2fae324428392e8de2fc4bc5988d1b9125140d",
+      "target_blob": "db335d46787f12b3a64208f7016779352ff5ab5a",
+      "target_sha256": "8e103c1bc37bf2dbe54d08655a0ff55674d9014929d21d576a97b7e9a68e6cb1",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "include/uapi/linux/module_signature.h",
+      "base_blob": null,
+      "base_sha256": null,
+      "target_blob": "634c9f1c8fc25ed083a191d3d8176f60a4bc95b5",
+      "target_sha256": "dfcc11078d8683ec16d21c52f05e22b229337ad91e41248ad244aef3571cd808",
+      "acreditacion_previa": [],
+      "estado": "incorporada"
+    },
+    {
+      "path": "include/uapi/linux/psp-sev.h",
+      "base_blob": "c2fd324623c4c04ffc627347b15bf57da149167a",
+      "base_sha256": "f546340fbebf57d09b7a23c4ac26129e39bd7c57d5a10bb121c367ad61331513",
+      "target_blob": "52dae70b058b6a161a70f74fc20d781ed0798f4d",
+      "target_sha256": "e599984ecf58c7ac0dcf00e881152021f18cd316292dd32dbc7b7574b3374785",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "include/uapi/linux/psp-sfs.h",
+      "base_blob": "94e51670383c810e83f8b27c319c426e00c52415",
+      "base_sha256": "d22c6028488b73b6dc61dcb275d0257b153085393786e4213bed7d64d96f7f23",
+      "target_blob": "fe9402c8a5753e7d617f020a2e1d9c7ddad96ef8",
+      "target_sha256": "e8f7640cb4742c222ba890e48b745a83845942118a75415c8a48dd935c510f62",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "kernel/module/signing.c",
+      "base_blob": "a2ff4242e623d5d4e87d2f3d139d8620fb937579",
+      "base_sha256": "b6dac3fb2527b3a2b897bf1279f056479d888be82cbdb612225c49568962e938",
+      "target_blob": "590ba29c85aba3b794be49b6ccddf94a2ee9907a",
+      "target_sha256": "96c807347e4e60bbb39d91b7ad611279b75aab2d23b967459eaaa7c56a796735",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "scripts/sign-file.c",
+      "base_blob": "7070245edfc121877892638e8008ab8a8122f7bf",
+      "base_sha256": "38df09deece51decdf5b87c04090d462bcd6adfeb9809e01cc5c1898bc7993d1",
+      "target_blob": "86b010ac15149c1a8174a3d635783ac70376f1dc",
+      "target_sha256": "be131fecfe6325a65183f1d4b1682eb291499bcbec83dd032e395e3e6de9ee22",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "security/integrity/digsig_asymmetric.c",
+      "base_blob": "17219424a34dd3a9eefad4ebe0006b0d9f3d7603",
+      "base_sha256": "84d7ea15135c77f82c5408489f7a2326272424bb86f04b7eea962ce098cd9e4b",
+      "target_blob": "b4c23a0ed68f26e0501f48d7808546bbb4f9f55f",
+      "target_sha256": "f02bd74c1d9d4b0272866777b68b0ae8b562394b811c9ef30431d46664906494",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "security/integrity/evm/evm.h",
+      "base_blob": "51aba5a542750d33b0435366a369731716f1f291",
+      "base_sha256": "bf9c3ffca69671bdd161ac0886aeaffc14a5e45d03b4bc5c4761532ca772be5e",
+      "target_blob": "694552aceaf8da2ce149b46096faf72fac2f36e0",
+      "target_sha256": "4ac2c049d7b16149cede4364db76a46778dbf4c04b957ae6d81ade51a3e2b2c2",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "security/integrity/evm/evm_crypto.c",
+      "base_blob": "5a8cef45bacf014b580c7db4ca89257e842b5668",
+      "base_sha256": "6abcfda954a33d805ba40f6afdb787debde975bec74516c9d6f94c96edbe5057",
+      "target_blob": "1c41af2f91a60a714878ff93b554c90e45546503",
+      "target_sha256": "b5e1b0660cc529ced4abaf8bf8ef0f5d0bf4793ab9d635b45a65ee9334e41e16",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "security/integrity/evm/evm_main.c",
+      "base_blob": "0add782e73ba2d7ec666ddbf354f1eaebb0aa68b",
+      "base_sha256": "d9d069c331490dc2e1aae9c9661a3cac78502885c011d8ce998d969646cdb876",
+      "target_blob": "b59e3f121b8a89edb14d811351ec393a69de8ff7",
+      "target_sha256": "e6199b811a2746a0f0fa9327e9d20ab94819f43ae360b92bd9fecfab14f1250a",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "security/integrity/evm/evm_secfs.c",
+      "base_blob": "0611a753106827c3087e40314d14ba45220a4aa9",
+      "base_sha256": "3a4cde3a9879adc24dca50b7964c541aefd51148b6e5659f693231d3f62e313d",
+      "target_blob": "4baf5e23bc97e9f9a7a736ca0c030b36a321559e",
+      "target_sha256": "de1dad65fa92cce67a6d70ff0b9f165b442d277b6fc623ced304e0f8d25ac4c0",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "security/integrity/ima/ima.h",
+      "base_blob": "89ebe98ffc5e57621e342d7c25672aeb4a357750",
+      "base_sha256": "185f38e20c927289331ff16d5262db9907423b8ba9bad74fd206068db6517c9a",
+      "target_blob": "10214f73ca1ed9b90262eb569f455c179fba261b",
+      "target_sha256": "a33bc457555eebd1be3d99f93c6cfa7238c0f4bfb8e51260a953fa97a41f96b3",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "security/integrity/ima/ima_appraise.c",
+      "base_blob": "a3bdb7a0ab121500958aafa14c2451666edd575c",
+      "base_sha256": "4573889236eb843d92680a37478ca8f01afb2a75b1846f44938fbdc07e336960",
+      "target_blob": "b280488e15fcb0b6f8a8a0caaab93c7d511e4a40",
+      "target_sha256": "c778c3ea33a30c9cfc230d48a6d7d10d7c81e36dc4622e7b22d6d05074409414",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "security/integrity/ima/ima_fs.c",
+      "base_blob": "25970867f594e13b73816f068444cda5d1956ed2",
+      "base_sha256": "1924d1995a41684a8aa289327ee4a2b68bbd616fb2b20cd0f5f19e7dabe21a33",
+      "target_blob": "2a0bca5543161912abe2a0236c9fcae7055e62bc",
+      "target_sha256": "5f8cd6e2d747bc114943939bcbac14a8c16e68ab806f121ff457b19d6e16f8b9",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "security/integrity/ima/ima_main.c",
+      "base_blob": "d2a31b655822a4c974b8d1f9a91fb0d07d284d1c",
+      "base_sha256": "aa2210bd476186598e369ba36d339cf14b26207fd1cc2d5b8dc4e51e95a5a118",
+      "target_blob": "ab1e53b3210d3a4d3f91d65f7db19e6a2a2d401c",
+      "target_sha256": "79046987d4796da79fe87cff2e1e802badd70c97d791c6f20314aa95d43fd4ef",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "security/integrity/ima/ima_modsig.c",
+      "base_blob": "3265d744d5ce7681d808ef6e65c157846e2849e6",
+      "base_sha256": "5765001d99aeb562af0e12ad51fa790fb3147e48fcdc8a2a90c988c4daa1e2f5",
+      "target_blob": "632c746fd81e49b8f6d3329d0de5944332b788f7",
+      "target_sha256": "9e1f757a182e8238cd42af21503b094cc963de4c78ebe46134d136e1d4991d19",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    },
+    {
+      "path": "security/integrity/ima/ima_policy.c",
+      "base_blob": "d63af617d45862c21b5d810a3a764a8a2905013d",
+      "base_sha256": "fbf2475020cb2d40fb67581f3b16fb783f70701bc7dbf04330beba88007f4569",
+      "target_blob": "68d9a5e6c232ea0678e9f51f105cebecccccb43e",
+      "target_sha256": "fba161cbff3b465de6791b8d19c299dd680879fb6ffb8d61f92144acdd2f225a",
+      "acreditacion_previa": [],
+      "estado": "modificada"
+    }
+  ],
+  "inventarios_directorio": [
+    {
+      "extremo": "base",
+      "path": "Documentation/ABI/testing",
+      "tree_sha": "ab8eaec384f02ee24e905295884050b6396efe0a",
+      "total": 569,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "configfs-tsm-report",
+          "sha": "534408bc1408fdeccf31e68041e317bc27430147",
+          "type": "file"
+        },
+        {
+          "name": "evm",
+          "sha": "44750a933db498a833791aa29a461a2623aab39c",
+          "type": "file"
+        },
+        {
+          "name": "ima_policy",
+          "sha": "c2385183826cbb004291b72379515e544e2c069c",
+          "type": "file"
+        },
+        {
+          "name": "sysfs-class-tee",
+          "sha": "c9144d16003e6f7a53b8d35e2fc0c96284da15a8",
+          "type": "file"
+        },
+        {
+          "name": "sysfs-driver-ccp",
+          "sha": "ee6b787eee7a0332e6071143bd618feec3d3b4ce",
+          "type": "file"
+        },
+        {
+          "name": "sysfs-secvar",
+          "sha": "1016967a730f7840e7ca64eeede03afc1e7a301b",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "base",
+      "path": "include/uapi/linux",
+      "tree_sha": "8d5170b0fb595086a1b0500562b39d528484b627",
+      "total": 605,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "psp-sev.h",
+          "sha": "c2fd324623c4c04ffc627347b15bf57da149167a",
+          "type": "file"
+        },
+        {
+          "name": "psp-sfs.h",
+          "sha": "94e51670383c810e83f8b27c319c426e00c52415",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "base",
+      "path": "arch/x86/include/uapi/asm",
+      "tree_sha": "6d4b09f95fe23951f9bf7236211a96929e66df7d",
+      "total": 50,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "sgx.h",
+          "sha": "2dd35bbdc822af0401226685dd128a629c53dc4a",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "base",
+      "path": "drivers/virt/coco/guest",
+      "tree_sha": "685ea20e33648bd6b447e061cf173cb11bceb909",
+      "total": 4,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "report.c",
+          "sha": "d3d18fc22bc2e46c7d054a4ac66ce21be9222037",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "base",
+      "path": "drivers/virt/coco/tdx-guest",
+      "tree_sha": "2fbe272fd2864eaa7197ff404ee8dee3fb4a710e",
+      "total": 3,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "tdx-guest.c",
+          "sha": "40b53b4da72813aa5b09690190778c799e7a2c60",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "base",
+      "path": "drivers/virt/coco/sev-guest",
+      "tree_sha": "f166f5a9ac1cfe35de8e581e3cf1d8bc24a5b771",
+      "total": 3,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "sev-guest.c",
+          "sha": "b6315cfe52bc1195cb1ec9556bfdb614f04d5eb1",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "base",
+      "path": "drivers/virt/coco",
+      "tree_sha": "44918b818e4442be2d228e359f238b93348b8dbf",
+      "total": 8,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "guest",
+          "sha": "685ea20e33648bd6b447e061cf173cb11bceb909",
+          "type": "dir"
+        },
+        {
+          "name": "sev-guest",
+          "sha": "f166f5a9ac1cfe35de8e581e3cf1d8bc24a5b771",
+          "type": "dir"
+        },
+        {
+          "name": "tdx-guest",
+          "sha": "2fbe272fd2864eaa7197ff404ee8dee3fb4a710e",
+          "type": "dir"
+        }
+      ]
+    },
+    {
+      "extremo": "base",
+      "path": "drivers/pci",
+      "tree_sha": "d7bdc0b5e0b7a25857c5f0fea4b2fa20210cda0d",
+      "total": 51,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": []
+    },
+    {
+      "extremo": "base",
+      "path": "drivers/tee",
+      "tree_sha": "c9bf418a5c0d749265eef9c6e1aa46b1ba33e7ea",
+      "total": 11,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "amdtee",
+          "sha": "1fc6c2501d4d673a5d07ad96854bf417557cd858",
+          "type": "dir"
+        },
+        {
+          "name": "optee",
+          "sha": "e356ee351dcd920ff108934a2cb5b9a1425337e6",
+          "type": "dir"
+        },
+        {
+          "name": "qcomtee",
+          "sha": "542af09ee68b9e87bdb971e9229bb40c5c65a987",
+          "type": "dir"
+        },
+        {
+          "name": "tee_core.c",
+          "sha": "d65d47cc154e34cd02037525b68a640b8f5ee99f",
+          "type": "file"
+        },
+        {
+          "name": "tee_private.h",
+          "sha": "6bde688bfcb151f11792bdb9cf929b69a2c0206b",
+          "type": "file"
+        },
+        {
+          "name": "tstee",
+          "sha": "f45ee1bee4fcda05a8edf317f18de6efd61b644a",
+          "type": "dir"
+        }
+      ]
+    },
+    {
+      "extremo": "base",
+      "path": "drivers/tee/optee",
+      "tree_sha": "e356ee351dcd920ff108934a2cb5b9a1425337e6",
+      "total": 17,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "core.c",
+          "sha": "5b62139714ce973cd0af9f5cebd30fc25b0cbb65",
+          "type": "file"
+        },
+        {
+          "name": "ffa_abi.c",
+          "sha": "41bb103221bc64124c61e62c0cd271dadce4bc5d",
+          "type": "file"
+        },
+        {
+          "name": "smc_abi.c",
+          "sha": "bf51019e063b7b6d894b70f2af2906ca13085348",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "base",
+      "path": "drivers/tee/amdtee",
+      "tree_sha": "1fc6c2501d4d673a5d07ad96854bf417557cd858",
+      "total": 7,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "core.c",
+          "sha": "fb39d9a19c6989026b3c08d8959690ff7b9ae7e6",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "base",
+      "path": "drivers/tee/tstee",
+      "tree_sha": "f45ee1bee4fcda05a8edf317f18de6efd61b644a",
+      "total": 4,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "core.c",
+          "sha": "533425e9e9e72df17b41101799fc3d2d82ec9ca7",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "base",
+      "path": "drivers/tee/qcomtee",
+      "tree_sha": "542af09ee68b9e87bdb971e9229bb40c5c65a987",
+      "total": 12,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "core.c",
+          "sha": "10717434275b1ba92a89f2a4f621ecb8a1416f79",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "base",
+      "path": "security/integrity/evm",
+      "tree_sha": "4b38273afc229c93a39ddabee93c0ad0a506b7e0",
+      "total": 7,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "evm.h",
+          "sha": "51aba5a542750d33b0435366a369731716f1f291",
+          "type": "file"
+        },
+        {
+          "name": "evm_crypto.c",
+          "sha": "5a8cef45bacf014b580c7db4ca89257e842b5668",
+          "type": "file"
+        },
+        {
+          "name": "evm_main.c",
+          "sha": "0add782e73ba2d7ec666ddbf354f1eaebb0aa68b",
+          "type": "file"
+        },
+        {
+          "name": "evm_secfs.c",
+          "sha": "0611a753106827c3087e40314d14ba45220a4aa9",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "base",
+      "path": "security/integrity/ima",
+      "tree_sha": "fd2223275d073896a5dffff804e989ababb54b61",
+      "total": 21,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "ima.h",
+          "sha": "89ebe98ffc5e57621e342d7c25672aeb4a357750",
+          "type": "file"
+        },
+        {
+          "name": "ima_appraise.c",
+          "sha": "a3bdb7a0ab121500958aafa14c2451666edd575c",
+          "type": "file"
+        },
+        {
+          "name": "ima_fs.c",
+          "sha": "25970867f594e13b73816f068444cda5d1956ed2",
+          "type": "file"
+        },
+        {
+          "name": "ima_main.c",
+          "sha": "d2a31b655822a4c974b8d1f9a91fb0d07d284d1c",
+          "type": "file"
+        },
+        {
+          "name": "ima_modsig.c",
+          "sha": "3265d744d5ce7681d808ef6e65c157846e2849e6",
+          "type": "file"
+        },
+        {
+          "name": "ima_policy.c",
+          "sha": "d63af617d45862c21b5d810a3a764a8a2905013d",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "base",
+      "path": "security/integrity",
+      "tree_sha": "42f0fc4eb96912edfee9d287f517c5f0f35e8dc0",
+      "total": 11,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "digsig_asymmetric.c",
+          "sha": "17219424a34dd3a9eefad4ebe0006b0d9f3d7603",
+          "type": "file"
+        },
+        {
+          "name": "evm",
+          "sha": "4b38273afc229c93a39ddabee93c0ad0a506b7e0",
+          "type": "dir"
+        },
+        {
+          "name": "ima",
+          "sha": "fd2223275d073896a5dffff804e989ababb54b61",
+          "type": "dir"
+        }
+      ]
+    },
+    {
+      "extremo": "base",
+      "path": "arch/powerpc/kernel",
+      "tree_sha": "2dec611dda33e5f840c664f0fbefc3388f007da2",
+      "total": 167,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "secvar-sysfs.c",
+          "sha": "ec900bce0257feedf721a954e9043e65fddc48ff",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "base",
+      "path": "arch/powerpc/platforms/pseries",
+      "tree_sha": "ffd3d1a8ecf1902228fb152b38e21c299beb5b3b",
+      "total": 62,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "plpks-secvar.c",
+          "sha": "f9e9cc40c9d071adabfd0c882810d582074853b3",
+          "type": "file"
+        },
+        {
+          "name": "plpks.c",
+          "sha": "719f7e513c5a498ed04b03f20e3749ea9414c8ec",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "base",
+      "path": "arch/powerpc/platforms/powernv",
+      "tree_sha": "675164acc6ee4453e728bca2743a34d710e3c684",
+      "total": 55,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "opal-secvar.c",
+          "sha": "6ac410f4d3c7ecf809a945d4545778ca3699cdf4",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "base",
+      "path": "arch/powerpc/include/asm",
+      "tree_sha": "76e23ae8df43940b332fe62f2ce590e773213bed",
+      "total": 316,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "plpks.h",
+          "sha": "7a84069759b032dc61c2545773550417bf177d64",
+          "type": "file"
+        },
+        {
+          "name": "secvar.h",
+          "sha": "4828e0ab7e3c73a9ff685656b965347bd84f1884",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "base",
+      "path": "drivers/crypto/ccp",
+      "tree_sha": "e6df727718fdc58105e1ea21e897a39f9443a419",
+      "total": 36,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "hsti.c",
+          "sha": "c29c6a9c0f3f94161a3da845734cee7c57eccc68",
+          "type": "file"
+        },
+        {
+          "name": "psp-dev.c",
+          "sha": "b14ce51065d5dac65b23596a4454d8456ec1d19e",
+          "type": "file"
+        },
+        {
+          "name": "sev-dev.c",
+          "sha": "8820efe5ef0afc81c66e7a103878b5f638c2e498",
+          "type": "file"
+        },
+        {
+          "name": "sev-dev.h",
+          "sha": "ac03bd0848f74e662b5268e4e2223c53de6c15a2",
+          "type": "file"
+        },
+        {
+          "name": "sfs.c",
+          "sha": "bc962009ba17519ac178e45b1e00a838775312b7",
+          "type": "file"
+        },
+        {
+          "name": "sp-pci.c",
+          "sha": "6ac805d99ccb30164b55ba1e629fa7bc9e753474",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "base",
+      "path": "kernel/module",
+      "tree_sha": "c2404981ab245113c3bf4db3f4bb784d36ca7daf",
+      "total": 19,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "signing.c",
+          "sha": "a2ff4242e623d5d4e87d2f3d139d8620fb937579",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "base",
+      "path": "include/linux",
+      "tree_sha": "0139a04923f9fc41c36f95b69ddda0616594f3ff",
+      "total": 1588,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "module_signature.h",
+          "sha": "7eb4b00381aca5610c171ca132001fbc10c66d84",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "base",
+      "path": "scripts",
+      "tree_sha": "0a9bade9f5259c8d41598bd6cdc123cced8f82af",
+      "total": 190,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "sign-file.c",
+          "sha": "7070245edfc121877892638e8008ab8a8122f7bf",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "base",
+      "path": "arch/x86/kernel/cpu/sgx",
+      "tree_sha": "329cb02310c3c5982429d705ba9a621036b29104",
+      "total": 10,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "driver.c",
+          "sha": "7f8d1e11dbee24be7482fcd19f6eb51c75e5e49e",
+          "type": "file"
+        },
+        {
+          "name": "ioctl.c",
+          "sha": "66f1efa16fbb7213354b2c37bdeadef8be339b0f",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "destino",
+      "path": "Documentation/ABI/testing",
+      "tree_sha": "d45b3fba480f0a5045648fcefe71ea34b18dff86",
+      "total": 603,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "configfs-tsm-report",
+          "sha": "7a6a5045a7d5d7158a738254abc7084ea8d1bfd6",
+          "type": "file"
+        },
+        {
+          "name": "evm",
+          "sha": "db3007babb58cbf268028a65c867236ca3791e8f",
+          "type": "file"
+        },
+        {
+          "name": "ima_policy",
+          "sha": "b8a763e4c9fb1a5ccca97518e80e0452554c9e96",
+          "type": "file"
+        },
+        {
+          "name": "sysfs-class-tee",
+          "sha": "1a0a3050aaa9b2af1c9b7f38958c78658b07bb51",
+          "type": "file"
+        },
+        {
+          "name": "sysfs-class-tsm",
+          "sha": "2949468deaf72c5c0eabbf70ab3b6ec7afb62b44",
+          "type": "file"
+        },
+        {
+          "name": "sysfs-driver-ccp",
+          "sha": "6ec74b9a292a71419b3da1d663c023ffa1f302ee",
+          "type": "file"
+        },
+        {
+          "name": "sysfs-firmware-plpks",
+          "sha": "cba061e4eee2a24e9171c94a128ac8fe0d3c4702",
+          "type": "file"
+        },
+        {
+          "name": "sysfs-firmware-sev-vulnerabilities",
+          "sha": "964362558bb2c1f421c23dd2a64106bd436cc91f",
+          "type": "file"
+        },
+        {
+          "name": "sysfs-secvar",
+          "sha": "c52a5fd157095c9eb94bca19424c9f4432ff0419",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "destino",
+      "path": "include/uapi/linux",
+      "tree_sha": "0c1d9b8ec4dff21d73f7d9512d8050902e8da67f",
+      "total": 597,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "module_signature.h",
+          "sha": "634c9f1c8fc25ed083a191d3d8176f60a4bc95b5",
+          "type": "file"
+        },
+        {
+          "name": "psp-sev.h",
+          "sha": "52dae70b058b6a161a70f74fc20d781ed0798f4d",
+          "type": "file"
+        },
+        {
+          "name": "psp-sfs.h",
+          "sha": "fe9402c8a5753e7d617f020a2e1d9c7ddad96ef8",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "destino",
+      "path": "arch/x86/include/uapi/asm",
+      "tree_sha": "42684fb19523b9482427b815a3206ad87740417b",
+      "total": 50,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "sgx.h",
+          "sha": "3c4d520721890431c5e552363a4ca53ec8f17897",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "destino",
+      "path": "drivers/virt/coco/guest",
+      "tree_sha": "471ea8a08a16355bc1e24b23fceac0793ddbdc88",
+      "total": 4,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "report.c",
+          "sha": "b254a14162865e170b41f3ad7a4ef5bf03953d58",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "destino",
+      "path": "drivers/virt/coco/tdx-guest",
+      "tree_sha": "3c51d5352b035dfb05434ed63f3c96262b7a84ce",
+      "total": 3,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "tdx-guest.c",
+          "sha": "d0303e31e81610b9d10ef4bf5b3822b3f01d0635",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "destino",
+      "path": "drivers/virt/coco/sev-guest",
+      "tree_sha": "00bc7e28a4cdf1ce9e387cb2743cf802816fdd36",
+      "total": 3,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "sev-guest.c",
+          "sha": "935537a41469b0b9a61ebf332f3290011ad80cd0",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "destino",
+      "path": "drivers/virt/coco",
+      "tree_sha": "8685401aa740375313c128825d29b7352d1991a7",
+      "total": 10,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "guest",
+          "sha": "471ea8a08a16355bc1e24b23fceac0793ddbdc88",
+          "type": "dir"
+        },
+        {
+          "name": "sev-guest",
+          "sha": "00bc7e28a4cdf1ce9e387cb2743cf802816fdd36",
+          "type": "dir"
+        },
+        {
+          "name": "tdx-guest",
+          "sha": "3c51d5352b035dfb05434ed63f3c96262b7a84ce",
+          "type": "dir"
+        },
+        {
+          "name": "tsm-core.c",
+          "sha": "e784993353d8f36cb13fd5f308a74f77ac393437",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "destino",
+      "path": "drivers/pci",
+      "tree_sha": "e97d54149236f2f6b0a61a56928b4a63c951e391",
+      "total": 55,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "tsm.c",
+          "sha": "5fdcd7f2e82075ce71bd95d5d53e2293ab615e86",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "destino",
+      "path": "drivers/tee",
+      "tree_sha": "66c0c31649bf731f5a89895654032644fd85c336",
+      "total": 11,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "amdtee",
+          "sha": "99fa33030571313f7a7e679f8da281118de8ab33",
+          "type": "dir"
+        },
+        {
+          "name": "optee",
+          "sha": "8dfee7b835426f74eea4679a5d458cb9d5dcbb21",
+          "type": "dir"
+        },
+        {
+          "name": "qcomtee",
+          "sha": "0b9a915d082655a9a9d0070f3ba816cd583cb115",
+          "type": "dir"
+        },
+        {
+          "name": "tee_core.c",
+          "sha": "489c39d5b35f4b7c13850ac33692f89222213971",
+          "type": "file"
+        },
+        {
+          "name": "tee_private.h",
+          "sha": "6bde688bfcb151f11792bdb9cf929b69a2c0206b",
+          "type": "file"
+        },
+        {
+          "name": "tstee",
+          "sha": "7bf8532dc57540b7963741d42d35d60d9be34881",
+          "type": "dir"
+        }
+      ]
+    },
+    {
+      "extremo": "destino",
+      "path": "drivers/tee/optee",
+      "tree_sha": "8dfee7b835426f74eea4679a5d458cb9d5dcbb21",
+      "total": 17,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "core.c",
+          "sha": "a52c1f498b9966532cbd1a37b37f5542ac57cb78",
+          "type": "file"
+        },
+        {
+          "name": "ffa_abi.c",
+          "sha": "d027fe7ce86fd762a0056b64e6c7fc14d5bc024b",
+          "type": "file"
+        },
+        {
+          "name": "smc_abi.c",
+          "sha": "51624443359bfb481af6db64cb0f50c2d5d3d284",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "destino",
+      "path": "drivers/tee/amdtee",
+      "tree_sha": "99fa33030571313f7a7e679f8da281118de8ab33",
+      "total": 7,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "core.c",
+          "sha": "0e56f4cf2697b407f8f36503ff054f45181a862c",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "destino",
+      "path": "drivers/tee/tstee",
+      "tree_sha": "7bf8532dc57540b7963741d42d35d60d9be34881",
+      "total": 4,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "core.c",
+          "sha": "79ae5d161638a9f3fd363cbb4233a60a5ef388e2",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "destino",
+      "path": "drivers/tee/qcomtee",
+      "tree_sha": "0b9a915d082655a9a9d0070f3ba816cd583cb115",
+      "total": 12,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "core.c",
+          "sha": "60fe3b5776e36dac60e9b7fbbbc01e3191ca8e72",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "destino",
+      "path": "security/integrity/evm",
+      "tree_sha": "836eb786b2efe1a725c14c694fa5c941111117da",
+      "total": 7,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "evm.h",
+          "sha": "694552aceaf8da2ce149b46096faf72fac2f36e0",
+          "type": "file"
+        },
+        {
+          "name": "evm_crypto.c",
+          "sha": "1c41af2f91a60a714878ff93b554c90e45546503",
+          "type": "file"
+        },
+        {
+          "name": "evm_main.c",
+          "sha": "b59e3f121b8a89edb14d811351ec393a69de8ff7",
+          "type": "file"
+        },
+        {
+          "name": "evm_secfs.c",
+          "sha": "4baf5e23bc97e9f9a7a736ca0c030b36a321559e",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "destino",
+      "path": "security/integrity/ima",
+      "tree_sha": "cefc85f59ba9b608a217f9f84c1f192a75ed6626",
+      "total": 21,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "ima.h",
+          "sha": "10214f73ca1ed9b90262eb569f455c179fba261b",
+          "type": "file"
+        },
+        {
+          "name": "ima_appraise.c",
+          "sha": "b280488e15fcb0b6f8a8a0caaab93c7d511e4a40",
+          "type": "file"
+        },
+        {
+          "name": "ima_fs.c",
+          "sha": "2a0bca5543161912abe2a0236c9fcae7055e62bc",
+          "type": "file"
+        },
+        {
+          "name": "ima_main.c",
+          "sha": "ab1e53b3210d3a4d3f91d65f7db19e6a2a2d401c",
+          "type": "file"
+        },
+        {
+          "name": "ima_modsig.c",
+          "sha": "632c746fd81e49b8f6d3329d0de5944332b788f7",
+          "type": "file"
+        },
+        {
+          "name": "ima_policy.c",
+          "sha": "68d9a5e6c232ea0678e9f51f105cebecccccb43e",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "destino",
+      "path": "security/integrity",
+      "tree_sha": "002f452f1b2c0a6f1dfd64d21b2630158adda78d",
+      "total": 11,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "digsig_asymmetric.c",
+          "sha": "b4c23a0ed68f26e0501f48d7808546bbb4f9f55f",
+          "type": "file"
+        },
+        {
+          "name": "evm",
+          "sha": "836eb786b2efe1a725c14c694fa5c941111117da",
+          "type": "dir"
+        },
+        {
+          "name": "ima",
+          "sha": "cefc85f59ba9b608a217f9f84c1f192a75ed6626",
+          "type": "dir"
+        }
+      ]
+    },
+    {
+      "extremo": "destino",
+      "path": "arch/powerpc/kernel",
+      "tree_sha": "6bc44a4e6af6eb0679474f15e1ab4495e5e7f592",
+      "total": 165,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "secvar-sysfs.c",
+          "sha": "395399bbab2c69340515d1d4dd46ee2c73bb07fc",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "destino",
+      "path": "arch/powerpc/platforms/pseries",
+      "tree_sha": "ec93fd4c1c3da12c8ad417764606e11d04830d3a",
+      "total": 63,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "plpks-secvar.c",
+          "sha": "a50ff6943d800e3ddfda880dd7c5f23a05169d93",
+          "type": "file"
+        },
+        {
+          "name": "plpks-sysfs.c",
+          "sha": "f2436229f323342a8cf0b4a13b4bd843d1dd9cd7",
+          "type": "file"
+        },
+        {
+          "name": "plpks.c",
+          "sha": "896eda3eb65f4eb1cf4e6c12dad7a9665e621d5f",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "destino",
+      "path": "arch/powerpc/platforms/powernv",
+      "tree_sha": "6795deab585d377d62d737d63e0cc0228e00a036",
+      "total": 55,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "opal-secvar.c",
+          "sha": "6ac410f4d3c7ecf809a945d4545778ca3699cdf4",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "destino",
+      "path": "arch/powerpc/include/asm",
+      "tree_sha": "7e3ffc7119512f68a76101aa97b64c714b9f7c51",
+      "total": 314,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "plpks.h",
+          "sha": "e87f90e40d4e74d25687ded237f5d54947eca853",
+          "type": "file"
+        },
+        {
+          "name": "secvar.h",
+          "sha": "fd5006307f2a6275d349ea17ca262b3a87136546",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "destino",
+      "path": "drivers/crypto/ccp",
+      "tree_sha": "162b3bc1f4cd5380d62da406e535adc111882037",
+      "total": 39,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "hsti.c",
+          "sha": "df09e03223046f0c1def62efb98b2188309c28b9",
+          "type": "file"
+        },
+        {
+          "name": "psp-dev.c",
+          "sha": "b14ce51065d5dac65b23596a4454d8456ec1d19e",
+          "type": "file"
+        },
+        {
+          "name": "sev-dev.c",
+          "sha": "f833cb7e4da3606d0fc927554d2b78fe5dc9efce",
+          "type": "file"
+        },
+        {
+          "name": "sev-dev.h",
+          "sha": "d5e596606defc7e81518cad42bb9647c395343f6",
+          "type": "file"
+        },
+        {
+          "name": "sfs.c",
+          "sha": "530141f8bc743bc81e1dc6d604dc3d0a436a45fb",
+          "type": "file"
+        },
+        {
+          "name": "sp-pci.c",
+          "sha": "ede6ff9ad0c24e3207df0f8aa449d6b7b8ec5744",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "destino",
+      "path": "kernel/module",
+      "tree_sha": "439b1699727dd3d24569cffd195c6fb620108331",
+      "total": 19,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "signing.c",
+          "sha": "590ba29c85aba3b794be49b6ccddf94a2ee9907a",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "destino",
+      "path": "include/linux",
+      "tree_sha": "69d2da5632bd63c21c40525d2f0d101cc5eda60d",
+      "total": 1603,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "module_signature.h",
+          "sha": "db335d46787f12b3a64208f7016779352ff5ab5a",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "destino",
+      "path": "scripts",
+      "tree_sha": "8acb67a5c4cfd8db85f98fcaba311a1ec2d12605",
+      "total": 190,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "sign-file.c",
+          "sha": "86b010ac15149c1a8174a3d635783ac70376f1dc",
+          "type": "file"
+        }
+      ]
+    },
+    {
+      "extremo": "destino",
+      "path": "arch/x86/kernel/cpu/sgx",
+      "tree_sha": "61f6ad44de586271f413a382c0b6968fdd1075e1",
+      "total": 10,
+      "criterio": "Árbol completo; entradas pertinentes seleccionadas",
+      "entradas": [
+        {
+          "name": "driver.c",
+          "sha": "9268289cd9f923fa7af311e7ff7991cf14ee92c3",
+          "type": "file"
+        },
+        {
+          "name": "ioctl.c",
+          "sha": "c236a8ac78a868fd8a296e64df44bbcd42cbc9ed",
+          "type": "file"
+        }
+      ]
+    }
+  ],
+  "alcance": "TEE, TSM, EVM, IMA, secvar/PLPKS, AMD PSP/SEV/SFS, SGX y firma de módulos. No ejecución ni actuación hardware.",
+  "siguiente": "Cotejar contratos focalizados, contrastar C de UAPI, integrar y validar sin cerrar T-002."
+}
